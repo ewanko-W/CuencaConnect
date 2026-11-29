@@ -1,7 +1,7 @@
 import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { signMedia } from '../reports/api'
-import type { ReportCategory, ReportStatus, StatusEvent } from '../reports/types'
+import type { ReportCategory, StatusEvent } from '../reports/types'
 import { supabase } from '../supabaseClient'
 import { ACTIVE_STATUSES, filterConditions } from './filters'
 import type {
@@ -16,7 +16,9 @@ import type {
   KeywordLang,
   OfficeRef,
   ReportFilters,
-  RoutingEntry,
+  RouteHistoryEntry,
+  AdminRoute,
+  ReviewStatus,
   Severity,
   TriagePreview,
 } from './types'
@@ -31,10 +33,11 @@ function check<T>(result: { data: T | null; error: { message: string } | null })
   return result.data as T
 }
 
-const REPORT_COLUMNS = `id, categories, description, status, severity, is_critical, priority_score, created_at,
-  lat, lng, confirm_count, dispute_count, community_status, matched_keywords, suggested_office_ids,
+const REPORT_COLUMNS = `id, categories, description, status, review_status, severity, is_critical, priority_score,
+  created_at, lat, lng, confirm_count, dispute_count, community_status, matched_keywords, suggested_office_ids,
+  office_ids,
   barangay:barangays (id, name),
-  assigned_office:offices!reports_assigned_office_id_fkey (id, name, code)`
+  routes:report_routes (office_id, status, removed_at, office:offices (id, name, code))`
 
 type ReportRow = Omit<AdminReport, 'suggested_offices'>
 
@@ -93,43 +96,59 @@ export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
     await sb
       .from('reports')
       .select(
-        `${REPORT_COLUMNS}, location_source, gps_accuracy_m, resolved_at,
+        `${REPORT_COLUMNS}, location_source, gps_accuracy_m, resolved_at, review_reason, reviewed_at,
          reporter:profiles!reports_reporter_id_fkey (display_name),
          report_status_history (status, note, created_at),
          report_media (storage_path, media_type, duration_seconds),
-         routing_history (id, note, created_at,
-           from_office:offices!routing_history_from_office_id_fkey (name),
-           to_office:offices!routing_history_to_office_id_fkey (name))`,
+         report_route_history (id, event, from_status, to_status, note, created_at,
+           office:offices (name),
+           actor:profiles (display_name))`,
       )
       .eq('id', id)
       .single(),
   ) as unknown as ReportRow &
-    Pick<AdminReportDetail, 'location_source' | 'gps_accuracy_m' | 'resolved_at' | 'reporter'> & {
+    Pick<AdminReportDetail, 'location_source' | 'gps_accuracy_m' | 'resolved_at' | 'reporter' | 'review_reason' | 'reviewed_at'> & {
       report_status_history: StatusEvent[]
       report_media: { storage_path: string; media_type: 'photo' | 'video'; duration_seconds: number | null }[]
-      routing_history: RoutingEntry[]
+      report_route_history: RouteHistoryEntry[]
     }
 
-  const { photoUrls, videoUrl } = await signMedia(sb, row.report_media)
+  const [{ photoUrls, videoUrl }, adminRoutes] = await Promise.all([
+    signMedia(sb, row.report_media),
+    fetchAdminRoutes(id),
+  ])
   const videoRow = row.report_media.find((m) => m.media_type === 'video')
 
-  const { report_status_history, report_media: _media, routing_history, ...rest } = row
+  const { report_status_history, report_media: _media, report_route_history, ...rest } = row
   const [report] = await withSuggestedOffices([rest])
   return {
     ...report,
     events: [...report_status_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
-    routing: [...routing_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
+    history: [...report_route_history].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id),
+    adminRoutes,
     photoUrls,
     video: videoUrl ? { url: videoUrl, durationSeconds: videoRow?.duration_seconds ?? null } : null,
   }
 }
 
-export async function routeReport(reportId: string, officeId: number, note: string): Promise<void> {
-  check(await client().rpc('route_report', { p_report_id: reportId, p_office_id: officeId, p_note: note || null }))
+/** Every route of a report with its return and removal reasons (admins only). */
+export async function fetchAdminRoutes(reportId: string): Promise<AdminRoute[]> {
+  return check(await client().rpc('admin_report_routes', { p_report_id: reportId })) as AdminRoute[]
 }
 
-export async function setReportStatus(reportId: string, status: ReportStatus, note: string): Promise<void> {
-  check(await client().rpc('set_report_status', { p_report_id: reportId, p_status: status, p_note: note || null }))
+/** Sends a report to one or more offices; a pending report is accepted at the same time. */
+export async function routeReport(reportId: string, officeIds: number[], note: string): Promise<void> {
+  check(await client().rpc('route_report', { p_report_id: reportId, p_office_ids: officeIds, p_note: note || null }))
+}
+
+/** Removes an office that has not started working on the report (reason required). */
+export async function removeRoute(reportId: string, officeId: number, reason: string): Promise<void> {
+  check(await client().rpc('remove_report_route', { p_report_id: reportId, p_office_id: officeId, p_reason: reason }))
+}
+
+/** Accept, reject, mark as duplicate, or reopen ('pending'); see reviewActions.ts. */
+export async function reviewReport(reportId: string, decision: ReviewStatus, reason: string): Promise<void> {
+  check(await client().rpc('review_report', { p_report_id: reportId, p_decision: decision, p_reason: reason || null }))
 }
 
 export async function fetchActiveOffices(): Promise<AdminOffice[]> {

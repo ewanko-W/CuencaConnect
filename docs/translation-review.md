@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 483. Reviewed: 0.
+Strings: 520. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ Strings: 483. Reviewed: 0.
 | `status.duplicate` | Duplicate | Doble |  |
 | `status.pending` | Pending | Hinihintay |  |
 | `status.timelineLabel` | Report status timeline | Takbo ng status ng ulat |  |
+| `status.accepted` | Accepted | Tinanggap |  |
 | `priority.critical` | Critical | Kritikal |  |
 | `priority.high` | High | Mataas |  |
 | `priority.medium` | Medium | Katamtaman |  |
@@ -108,6 +109,11 @@ Strings: 483. Reviewed: 0.
 | `serverErrors.tooManyCategories` | A report can have at most 3 categories. | Hanggang 3 kategorya lamang ang puwede sa isang ulat. |  |
 | `serverErrors.duplicateCategory` | Choose each category only once. | Isang beses lamang puwedeng piliin ang bawat kategorya. |  |
 | `serverErrors.tooManyVideos` | A report can have at most 1 video. | Isang video lamang ang puwede sa isang ulat. |  |
+| `serverErrors.chooseOffice` | Choose at least one office. | Pumili ng kahit isang opisina. |  |
+| `serverErrors.reasonRequired` | A reason is required. | Kailangan ng dahilan. |  |
+| `serverErrors.removeOnlyNew` | An office can be removed only before it starts working on the report. | Maaari lamang alisin ang isang opisina bago ito magsimulang umaksyon sa ulat. |  |
+| `serverErrors.notYourOffice` | This report is not routed to your office. | Hindi ipinasa sa iyong opisina ang ulat na ito. |  |
+| `serverErrors.reviewTransition` | This decision is not possible for the report's current review. | Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -285,6 +291,8 @@ Strings: 483. Reviewed: 0.
 | `resident.detail.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
 | `resident.detail.video` | Video | Video |  |
 | `resident.detail.videoLabel` | Video of the incident | Video ng insidente |  |
+| `resident.detail.offices` | Offices working on it | Mga opisinang umaaksyon |  |
+| `resident.detail.reason` | Reason: {{reason}} | Dahilan: {{reason}} |  |
 | `resident.map.title` | Nearby incidents | Mga kalapit na insidente |  |
 | `resident.map.locating` | Finding your location… | Hinahanap ang iyong lokasyon… |  |
 | `resident.map.intro` | Active incidents within {{distance}}. Locations are approximate. | Mga aktibong insidente sa loob ng {{distance}}. Tinatayang lokasyon lamang ang ipinapakita. |  |
@@ -333,6 +341,8 @@ Strings: 483. Reviewed: 0.
 | `admin.filters.allPriorities` | All priorities | Lahat ng prayoridad |  |
 | `admin.filters.barangay` | Barangay | Barangay |  |
 | `admin.filters.allBarangays` | All barangays | Lahat ng barangay |  |
+| `admin.filters.office` | Office | Opisina |  |
+| `admin.filters.allOffices` | All offices | Lahat ng opisina |  |
 | `admin.map.label` | Map of reports | Mapa ng mga ulat |  |
 | `admin.command.title` | Command Center | Command Center |  |
 | `admin.command.intro` | Triage incoming reports and route them to the responding office. | Suriin ang mga papasok na ulat at ipasa ang mga ito sa tumutugong opisina. |  |
@@ -365,8 +375,6 @@ Strings: 483. Reviewed: 0.
 | `admin.report.photos` | Photos | Mga larawan |  |
 | `admin.report.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
 | `admin.report.timeline` | Timeline | Takbo ng ulat |  |
-| `admin.report.routingHistory` | Routing history | Kasaysayan ng pagpasa |  |
-| `admin.report.fromTo` | From {{from}} to  | Mula {{from}} papunta sa  |  |
 | `admin.report.sourceGps` | GPS | GPS |  |
 | `admin.report.sourceAdjusted` | adjusted | inayos |  |
 | `admin.report.sourceManual` | manual | manwal |  |
@@ -374,36 +382,27 @@ Strings: 483. Reviewed: 0.
 | `admin.report.video` | Video | Video |  |
 | `admin.report.videoLabel` | Video attached to the report | Video na kalakip ng ulat |  |
 | `admin.report.duration` | {{seconds}} s | {{seconds}} segundo |  |
-| `admin.routing.title` | Route to office | Ipasa sa opisina |  |
-| `admin.routing.assignedTo` | Assigned to &lt;strong&gt;{{office}}&lt;/strong&gt;. | Nakatalaga sa &lt;strong&gt;{{office}}&lt;/strong&gt;. |  |
-| `admin.routing.notRouted` | Not routed yet. | Hindi pa naipapasa. |  |
+| `admin.routing.title` | Offices | Mga opisina |  |
 | `admin.routing.suggests` | Triage suggests {{offices}}. | Mungkahi ng triage: {{offices}}. |  |
-| `admin.routing.office` | Office | Opisina |  |
-| `admin.routing.selectOffice` | Select an office | Pumili ng opisina |  |
 | `admin.routing.suggestedTag` |  (suggested) |  (mungkahi) |  |
 | `admin.routing.note` | Internal note (optional, not shown to the resident) | Panloob na tala (opsyonal, hindi makikita ng residente) |  |
 | `admin.routing.routing` | Routing… | Ipinapasa… |  |
-| `admin.routing.reroute` | Re-route | Ipasa muli |  |
-| `admin.routing.route` | Route report | Ipasa ang ulat |  |
-| `admin.routing.closed` | Closed reports cannot be routed. Reopen it first. | Hindi maipapasa ang saradong ulat. Buksan muna itong muli. |  |
-| `admin.routing.sentTo` | Sent to {{office}}. | Naipasa sa {{office}}. |  |
-| `admin.routing.theOffice` | the office | opisina |  |
+| `admin.routing.route` | Route to selected offices | Ipasa sa mga napiling opisina |  |
+| `admin.routing.closed` | Rejected and duplicate reports cannot be routed. Reopen the report first. | Hindi maipapasa ang ulat na hindi tinanggap o doble. Buksan muna itong muli. |  |
+| `admin.routing.sentTo` | Sent to {{offices}}. | Naipasa sa {{offices}}. |  |
 | `admin.routing.failed` | Routing failed. | Hindi naipasa. |  |
-| `admin.statusCard.title` | Update status | Baguhin ang status |  |
-| `admin.statusCard.routeFirst` | Route the report to an office to mark it received, in progress, or resolved. | Ipasa ang ulat sa isang opisina para mamarkahan itong natanggap, inaaksyunan, o naresolba. |  |
-| `admin.statusCard.note` | Note for the resident | Tala para sa residente |  |
-| `admin.statusCard.required` | (required) | (kailangan) |  |
-| `admin.statusCard.optional` | (optional) | (opsyonal) |  |
-| `admin.statusCard.confirm` | Confirm: {{action}} | Kumpirmahin: {{action}} |  |
-| `admin.statusCard.failed` | The status was not changed. | Hindi nabago ang status. |  |
-| `admin.statusCard.actions.reopen` | Reopen | Buksang muli |  |
-| `admin.statusCard.actions.acknowledged` | Received | Natanggap |  |
-| `admin.statusCard.actions.in_progress` | In progress | Inaaksyunan |  |
-| `admin.statusCard.actions.resolved` | Resolved | Naresolba |  |
-| `admin.statusCard.actions.rejected` | Reject | Tanggihan |  |
-| `admin.statusCard.actions.duplicate` | Duplicate | Doble |  |
-| `admin.statusCard.actions.submitted` | Reopen | Buksang muli |  |
-| `admin.statusCard.actions.routed` | Routed | Naipasa |  |
+| `admin.routing.noRoutes` | No office is working on this report yet. | Wala pang opisinang umaaksyon sa ulat na ito. |  |
+| `admin.routing.tableLabel` | Offices on this report | Mga opisina sa ulat na ito |  |
+| `admin.routing.since` | Updated | Binago |  |
+| `admin.routing.remove` | Remove | Alisin |  |
+| `admin.routing.removeLabel` | Remove {{office}} | Alisin ang {{office}} |  |
+| `admin.routing.removeReason` | Reason for removing {{office}} (required) | Dahilan ng pag-alis sa {{office}} (kailangan) |  |
+| `admin.routing.confirmRemove` | Remove office | Alisin ang opisina |  |
+| `admin.routing.removed` | Removed: {{reason}} | Inalis: {{reason}} |  |
+| `admin.routing.returnedReason` | Returned: {{reason}} | Ibinalik: {{reason}} |  |
+| `admin.routing.add` | Send to offices | Ipadala sa mga opisina |  |
+| `admin.routing.alreadyOn` |  (already on the report) |  (nasa ulat na) |  |
+| `admin.routing.selectAtLeastOne` | Select at least one office. | Pumili ng kahit isang opisina. |  |
 | `admin.alerts.title` | Alerts | Mga alerto |  |
 | `admin.alerts.intro` | Broadcast advisories, warnings, and emergencies to residents. Delivered live to the app. | Magpadala ng mga paalala, babala, at emergency sa mga residente. Agad itong lalabas sa app. |  |
 | `admin.alerts.recent` | Recent alerts | Mga kamakailang alerto |  |
@@ -493,8 +492,46 @@ Strings: 483. Reviewed: 0.
 | `admin.audit.summary.keywordDeleted` | Deleted "{{term}}" ({{lang}}) | Binura ang "{{term}}" ({{lang}}) |  |
 | `admin.audit.summary.changed` | Changed {{fields}} | Binago ang {{fields}} |  |
 | `admin.audit.summary.note` |  ({{note}}) |  ({{note}}) |  |
+| `admin.audit.summary.routedOffices` | Sent to offices #{{offices}} | Ipinasa sa mga opisina #{{offices}} |  |
+| `admin.audit.summary.reviewed` | Review: {{from}} to {{to}} | Pagsusuri: {{from}} papuntang {{to}} |  |
+| `admin.audit.summary.routeRemoved` | Office #{{office}} removed | Inalis ang opisina #{{office}} |  |
+| `admin.audit.summary.routeStatusChanged` | Office #{{office}}: {{from}} to {{to}} | Opisina #{{office}}: {{from}} papuntang {{to}} |  |
+| `admin.audit.summary.returned` | Office #{{office}} returned the report | Ibinalik ng opisina #{{office}} ang ulat |  |
+| `admin.audit.summary.remark` | Remark from office #{{office}} | Tala mula sa opisina #{{office}} |  |
+| `admin.review.title` | Review | Pagsusuri |  |
+| `admin.review.current` | Review: {{state}} | Pagsusuri: {{state}} |  |
+| `admin.review.state.pending` | Waiting for review | Hinihintay ang pagsusuri |  |
+| `admin.review.state.accepted` | Accepted | Tinanggap |  |
+| `admin.review.state.rejected` | Rejected | Hindi tinanggap |  |
+| `admin.review.state.duplicate` | Duplicate | Doble |  |
+| `admin.review.accept` | Accept | Tanggapin |  |
+| `admin.review.reject` | Reject | Tanggihan |  |
+| `admin.review.markDuplicate` | Mark as duplicate | Markahang doble |  |
+| `admin.review.reopen` | Reopen | Buksang muli |  |
+| `admin.review.acceptHint` | Accept a valid report without routing it, or route it below: routing accepts it automatically. | Tanggapin ang wastong ulat nang hindi ipinapasa, o ipasa ito sa ibaba: awtomatikong natatanggap ang ulat kapag ipinasa. |  |
+| `admin.review.reason` | Reason (shown to the resident) | Dahilan (makikita ng residente) |  |
+| `admin.review.reasonRequired` | Reason (required, shown to the resident) | Dahilan (kailangan, makikita ng residente) |  |
+| `admin.review.confirm` | Confirm: {{action}} | Kumpirmahin: {{action}} |  |
+| `admin.review.failed` | The review was not saved. | Hindi na-save ang pagsusuri. |  |
+| `admin.history.title` | Routing history | Kasaysayan ng pagpasa |  |
+| `admin.history.empty` | No routing activity yet. | Wala pang naitalang pagpasa. |  |
+| `admin.history.by` | by {{name}} | ni {{name}} |  |
+| `admin.history.event.accepted` | Accepted | Tinanggap |  |
+| `admin.history.event.rejected` | Rejected | Hindi tinanggap |  |
+| `admin.history.event.duplicate` | Marked as duplicate | Minarkahang doble |  |
+| `admin.history.event.reopened` | Reopened | Binuksang muli |  |
+| `admin.history.event.routed` | Sent to {{office}} | Ipinasa sa {{office}} |  |
+| `admin.history.event.removed` | {{office}} removed | Inalis ang {{office}} |  |
+| `admin.history.event.status_changed` | {{office}}: {{from}} to {{to}} | {{office}}: {{from}} papuntang {{to}} |  |
+| `admin.history.event.returned` | {{office}} returned the report | Ibinalik ng {{office}} ang ulat |  |
+| `admin.history.event.remark` | Remark from {{office}} | Tala mula sa {{office}} |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
 | `office.home.title` | Office inbox | Inbox ng opisina |  |
 | `office.home.intro` | Reports routed to your office appear here. | Dito lalabas ang mga ulat na ipinasa sa iyong opisina. |  |
+| `routeStatus.new` | Sent | Naipadala |  |
+| `routeStatus.acknowledged` | Received | Natanggap |  |
+| `routeStatus.in_progress` | In progress | Inaaksyunan |  |
+| `routeStatus.resolved` | Resolved | Naresolba |  |
+| `routeStatus.returned` | Returned | Ibinalik |  |

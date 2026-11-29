@@ -13,8 +13,14 @@ export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
 /** A report has one to three categories; the first is the main one (map pin). */
 export const MAX_CATEGORIES = 3
 
+/**
+ * Overall status, derived in the database from the admin's review and each
+ * office's route (never set by hand). 'acknowledged' appears only in older
+ * timelines: an office receiving a report now makes it 'in_progress'.
+ */
 export type ReportStatus =
   | 'submitted'
+  | 'accepted'
   | 'routed'
   | 'acknowledged'
   | 'in_progress'
@@ -25,8 +31,8 @@ export type ReportStatus =
 /** Every status, in display order (labels: status.* translation keys). */
 export const REPORT_STATUSES: ReportStatus[] = [
   'submitted',
+  'accepted',
   'routed',
-  'acknowledged',
   'in_progress',
   'resolved',
   'rejected',
@@ -34,7 +40,17 @@ export const REPORT_STATUSES: ReportStatus[] = [
 ]
 
 /** The normal path of a report, in order. */
-export const STATUS_FLOW: ReportStatus[] = ['submitted', 'routed', 'acknowledged', 'in_progress', 'resolved']
+export const STATUS_FLOW: ReportStatus[] = ['submitted', 'accepted', 'routed', 'in_progress', 'resolved']
+
+/** One office's work on a report. */
+export type RouteStatus = 'new' | 'acknowledged' | 'in_progress' | 'resolved' | 'returned'
+export const ROUTE_STATUSES: RouteStatus[] = ['new', 'acknowledged', 'in_progress', 'resolved', 'returned']
+
+/** What the reporter sees of each office (never remarks or return reasons). */
+export interface OfficeProgress {
+  name: string
+  status: RouteStatus
+}
 
 export type VoteType = 'confirm' | 'dispute'
 
@@ -67,6 +83,10 @@ export interface ReportDetail extends MyReport {
   photoUrls: string[]
   /** Signed URL of the report's video, if it has one. */
   videoUrl: string | null
+  /** Offices working on the report, with their status. */
+  offices: OfficeProgress[]
+  /** The admin's reason, for rejected or duplicate reports. */
+  review_reason: string | null
 }
 
 export interface NearbyReport {

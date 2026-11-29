@@ -5,6 +5,10 @@ function withNote(text: string, note: unknown): string {
   return note ? text + i18n.t('admin.audit.summary.note', { note: String(note) }) : text
 }
 
+function list(value: unknown): string {
+  return Array.isArray(value) ? value.join(', #') : String(value)
+}
+
 /** One-line human summary of what changed. Stored values (terms, titles, notes) are shown as entered. */
 export function summarize(entry: AuditEntry): string {
   const n = entry.new_data ?? {}
@@ -12,7 +16,24 @@ export function summarize(entry: AuditEntry): string {
   const t = i18n.t
   switch (entry.action) {
     case 'report.routed':
-      return withNote(t('admin.audit.summary.routed', { office: String(n.assigned_office_id) }), n.note)
+      // Before Batch 4 a report had one office (assigned_office_id).
+      return n.added_office_ids
+        ? withNote(t('admin.audit.summary.routedOffices', { offices: list(n.added_office_ids) }), n.note)
+        : withNote(t('admin.audit.summary.routed', { office: String(n.assigned_office_id) }), n.note)
+    case 'report.reviewed':
+      return withNote(t('admin.audit.summary.reviewed', { from: String(o.review_status), to: String(n.review_status) }), n.reason)
+    case 'report.route_removed':
+      return withNote(t('admin.audit.summary.routeRemoved', { office: String(n.office_id) }), n.reason)
+    case 'report.route_status_changed':
+      return t('admin.audit.summary.routeStatusChanged', {
+        office: String(n.office_id),
+        from: String(o.status),
+        to: String(n.status),
+      })
+    case 'report.returned':
+      return withNote(t('admin.audit.summary.returned', { office: String(n.office_id) }), n.reason)
+    case 'report.remark':
+      return t('admin.audit.summary.remark', { office: String(n.office_id) })
     case 'report.status_changed':
       return withNote(t('admin.audit.summary.statusChanged', { from: String(o.status), to: String(n.status) }), n.note)
     case 'alerts.insert':

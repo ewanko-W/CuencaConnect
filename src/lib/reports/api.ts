@@ -117,43 +117,28 @@ async function sendVideo(sb: SupabaseClient, reportId: string, draft: ReportDraf
   if (media.error) fail(media.error.message)
 }
 
-const LIST_COLUMNS = 'id, categories, description, status, created_at, updated_at, confirm_count, dispute_count'
-
-export async function fetchMyReports(userId: string): Promise<MyReport[]> {
-  const { data, error } = await client()
-    .from('reports')
-    .select(LIST_COLUMNS)
-    .eq('reporter_id', userId)
-    .order('created_at', { ascending: false })
+/** The resident's own reports (my_reports RPC: no internal fields). */
+export async function fetchMyReports(): Promise<MyReport[]> {
+  const { data, error } = await client().rpc('my_reports')
   if (error) fail(error.message)
   return data as MyReport[]
 }
 
+type DetailRow = Omit<ReportDetail, 'events' | 'photoUrls' | 'videoUrl'> & {
+  events: StatusEvent[]
+  media: { storage_path: string; media_type: 'photo' | 'video' }[]
+}
+
+/** One of the resident's reports with its timeline, media, and offices (my_report_detail RPC). */
 export async function fetchReportDetail(id: string): Promise<ReportDetail> {
   const sb = client()
-  const { data, error } = await sb
-    .from('reports')
-    .select(
-      `${LIST_COLUMNS}, lat, lng, location_source,
-       report_status_history (status, note, created_at),
-       report_media (storage_path, media_type)`,
-    )
-    .eq('id', id)
-    .single()
+  const { data, error } = await sb.rpc('my_report_detail', { p_report_id: id })
   if (error) fail(error.message)
-
-  const row = data as unknown as MyReport &
-    Pick<ReportDetail, 'lat' | 'lng' | 'location_source'> & {
-      report_status_history: StatusEvent[]
-      report_media: { storage_path: string; media_type: 'photo' | 'video' }[]
-    }
-
-  const { photoUrls, videoUrl } = await signMedia(sb, row.report_media)
-
-  const { report_status_history, report_media: _media, ...report } = row
+  const { media, events, ...report } = data as DetailRow
+  const { photoUrls, videoUrl } = await signMedia(sb, media)
   return {
     ...report,
-    events: [...report_status_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
+    events: [...events].sort((a, b) => a.created_at.localeCompare(b.created_at)),
     photoUrls,
     videoUrl,
   }

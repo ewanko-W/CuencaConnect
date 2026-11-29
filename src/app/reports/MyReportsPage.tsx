@@ -84,7 +84,7 @@ function SubmittedList() {
   const { drafts } = useOutbox()
   const userId = session?.user.id ?? ''
   // Reload when the outbox shrinks (a draft was just sent).
-  const { data, error, loading, reload } = useAsyncData(() => fetchMyReports(userId), [userId, drafts.length])
+  const { data, error, loading, reload } = useAsyncData(() => fetchMyReports(), [userId, drafts.length])
 
   if (loading && !data) return <p role="status">{t('resident.myReports.loading')}</p>
   if (error)

@@ -1,16 +1,18 @@
 import { useTranslation } from 'react-i18next'
-import type { ReportFilters, StatusFilter } from '../../lib/admin/types'
-import { SEVERITIES } from '../../lib/admin/types'
+import type { OfficeRef, ReportFilters, StatusFilter } from '../../lib/admin/types'
+import { DEFAULT_FILTERS, SEVERITIES } from '../../lib/admin/types'
 import type { Barangay } from '../../lib/auth/types'
 import { REPORT_CATEGORIES, REPORT_STATUSES } from '../../lib/reports/types'
 
 export function FilterBar({
   filters,
   barangays,
+  offices,
   onChange,
 }: {
   filters: ReportFilters
   barangays: Barangay[]
+  offices: OfficeRef[]
   onChange: (next: ReportFilters) => void
 }) {
   const { t } = useTranslation()
@@ -69,11 +71,21 @@ export function FilterBar({
           ))}
         </select>
       </label>
-      <button
-        type="button"
-        className="button button--small"
-        onClick={() => onChange({ category: '', status: 'active', severity: '', barangayId: '' })}
-      >
+      <label className="field field--inline">
+        <span>{t('admin.filters.office')}</span>
+        <select
+          value={filters.officeId === '' ? '' : String(filters.officeId)}
+          onChange={(e) => set('officeId', e.target.value ? Number(e.target.value) : '')}
+        >
+          <option value="">{t('admin.filters.allOffices')}</option>
+          {offices.map((o) => (
+            <option key={o.id} value={o.id}>
+              {o.code}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="button" className="button button--small" onClick={() => onChange(DEFAULT_FILTERS)}>
         {t('common.reset')}
       </button>
     </form>

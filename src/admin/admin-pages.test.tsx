@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as adminApi from '../lib/admin/api'
-import type { AdminReport, AdminReportDetail, Keyword } from '../lib/admin/types'
+import type { AdminReport, AdminReportDetail, AdminRoute, Keyword } from '../lib/admin/types'
 import { authAs, renderWithAuth } from '../test/renderWithAuth'
 
 vi.mock('../components/admin/ReportsMap', () => ({
@@ -28,7 +28,8 @@ vi.mock('../lib/admin/api', () => ({
   fetchAdminReport: vi.fn(),
   fetchActiveOffices: vi.fn(),
   routeReport: vi.fn(async () => {}),
-  setReportStatus: vi.fn(async () => {}),
+  removeRoute: vi.fn(async () => {}),
+  reviewReport: vi.fn(async () => {}),
   fetchAllAlerts: vi.fn(async () => []),
   broadcastAlert: vi.fn(async () => {}),
   setAlertActive: vi.fn(async () => {}),
@@ -64,7 +65,9 @@ function report(overrides: Partial<AdminReport> = {}): AdminReport {
     barangay: { id: 6, name: 'Dita' },
     suggested_office_ids: [BFP.id],
     suggested_offices: [BFP],
-    assigned_office: null,
+    review_status: 'pending',
+    office_ids: [],
+    routes: [],
     ...overrides,
   }
 }
@@ -77,7 +80,10 @@ function detail(overrides: Partial<AdminReportDetail> = {}): AdminReportDetail {
     resolved_at: null,
     reporter: { display_name: 'Maria Santos (Demo)' },
     events: [{ status: 'submitted', note: null, created_at: '2026-11-27T01:00:00Z' }],
-    routing: [],
+    review_reason: null,
+    reviewed_at: null,
+    history: [],
+    adminRoutes: [],
     photoUrls: [],
     video: null,
     ...overrides,
@@ -117,7 +123,16 @@ describe('Command Center', () => {
 
   it('lists reports by priority and applies filters from the filter bar', async () => {
     vi.mocked(adminApi.fetchAdminReports).mockResolvedValue([
-      report(),
+      // Sent to two offices; the one that returned it is not listed as working on it.
+      report({
+        status: 'in_progress',
+        review_status: 'accepted',
+        office_ids: [BFP.id, MEO.id],
+        routes: [
+          { office_id: BFP.id, status: 'in_progress', removed_at: null, office: BFP },
+          { office_id: MEO.id, status: 'returned', removed_at: null, office: MEO },
+        ],
+      }),
       report({
         id: 'r2',
         categories: ['road', 'utilities'],
@@ -134,11 +149,13 @@ describe('Command Center', () => {
 
     const table = await screen.findByRole('table', { name: 'Reports by priority' })
     await within(table).findByText('Suggested: MEO')
+    expect(within(table).getByText('BFP')).toBeInTheDocument()
     expect(within(table).getAllByRole('row')).toHaveLength(3)
     expect(screen.getByRole('region', { name: 'Map of reports' })).toHaveTextContent('2 pins')
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Priority' }), 'critical')
     await user.selectOptions(screen.getByRole('combobox', { name: 'Barangay' }), '6')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Office' }), '5')
 
     await waitFor(() =>
       expect(adminApi.fetchAdminReports).toHaveBeenLastCalledWith({
@@ -146,25 +163,46 @@ describe('Command Center', () => {
         status: 'active',
         severity: 'critical',
         barangayId: 6,
+        officeId: 5,
       }),
     )
-    expect(router.state.location.search).toBe('?priority=critical&barangay=6')
+    expect(router.state.location.search).toBe('?priority=critical&barangay=6&office=5')
   })
 })
 
+function route(office: { id: number; name: string; code: string }, overrides: Partial<AdminRoute> = {}): AdminRoute {
+  return {
+    office_id: office.id,
+    office_name: office.name,
+    office_code: office.code,
+    status: 'new',
+    return_reason: null,
+    routed_at: '2026-11-27T01:00:00Z',
+    updated_at: '2026-11-27T01:00:00Z',
+    removed_at: null,
+    removal_reason: null,
+    ...overrides,
+  }
+}
+
 describe('Admin report detail', () => {
-  it('routes to the suggested office by default', async () => {
-    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+  it('preselects the suggested offices and routes to several at once', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({ suggested_office_ids: [BFP.id, MEO.id], suggested_offices: [BFP, MEO] }),
+    )
     const user = userEvent.setup()
     renderWithAuth('/admin/command/r1', admin())
 
-    const routing = await screen.findByRole('form', { name: 'Route to office' })
-    await waitFor(() => expect(within(routing).getByRole('combobox', { name: 'Office' })).toHaveValue('2'))
-    await user.type(within(routing).getByRole('textbox'), 'Nearest station')
-    await user.click(within(routing).getByRole('button', { name: 'Route report' }))
+    const routing = await screen.findByRole('form', { name: 'Send to offices' })
+    await waitFor(() => expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeChecked())
+    expect(within(routing).getByRole('checkbox', { name: /Municipal Engineering Office/ })).toBeChecked()
+    await user.type(within(routing).getByRole('textbox'), 'Nearest stations')
+    await user.click(within(routing).getByRole('button', { name: 'Route to selected offices' }))
 
-    expect(adminApi.routeReport).toHaveBeenCalledWith('r1', 2, 'Nearest station')
-    expect(await within(routing).findByRole('status')).toHaveTextContent('Sent to Bureau of Fire Protection - Cuenca')
+    expect(adminApi.routeReport).toHaveBeenCalledWith('r1', [2, 5], 'Nearest stations')
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Sent to Bureau of Fire Protection - Cuenca, Municipal Engineering Office.',
+    )
   })
 
   it('shows every category, one suggested office per category, and the video', async () => {
@@ -182,55 +220,128 @@ describe('Admin report detail', () => {
     const heading = await screen.findByRole('heading', { level: 1 })
     expect(heading).toHaveTextContent('Fire')
     expect(heading).toHaveTextContent('Medical')
-    const routing = screen.getByRole('form', { name: 'Route to office' })
-    expect(routing).toHaveTextContent('Triage suggests Bureau of Fire Protection - Cuenca, Municipal Health Office.')
-    await waitFor(() => expect(within(routing).getByRole('combobox', { name: 'Office' })).toHaveValue('2'))
+    const offices = screen.getByRole('region', { name: 'Offices' })
+    expect(offices).toHaveTextContent('Triage suggests Bureau of Fire Protection - Cuenca, Municipal Health Office.')
     expect(screen.getByLabelText('Video attached to the report')).toHaveAttribute('src', 'https://example.test/video.mp4')
     expect(screen.getByText('24.5 s')).toBeInTheDocument()
   })
 
-  it('does not offer Received/In progress/Resolved before routing', async () => {
-    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
-    renderWithAuth('/admin/command/r1', admin())
-    const status = await screen.findByRole('region', { name: 'Update status' })
-    expect(within(status).queryByRole('button', { name: 'Received' })).not.toBeInTheDocument()
-    expect(within(status).getByText(/route the report to an office/i)).toBeInTheDocument()
-  })
-
-  it('marks a routed report as received', async () => {
-    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail({ status: 'routed', assigned_office: BFP }))
+  it('lists each office with its status and return reason, and removes an office that has not started', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({
+        status: 'in_progress',
+        review_status: 'accepted',
+        office_ids: [2, 5],
+        adminRoutes: [
+          route(BFP, { status: 'returned', return_reason: 'Not a fire' }),
+          route(MEO, { status: 'new' }),
+        ],
+      }),
+    )
     const user = userEvent.setup()
     renderWithAuth('/admin/command/r1', admin())
 
-    const status = await screen.findByRole('region', { name: 'Update status' })
-    await user.click(within(status).getByRole('button', { name: 'Received' }))
-    await user.click(within(status).getByRole('button', { name: 'Confirm: Received' }))
-    expect(adminApi.setReportStatus).toHaveBeenCalledWith('r1', 'acknowledged', '')
-  })
-
-  it('requires a note before rejecting', async () => {
-    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail({ status: 'routed', assigned_office: BFP }))
-    const user = userEvent.setup()
-    renderWithAuth('/admin/command/r1', admin())
-
-    const status = await screen.findByRole('region', { name: 'Update status' })
-    await user.click(within(status).getByRole('button', { name: 'Reject' }))
-    const confirm = within(status).getByRole('button', { name: 'Confirm: Reject' })
+    const table = await screen.findByRole('list', { name: 'Offices on this report' })
+    const [bfp, meo] = within(table).getAllByRole('listitem')
+    expect(bfp).toHaveTextContent('Bureau of Fire Protection - Cuenca')
+    expect(bfp).toHaveTextContent('Returned: Not a fire')
+    expect(meo).toHaveTextContent('Sent')
+    // Only the office that has not started can be removed, and only with a reason.
+    expect(within(table).queryByRole('button', { name: /Remove Bureau/ })).not.toBeInTheDocument()
+    await user.click(within(table).getByRole('button', { name: 'Remove Municipal Engineering Office' }))
+    const confirm = within(table).getByRole('button', { name: 'Remove office' })
     expect(confirm).toBeDisabled()
-    await user.type(within(status).getByRole('textbox', { name: /required/i }), 'Duplicate of another fire report')
+    await user.type(within(table).getByRole('textbox'), 'Added by mistake')
     await user.click(confirm)
-    expect(adminApi.setReportStatus).toHaveBeenCalledWith('r1', 'rejected', 'Duplicate of another fire report')
+    expect(adminApi.removeRoute).toHaveBeenCalledWith('r1', 5, 'Added by mistake')
+
+    // A returned office can be sent the report again; an office still working on it cannot be re-added.
+    const routing = screen.getByRole('form', { name: 'Send to offices' })
+    expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeEnabled()
+    expect(within(routing).getByRole('checkbox', { name: /Municipal Engineering Office.*already on the report/ })).toBeDisabled()
+  })
+
+  it('requires a reason before rejecting', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+    const user = userEvent.setup()
+    renderWithAuth('/admin/command/r1', admin())
+
+    const review = await screen.findByRole('region', { name: 'Review' })
+    expect(within(review).getByText('Review: Waiting for review')).toBeInTheDocument()
+    await user.click(within(review).getByRole('button', { name: 'Reject' }))
+    const confirm = within(review).getByRole('button', { name: 'Confirm: Reject' })
+    expect(confirm).toBeDisabled()
+    await user.type(within(review).getByRole('textbox', { name: /required/i }), 'Duplicate of another fire report')
+    await user.click(confirm)
+    expect(adminApi.reviewReport).toHaveBeenCalledWith('r1', 'rejected', 'Duplicate of another fire report')
+  })
+
+  it('accepts without a reason, and only offers Reopen for a rejected report', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValueOnce(detail())
+    const user = userEvent.setup()
+    const { unmount } = renderWithAuth('/admin/command/r1', admin())
+    const review = await screen.findByRole('region', { name: 'Review' })
+    await user.click(within(review).getByRole('button', { name: 'Accept' }))
+    await user.click(within(review).getByRole('button', { name: 'Confirm: Accept' }))
+    expect(adminApi.reviewReport).toHaveBeenCalledWith('r1', 'accepted', '')
+    unmount()
+
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({ status: 'rejected', review_status: 'rejected', review_reason: 'Not an incident' }),
+    )
+    renderWithAuth('/admin/command/r1', admin())
+    const rejected = await screen.findByRole('region', { name: 'Review' })
+    expect(rejected).toHaveTextContent('Not an incident')
+    expect(within(rejected).getAllByRole('button').map((b) => b.textContent)).toEqual(['Reopen'])
+    expect(screen.getByText(/cannot be routed\. Reopen the report first/)).toBeInTheDocument()
+  })
+
+  it('shows the routing history with who did what', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({
+        history: [
+          {
+            id: 1,
+            event: 'routed',
+            from_status: null,
+            to_status: 'new',
+            note: 'Nearest station',
+            created_at: '2026-11-27T01:00:00Z',
+            office: { name: 'Bureau of Fire Protection - Cuenca' },
+            actor: { display_name: 'Demo Admin' },
+          },
+          {
+            id: 2,
+            event: 'status_changed',
+            from_status: 'new',
+            to_status: 'in_progress',
+            note: null,
+            created_at: '2026-11-27T02:00:00Z',
+            office: { name: 'Bureau of Fire Protection - Cuenca' },
+            actor: { display_name: 'Demo BFP Staff' },
+          },
+        ],
+      }),
+    )
+    renderWithAuth('/admin/command/r1', admin())
+    const history = await screen.findByRole('region', { name: 'Routing history' })
+    expect(history).toHaveTextContent('Sent to Bureau of Fire Protection - Cuenca')
+    expect(history).toHaveTextContent('Nearest station')
+    expect(history).toHaveTextContent('Bureau of Fire Protection - Cuenca: Sent to In progress')
+    expect(history).toHaveTextContent('by Demo BFP Staff')
   })
 
   it('shows the database error when an action is refused', async () => {
-    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({ suggested_office_ids: [BFP.id], suggested_offices: [BFP] }),
+    )
     vi.mocked(adminApi.routeReport).mockRejectedValueOnce(new Error('Choose an active office'))
     const user = userEvent.setup()
     renderWithAuth('/admin/command/r1', admin())
-    const routing = await screen.findByRole('form', { name: 'Route to office' })
-    await waitFor(() => expect(within(routing).getByRole('combobox', { name: 'Office' })).toHaveValue('2'))
-    await user.click(within(routing).getByRole('button', { name: 'Route report' }))
-    expect(await within(routing).findByRole('alert')).toHaveTextContent('Choose an active office')
+    const routing = await screen.findByRole('form', { name: 'Send to offices' })
+    await waitFor(() => expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeChecked())
+    await user.click(within(routing).getByRole('button', { name: 'Route to selected offices' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choose an active office')
   })
 })
 

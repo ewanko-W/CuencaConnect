@@ -1,5 +1,5 @@
 import type { AlertLevel } from '../alerts/types'
-import type { CommunityStatus, ReportCategory, ReportStatus, StatusEvent } from '../reports/types'
+import type { CommunityStatus, ReportCategory, ReportStatus, RouteStatus, StatusEvent } from '../reports/types'
 
 export type Severity = 'low' | 'medium' | 'high' | 'critical'
 /** "Priority" in the dashboard is the triage severity (labels: priority.* translation keys). */
@@ -32,15 +32,61 @@ export interface AdminReport {
   suggested_office_ids: number[]
   /** The same offices, resolved for display. */
   suggested_offices: OfficeRef[]
-  assigned_office: OfficeRef | null
+  /** The admin's decision; the overall `status` is derived from it and the routes. */
+  review_status: ReviewStatus
+  /** Offices with a route that was not removed. */
+  office_ids: number[]
+  routes: RouteSummary[]
 }
 
-export interface RoutingEntry {
+export type ReviewStatus = 'pending' | 'accepted' | 'rejected' | 'duplicate'
+
+/** One office's route as listed in the Command Center (no reasons). */
+export interface RouteSummary {
+  office_id: number
+  status: RouteStatus
+  removed_at: string | null
+  office: OfficeRef
+}
+
+/** One office's route with its reasons (admin_report_routes RPC). */
+export interface AdminRoute {
+  office_id: number
+  office_name: string
+  office_code: string
+  status: RouteStatus
+  return_reason: string | null
+  routed_at: string
+  updated_at: string
+  removed_at: string | null
+  removal_reason: string | null
+}
+
+export type RouteHistoryEvent =
+  | 'accepted'
+  | 'rejected'
+  | 'duplicate'
+  | 'reopened'
+  | 'routed'
+  | 'removed'
+  | 'status_changed'
+  | 'returned'
+  | 'remark'
+
+export interface RouteHistoryEntry {
   id: number
+  event: RouteHistoryEvent
+  from_status: string | null
+  to_status: string | null
   note: string | null
   created_at: string
-  from_office: { name: string } | null
-  to_office: { name: string } | null
+  office: { name: string } | null
+  actor: { display_name: string } | null
+}
+
+/** Offices still working on a report: not removed and not returned. */
+export function workingRoutes(report: Pick<AdminReport, 'routes'>): RouteSummary[] {
+  return report.routes.filter((r) => !r.removed_at && r.status !== 'returned')
 }
 
 export interface AdminReportDetail extends AdminReport {
@@ -48,8 +94,11 @@ export interface AdminReportDetail extends AdminReport {
   gps_accuracy_m: number | null
   resolved_at: string | null
   reporter: { display_name: string } | null
+  review_reason: string | null
+  reviewed_at: string | null
   events: StatusEvent[]
-  routing: RoutingEntry[]
+  history: RouteHistoryEntry[]
+  adminRoutes: AdminRoute[]
   photoUrls: string[]
   video: { url: string; durationSeconds: number | null } | null
 }
@@ -65,9 +114,11 @@ export interface ReportFilters {
   status: StatusFilter
   severity: Severity | ''
   barangayId: number | ''
+  /** Reports with a (not removed) route to this office. */
+  officeId: number | ''
 }
 
-export const DEFAULT_FILTERS: ReportFilters = { category: '', status: 'active', severity: '', barangayId: '' }
+export const DEFAULT_FILTERS: ReportFilters = { category: '', status: 'active', severity: '', barangayId: '', officeId: '' }
 
 export interface AdminAlert {
   id: string

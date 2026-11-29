@@ -9,15 +9,16 @@ import { ReportsMap } from '../../components/admin/ReportsMap'
 import { SeverityBadge } from '../../components/admin/SeverityBadge'
 import { CommunityBadge } from '../../components/reports/CommunityBadge'
 import { StatusBadge } from '../../components/reports/StatusBadge'
-import { fetchAdminReports, fetchOpenCriticalReports, subscribeToReports } from '../../lib/admin/api'
+import { fetchActiveOffices, fetchAdminReports, fetchOpenCriticalReports, subscribeToReports } from '../../lib/admin/api'
 import { filtersFromSearch, filtersToSearch } from '../../lib/admin/filters'
-import type { AdminReport, ReportFilters } from '../../lib/admin/types'
+import { workingRoutes, type AdminReport, type ReportFilters } from '../../lib/admin/types'
 import { fetchBarangays } from '../../lib/auth/api'
 import { formatRelative } from '../../lib/format'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 function officeLabel(r: AdminReport, t: TFunction): string {
-  if (r.assigned_office) return r.assigned_office.code
+  const working = workingRoutes(r)
+  if (working.length > 0) return working.map((route) => route.office.code).join(', ')
   if (r.suggested_offices.length > 0) {
     return t('admin.command.suggested', { office: r.suggested_offices.map((o) => o.code).join(', ') })
   }
@@ -44,8 +45,8 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
               </strong>
               <span>{r.barangay?.name ?? t('admin.command.barangayNotSet')}</span>
               <span>
-                {r.assigned_office
-                  ? t('admin.command.routedTo', { office: r.assigned_office.code })
+                {workingRoutes(r).length > 0
+                  ? t('admin.command.routedTo', { office: workingRoutes(r).map((route) => route.office.code).join(', ') })
                   : t('admin.command.notRouted')}
               </span>
               <CommunityBadge status={r.community_status} />
@@ -68,6 +69,7 @@ export function CommandPage() {
   const reports = useAsyncData(() => fetchAdminReports(filters), [filterKey])
   const critical = useAsyncData(fetchOpenCriticalReports, [])
   const barangays = useAsyncData(fetchBarangays, [])
+  const offices = useAsyncData(fetchActiveOffices, [])
 
   const { reload: reloadReports } = reports
   const { reload: reloadCritical } = critical
@@ -96,7 +98,12 @@ export function CommandPage() {
 
       <CriticalPanel reports={critical.data ?? []} />
 
-      <FilterBar filters={filters} barangays={barangays.data ?? []} onChange={changeFilters} />
+      <FilterBar
+        filters={filters}
+        barangays={barangays.data ?? []}
+        offices={offices.data ?? []}
+        onChange={changeFilters}
+      />
 
       {reports.error && (
         <div className="alert alert--error" role="alert">

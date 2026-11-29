@@ -25,6 +25,11 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/Choose an active office/i, 'activeOffice'],
   [/already assigned to this office/i, 'alreadyAssigned'],
   [/Closed reports cannot be routed/i, 'closedReport'],
+  [/Choose at least one office/i, 'chooseOffice'],
+  [/A reason is required/i, 'reasonRequired'],
+  [/can be removed only before/i, 'removeOnlyNew'],
+  [/not routed to your office/i, 'notYourOffice'],
+  [/Cannot change the review/i, 'reviewTransition'],
   [/permission denied|row-level security|Only admins/i, 'notAllowed'],
 ]
 

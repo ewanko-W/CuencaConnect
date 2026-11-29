@@ -4,6 +4,7 @@ import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { StatusBadge } from '../../components/reports/StatusBadge'
+import { RouteStatusBadge } from '../../components/reports/RouteStatusBadge'
 import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { formatDateTime } from '../../lib/format'
 import { fetchReportDetail } from '../../lib/reports/api'
@@ -51,8 +52,25 @@ export function ReportDetailPage() {
 
           <section className="card">
             <h2>{t('resident.detail.status')}</h2>
+            {report.review_reason && (
+              <p className="alert alert--warning small">{t('resident.detail.reason', { reason: report.review_reason })}</p>
+            )}
             <StatusTimeline status={report.status} events={report.events} />
           </section>
+
+          {report.offices.length > 0 && (
+            <section className="card stack" aria-labelledby="offices-title">
+              <h2 id="offices-title">{t('resident.detail.offices')}</h2>
+              <ul className="list">
+                {report.offices.map((office) => (
+                  <li key={office.name} className="office-progress">
+                    <span>{office.name}</span>
+                    <RouteStatusBadge status={office.status} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="card stack">
             <h2>{t('resident.detail.details')}</h2>

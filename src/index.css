@@ -178,6 +178,7 @@ h2 {
 }
 
 .checkbox input {
+  flex-shrink: 0; /* keep every box the same size next to long labels */
   width: 1.25rem;
   height: 1.25rem;
   margin-top: 0.15rem;
@@ -1675,4 +1676,83 @@ select {
 .video-attachment progress,
 fieldset progress {
   width: 100%;
+}
+
+/* ---------- Multi-office routing (Batch 4) ---------- */
+.badge--accepted {
+  background: #fff4d6;
+  color: #6b4e00;
+}
+
+.badge--route-new,
+.badge--route-acknowledged,
+.badge--route-in_progress {
+  background: #e8f1fb;
+  color: var(--color-primary-dark);
+}
+
+.badge--route-resolved {
+  background: #e6f4ea;
+  color: #1e5f2b;
+}
+
+.badge--route-returned {
+  background: #fde8e7;
+  color: var(--color-critical);
+}
+
+.route-removed {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.route-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-list__item {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-wrap: break-word;
+}
+
+.route-list__item p {
+  margin: 0;
+}
+
+.route-list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+/* Resident view: each office and its status; the badge wraps below a long name. */
+.office-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: break-word;
+}
+
+.office-progress:last-child {
+  border-bottom: 0;
+}
+
+.office-progress .badge {
+  flex-shrink: 0;
 }

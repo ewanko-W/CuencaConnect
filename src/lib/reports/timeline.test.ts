@@ -13,13 +13,15 @@ describe('buildTimeline', () => {
     const steps = buildTimeline('routed', [ev('submitted', '2026-11-27T01:00:00Z'), ev('routed', '2026-11-27T02:00:00Z', 'Sent to MEO')])
     expect(steps.map((s) => [s.status, s.state])).toEqual([
       ['submitted', 'done'],
+      ['accepted', 'done'],
       ['routed', 'current'],
-      ['acknowledged', 'upcoming'],
       ['in_progress', 'upcoming'],
       ['resolved', 'upcoming'],
     ])
-    expect(steps[1].event?.note).toBe('Sent to MEO')
-    expect(steps[2].event).toBeNull()
+    // Routing accepts the report, so "accepted" is done even without its own event.
+    expect(steps[1].event).toBeNull()
+    expect(steps[2].event?.note).toBe('Sent to MEO')
+    expect(steps[3].event).toBeNull()
   })
 
   it('marks every step done when the report is resolved', () => {

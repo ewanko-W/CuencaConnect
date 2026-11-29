@@ -57,7 +57,8 @@
     "rejected": "Hindi tinanggap",
     "duplicate": "Doble",
     "pending": "Hinihintay",
-    "timelineLabel": "Takbo ng status ng ulat"
+    "timelineLabel": "Takbo ng status ng ulat",
+    "accepted": "Tinanggap"
   },
   "priority": {
     "critical": "Kritikal",
@@ -116,7 +117,12 @@
     "chooseCategory": "Pumili ng kahit isang kategorya.",
     "tooManyCategories": "Hanggang 3 kategorya lamang ang puwede sa isang ulat.",
     "duplicateCategory": "Isang beses lamang puwedeng piliin ang bawat kategorya.",
-    "tooManyVideos": "Isang video lamang ang puwede sa isang ulat."
+    "tooManyVideos": "Isang video lamang ang puwede sa isang ulat.",
+    "chooseOffice": "Pumili ng kahit isang opisina.",
+    "reasonRequired": "Kailangan ng dahilan.",
+    "removeOnlyNew": "Maaari lamang alisin ang isang opisina bago ito magsimulang umaksyon sa ulat.",
+    "notYourOffice": "Hindi ipinasa sa iyong opisina ang ulat na ito.",
+    "reviewTransition": "Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -334,7 +340,9 @@
       "photos": "Mga larawan",
       "photoAlt": "Larawan ng ulat {{number}}",
       "video": "Video",
-      "videoLabel": "Video ng insidente"
+      "videoLabel": "Video ng insidente",
+      "offices": "Mga opisinang umaaksyon",
+      "reason": "Dahilan: {{reason}}"
     },
     "map": {
       "title": "Mga kalapit na insidente",
@@ -394,7 +402,9 @@
       "priority": "Prayoridad",
       "allPriorities": "Lahat ng prayoridad",
       "barangay": "Barangay",
-      "allBarangays": "Lahat ng barangay"
+      "allBarangays": "Lahat ng barangay",
+      "office": "Opisina",
+      "allOffices": "Lahat ng opisina"
     },
     "map": {
       "label": "Mapa ng mga ulat"
@@ -433,8 +443,6 @@
       "photos": "Mga larawan",
       "photoAlt": "Larawan ng ulat {{number}}",
       "timeline": "Takbo ng ulat",
-      "routingHistory": "Kasaysayan ng pagpasa",
-      "fromTo": "Mula {{from}} papunta sa ",
       "sourceGps": "GPS",
       "sourceAdjusted": "inayos",
       "sourceManual": "manwal",
@@ -444,40 +452,27 @@
       "duration": "{{seconds}} segundo"
     },
     "routing": {
-      "title": "Ipasa sa opisina",
-      "assignedTo": "Nakatalaga sa <strong>{{office}}</strong>.",
-      "notRouted": "Hindi pa naipapasa.",
+      "title": "Mga opisina",
       "suggests": "Mungkahi ng triage: {{offices}}.",
-      "office": "Opisina",
-      "selectOffice": "Pumili ng opisina",
       "suggestedTag": " (mungkahi)",
       "note": "Panloob na tala (opsyonal, hindi makikita ng residente)",
       "routing": "Ipinapasa…",
-      "reroute": "Ipasa muli",
-      "route": "Ipasa ang ulat",
-      "closed": "Hindi maipapasa ang saradong ulat. Buksan muna itong muli.",
-      "sentTo": "Naipasa sa {{office}}.",
-      "theOffice": "opisina",
-      "failed": "Hindi naipasa."
-    },
-    "statusCard": {
-      "title": "Baguhin ang status",
-      "routeFirst": "Ipasa ang ulat sa isang opisina para mamarkahan itong natanggap, inaaksyunan, o naresolba.",
-      "note": "Tala para sa residente",
-      "required": "(kailangan)",
-      "optional": "(opsyonal)",
-      "confirm": "Kumpirmahin: {{action}}",
-      "failed": "Hindi nabago ang status.",
-      "actions": {
-        "reopen": "Buksang muli",
-        "acknowledged": "Natanggap",
-        "in_progress": "Inaaksyunan",
-        "resolved": "Naresolba",
-        "rejected": "Tanggihan",
-        "duplicate": "Doble",
-        "submitted": "Buksang muli",
-        "routed": "Naipasa"
-      }
+      "route": "Ipasa sa mga napiling opisina",
+      "closed": "Hindi maipapasa ang ulat na hindi tinanggap o doble. Buksan muna itong muli.",
+      "sentTo": "Naipasa sa {{offices}}.",
+      "failed": "Hindi naipasa.",
+      "noRoutes": "Wala pang opisinang umaaksyon sa ulat na ito.",
+      "tableLabel": "Mga opisina sa ulat na ito",
+      "since": "Binago",
+      "remove": "Alisin",
+      "removeLabel": "Alisin ang {{office}}",
+      "removeReason": "Dahilan ng pag-alis sa {{office}} (kailangan)",
+      "confirmRemove": "Alisin ang opisina",
+      "removed": "Inalis: {{reason}}",
+      "returnedReason": "Ibinalik: {{reason}}",
+      "add": "Ipadala sa mga opisina",
+      "alreadyOn": " (nasa ulat na)",
+      "selectAtLeastOne": "Pumili ng kahit isang opisina."
     },
     "alerts": {
       "title": "Mga alerto",
@@ -583,7 +578,48 @@
         "keywordAdded": "Idinagdag ang \"{{term}}\" ({{lang}}, {{severity}})",
         "keywordDeleted": "Binura ang \"{{term}}\" ({{lang}})",
         "changed": "Binago ang {{fields}}",
-        "note": " ({{note}})"
+        "note": " ({{note}})",
+        "routedOffices": "Ipinasa sa mga opisina #{{offices}}",
+        "reviewed": "Pagsusuri: {{from}} papuntang {{to}}",
+        "routeRemoved": "Inalis ang opisina #{{office}}",
+        "routeStatusChanged": "Opisina #{{office}}: {{from}} papuntang {{to}}",
+        "returned": "Ibinalik ng opisina #{{office}} ang ulat",
+        "remark": "Tala mula sa opisina #{{office}}"
+      }
+    },
+    "review": {
+      "title": "Pagsusuri",
+      "current": "Pagsusuri: {{state}}",
+      "state": {
+        "pending": "Hinihintay ang pagsusuri",
+        "accepted": "Tinanggap",
+        "rejected": "Hindi tinanggap",
+        "duplicate": "Doble"
+      },
+      "accept": "Tanggapin",
+      "reject": "Tanggihan",
+      "markDuplicate": "Markahang doble",
+      "reopen": "Buksang muli",
+      "acceptHint": "Tanggapin ang wastong ulat nang hindi ipinapasa, o ipasa ito sa ibaba: awtomatikong natatanggap ang ulat kapag ipinasa.",
+      "reason": "Dahilan (makikita ng residente)",
+      "reasonRequired": "Dahilan (kailangan, makikita ng residente)",
+      "confirm": "Kumpirmahin: {{action}}",
+      "failed": "Hindi na-save ang pagsusuri."
+    },
+    "history": {
+      "title": "Kasaysayan ng pagpasa",
+      "empty": "Wala pang naitalang pagpasa.",
+      "by": "ni {{name}}",
+      "event": {
+        "accepted": "Tinanggap",
+        "rejected": "Hindi tinanggap",
+        "duplicate": "Minarkahang doble",
+        "reopened": "Binuksang muli",
+        "routed": "Ipinasa sa {{office}}",
+        "removed": "Inalis ang {{office}}",
+        "status_changed": "{{office}}: {{from}} papuntang {{to}}",
+        "returned": "Ibinalik ng {{office}} ang ulat",
+        "remark": "Tala mula sa {{office}}"
       }
     }
   },
@@ -597,5 +633,12 @@
       "title": "Inbox ng opisina",
       "intro": "Dito lalabas ang mga ulat na ipinasa sa iyong opisina."
     }
+  },
+  "routeStatus": {
+    "new": "Naipadala",
+    "acknowledged": "Natanggap",
+    "in_progress": "Inaaksyunan",
+    "resolved": "Naresolba",
+    "returned": "Ibinalik"
   }
 }

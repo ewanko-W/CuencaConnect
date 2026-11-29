@@ -57,7 +57,8 @@
     "rejected": "Not accepted",
     "duplicate": "Duplicate",
     "pending": "Pending",
-    "timelineLabel": "Report status timeline"
+    "timelineLabel": "Report status timeline",
+    "accepted": "Accepted"
   },
   "priority": {
     "critical": "Critical",
@@ -116,7 +117,12 @@
     "chooseCategory": "Choose at least one category.",
     "tooManyCategories": "A report can have at most 3 categories.",
     "duplicateCategory": "Choose each category only once.",
-    "tooManyVideos": "A report can have at most 1 video."
+    "tooManyVideos": "A report can have at most 1 video.",
+    "chooseOffice": "Choose at least one office.",
+    "reasonRequired": "A reason is required.",
+    "removeOnlyNew": "An office can be removed only before it starts working on the report.",
+    "notYourOffice": "This report is not routed to your office.",
+    "reviewTransition": "This decision is not possible for the report's current review."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -334,7 +340,9 @@
       "photos": "Photos",
       "photoAlt": "Report photo {{number}}",
       "video": "Video",
-      "videoLabel": "Video of the incident"
+      "videoLabel": "Video of the incident",
+      "offices": "Offices working on it",
+      "reason": "Reason: {{reason}}"
     },
     "map": {
       "title": "Nearby incidents",
@@ -394,7 +402,9 @@
       "priority": "Priority",
       "allPriorities": "All priorities",
       "barangay": "Barangay",
-      "allBarangays": "All barangays"
+      "allBarangays": "All barangays",
+      "office": "Office",
+      "allOffices": "All offices"
     },
     "map": {
       "label": "Map of reports"
@@ -433,8 +443,6 @@
       "photos": "Photos",
       "photoAlt": "Report photo {{number}}",
       "timeline": "Timeline",
-      "routingHistory": "Routing history",
-      "fromTo": "From {{from}} to ",
       "sourceGps": "GPS",
       "sourceAdjusted": "adjusted",
       "sourceManual": "manual",
@@ -444,40 +452,27 @@
       "duration": "{{seconds}} s"
     },
     "routing": {
-      "title": "Route to office",
-      "assignedTo": "Assigned to <strong>{{office}}</strong>.",
-      "notRouted": "Not routed yet.",
+      "title": "Offices",
       "suggests": "Triage suggests {{offices}}.",
-      "office": "Office",
-      "selectOffice": "Select an office",
       "suggestedTag": " (suggested)",
       "note": "Internal note (optional, not shown to the resident)",
       "routing": "Routing…",
-      "reroute": "Re-route",
-      "route": "Route report",
-      "closed": "Closed reports cannot be routed. Reopen it first.",
-      "sentTo": "Sent to {{office}}.",
-      "theOffice": "the office",
-      "failed": "Routing failed."
-    },
-    "statusCard": {
-      "title": "Update status",
-      "routeFirst": "Route the report to an office to mark it received, in progress, or resolved.",
-      "note": "Note for the resident",
-      "required": "(required)",
-      "optional": "(optional)",
-      "confirm": "Confirm: {{action}}",
-      "failed": "The status was not changed.",
-      "actions": {
-        "reopen": "Reopen",
-        "acknowledged": "Received",
-        "in_progress": "In progress",
-        "resolved": "Resolved",
-        "rejected": "Reject",
-        "duplicate": "Duplicate",
-        "submitted": "Reopen",
-        "routed": "Routed"
-      }
+      "route": "Route to selected offices",
+      "closed": "Rejected and duplicate reports cannot be routed. Reopen the report first.",
+      "sentTo": "Sent to {{offices}}.",
+      "failed": "Routing failed.",
+      "noRoutes": "No office is working on this report yet.",
+      "tableLabel": "Offices on this report",
+      "since": "Updated",
+      "remove": "Remove",
+      "removeLabel": "Remove {{office}}",
+      "removeReason": "Reason for removing {{office}} (required)",
+      "confirmRemove": "Remove office",
+      "removed": "Removed: {{reason}}",
+      "returnedReason": "Returned: {{reason}}",
+      "add": "Send to offices",
+      "alreadyOn": " (already on the report)",
+      "selectAtLeastOne": "Select at least one office."
     },
     "alerts": {
       "title": "Alerts",
@@ -583,7 +578,48 @@
         "keywordAdded": "Added \"{{term}}\" ({{lang}}, {{severity}})",
         "keywordDeleted": "Deleted \"{{term}}\" ({{lang}})",
         "changed": "Changed {{fields}}",
-        "note": " ({{note}})"
+        "note": " ({{note}})",
+        "routedOffices": "Sent to offices #{{offices}}",
+        "reviewed": "Review: {{from}} to {{to}}",
+        "routeRemoved": "Office #{{office}} removed",
+        "routeStatusChanged": "Office #{{office}}: {{from}} to {{to}}",
+        "returned": "Office #{{office}} returned the report",
+        "remark": "Remark from office #{{office}}"
+      }
+    },
+    "review": {
+      "title": "Review",
+      "current": "Review: {{state}}",
+      "state": {
+        "pending": "Waiting for review",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "duplicate": "Duplicate"
+      },
+      "accept": "Accept",
+      "reject": "Reject",
+      "markDuplicate": "Mark as duplicate",
+      "reopen": "Reopen",
+      "acceptHint": "Accept a valid report without routing it, or route it below: routing accepts it automatically.",
+      "reason": "Reason (shown to the resident)",
+      "reasonRequired": "Reason (required, shown to the resident)",
+      "confirm": "Confirm: {{action}}",
+      "failed": "The review was not saved."
+    },
+    "history": {
+      "title": "Routing history",
+      "empty": "No routing activity yet.",
+      "by": "by {{name}}",
+      "event": {
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "duplicate": "Marked as duplicate",
+        "reopened": "Reopened",
+        "routed": "Sent to {{office}}",
+        "removed": "{{office}} removed",
+        "status_changed": "{{office}}: {{from}} to {{to}}",
+        "returned": "{{office}} returned the report",
+        "remark": "Remark from {{office}}"
       }
     }
   },
@@ -597,5 +633,12 @@
       "title": "Office inbox",
       "intro": "Reports routed to your office appear here."
     }
+  },
+  "routeStatus": {
+    "new": "Sent",
+    "acknowledged": "Received",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "returned": "Returned"
   }
 }
