@@ -8,7 +8,8 @@ simulated data only.
 
 React + TypeScript + Vite (PWA: web manifest and service worker);
 Supabase (Auth, Postgres + PostGIS, Storage, Realtime, Edge Functions);
-Leaflet + OpenStreetMap; lucide-react icons; Vitest; pgTAP.
+Leaflet + OpenStreetMap; lucide-react icons; react-i18next (English and
+Filipino); Vitest; pgTAP.
 
 ## Structure
 
@@ -71,12 +72,25 @@ Leaflet + OpenStreetMap; lucide-react icons; Vitest; pgTAP.
 - Data Privacy Act: collect only what is needed. No real personal data
   in seed data.
 
+### Languages
+- The UI is in English and Filipino. All UI text uses translation keys in
+  src/i18n/locales/en.json and fil.json; no hardcoded strings in components.
+  New screens use translation keys from the start.
+- The language is chosen with the EN | FIL toggle (login, register, profile),
+  detected from the browser on first visit (fallback English), remembered in
+  the browser and in profiles.language ('en' or 'fil').
+- Every Filipino string is listed in docs/translation-review.md for group
+  review (regenerate with npm run i18n:review).
+- User content (reports, alert text, office and barangay names) is never
+  translated.
+
 ### Testing
 - Every database rule needs a pgTAP test.
 
 ## Commands
 
 npm run dev | npm run test | npm run lint | npm run build | npm run test:db
+npm run check:i18n | npm run i18n:review | npm run check:secrets
 
 ## Workflow
 

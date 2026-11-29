@@ -66,3 +66,18 @@ describe('office sidebar highlights the current page', () => {
     expect(currentLinks(nav)).toEqual(['Inbox'])
   })
 })
+
+describe('navigation in Filipino', () => {
+  it('labels the resident and admin navigation in Filipino and keeps the active state', async () => {
+    const { default: i18n } = await import('../i18n')
+    await i18n.changeLanguage('fil')
+    const { unmount } = renderWithAuth('/app/reports', resident())
+    const nav = await screen.findByRole('navigation', { name: 'Nabigasyon ng residente' })
+    expect(currentLinks(nav)).toEqual(['Aking mga ulat'])
+    unmount()
+
+    renderWithAuth('/admin/alerts', authAs('admin'))
+    const adminNav = await screen.findByRole('navigation', { name: 'Nabigasyon ng admin' })
+    expect(currentLinks(adminNav)).toEqual(['Mga alerto'])
+  })
+})
