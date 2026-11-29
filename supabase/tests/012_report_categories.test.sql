@@ -49,12 +49,11 @@ select lives_ok(
       'Flooded road near the plaza, cars cannot pass.', 13.9100, 121.0500)$$,
   'a verified resident submits a report with two categories');
 select is(
-  (select categories from public.reports where client_uuid = 'd2000000-0000-4000-8000-000000000001'),
+  (select categories from public.my_reports() where description = 'Flooded road near the plaza, cars cannot pass.'),
   '{flood,road}'::public.report_category[], 'reports.categories keeps the order the resident chose');
 select results_eq(
   $$select c.category::text, c.position from public.report_categories c
-    join public.reports r on r.id = c.report_id
-    where r.client_uuid = 'd2000000-0000-4000-8000-000000000001' order by c.position$$,
+    where c.report_id = (select id from public.my_reports() where description = 'Flooded road near the plaza, cars cannot pass.') order by c.position$$,
   $$values ('flood', 1::smallint), ('road', 2::smallint)$$,
   'each category is stored in report_categories with its position');
 select lives_ok(
@@ -74,8 +73,8 @@ select throws_ok(
       'The same category chosen twice here.', 13.9100, 121.0500)$$,
   '23514', 'Choose each category only once', 'a category cannot be chosen twice');
 select is(
-  (select assigned_office_id from public.reports where client_uuid = 'd2000000-0000-4000-8000-000000000001'),
-  null, 'triage never assigns an office, whatever the categories');
+  (select public.my_report_detail(id) -> 'offices' from public.my_reports() where description = 'Flooded road near the plaza, cars cannot pass.'),
+  '[]'::jsonb, 'triage never routes to an office, whatever the categories');
 
 -- Residents cannot write categories or read other people's.
 select throws_ok(
@@ -83,16 +82,19 @@ select throws_ok(
     select id, 'crime', 3 from public.reports where client_uuid = 'd2000000-0000-4000-8000-000000000001'$$,
   '42501', null, 'residents cannot add categories directly');
 select is(
-  (select count(*)::int from public.report_categories c join public.reports r on r.id = c.report_id
-   where r.reporter_id = 'd1000000-0000-4000-8000-000000000001'),
+  (select count(*)::int from public.report_categories c where c.report_id in (select id from public.my_reports())),
   5, 'a resident can read the categories of their own reports');
 reset role;
+
+create temp table resident_reports as
+  select id from public.reports where reporter_id = 'd1000000-0000-4000-8000-000000000001';
+grant select on resident_reports to authenticated;
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"d1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select is(
   (select count(*)::int from public.report_categories c
-   where c.report_id in (select id from public.reports where reporter_id = 'd1000000-0000-4000-8000-000000000001')),
+   where c.report_id in (select id from resident_reports)),
   0, 'another resident cannot read those categories');
 select is(
   (select categories from public.nearby_reports(13.9100, 121.0500, 500)

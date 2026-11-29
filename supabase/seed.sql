@@ -148,22 +148,66 @@ begin
 end;
 $seed$;
 
--- Status progression (writes report_status_history through the trigger).
+-- Review and routing (the overall status and the resident timeline are
+-- derived by triggers from the review and each office's route).
 do $$
+declare
+  v_note text;
 begin
-  perform set_config('cc.status_note', 'Routed to the Municipal Engineering Office.', true);
-  update public.reports set status = 'routed', assigned_office_id = 5 where id = 'a0000000-0000-4000-8000-000000000002';
+  -- Report 2: accepted and sent to the Engineering Office, which received it.
+  insert into public.report_routes (report_id, office_id) values ('a0000000-0000-4000-8000-000000000002', 5)
+  on conflict do nothing;
+  perform set_config('cc.status_note', 'Sent to Municipal Engineering Office.', true);
+  update public.reports set review_status = 'accepted', reviewed_at = now()
+  where id = 'a0000000-0000-4000-8000-000000000002';
   perform set_config('cc.status_note', 'Inspection team acknowledged the report.', true);
-  update public.reports set status = 'acknowledged' where id = 'a0000000-0000-4000-8000-000000000002';
+  update public.report_routes set status = 'acknowledged'
+  where report_id = 'a0000000-0000-4000-8000-000000000002' and office_id = 5;
 
-  perform set_config('cc.status_note', 'Routed to the Municipal Engineering Office.', true);
-  update public.reports set status = 'routed', assigned_office_id = 5 where id = 'a0000000-0000-4000-8000-000000000005';
-  perform set_config('cc.status_note', 'Crew dispatched.', true);
-  update public.reports set status = 'in_progress' where id = 'a0000000-0000-4000-8000-000000000005';
-  perform set_config('cc.status_note', 'Branch removed; road is clear.', true);
-  update public.reports set status = 'resolved', resolved_at = now() - interval '3 days'
+  -- Report 5: Engineering Office worked on it and resolved it.
+  insert into public.report_routes (report_id, office_id) values ('a0000000-0000-4000-8000-000000000005', 5)
+  on conflict do nothing;
+  perform set_config('cc.status_note', 'Sent to Municipal Engineering Office.', true);
+  update public.reports set review_status = 'accepted', reviewed_at = now()
   where id = 'a0000000-0000-4000-8000-000000000005';
+  perform set_config('cc.status_note', 'Crew dispatched.', true);
+  update public.report_routes set status = 'in_progress'
+  where report_id = 'a0000000-0000-4000-8000-000000000005' and office_id = 5;
+  perform set_config('cc.status_note', 'Branch removed; road is clear.', true);
+  update public.report_routes set status = 'resolved'
+  where report_id = 'a0000000-0000-4000-8000-000000000005' and office_id = 5;
+
+  -- Report 1 (flood and road): sent to two offices; Engineering received it.
+  insert into public.report_routes (report_id, office_id) values
+    ('a0000000-0000-4000-8000-000000000001', 1),
+    ('a0000000-0000-4000-8000-000000000001', 5)
+  on conflict do nothing;
+  v_note := 'Sent to Municipal Disaster Risk Reduction and Management Office, Municipal Engineering Office.';
+  perform set_config('cc.status_note', v_note, true);
+  update public.reports set review_status = 'accepted', reviewed_at = now()
+  where id = 'a0000000-0000-4000-8000-000000000001';
+  perform set_config('cc.status_note', 'The Engineering Office is checking the road.', true);
+  update public.report_routes set status = 'acknowledged'
+  where report_id = 'a0000000-0000-4000-8000-000000000001' and office_id = 5;
   perform set_config('cc.status_note', '', true);
+
+  -- Routing history for the admin page (seeded without an acting admin).
+  insert into public.report_route_history (report_id, office_id, event, from_status, to_status, note)
+  select x.report_id::uuid, x.office_id, x.event, x.from_status, x.to_status, x.note
+  from (values
+    ('a0000000-0000-4000-8000-000000000002', null::smallint, 'accepted', 'pending', 'accepted', null::text),
+    ('a0000000-0000-4000-8000-000000000002', 5::smallint, 'routed', null, 'new', 'Road damage near the plaza'),
+    ('a0000000-0000-4000-8000-000000000002', 5::smallint, 'status_changed', 'new', 'acknowledged', 'Inspection scheduled'),
+    ('a0000000-0000-4000-8000-000000000005', null, 'accepted', 'pending', 'accepted', null),
+    ('a0000000-0000-4000-8000-000000000005', 5, 'routed', null, 'new', null),
+    ('a0000000-0000-4000-8000-000000000005', 5, 'status_changed', 'new', 'in_progress', 'Crew dispatched'),
+    ('a0000000-0000-4000-8000-000000000005', 5, 'status_changed', 'in_progress', 'resolved', 'Branch removed'),
+    ('a0000000-0000-4000-8000-000000000001', null, 'accepted', 'pending', 'accepted', null),
+    ('a0000000-0000-4000-8000-000000000001', 1, 'routed', null, 'new', 'Flooding: check drainage'),
+    ('a0000000-0000-4000-8000-000000000001', 5, 'routed', null, 'new', 'Flooded road'),
+    ('a0000000-0000-4000-8000-000000000001', 5, 'status_changed', 'new', 'acknowledged', null)
+  ) as x (report_id, office_id, event, from_status, to_status, note)
+  where not exists (select 1 from public.report_route_history h where h.report_id = x.report_id::uuid);
 end;
 $$;
 

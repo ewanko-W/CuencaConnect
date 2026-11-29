@@ -33,7 +33,10 @@ insert into public.reports (id, client_uuid, reporter_id, description, lat, lng)
 insert into public.report_categories (report_id, category, position) values
   ('41000000-0000-4000-8000-000000000001', 'flood', 1),
   ('41000000-0000-4000-8000-000000000002', 'road', 1);
-update public.reports set status = 'resolved' where id = '41000000-0000-4000-8000-000000000002';
+-- Close the report: an office resolved it (the overall status is derived).
+insert into public.report_routes (report_id, office_id, status)
+select id, (select min(id) from public.offices), 'resolved' from public.reports where id = '41000000-0000-4000-8000-000000000002';
+update public.reports set review_status = 'accepted' where id = '41000000-0000-4000-8000-000000000002';
 
 -------------------------------------------------------------------------------
 -- Structure
@@ -195,7 +198,10 @@ reset role;
 -------------------------------------------------------------------------------
 -- Closing a report locks existing votes
 -------------------------------------------------------------------------------
-update public.reports set status = 'resolved' where id = '41000000-0000-4000-8000-000000000001';
+-- Close the report: an office resolved it (the overall status is derived).
+insert into public.report_routes (report_id, office_id, status)
+select id, (select min(id) from public.offices), 'resolved' from public.reports where id = '41000000-0000-4000-8000-000000000001';
+update public.reports set review_status = 'accepted' where id = '41000000-0000-4000-8000-000000000001';
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"40000000-0000-4000-8000-000000000004","role":"authenticated"}';

@@ -44,8 +44,12 @@ select is(
   array(select p.proname::text from pg_proc p
         where p.pronamespace = 'public'::regnamespace
           and p.proname in ('submit_report', 'nearby_reports', 'cast_vote', 'withdraw_vote', 'vote_counts',
-                            'route_report', 'set_report_status', 'preview_triage', 'triage_text', 'write_audit',
-                            'can_upload_report_photo', 'can_upload_report_video', 'check_report_has_category')
+                            'route_report', 'preview_triage', 'triage_text', 'write_audit',
+                            'can_upload_report_photo', 'can_upload_report_video', 'check_report_has_category',
+                            'review_report', 'remove_report_route', 'admin_report_routes', 'set_route_status',
+                            'return_report', 'add_route_remark', 'my_route_detail', 'my_reports', 'my_report_detail',
+                            'my_route', 'can_view_report', 'can_view_report_media', 'office_can_view_report',
+                            'is_own_open_report')
           and has_function_privilege('anon', p.oid, 'execute')
         order by 1),
   '{}'::text[], 'anonymous visitors cannot call any RPC');
@@ -53,10 +57,10 @@ select is(
 select is(
   array(select p.proname::text from pg_proc p
         where p.pronamespace = 'public'::regnamespace
-          and p.proname in ('triage_text', 'write_audit', 'check_report_has_category')
+          and p.proname in ('triage_text', 'write_audit', 'check_report_has_category', 'my_route')
           and has_function_privilege('authenticated', p.oid, 'execute')
         order by 1),
-  '{}'::text[], 'internal helpers (triage_text, write_audit, check_report_has_category) are not callable by signed-in users');
+  '{}'::text[], 'internal helpers (triage_text, write_audit, check_report_has_category, my_route) are not callable by signed-in users');
 
 -------------------------------------------------------------------------------
 -- Storage bucket limits
@@ -91,8 +95,10 @@ insert into public.reports (client_uuid, reporter_id, description, lat, lng) val
 insert into public.report_categories (report_id, category, position)
 select r.id, 'road', 1 from public.reports r
 where r.client_uuid in ('c2000000-0000-4000-8000-000000000001', 'c2000000-0000-4000-8000-000000000002');
-update public.reports set status = 'routed', assigned_office_id = (select min(id) from public.offices)
-where client_uuid = 'c2000000-0000-4000-8000-000000000002';
+-- Route the second report (accepted and sent to an office).
+insert into public.report_routes (report_id, office_id)
+select id, (select min(id) from public.offices) from public.reports where client_uuid = 'c2000000-0000-4000-8000-000000000002';
+update public.reports set review_status = 'accepted' where client_uuid = 'c2000000-0000-4000-8000-000000000002';
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000001","role":"authenticated"}';

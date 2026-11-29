@@ -66,54 +66,53 @@ select lives_ok(
 
 select is(
   public.submit_report('51000000-0000-4000-8000-000000000005', '{fire}', 'Smoke coming from a grass fire behind the market.', 13.9100, 121.0500, 15, 'adjusted'),
-  (select id from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'),
+  (select m.id from public.my_reports() m where m.description = 'Smoke coming from a grass fire behind the market.'),
   'retrying with the same client_uuid returns the same report (offline retry)');
 
 select is(
-  (select count(*)::int from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'),
+  (select count(*)::int from public.my_reports() m where m.description = 'Smoke coming from a grass fire behind the market.'),
   1, 'the retry does not create a duplicate report');
 
 select results_eq(
-  $$select r.status::text, r.reporter_id::text, r.location_source from public.reports r
-    where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
-  $$values ('submitted', '50000000-0000-4000-8000-000000000001', 'adjusted')$$,
-  'the report is submitted by the caller with the adjusted location source');
+  $$select m.status::text, public.my_report_detail(m.id) ->> 'location_source' from public.my_reports() m
+    where m.description = 'Smoke coming from a grass fire behind the market.'$$,
+  $$values ('submitted', 'adjusted')$$,
+  'the report is submitted by the caller (my_reports) with the adjusted location source');
 
 select results_eq(
   $$select h.status::text from public.report_status_history h
-    join public.reports r on r.id = h.report_id
-    where r.client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    where h.report_id = (select m.id from public.my_reports() m where m.description = 'Smoke coming from a grass fire behind the market.')$$,
   $$values ('submitted')$$,
   'submission starts the status timeline');
 
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
     select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/1.jpg', 'image/jpeg', 2048
-    from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   'the reporter can attach a photo stored in their own folder');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
     select id, '50000000-0000-4000-8000-000000000003/x/1.jpg', 'image/jpeg', 2048
-    from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   '42501', null, 'a photo path in another user''s folder is rejected');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
     select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/big.jpg', 'image/jpeg', 6000000
-    from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   '23514', null, 'a photo larger than 5 MB is rejected');
 
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
     select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/' || n || '.jpg', 'image/jpeg', 2048
-    from public.reports, generate_series(2, 3) n where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    from public.my_reports(), generate_series(2, 3) n where description = 'Smoke coming from a grass fire behind the market.'$$,
   'up to three photos are accepted');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
     select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/4.jpg', 'image/jpeg', 2048
-    from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'$$,
+    from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   '23514', 'A report can have at most 3 photos', 'a fourth photo is rejected');
 
 reset role;
@@ -159,7 +158,10 @@ select is(
 reset role;
 
 -- Closed reports leave the map.
-update public.reports set status = 'resolved' where client_uuid = '51000000-0000-4000-8000-000000000005';
+-- Close the report: an office resolved it (the overall status is derived).
+insert into public.report_routes (report_id, office_id, status)
+select id, (select min(id) from public.offices), 'resolved' from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005';
+update public.reports set review_status = 'accepted' where client_uuid = '51000000-0000-4000-8000-000000000005';
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000003","role":"authenticated"}';

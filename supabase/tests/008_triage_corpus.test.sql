@@ -119,7 +119,7 @@ select is(
 
 select is(
   (select count(*)::int from corpus c join public.reports r on r.description = c.body
-   where r.assigned_office_id is not null),
+   where cardinality(r.office_ids) > 0),
   0, 'triage never assigns an office (routing stays an admin decision)');
 
 select is(
@@ -150,7 +150,11 @@ insert into public.reports (client_uuid, reporter_id, description, lat, lng, sta
 insert into public.report_categories (report_id, category, position)
 select r.id, 'medical', 1 from public.reports r
 where r.description in ('May nahimatay sa tapat ng munisipyo.', 'Nahimatay kahapon pero ayos na, salamat.');
-update public.reports set status = 'resolved' where description = 'Nahimatay kahapon pero ayos na, salamat.';
+-- Close it: an office resolved it (the overall status is derived).
+insert into public.report_routes (report_id, office_id, status)
+select id, (select min(id) from public.offices), 'resolved' from public.reports
+where description = 'Nahimatay kahapon pero ayos na, salamat.';
+update public.reports set review_status = 'accepted' where description = 'Nahimatay kahapon pero ayos na, salamat.';
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"a1000000-0000-4000-8000-000000000009","role":"authenticated"}';

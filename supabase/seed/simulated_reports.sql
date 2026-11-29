@@ -5,6 +5,7 @@
 -- * Creates 60 reports in English, Filipino, and Taglish across all
 --   categories, spread over the last 14 days around the town center, with
 --   realistic statuses (routed, received, in progress, resolved, rejected),
+--   routes to one office per category (several for multi-category reports),
 --   timelines, routing history, and Confirm/Dispute votes.
 -- * Deterministic (fixed random seed) and idempotent: it does nothing if the
 --   simulated residents already exist.
@@ -50,7 +51,7 @@ declare
   v_template text[];
   v_status_roll double precision;
   v_target text;
-  v_office smallint;
+  v_offices smallint[];
   v_created timestamptz;
   i integer;
   j integer;
@@ -116,7 +117,8 @@ begin
     if v_template[2] like '%accident%' then
       insert into public.report_categories (report_id, category, position) values (v_report, 'medical', 2);
     end if;
-    select coalesce(r.suggested_office_ids[1], 1) into v_office from public.reports r where r.id = v_report;
+    select coalesce(nullif(r.suggested_office_ids, '{}'), array[1]::smallint[]) into v_offices
+    from public.reports r where r.id = v_report;
 
     -- Status: 35% new, 15% routed, 15% received, 10% in progress, 20% resolved, 5% rejected.
     v_status_roll := random();
@@ -131,25 +133,37 @@ begin
 
     if v_target = 'rejected' then
       perform set_config('cc.status_note', 'Not an incident that the municipality handles (simulated).', true);
-      update public.reports set status = 'rejected' where id = v_report;
+      update public.reports
+        set review_status = 'rejected', reviewed_at = v_created + interval '30 minutes',
+            review_reason = 'Not an incident that the municipality handles (simulated).'
+        where id = v_report;
+      insert into public.report_route_history (report_id, event, from_status, to_status, note, created_at)
+      values (v_report, 'rejected', 'pending', 'rejected', 'Not an incident that the municipality handles (simulated).',
+              v_created + interval '30 minutes');
     elsif v_target <> 'submitted' then
-      perform set_config('cc.status_note',
-        'Sent to ' || (select name from public.offices where id = v_office) || '.', true);
-      update public.reports set status = 'routed', assigned_office_id = v_office where id = v_report;
-      insert into public.routing_history (report_id, from_office_id, to_office_id, note, created_at)
-      values (v_report, null, v_office, 'Simulated routing', v_created + interval '20 minutes');
+      insert into public.report_routes (report_id, office_id, routed_at)
+      select v_report, o, v_created + interval '20 minutes' from unnest(v_offices) o;
+      perform set_config('cc.status_note', 'Sent to ' ||
+        (select string_agg(name, ', ' order by name) from public.offices where id = any (v_offices)) || '.', true);
+      update public.reports set review_status = 'accepted', reviewed_at = v_created + interval '20 minutes'
+      where id = v_report;
+      insert into public.report_route_history (report_id, office_id, event, from_status, to_status, note, created_at)
+      select v_report, null, 'accepted', 'pending', 'accepted', null, v_created + interval '20 minutes'
+      union all
+      select v_report, o, 'routed', null, 'new', 'Simulated routing', v_created + interval '20 minutes'
+      from unnest(v_offices) o;
 
       if v_target in ('acknowledged', 'in_progress', 'resolved') then
         perform set_config('cc.status_note', 'The office received the report.', true);
-        update public.reports set status = 'acknowledged' where id = v_report;
+        update public.report_routes set status = 'acknowledged' where report_id = v_report;
       end if;
       if v_target in ('in_progress', 'resolved') then
         perform set_config('cc.status_note', 'A team is working on it.', true);
-        update public.reports set status = 'in_progress' where id = v_report;
+        update public.report_routes set status = 'in_progress' where report_id = v_report;
       end if;
       if v_target = 'resolved' then
         perform set_config('cc.status_note', 'Resolved (simulated).', true);
-        update public.reports set status = 'resolved', resolved_at = least(now(), v_created + interval '1 day') where id = v_report;
+        update public.report_routes set status = 'resolved' where report_id = v_report;
       end if;
     end if;
     perform set_config('cc.status_note', '', true);

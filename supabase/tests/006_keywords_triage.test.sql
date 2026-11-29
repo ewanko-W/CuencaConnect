@@ -50,9 +50,9 @@ select enum_has_labels('public', 'keyword_lang', array['en', 'fil'], 'keyword li
 -- Matching
 -------------------------------------------------------------------------------
 select results_eq(
-  $$select severity::text, is_critical, 'sunog' = any (matched_keywords), assigned_office_id
+  $$select severity::text, is_critical, 'sunog' = any (matched_keywords), cardinality(office_ids)
     from pg_temp.report('May sunog sa likod ng palengke.', 'fire')$$,
-  $$values ('critical', true, true, null::smallint)$$,
+  $$values ('critical', true, true, 0)$$,
   'a Filipino keyword marks the report critical and does not assign an office');
 select ok(
   (select 'fire' = any (o.handles_categories) from pg_temp.report('May sunog dito sa amin.', 'fire') r
@@ -148,8 +148,9 @@ select is(
   'critical', 'a keyword added by an admin is used for new reports');
 
 select is(
-  (select assigned_office_id from public.reports where description like 'Gumuho ang tulay papuntang%'),
-  null, 'triage never assigns an office');
+  (select count(*)::int from public.report_routes rr join public.reports r on r.id = rr.report_id
+   where r.description like 'Gumuho ang tulay papuntang%'),
+  0, 'triage never routes to an office');
 
 select * from finish();
 rollback;

@@ -26,8 +26,10 @@ insert into public.reports (id, client_uuid, reporter_id, description, lat, lng)
 insert into public.report_categories (report_id, category, position) values
   ('e2000000-0000-4000-8000-000000000001', 'flood', 1),
   ('e2000000-0000-4000-8000-000000000002', 'flood', 1);
-update public.reports set status = 'routed', assigned_office_id = (select min(id) from public.offices)
-where id = 'e2000000-0000-4000-8000-000000000002';
+-- Route the second report (accepted and sent to an office).
+insert into public.report_routes (report_id, office_id)
+values ('e2000000-0000-4000-8000-000000000002', (select min(id) from public.offices));
+update public.reports set review_status = 'accepted' where id = 'e2000000-0000-4000-8000-000000000002';
 
 -------------------------------------------------------------------------------
 -- Bucket
