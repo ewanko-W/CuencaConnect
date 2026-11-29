@@ -95,12 +95,11 @@ begin
     v_user := ('5100' || lpad((1 + floor(random() * 12))::int::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid;
 
     insert into public.reports
-      (client_uuid, reporter_id, category, description, lat, lng, gps_accuracy_m, location_source,
+      (client_uuid, reporter_id, description, lat, lng, gps_accuracy_m, location_source,
        barangay_id, created_at)
     values (
       md5('cuencaconnect-simulated-' || i)::uuid,
       v_user,
-      v_template[1]::public.report_category,
       replace(v_template[2], '{place}', v_landmarks[1 + floor(random() * array_length(v_landmarks, 1))::int]),
       13.9094 + (random() - 0.5) * 0.04,
       121.0503 + (random() - 0.5) * 0.04,
@@ -109,7 +108,15 @@ begin
       (1 + floor(random() * 21))::smallint,
       v_created
     )
-    returning id, coalesce(suggested_office_id, 1) into v_report, v_office;
+    returning id into v_report;
+
+    -- Categories: the template's category; accidents are also medical.
+    insert into public.report_categories (report_id, category, position)
+    values (v_report, v_template[1]::public.report_category, 1);
+    if v_template[2] like '%accident%' then
+      insert into public.report_categories (report_id, category, position) values (v_report, 'medical', 2);
+    end if;
+    select coalesce(r.suggested_office_ids[1], 1) into v_office from public.reports r where r.id = v_report;
 
     -- Status: 35% new, 15% routed, 15% received, 10% in progress, 20% resolved, 5% rejected.
     v_status_roll := random();

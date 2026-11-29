@@ -19,11 +19,14 @@ insert into auth.users (id, email, raw_app_meta_data) values
   ('70000000-0000-4000-8000-000000000009', 'rs.admin@example.test', '{"cc_role":"admin"}'),
   ('70000000-0000-4000-8000-000000000008', 'rs.staff@example.test', '{"cc_role":"office_staff","cc_office_id":"902"}');
 
-insert into public.reports (id, client_uuid, reporter_id, category, description, lat, lng) values
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng) values
   ('71000000-0000-4000-8000-000000000001', '72000000-0000-4000-8000-000000000001',
-   '70000000-0000-4000-8000-000000000001', 'fire', 'Grass fire spreading behind the school.', 13.91, 121.05),
+   '70000000-0000-4000-8000-000000000001', 'Grass fire spreading behind the school.', 13.91, 121.05),
   ('71000000-0000-4000-8000-000000000002', '72000000-0000-4000-8000-000000000002',
-   '70000000-0000-4000-8000-000000000001', 'road', 'Report that will be rejected as invalid.', 13.91, 121.05);
+   '70000000-0000-4000-8000-000000000001', 'Report that will be rejected as invalid.', 13.91, 121.05);
+insert into public.report_categories (report_id, category, position) values
+  ('71000000-0000-4000-8000-000000000001', 'fire', 1),
+  ('71000000-0000-4000-8000-000000000002', 'road', 1);
 
 -------------------------------------------------------------------------------
 -- Non-admins

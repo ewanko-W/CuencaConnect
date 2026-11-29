@@ -32,12 +32,12 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000002","role":"authenticated"}';
 
 select throws_ok(
-  $$select public.submit_report('51000000-0000-4000-8000-000000000001', 'flood', 'Flooding near the school gate.', 13.91, 121.05)$$,
+  $$select public.submit_report('51000000-0000-4000-8000-000000000001', '{flood}', 'Flooding near the school gate.', 13.91, 121.05)$$,
   '42501', 'ID verification is required before submitting reports', 'an unverified resident cannot submit a report');
 
 select throws_ok(
-  $$insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-    values ('51000000-0000-4000-8000-000000000002', '50000000-0000-4000-8000-000000000002', 'flood', 'Direct insert attempt.', 13.91, 121.05)$$,
+  $$insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+    values ('51000000-0000-4000-8000-000000000002', '50000000-0000-4000-8000-000000000002', 'Direct insert attempt.', 13.91, 121.05)$$,
   '42501', null, 'reports cannot be inserted directly, bypassing submit_report');
 
 select throws_ok(
@@ -53,19 +53,19 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000001","role":"authenticated"}';
 
 select throws_ok(
-  $$select public.submit_report('51000000-0000-4000-8000-000000000003', 'flood', 'Flooding somewhere in Manila.', 14.5995, 120.9842)$$,
+  $$select public.submit_report('51000000-0000-4000-8000-000000000003', '{flood}', 'Flooding somewhere in Manila.', 14.5995, 120.9842)$$,
   '23514', 'The location is outside the Municipality of Cuenca', 'a location outside Cuenca is rejected');
 
 select throws_ok(
-  $$select public.submit_report('51000000-0000-4000-8000-000000000004', 'flood', 'Too short', 13.91, 121.05)$$,
+  $$select public.submit_report('51000000-0000-4000-8000-000000000004', '{flood}', 'Too short', 13.91, 121.05)$$,
   '23514', null, 'a description shorter than 10 characters is rejected');
 
 select lives_ok(
-  $$select public.submit_report('51000000-0000-4000-8000-000000000005', 'fire', 'Smoke coming from a grass fire behind the market.', 13.9100, 121.0500, 15, 'adjusted')$$,
+  $$select public.submit_report('51000000-0000-4000-8000-000000000005', '{fire}', 'Smoke coming from a grass fire behind the market.', 13.9100, 121.0500, 15, 'adjusted')$$,
   'a verified resident can submit a report');
 
 select is(
-  public.submit_report('51000000-0000-4000-8000-000000000005', 'fire', 'Smoke coming from a grass fire behind the market.', 13.9100, 121.0500, 15, 'adjusted'),
+  public.submit_report('51000000-0000-4000-8000-000000000005', '{fire}', 'Smoke coming from a grass fire behind the market.', 13.9100, 121.0500, 15, 'adjusted'),
   (select id from public.reports where client_uuid = '51000000-0000-4000-8000-000000000005'),
   'retrying with the same client_uuid returns the same report (offline retry)');
 
@@ -134,11 +134,11 @@ select is(
   0, 'other residents cannot see the report photos');
 
 select lives_ok(
-  $$select public.submit_report('51000000-0000-4000-8000-000000000006', 'road', 'Pothole near the plaza fountain.', 13.91012, 121.05031)$$,
+  $$select public.submit_report('51000000-0000-4000-8000-000000000006', '{road}', 'Pothole near the plaza fountain.', 13.91012, 121.05031)$$,
   'a second verified resident submits a nearby report');
 
 select set_eq(
-  $$select category::text, is_mine, approx_lat, approx_lng from public.nearby_reports(13.9100, 121.0500, 2000)
+  $$select categories[1]::text, is_mine, approx_lat, approx_lng from public.nearby_reports(13.9100, 121.0500, 2000)
     where distance_m < 60$$,
   $$values ('road', true, 13.91::float8, 121.0505::float8), ('fire', false, 13.91::float8, 121.05::float8)$$,
   'nearby_reports lists active incidents with approximate (grid-snapped) locations');
@@ -153,7 +153,7 @@ select ok(
 
 select is(
   (select count(*)::int from public.nearby_reports(13.9100, 121.0500, 2000) r
-   where r.category = 'fire' and r.distance_m < 100),
+   where 'fire' = any (r.categories) and r.distance_m < 100),
   1, 'the other resident''s report appears on the map');
 
 reset role;
@@ -164,7 +164,7 @@ update public.reports set status = 'resolved' where client_uuid = '51000000-0000
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000003","role":"authenticated"}';
 select is(
-  (select count(*)::int from public.nearby_reports(13.9100, 121.0500, 2000) where category = 'fire' and distance_m < 100),
+  (select count(*)::int from public.nearby_reports(13.9100, 121.0500, 2000) where 'fire' = any (categories) and distance_m < 100),
   0, 'resolved reports are not shown on the nearby map');
 reset role;
 

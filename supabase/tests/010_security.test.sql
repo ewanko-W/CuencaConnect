@@ -45,7 +45,7 @@ select is(
         where p.pronamespace = 'public'::regnamespace
           and p.proname in ('submit_report', 'nearby_reports', 'cast_vote', 'withdraw_vote', 'vote_counts',
                             'route_report', 'set_report_status', 'preview_triage', 'triage_text', 'write_audit',
-                            'can_upload_report_photo')
+                            'can_upload_report_photo', 'can_upload_report_video', 'check_report_has_category')
           and has_function_privilege('anon', p.oid, 'execute')
         order by 1),
   '{}'::text[], 'anonymous visitors cannot call any RPC');
@@ -53,10 +53,10 @@ select is(
 select is(
   array(select p.proname::text from pg_proc p
         where p.pronamespace = 'public'::regnamespace
-          and p.proname in ('triage_text', 'write_audit')
+          and p.proname in ('triage_text', 'write_audit', 'check_report_has_category')
           and has_function_privilege('authenticated', p.oid, 'execute')
         order by 1),
-  '{}'::text[], 'internal helpers (triage_text, write_audit) are not callable by signed-in users');
+  '{}'::text[], 'internal helpers (triage_text, write_audit, check_report_has_category) are not callable by signed-in users');
 
 -------------------------------------------------------------------------------
 -- Storage bucket limits
@@ -85,9 +85,12 @@ insert into auth.users (id, email, raw_user_meta_data) values
 update public.profiles set verification_status = 'approved'
 where id in ('c1000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-000000000002');
 
-insert into public.reports (client_uuid, reporter_id, category, description, lat, lng) values
-  ('c2000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-000000000001', 'road', 'Open report for upload tests.', 13.88, 121.03),
-  ('c2000000-0000-4000-8000-000000000002', 'c1000000-0000-4000-8000-000000000001', 'road', 'Routed report for upload tests.', 13.88, 121.03);
+insert into public.reports (client_uuid, reporter_id, description, lat, lng) values
+  ('c2000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-000000000001', 'Open report for upload tests.', 13.88, 121.03),
+  ('c2000000-0000-4000-8000-000000000002', 'c1000000-0000-4000-8000-000000000001', 'Routed report for upload tests.', 13.88, 121.03);
+insert into public.report_categories (report_id, category, position)
+select r.id, 'road', 1 from public.reports r
+where r.client_uuid in ('c2000000-0000-4000-8000-000000000001', 'c2000000-0000-4000-8000-000000000002');
 update public.reports set status = 'routed', assigned_office_id = (select min(id) from public.offices)
 where client_uuid = 'c2000000-0000-4000-8000-000000000002';
 
@@ -153,15 +156,15 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select lives_ok(
-  $$select public.submit_report(('c3000000-0000-4000-8000-00000000000' || n)::uuid, 'road',
+  $$select public.submit_report(('c3000000-0000-4000-8000-00000000000' || n)::uuid, '{road}',
       'Rate limit test report number ' || n, 13.88, 121.03)
     from generate_series(0, 9) n$$,
   'ten reports within an hour are accepted');
 select throws_ok(
-  $$select public.submit_report('c3000000-0000-4000-8000-0000000000ff', 'road', 'The eleventh report this hour.', 13.88, 121.03)$$,
+  $$select public.submit_report('c3000000-0000-4000-8000-0000000000ff', '{road}', 'The eleventh report this hour.', 13.88, 121.03)$$,
   '54000', null, 'the eleventh report within an hour is rejected');
 select lives_ok(
-  $$select public.submit_report('c3000000-0000-4000-8000-000000000003', 'road', 'Rate limit test report number 3', 13.88, 121.03)$$,
+  $$select public.submit_report('c3000000-0000-4000-8000-000000000003', '{road}', 'Rate limit test report number 3', 13.88, 121.03)$$,
   'an offline retry of an already-sent report still succeeds');
 reset role;
 
@@ -179,20 +182,20 @@ select throws_ok(
 reset role;
 
 select throws_ok(
-  $$insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', 'other', E'Bell \x07 character test', 13.88, 121.03)$$,
+  $$insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', E'Bell \x07 character test', 13.88, 121.03)$$,
   '23514', null, 'report descriptions cannot contain control characters');
 select lives_ok(
-  $$insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', 'other', E'Line one\nLine two', 13.88, 121.03)$$,
+  $$insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', E'Line one\nLine two', 13.88, 121.03)$$,
   'line breaks in descriptions are allowed');
 select throws_ok(
-  $$insert into public.reports (client_uuid, reporter_id, category, description, lat, lng, gps_accuracy_m)
-    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', 'other', 'Unrealistic accuracy value.', 13.88, 121.03, 99999)$$,
+  $$insert into public.reports (client_uuid, reporter_id, description, lat, lng, gps_accuracy_m)
+    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', 'Unrealistic accuracy value.', 13.88, 121.03, 99999)$$,
   '23514', null, 'unrealistic GPS accuracy values are rejected');
 select throws_ok(
-  $$insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', 'other', repeat('a', 1001), 13.88, 121.03)$$,
+  $$insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+    values (gen_random_uuid(), 'c1000000-0000-4000-8000-000000000001', repeat('a', 1001), 13.88, 121.03)$$,
   '23514', null, 'report descriptions are limited to 1000 characters');
 
 select * from finish();

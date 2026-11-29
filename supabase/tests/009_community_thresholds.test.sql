@@ -19,11 +19,14 @@ insert into auth.users (id, email, raw_app_meta_data) values
 update public.community_thresholds set min_confirms = 3, min_disputes = 3, dominance_ratio = 2.0;
 
 -- A routine report and a critical one (reporter = voter 0), far from seed data.
-insert into public.reports (id, client_uuid, reporter_id, category, description, lat, lng) values
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng) values
   ('b2000000-0000-4000-8000-000000000001', gen_random_uuid(), 'b1000000-0000-4000-8000-000000000000',
-   'road', 'Pothole near the Labac chapel, needs filling.', 13.8700, 121.0200),
+   'Pothole near the Labac chapel, needs filling.', 13.8700, 121.0200),
   ('b2000000-0000-4000-8000-000000000002', gen_random_uuid(), 'b1000000-0000-4000-8000-000000000000',
-   'fire', 'May sunog sa bodega malapit sa Labac chapel!', 13.8701, 121.0201);
+   'May sunog sa bodega malapit sa Labac chapel!', 13.8701, 121.0201);
+insert into public.report_categories (report_id, category, position) values
+  ('b2000000-0000-4000-8000-000000000001', 'road', 1),
+  ('b2000000-0000-4000-8000-000000000002', 'fire', 1);
 
 create function pg_temp.vote_as(p_voter int, p_report text, p_vote public.vote_type) returns void
 language plpgsql as $$

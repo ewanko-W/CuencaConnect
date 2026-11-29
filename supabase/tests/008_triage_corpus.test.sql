@@ -97,9 +97,11 @@ insert into corpus (label, category, body, expected) values
 
 select plan((select count(*)::int from corpus) + 9);
 
-insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-select gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', c.category, c.body, 13.91, 121.05
+insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+select gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', c.body, 13.91, 121.05
 from corpus c;
+insert into public.report_categories (report_id, category, position)
+select r.id, c.category, 1 from corpus c join public.reports r on r.description = c.body;
 
 -- One assertion per corpus report, through the real insert path.
 select is(r.severity::text, c.expected, c.label)
@@ -142,9 +144,12 @@ select results_eq(
 -------------------------------------------------------------------------------
 -- Editing the lists re-triages open reports (escalate only)
 -------------------------------------------------------------------------------
-insert into public.reports (client_uuid, reporter_id, category, description, lat, lng, status) values
-  (gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', 'medical', 'May nahimatay sa tapat ng munisipyo.', 13.91, 121.05, 'submitted'),
-  (gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', 'medical', 'Nahimatay kahapon pero ayos na, salamat.', 13.91, 121.05, 'submitted');
+insert into public.reports (client_uuid, reporter_id, description, lat, lng, status) values
+  (gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', 'May nahimatay sa tapat ng munisipyo.', 13.91, 121.05, 'submitted'),
+  (gen_random_uuid(), 'a1000000-0000-4000-8000-000000000001', 'Nahimatay kahapon pero ayos na, salamat.', 13.91, 121.05, 'submitted');
+insert into public.report_categories (report_id, category, position)
+select r.id, 'medical', 1 from public.reports r
+where r.description in ('May nahimatay sa tapat ng munisipyo.', 'Nahimatay kahapon pero ayos na, salamat.');
 update public.reports set status = 'resolved' where description = 'Nahimatay kahapon pero ayos na, salamat.';
 
 set local role authenticated;

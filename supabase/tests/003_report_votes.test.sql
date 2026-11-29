@@ -25,11 +25,14 @@ update public.profiles set verification_status = 'approved'
 where id in ('40000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000002',
              '40000000-0000-4000-8000-000000000004');
 
-insert into public.reports (id, client_uuid, reporter_id, category, description, lat, lng) values
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng) values
   ('41000000-0000-4000-8000-000000000001', '42000000-0000-4000-8000-000000000001',
-   '40000000-0000-4000-8000-000000000001', 'flood', 'Flooded street near the plaza.', 13.9100, 121.0500),
+   '40000000-0000-4000-8000-000000000001', 'Flooded street near the plaza.', 13.9100, 121.0500),
   ('41000000-0000-4000-8000-000000000002', '42000000-0000-4000-8000-000000000002',
-   '40000000-0000-4000-8000-000000000001', 'road', 'Closed report used for vote locking.', 13.9101, 121.0501);
+   '40000000-0000-4000-8000-000000000001', 'Closed report used for vote locking.', 13.9101, 121.0501);
+insert into public.report_categories (report_id, category, position) values
+  ('41000000-0000-4000-8000-000000000001', 'flood', 1),
+  ('41000000-0000-4000-8000-000000000002', 'road', 1);
 update public.reports set status = 'resolved' where id = '41000000-0000-4000-8000-000000000002';
 
 -------------------------------------------------------------------------------

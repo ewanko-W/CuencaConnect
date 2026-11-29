@@ -24,11 +24,19 @@ on conflict (term, lang) do update set severity = excluded.severity, category = 
 insert into public.keywords (term, lang, category, severity, is_active) values
   ('kwinactiveterm', 'en', 'fire', 'critical', false);
 
+-- Inserts a report with one category and returns it after triage.
 create function pg_temp.report(p_desc text, p_cat public.report_category)
-returns public.reports language sql as $$
-  insert into public.reports (client_uuid, reporter_id, category, description, lat, lng)
-  values (gen_random_uuid(), '80000000-0000-4000-8000-000000000001', p_cat, p_desc, 13.91, 121.05)
-  returning *
+returns public.reports language plpgsql as $$
+declare
+  v public.reports;
+begin
+  insert into public.reports (client_uuid, reporter_id, description, lat, lng)
+  values (gen_random_uuid(), '80000000-0000-4000-8000-000000000001', p_desc, 13.91, 121.05)
+  returning * into v;
+  insert into public.report_categories (report_id, category, position) values (v.id, p_cat, 1);
+  select * into v from public.reports where id = v.id;
+  return v;
+end;
 $$;
 
 -------------------------------------------------------------------------------
@@ -48,7 +56,7 @@ select results_eq(
   'a Filipino keyword marks the report critical and does not assign an office');
 select ok(
   (select 'fire' = any (o.handles_categories) from pg_temp.report('May sunog dito sa amin.', 'fire') r
-   join public.offices o on o.id = r.suggested_office_id),
+   join public.offices o on o.id = r.suggested_office_ids[1]),
   'triage suggests an office that handles the category');
 select results_eq(
   $$select severity::text, is_critical from pg_temp.report('A man here is NOT BREATHING, please hurry.', 'other')$$,
@@ -56,7 +64,7 @@ select results_eq(
   'an English multi-word keyword matches regardless of case');
 select ok(
   (select 'medical' = any (o.handles_categories) from pg_temp.report('Someone is not breathing near the gate.', 'other') r
-   join public.offices o on o.id = r.suggested_office_id),
+   join public.offices o on o.id = r.suggested_office_ids[1]),
   'for "other" reports, the keyword''s category picks the suggested office');
 select results_eq(
   $$select severity::text, matched_keywords from pg_temp.report('Malinis ang bahay namin ngayon.', 'other')$$,
@@ -79,11 +87,14 @@ select is(
 -------------------------------------------------------------------------------
 -- Priority: severity bands never overlap, whatever the votes
 -------------------------------------------------------------------------------
-insert into public.reports (id, client_uuid, reporter_id, category, description, lat, lng) values
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng) values
   ('81000000-0000-4000-8000-000000000001', gen_random_uuid(), '80000000-0000-4000-8000-000000000001',
-   'fire', 'May sunog, disputed by many residents.', 13.91, 121.05),
+   'May sunog, disputed by many residents.', 13.91, 121.05),
   ('81000000-0000-4000-8000-000000000002', gen_random_uuid(), '80000000-0000-4000-8000-000000000001',
-   'fire', 'Grass is burning near the field.', 13.91, 121.05);
+   'Grass is burning near the field.', 13.91, 121.05);
+insert into public.report_categories (report_id, category, position) values
+  ('81000000-0000-4000-8000-000000000001', 'fire', 1),
+  ('81000000-0000-4000-8000-000000000002', 'fire', 1);
 update public.reports set dispute_count = 500 where id = '81000000-0000-4000-8000-000000000001';
 update public.reports set confirm_count = 500 where id = '81000000-0000-4000-8000-000000000002';
 select ok(
@@ -126,7 +137,7 @@ select is(
 select lives_ok($$update public.keywords set is_active = false where term = 'gumuho ang tulay' and lang = 'en'$$,
   'an admin can deactivate a keyword');
 select results_eq(
-  $$select severity::text, suggested_office_name is not null from public.preview_triage('Gumuho ang tulay sa ilog!', 'road')$$,
+  $$select severity::text, cardinality(suggested_office_names) > 0 from public.preview_triage('Gumuho ang tulay sa ilog!', '{road}')$$,
   $$values ('critical', true)$$,
   'an admin can preview triage for a sample text');
 reset role;

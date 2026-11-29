@@ -101,32 +101,52 @@ where id in ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-00
 -------------------------------------------------------------------------------
 -- Sample reports (fictitious incidents around the town center)
 -------------------------------------------------------------------------------
-insert into public.reports
-  (id, client_uuid, reporter_id, category, description, lat, lng, gps_accuracy_m, location_source, created_at, barangay_id)
-values
-  ('a0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000001',
-   '00000000-0000-4000-8000-000000000005', 'flood',
-   'Knee-deep flooding on the road near the chapel after heavy rain.', 13.9112, 121.0478, 12, 'gps', now() - interval '3 hours', 9),
-  ('a0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000002',
-   '00000000-0000-4000-8000-000000000005', 'road',
-   'Large pothole in the middle of the lane, motorcycles swerving.', 13.9061, 121.0547, 20, 'adjusted', now() - interval '1 day', 15),
-  ('a0000000-0000-4000-8000-000000000003', 'c0000000-0000-4000-8000-000000000003',
-   '00000000-0000-4000-8000-000000000005', 'utilities',
-   'Streetlight has been out for three nights on the corner.', 13.9135, 121.0525, 15, 'gps', now() - interval '2 days', 14),
-  ('a0000000-0000-4000-8000-000000000004', 'c0000000-0000-4000-8000-000000000004',
-   '00000000-0000-4000-8000-000000000004', 'waste',
-   'Uncollected garbage piling up beside the waiting shed.', 13.9088, 121.0499, 8, 'gps', now() - interval '5 hours', 6),
-  ('a0000000-0000-4000-8000-000000000005', 'c0000000-0000-4000-8000-000000000005',
-   '00000000-0000-4000-8000-000000000004', 'road',
-   'Fallen tree branch blocking half of the road, already cleared.', 13.9040, 121.0580, 10, 'gps', now() - interval '4 days', 16),
-  -- Unrouted critical reports in Filipino (triaged by the keyword lists).
-  ('a0000000-0000-4000-8000-000000000006', 'c0000000-0000-4000-8000-000000000006',
-   '00000000-0000-4000-8000-000000000004', 'fire',
-   'May sunog sa likod ng palengke, makapal ang usok.', 13.9079, 121.0521, 9, 'gps', now() - interval '20 minutes', 6),
-  ('a0000000-0000-4000-8000-000000000007', 'c0000000-0000-4000-8000-000000000007',
-   '00000000-0000-4000-8000-000000000005', 'medical',
-   'May lalaking walang malay sa tapat ng simbahan.', 13.9101, 121.0509, 11, 'gps', now() - interval '45 minutes', 14)
-on conflict (id) do nothing;
+-- One statement, so each report and its categories commit together
+-- (a report without a category is rejected at commit).
+do $seed$
+begin
+  insert into public.reports
+    (id, client_uuid, reporter_id, description, lat, lng, gps_accuracy_m, location_source, created_at, barangay_id)
+  values
+    ('a0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000001',
+     '00000000-0000-4000-8000-000000000005',
+     'Knee-deep flooding on the road near the chapel after heavy rain.', 13.9112, 121.0478, 12, 'gps', now() - interval '3 hours', 9),
+    ('a0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000002',
+     '00000000-0000-4000-8000-000000000005',
+     'Large pothole in the middle of the lane, motorcycles swerving.', 13.9061, 121.0547, 20, 'adjusted', now() - interval '1 day', 15),
+    ('a0000000-0000-4000-8000-000000000003', 'c0000000-0000-4000-8000-000000000003',
+     '00000000-0000-4000-8000-000000000005',
+     'Streetlight has been out for three nights on the corner.', 13.9135, 121.0525, 15, 'gps', now() - interval '2 days', 14),
+    ('a0000000-0000-4000-8000-000000000004', 'c0000000-0000-4000-8000-000000000004',
+     '00000000-0000-4000-8000-000000000004',
+     'Uncollected garbage piling up beside the waiting shed.', 13.9088, 121.0499, 8, 'gps', now() - interval '5 hours', 6),
+    ('a0000000-0000-4000-8000-000000000005', 'c0000000-0000-4000-8000-000000000005',
+     '00000000-0000-4000-8000-000000000004',
+     'Fallen tree branch blocking half of the road, already cleared.', 13.9040, 121.0580, 10, 'gps', now() - interval '4 days', 16),
+    -- Unrouted critical reports in Filipino (triaged by the keyword lists).
+    ('a0000000-0000-4000-8000-000000000006', 'c0000000-0000-4000-8000-000000000006',
+     '00000000-0000-4000-8000-000000000004',
+     'May sunog sa likod ng palengke, makapal ang usok.', 13.9079, 121.0521, 9, 'gps', now() - interval '20 minutes', 6),
+    ('a0000000-0000-4000-8000-000000000007', 'c0000000-0000-4000-8000-000000000007',
+     '00000000-0000-4000-8000-000000000005',
+     'May lalaking walang malay sa tapat ng simbahan.', 13.9101, 121.0509, 11, 'gps', now() - interval '45 minutes', 14)
+  on conflict (id) do nothing;
+
+  -- Categories (at least one per report; the first is the main category).
+  -- Report 1 shows a report with two categories.
+  insert into public.report_categories (report_id, category, position)
+  values
+    ('a0000000-0000-4000-8000-000000000001', 'flood', 1),
+    ('a0000000-0000-4000-8000-000000000001', 'road', 2),
+    ('a0000000-0000-4000-8000-000000000002', 'road', 1),
+    ('a0000000-0000-4000-8000-000000000003', 'utilities', 1),
+    ('a0000000-0000-4000-8000-000000000004', 'waste', 1),
+    ('a0000000-0000-4000-8000-000000000005', 'road', 1),
+    ('a0000000-0000-4000-8000-000000000006', 'fire', 1),
+    ('a0000000-0000-4000-8000-000000000007', 'medical', 1)
+  on conflict do nothing;
+end;
+$seed$;
 
 -- Status progression (writes report_status_history through the trigger).
 do $$
