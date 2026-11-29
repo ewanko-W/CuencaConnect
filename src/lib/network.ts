@@ -9,7 +9,7 @@ export function isOffline(): boolean {
 export function isRetryableError(error: unknown): boolean {
   if (isOffline()) return true
   const message = error instanceof Error ? error.message : String(error)
-  return /failed to fetch|networkerror|network request failed|load failed|fetch failed|timeout|offline/i.test(message)
+  return /failed to fetch|networkerror|network error|network request failed|load failed|fetch failed|timeout|offline/i.test(message)
 }
 
 /** Shown instead of a network error while the device is offline. */

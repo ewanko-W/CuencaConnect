@@ -14,12 +14,18 @@ vi.mock('../../components/map/LocationPicker', () => ({
   ),
 }))
 
+// jsdom cannot decode video metadata: report a 30-second duration instead.
+vi.mock('../../lib/reports/videoValidation', async (original) => {
+  const actual = await original<typeof import('../../lib/reports/videoValidation')>()
+  return { ...actual, checkVideo: (file: Blob) => actual.checkVideo(file, async () => 30) }
+})
+
 const verifiedResident = () =>
   authAs('resident', { profile: makeProfile('resident', { id: 'user-resident', verification_status: 'approved' }) })
 
 async function fillReport(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Place test pin' }))
-  await user.click(screen.getByRole('radio', { name: /flood/i }))
+  await user.click(screen.getByRole('checkbox', { name: /flood/i }))
   await user.type(screen.getByRole('textbox', { name: 'Description' }), 'Knee-deep flood water near the chapel.')
 }
 
@@ -56,7 +62,7 @@ describe('NewReportPage', () => {
     const drafts = await listDrafts('user-resident')
     expect(drafts).toHaveLength(1)
     expect(drafts[0]).toMatchObject({
-      category: 'flood',
+      categories: ['flood'],
       description: 'Knee-deep flood water near the chapel.',
       lat: 13.9101,
       lng: 121.0502,
@@ -69,6 +75,52 @@ describe('NewReportPage', () => {
     // Still offline: the draft stays and the reason is shown.
     expect(await within(outbox).findByText(/you are offline/i)).toBeInTheDocument()
     await waitFor(async () => expect(await listDrafts('user-resident')).toHaveLength(1))
+  })
+})
+
+describe('NewReportPage categories and video', () => {
+  beforeEach(async () => {
+    resetOutboxConnection()
+    for (const d of await listDrafts('user-resident')) await deleteDraft(d.clientUuid)
+  })
+  afterEach(() => vi.restoreAllMocks())
+
+  it('keeps up to three categories in the order chosen and saves a checked video with the draft', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    const user = userEvent.setup()
+    renderWithAuth('/app/report', verifiedResident())
+
+    await user.click(await screen.findByRole('button', { name: 'Place test pin' }))
+    await user.click(screen.getByRole('checkbox', { name: /medical/i }))
+    await user.click(screen.getByRole('checkbox', { name: /road/i }))
+    expect(screen.getByText('Main category: Medical')).toBeInTheDocument()
+    await user.click(screen.getByRole('checkbox', { name: /crime/i }))
+    // The limit is reached: other categories are disabled until one is removed.
+    expect(screen.getByRole('checkbox', { name: /fire/i })).toBeDisabled()
+    expect(screen.getByText(/you can choose at most 3/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('checkbox', { name: /crime/i }))
+    expect(screen.getByRole('checkbox', { name: /fire/i })).toBeEnabled()
+
+    const clip = new File([new Uint8Array(2048)], 'clip.mp4', { type: 'video/mp4' })
+    await user.upload(screen.getByLabelText('Record or choose a video'), clip)
+    expect(await screen.findByText(/video attached: 30 s/i)).toBeInTheDocument()
+
+    await user.type(screen.getByRole('textbox', { name: 'Description' }), 'Motorcycle accident, the rider is injured.')
+    await user.click(screen.getByRole('button', { name: 'Send report' }))
+    expect(await screen.findByRole('heading', { name: 'Saved on this device' })).toBeInTheDocument()
+
+    const [draft] = await listDrafts('user-resident')
+    expect(draft.categories).toEqual(['medical', 'road'])
+    expect(draft.video).toMatchObject({ mimeType: 'video/mp4', durationSeconds: 30, sizeBytes: 2048 })
+  })
+
+  it('rejects an unsupported video format before anything is uploaded', async () => {
+    const user = userEvent.setup({ applyAccept: false })
+    renderWithAuth('/app/report', verifiedResident())
+    const clip = new File([new Uint8Array(10)], 'clip.avi', { type: 'video/x-msvideo' })
+    await user.upload(await screen.findByLabelText('Record or choose a video'), clip)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/format is not supported/i)
+    expect(screen.queryByText(/video attached/i)).not.toBeInTheDocument()
   })
 })
 

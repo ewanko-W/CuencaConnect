@@ -5,6 +5,7 @@ import type { AdminReport } from '../../lib/admin/types'
 import { CUENCA_CENTER } from '../../lib/geo/cuenca'
 import { BaseMap } from '../map/BaseMap'
 import { pinIcon } from '../map/pinIcon'
+import { categoryNames } from '../icons/categoryNames'
 
 /** Zooms to show every pin whenever the set of reports changes. */
 function FitToReports({ reports }: { reports: AdminReport[] }) {
@@ -39,13 +40,13 @@ export function ReportsMap({
         <Marker
           key={r.id}
           position={[r.lat, r.lng]}
-          icon={pinIcon(r.category, r.severity ?? 'default')}
+          icon={pinIcon(r.categories[0] ?? 'other', r.severity ?? 'default')}
           zIndexOffset={(r.is_critical ? 1000 : 0) + (r.id === selectedId ? 2000 : 0)}
           eventHandlers={{ click: () => onSelect(r.id) }}
-          title={`${t(`categories.${r.category}`)}: ${t(`status.${r.status}`)}`}
+          title={`${categoryNames(r.categories, t)}: ${t(`status.${r.status}`)}`}
         >
           <Tooltip direction="top" offset={[0, -40]}>
-            {t(`categories.${r.category}`)} · {t(`status.${r.status}`)}
+            {categoryNames(r.categories, t)} · {t(`status.${r.status}`)}
             {r.barangay ? ` · ${r.barangay.name}` : ''}
           </Tooltip>
         </Marker>

@@ -3,7 +3,7 @@ import { CUENCA_CENTER, isWithinCuenca } from '../geo/cuenca'
 import { validateReportForm, type ReportFormInput } from './validation'
 
 const valid: ReportFormInput = {
-  category: 'flood',
+  categories: ['flood'],
   description: 'Flooded street near the plaza.',
   location: CUENCA_CENTER,
   photoCount: 1,
@@ -15,9 +15,15 @@ describe('validateReportForm', () => {
   })
 
   it('requires a category, a description of 10+ characters, and a location', () => {
-    expect(Object.keys(validateReportForm({ category: null, description: 'short', location: null, photoCount: 0 })).sort()).toEqual(
-      ['category', 'description', 'location'],
+    expect(Object.keys(validateReportForm({ categories: [], description: 'short', location: null, photoCount: 0 })).sort()).toEqual(
+      ['categories', 'description', 'location'],
     )
+  })
+
+  it('accepts up to three distinct categories', () => {
+    expect(validateReportForm({ ...valid, categories: ['flood', 'road', 'medical'] })).toEqual({})
+    expect(validateReportForm({ ...valid, categories: ['flood', 'road', 'medical', 'fire'] }).categories).toMatch(/at most 3/)
+    expect(validateReportForm({ ...valid, categories: ['flood', 'flood'] }).categories).toMatch(/once/)
   })
 
   it('rejects a pin outside Cuenca', () => {

@@ -6,11 +6,13 @@ export const ACTIVE_STATUSES: ReportStatus[] = ['submitted', 'routed', 'acknowle
 export type FilterOp =
   | { op: 'eq'; column: string; value: string | number }
   | { op: 'in'; column: string; value: string[] }
+  | { op: 'contains'; column: string; value: string[] }
 
 /** Translates dashboard filters into PostgREST conditions (tested separately). */
 export function filterConditions(filters: ReportFilters): FilterOp[] {
   const ops: FilterOp[] = []
-  if (filters.category) ops.push({ op: 'eq', column: 'category', value: filters.category })
+  // A report matches when any of its categories is the chosen one.
+  if (filters.category) ops.push({ op: 'contains', column: 'categories', value: [filters.category] })
   if (filters.status === 'active') ops.push({ op: 'in', column: 'status', value: ACTIVE_STATUSES })
   else if (filters.status !== 'all') ops.push({ op: 'eq', column: 'status', value: filters.status })
   if (filters.severity) ops.push({ op: 'eq', column: 'severity', value: filters.severity })

@@ -10,6 +10,9 @@ export const REPORT_CATEGORIES = [
 ] as const
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
 
+/** A report has one to three categories; the first is the main one (map pin). */
+export const MAX_CATEGORIES = 3
+
 export type ReportStatus =
   | 'submitted'
   | 'routed'
@@ -47,7 +50,7 @@ export interface StatusEvent {
 
 export interface MyReport {
   id: string
-  category: ReportCategory
+  categories: ReportCategory[]
   description: string
   status: ReportStatus
   created_at: string
@@ -62,11 +65,13 @@ export interface ReportDetail extends MyReport {
   location_source: LocationSource
   events: StatusEvent[]
   photoUrls: string[]
+  /** Signed URL of the report's video, if it has one. */
+  videoUrl: string | null
 }
 
 export interface NearbyReport {
   id: string
-  category: ReportCategory
+  categories: ReportCategory[]
   status: ReportStatus
   approx_lat: number
   approx_lng: number
@@ -86,11 +91,21 @@ export interface VoteResult {
   my_vote: VoteType | null
 }
 
+/** A video checked on the device (format, size, and duration from its metadata). */
+export interface VideoAttachment {
+  blob: Blob
+  mimeType: 'video/mp4' | 'video/quicktime' | 'video/webm'
+  sizeBytes: number
+  /** Rounded up to 0.1 s, as stored in report_media.duration_seconds. */
+  durationSeconds: number
+}
+
 /** A report kept on the device until it is sent (offline outbox). */
 export interface ReportDraft {
   clientUuid: string
   userId: string
-  category: ReportCategory
+  /** One to three categories, main category first. */
+  categories: ReportCategory[]
   description: string
   lat: number
   lng: number
@@ -99,6 +114,8 @@ export interface ReportDraft {
   /** Barangay where the incident happened (older drafts may lack it). */
   barangayId?: number | null
   photos: Blob[]
+  /** At most one video (drafts saved before Batch 3 have none). */
+  video?: VideoAttachment | null
   createdAt: string
   attempts: number
   lastError: string | null

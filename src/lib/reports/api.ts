@@ -1,7 +1,9 @@
 import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isRetryableError } from '../network'
-import { supabase } from '../supabaseClient'
+import { readSupabaseConfig, supabase } from '../supabaseClient'
+import { videoExtension } from './videoValidation'
+import { MEDIA_BUCKET, VIDEO_BUCKET } from './buckets'
 import type {
   MyReport,
   NearbyReport,
@@ -12,9 +14,9 @@ import type {
   VoteType,
 } from './types'
 
-export { isRetryableError }
+export { isRetryableError, VIDEO_BUCKET }
 
-export const MEDIA_BUCKET = 'report-media'
+export { MEDIA_BUCKET }
 const SIGNED_URL_SECONDS = 300
 
 function client(): SupabaseClient {
@@ -26,16 +28,22 @@ function fail(message: string): never {
   throw new Error(message)
 }
 
+export interface SendOptions {
+  /** Video upload progress from 0 to 1. */
+  onVideoProgress?: (fraction: number) => void
+}
+
 /**
- * Sends a draft: creates the report (idempotent by clientUuid), uploads each
- * photo to "<userId>/<clientUuid>/<n>.jpg", and records it in report_media.
- * Safe to call again after a partial failure.
+ * Sends a draft: creates the report with its categories (idempotent by
+ * clientUuid), uploads each photo to "<userId>/<clientUuid>/<n>.jpg" and the
+ * video (resumable) to "<userId>/<clientUuid>/video.<ext>", and records each
+ * file in report_media. Safe to call again after a partial failure.
  */
-export async function sendReport(draft: ReportDraft): Promise<string> {
+export async function sendReport(draft: ReportDraft, options: SendOptions = {}): Promise<string> {
   const sb = client()
   const { data: reportId, error } = await sb.rpc('submit_report', {
     p_client_uuid: draft.clientUuid,
-    p_category: draft.category,
+    p_categories: draft.categories,
     p_description: draft.description,
     p_lat: draft.lat,
     p_lng: draft.lng,
@@ -73,10 +81,43 @@ export async function sendReport(draft: ReportDraft): Promise<string> {
     )
     if (media.error) fail(media.error.message)
   }
+
+  if (draft.video) await sendVideo(sb, reportId as string, draft, options)
   return reportId as string
 }
 
-const LIST_COLUMNS = 'id, category, description, status, created_at, updated_at, confirm_count, dispute_count'
+async function sendVideo(sb: SupabaseClient, reportId: string, draft: ReportDraft, options: SendOptions) {
+  const video = draft.video!
+  const config = readSupabaseConfig()
+  const { data } = await sb.auth.getSession()
+  if (!config || !data.session) fail(i18n.t('serverErrors.signInRequired'))
+  const path = `${draft.userId}/${draft.clientUuid}/video.${videoExtension(video.mimeType)}`
+  // Loaded only when a report has a video, keeping tus-js-client out of the first page load.
+  const { uploadVideo } = await import('./videoUpload')
+  await uploadVideo({
+    supabaseUrl: config.url,
+    anonKey: config.anonKey,
+    accessToken: data.session.access_token,
+    objectName: path,
+    file: video.blob,
+    contentType: video.mimeType,
+    onProgress: options.onVideoProgress,
+  })
+  const media = await sb.from('report_media').upsert(
+    {
+      report_id: reportId,
+      storage_path: path,
+      mime_type: video.mimeType,
+      size_bytes: video.sizeBytes,
+      media_type: 'video',
+      duration_seconds: video.durationSeconds,
+    },
+    { onConflict: 'storage_path', ignoreDuplicates: true },
+  )
+  if (media.error) fail(media.error.message)
+}
+
+const LIST_COLUMNS = 'id, categories, description, status, created_at, updated_at, confirm_count, dispute_count'
 
 export async function fetchMyReports(userId: string): Promise<MyReport[]> {
   const { data, error } = await client()
@@ -95,7 +136,7 @@ export async function fetchReportDetail(id: string): Promise<ReportDetail> {
     .select(
       `${LIST_COLUMNS}, lat, lng, location_source,
        report_status_history (status, note, created_at),
-       report_media (storage_path)`,
+       report_media (storage_path, media_type)`,
     )
     .eq('id', id)
     .single()
@@ -104,23 +145,38 @@ export async function fetchReportDetail(id: string): Promise<ReportDetail> {
   const row = data as unknown as MyReport &
     Pick<ReportDetail, 'lat' | 'lng' | 'location_source'> & {
       report_status_history: StatusEvent[]
-      report_media: { storage_path: string }[]
+      report_media: { storage_path: string; media_type: 'photo' | 'video' }[]
     }
 
-  let photoUrls: string[] = []
-  if (row.report_media.length > 0) {
-    const signed = await sb.storage
-      .from(MEDIA_BUCKET)
-      .createSignedUrls(row.report_media.map((m) => m.storage_path), SIGNED_URL_SECONDS)
-    photoUrls = (signed.data ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : []))
-  }
+  const { photoUrls, videoUrl } = await signMedia(sb, row.report_media)
 
   const { report_status_history, report_media: _media, ...report } = row
   return {
     ...report,
     events: [...report_status_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
     photoUrls,
+    videoUrl,
   }
+}
+
+/** Short-lived signed URLs for a report's photos (report-media) and video (report-videos). */
+export async function signMedia(
+  sb: SupabaseClient,
+  media: { storage_path: string; media_type?: 'photo' | 'video' }[],
+): Promise<{ photoUrls: string[]; videoUrl: string | null }> {
+  const photos = media.filter((m) => (m.media_type ?? 'photo') === 'photo').map((m) => m.storage_path)
+  const video = media.find((m) => m.media_type === 'video')?.storage_path
+  let photoUrls: string[] = []
+  if (photos.length > 0) {
+    const signed = await sb.storage.from(MEDIA_BUCKET).createSignedUrls(photos, SIGNED_URL_SECONDS)
+    photoUrls = (signed.data ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : []))
+  }
+  let videoUrl: string | null = null
+  if (video) {
+    const signed = await sb.storage.from(VIDEO_BUCKET).createSignedUrl(video, SIGNED_URL_SECONDS)
+    videoUrl = signed.data?.signedUrl ?? null
+  }
+  return { photoUrls, videoUrl }
 }
 
 export async function fetchNearbyReports(lat: number, lng: number, radiusM = 3000): Promise<NearbyReport[]> {

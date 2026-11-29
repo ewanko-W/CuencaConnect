@@ -5,7 +5,7 @@ import type { ReportDraft } from './types'
 const draft: ReportDraft = {
   clientUuid: '11111111-1111-4111-8111-111111111111',
   userId: 'user-1',
-  category: 'flood',
+  categories: ['flood'],
   description: 'Flooded street near the plaza.',
   lat: 13.91,
   lng: 121.05,
@@ -31,7 +31,7 @@ describe('submitOrSave (offline draft handling)', () => {
   it('sends the report when online and clears any saved copy', async () => {
     const d = deps()
     await expect(submitOrSave(draft, d)).resolves.toEqual({ kind: 'sent', reportId: 'report-1' })
-    expect(d.send).toHaveBeenCalledWith(draft)
+    expect(d.send).toHaveBeenCalledWith(draft, {})
     expect(d.remove).toHaveBeenCalledWith(draft.clientUuid)
     expect(d.save).not.toHaveBeenCalled()
   })
@@ -62,6 +62,6 @@ describe('submitOrSave (offline draft handling)', () => {
   it('keeps the same client UUID on retry so the server can de-duplicate', async () => {
     const send = vi.fn(async () => 'report-1')
     await submitOrSave({ ...draft, attempts: 2 }, deps({ send }))
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ clientUuid: draft.clientUuid }))
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ clientUuid: draft.clientUuid }), {})
   })
 })

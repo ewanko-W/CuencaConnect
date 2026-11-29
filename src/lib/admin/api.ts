@@ -1,6 +1,6 @@
 import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { MEDIA_BUCKET } from '../reports/api'
+import { signMedia } from '../reports/api'
 import type { ReportCategory, ReportStatus, StatusEvent } from '../reports/types'
 import { supabase } from '../supabaseClient'
 import { ACTIVE_STATUSES, filterConditions } from './filters'
@@ -14,6 +14,7 @@ import type {
   CommunityThresholds,
   Keyword,
   KeywordLang,
+  OfficeRef,
   ReportFilters,
   RoutingEntry,
   Severity,
@@ -30,34 +31,60 @@ function check<T>(result: { data: T | null; error: { message: string } | null })
   return result.data as T
 }
 
-const REPORT_COLUMNS = `id, category, description, status, severity, is_critical, priority_score, created_at,
-  lat, lng, confirm_count, dispute_count, community_status, matched_keywords,
+const REPORT_COLUMNS = `id, categories, description, status, severity, is_critical, priority_score, created_at,
+  lat, lng, confirm_count, dispute_count, community_status, matched_keywords, suggested_office_ids,
   barangay:barangays (id, name),
-  suggested_office:offices!reports_suggested_office_id_fkey (id, name, code),
   assigned_office:offices!reports_assigned_office_id_fkey (id, name, code)`
+
+type ReportRow = Omit<AdminReport, 'suggested_offices'>
+
+/**
+ * suggested_office_ids is an array (one office per category), which
+ * PostgREST cannot join, so the offices are looked up in one extra query.
+ */
+async function withSuggestedOffices<T extends ReportRow>(rows: T[]): Promise<(T & Pick<AdminReport, 'suggested_offices'>)[]> {
+  const ids = [...new Set(rows.flatMap((r) => r.suggested_office_ids ?? []))]
+  const offices = ids.length
+    ? (check(await client().from('offices').select('id, name, code').in('id', ids)) as OfficeRef[])
+    : []
+  const byId = new Map(offices.map((o) => [o.id, o]))
+  return rows.map((r) => ({
+    ...r,
+    suggested_offices: (r.suggested_office_ids ?? []).flatMap((id) => {
+      const office = byId.get(id)
+      return office ? [office] : []
+    }),
+  }))
+}
 
 // ---------- Reports ----------
 
 export async function fetchAdminReports(filters: ReportFilters): Promise<AdminReport[]> {
   let query = client().from('reports').select(REPORT_COLUMNS)
   for (const condition of filterConditions(filters)) {
-    query = condition.op === 'in' ? query.in(condition.column, condition.value) : query.eq(condition.column, condition.value)
+    if (condition.op === 'in') query = query.in(condition.column, condition.value)
+    else if (condition.op === 'contains') query = query.contains(condition.column, condition.value)
+    else query = query.eq(condition.column, condition.value)
   }
-  return check(
-    await query.order('priority_score', { ascending: false }).order('created_at', { ascending: false }).limit(500),
-  ) as unknown as AdminReport[]
+  return withSuggestedOffices(
+    check(
+      await query.order('priority_score', { ascending: false }).order('created_at', { ascending: false }).limit(500),
+    ) as unknown as ReportRow[],
+  )
 }
 
 /** Open critical reports, ignoring every filter (CLAUDE.md: always visible to admins). */
 export async function fetchOpenCriticalReports(): Promise<AdminReport[]> {
-  return check(
-    await client()
-      .from('reports')
-      .select(REPORT_COLUMNS)
-      .eq('is_critical', true)
-      .in('status', ACTIVE_STATUSES)
-      .order('created_at', { ascending: true }),
-  ) as unknown as AdminReport[]
+  return withSuggestedOffices(
+    check(
+      await client()
+        .from('reports')
+        .select(REPORT_COLUMNS)
+        .eq('is_critical', true)
+        .in('status', ACTIVE_STATUSES)
+        .order('created_at', { ascending: true }),
+    ) as unknown as ReportRow[],
+  )
 }
 
 export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
@@ -69,35 +96,31 @@ export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
         `${REPORT_COLUMNS}, location_source, gps_accuracy_m, resolved_at,
          reporter:profiles!reports_reporter_id_fkey (display_name),
          report_status_history (status, note, created_at),
-         report_media (storage_path),
+         report_media (storage_path, media_type, duration_seconds),
          routing_history (id, note, created_at,
            from_office:offices!routing_history_from_office_id_fkey (name),
            to_office:offices!routing_history_to_office_id_fkey (name))`,
       )
       .eq('id', id)
       .single(),
-  ) as unknown as AdminReport &
+  ) as unknown as ReportRow &
     Pick<AdminReportDetail, 'location_source' | 'gps_accuracy_m' | 'resolved_at' | 'reporter'> & {
       report_status_history: StatusEvent[]
-      report_media: { storage_path: string }[]
+      report_media: { storage_path: string; media_type: 'photo' | 'video'; duration_seconds: number | null }[]
       routing_history: RoutingEntry[]
     }
 
-  let photoUrls: string[] = []
-  if (row.report_media.length > 0) {
-    const signed = await sb.storage.from(MEDIA_BUCKET).createSignedUrls(
-      row.report_media.map((m) => m.storage_path),
-      300,
-    )
-    photoUrls = (signed.data ?? []).flatMap((s) => (s.signedUrl ? [s.signedUrl] : []))
-  }
+  const { photoUrls, videoUrl } = await signMedia(sb, row.report_media)
+  const videoRow = row.report_media.find((m) => m.media_type === 'video')
 
-  const { report_status_history, report_media: _media, routing_history, ...report } = row
+  const { report_status_history, report_media: _media, routing_history, ...rest } = row
+  const [report] = await withSuggestedOffices([rest])
   return {
     ...report,
     events: [...report_status_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
     routing: [...routing_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
     photoUrls,
+    video: videoUrl ? { url: videoUrl, durationSeconds: videoRow?.duration_seconds ?? null } : null,
   }
 }
 
@@ -193,8 +216,8 @@ export async function deleteKeyword(id: number): Promise<void> {
   check(await client().from('keywords').delete().eq('id', id))
 }
 
-export async function previewTriage(text: string, category: ReportCategory): Promise<TriagePreview> {
-  const rows = check(await client().rpc('preview_triage', { p_text: text, p_category: category })) as TriagePreview[]
+export async function previewTriage(text: string, categories: ReportCategory[]): Promise<TriagePreview> {
+  const rows = check(await client().rpc('preview_triage', { p_text: text, p_categories: categories })) as TriagePreview[]
   return rows[0]
 }
 

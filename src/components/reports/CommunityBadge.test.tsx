@@ -9,7 +9,7 @@ vi.mock('../../lib/reports/api', () => ({ castVote: vi.fn(), withdrawVote: vi.fn
 
 const base: NearbyReport = {
   id: 'r1',
-  category: 'fire',
+  categories: ['fire'],
   status: 'submitted',
   approx_lat: 13.91,
   approx_lng: 121.05,
@@ -47,7 +47,7 @@ describe('IncidentCard (nearby map)', () => {
   it('shows no emergency note for routine reports', () => {
     render(
       <IncidentCard
-        report={{ ...base, category: 'road', is_critical: false, community_status: 'confirmed', confirm_count: 3, dispute_count: 0 }}
+        report={{ ...base, categories: ['road'], is_critical: false, community_status: 'confirmed', confirm_count: 3, dispute_count: 0 }}
         onVote={vi.fn()}
         onClose={vi.fn()}
       />,

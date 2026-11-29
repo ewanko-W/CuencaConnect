@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { ReportDraft } from './types'
+import type { ReportCategory, ReportDraft } from './types'
 
 /**
  * Offline outbox: reports that could not be sent are kept in IndexedDB on
@@ -30,17 +30,25 @@ function db(): Promise<IDBPDatabase<OutboxDb>> {
   return dbPromise
 }
 
+/** Drafts saved before Batch 3 have one `category` instead of `categories`. */
+export function normalizeDraft(draft: ReportDraft & { category?: ReportCategory }): ReportDraft {
+  if (Array.isArray(draft.categories) && draft.categories.length > 0) return draft
+  const { category, ...rest } = draft
+  return { ...rest, categories: category ? [category] : [] }
+}
+
 export async function saveDraft(draft: ReportDraft): Promise<void> {
   await (await db()).put('drafts', draft)
 }
 
 export async function listDrafts(userId: string): Promise<ReportDraft[]> {
   const drafts = await (await db()).getAllFromIndex('drafts', 'byUser', userId)
-  return drafts.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+  return drafts.map(normalizeDraft).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
 
 export async function getDraft(clientUuid: string): Promise<ReportDraft | undefined> {
-  return (await db()).get('drafts', clientUuid)
+  const draft = await (await db()).get('drafts', clientUuid)
+  return draft && normalizeDraft(draft)
 }
 
 export async function deleteDraft(clientUuid: string): Promise<void> {

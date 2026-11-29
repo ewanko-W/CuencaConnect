@@ -1,13 +1,13 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { deleteDraft, getDraft, listDrafts, resetOutboxConnection, saveDraft } from './outbox'
+import { deleteDraft, getDraft, listDrafts, normalizeDraft, resetOutboxConnection, saveDraft } from './outbox'
 import type { ReportDraft } from './types'
 
 function makeDraft(clientUuid: string, userId: string, createdAt: string): ReportDraft {
   return {
     clientUuid,
     userId,
-    category: 'road',
+    categories: ['road'],
     description: 'Pothole near the plaza fountain.',
     lat: 13.91,
     lng: 121.05,
@@ -47,5 +47,12 @@ describe('offline outbox (IndexedDB)', () => {
     const drafts = await listDrafts('user-a')
     expect(drafts).toHaveLength(1)
     expect(drafts[0]).toMatchObject({ attempts: 2, lastError: 'Failed to fetch' })
+  })
+
+  it('reads drafts saved before multiple categories existed', async () => {
+    const { categories: _c, ...rest } = makeDraft('old', 'user-a', '2026-11-27T01:00:00Z')
+    await saveDraft({ ...rest, category: 'flood' } as unknown as ReportDraft)
+    expect((await getDraft('old'))?.categories).toEqual(['flood'])
+    expect(normalizeDraft({ ...rest, categories: ['fire', 'road'] }).categories).toEqual(['fire', 'road'])
   })
 })

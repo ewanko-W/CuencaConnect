@@ -112,7 +112,11 @@
     "activeOffice": "Pumili ng aktibong opisina.",
     "alreadyAssigned": "Nakatalaga na ang ulat sa opisinang ito.",
     "closedReport": "Hindi maipapasa ang saradong ulat. Buksan muna itong muli.",
-    "notAllowed": "Wala kang pahintulot na gawin ito."
+    "notAllowed": "Wala kang pahintulot na gawin ito.",
+    "chooseCategory": "Pumili ng kahit isang kategorya.",
+    "tooManyCategories": "Hanggang 3 kategorya lamang ang puwede sa isang ulat.",
+    "duplicateCategory": "Isang beses lamang puwedeng piliin ang bawat kategorya.",
+    "tooManyVideos": "Isang video lamang ang puwede sa isang ulat."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -266,8 +270,30 @@
         "photos": "Hanggang {{max}} larawan lamang ang puwedeng ilakip.",
         "photoFormat": "Hindi suportado ang format ng larawang ito. Kumuha muli ng larawan o pumili ng JPEG o PNG.",
         "photoSize": "Mas malaki sa 5 MB ang larawang ito. Kumuha muli sa mas mababang resolusyon.",
-        "photoEmpty": "Walang laman ang larawang ito."
-      }
+        "photoEmpty": "Walang laman ang larawang ito.",
+        "tooManyCategories": "Pumili ng hindi hihigit sa {{max}} kategorya.",
+        "duplicateCategory": "Isang beses lamang puwedeng piliin ang bawat kategorya."
+      },
+      "categoriesHint": "Pumili ng hanggang {{max}}. Ang una mong pipiliin ang pangunahing kategorya.",
+      "categoryLimit": "Hanggang {{max}} lamang ang puwedeng piliin. Mag-alis ng isa para pumili ng iba.",
+      "video": {
+        "legend": "Video (opsyonal, hanggang {{seconds}} segundo)",
+        "hint": "MP4, MOV, o WebM, hanggang 50 MB. Iwasang kunan ang mukha ng mga tao.",
+        "choose": "Mag-record o pumili ng video",
+        "checking": "Sinusuri ang video…",
+        "attached": "May kalakip na video: {{seconds}} segundo, {{size}} MB",
+        "remove": "Alisin ang video",
+        "previewLabel": "Silip ng kalakip na video",
+        "uploading": "Ina-upload ang video: {{percent}}%",
+        "errors": {
+          "format": "Hindi suportado ang format ng video na ito. Gumamit ng MP4, MOV, o WebM.",
+          "empty": "Walang laman ang video na ito.",
+          "size": "Lampas sa 50 MB ang video na ito. Mag-record ng mas maikling clip o gumamit ng mas mababang kalidad.",
+          "duration": "Lampas sa {{max}} segundo ang video na ito. Mag-record ng mas maikling clip.",
+          "unreadable": "Hindi mabasa ang video na ito. Subukang i-record itong muli."
+        }
+      },
+      "mainCategoryIs": "Pangunahing kategorya: {{category}}"
     },
     "geo": {
       "denied": "Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon.",
@@ -291,7 +317,8 @@
       "loading": "Nilo-load ang iyong mga ulat…",
       "empty": "Wala ka pang naipapadalang ulat.",
       "listLabel": "Mga naipadalang ulat",
-      "offlineSaved": "Offline ka noon."
+      "offlineSaved": "Offline ka noon.",
+      "videoCount": "1 video"
     },
     "detail": {
       "back": "Aking mga ulat",
@@ -305,7 +332,9 @@
       "sourceAdjusted": "inayos sa mapa",
       "nearbyResidents": "Mga kalapit na residente:",
       "photos": "Mga larawan",
-      "photoAlt": "Larawan ng ulat {{number}}"
+      "photoAlt": "Larawan ng ulat {{number}}",
+      "video": "Video",
+      "videoLabel": "Video ng insidente"
     },
     "map": {
       "title": "Mga kalapit na insidente",
@@ -408,13 +437,17 @@
       "fromTo": "Mula {{from}} papunta sa ",
       "sourceGps": "GPS",
       "sourceAdjusted": "inayos",
-      "sourceManual": "manwal"
+      "sourceManual": "manwal",
+      "categories": "Mga kategorya",
+      "video": "Video",
+      "videoLabel": "Video na kalakip ng ulat",
+      "duration": "{{seconds}} segundo"
     },
     "routing": {
       "title": "Ipasa sa opisina",
       "assignedTo": "Nakatalaga sa <strong>{{office}}</strong>.",
       "notRouted": "Hindi pa naipapasa.",
-      "suggests": "Mungkahi ng triage: {{office}}.",
+      "suggests": "Mungkahi ng triage: {{offices}}.",
       "office": "Opisina",
       "selectOffice": "Pumili ng opisina",
       "suggestedTag": " (mungkahi)",
@@ -509,14 +542,14 @@
       "title": "Subukan ang mga listahan",
       "sample": "Halimbawang teksto ng ulat",
       "samplePlaceholder": "May sunog sa likod ng palengke…",
-      "category": "Kategoryang pinili ng residente",
       "preview": "Silipin ang triage",
       "failed": "Hindi nasilip ang triage.",
       "resultLabel": "Resulta ng triage",
       "priority": "Prayoridad",
       "matched": "Tumugma",
       "noKeywords": "Walang keyword",
-      "suggestedOffice": "Mungkahing opisina"
+      "categories": "Mga kategoryang pinili ng residente",
+      "suggestedOffices": "Mga mungkahing opisina"
     },
     "thresholds": {
       "title": "Beripikasyon ng komunidad",

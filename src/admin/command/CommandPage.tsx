@@ -1,7 +1,7 @@
 import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
-import { CategoryLabel } from '../../components/icons/CategoryLabel'
+import { CategoryList } from '../../components/icons/CategoryLabel'
 import { useEffect, useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FilterBar } from '../../components/admin/FilterBar'
@@ -18,7 +18,9 @@ import { useAsyncData } from '../../lib/useAsyncData'
 
 function officeLabel(r: AdminReport, t: TFunction): string {
   if (r.assigned_office) return r.assigned_office.code
-  if (r.suggested_office) return t('admin.command.suggested', { office: r.suggested_office.code })
+  if (r.suggested_offices.length > 0) {
+    return t('admin.command.suggested', { office: r.suggested_offices.map((o) => o.code).join(', ') })
+  }
   return '—'
 }
 
@@ -38,7 +40,7 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
           <li key={r.id}>
             <Link to={`/admin/command/${r.id}`} className="critical-panel__item">
               <strong>
-                <CategoryLabel category={r.category} />
+                <CategoryList categories={r.categories} />
               </strong>
               <span>{r.barangay?.name ?? t('admin.command.barangayNotSet')}</span>
               <span>
@@ -129,7 +131,7 @@ export function CommandPage() {
                   </td>
                   <td>
                     <Link to={`/admin/command/${r.id}`} className="table-link">
-                      <CategoryLabel category={r.category} />
+                      <CategoryList categories={r.categories} />
                     </Link>
                     <div className="small clamp-2">{r.description}</div>
                     <div className="muted small">

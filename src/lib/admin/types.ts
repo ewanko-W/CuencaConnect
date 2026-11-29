@@ -13,7 +13,8 @@ export interface OfficeRef {
 
 export interface AdminReport {
   id: string
-  category: ReportCategory
+  /** One to three categories, main category first. */
+  categories: ReportCategory[]
   description: string
   status: ReportStatus
   severity: Severity | null
@@ -27,7 +28,10 @@ export interface AdminReport {
   community_status: CommunityStatus
   matched_keywords: string[]
   barangay: { id: number; name: string } | null
-  suggested_office: OfficeRef | null
+  /** Triage suggestion: one office per category (ids from the database). */
+  suggested_office_ids: number[]
+  /** The same offices, resolved for display. */
+  suggested_offices: OfficeRef[]
   assigned_office: OfficeRef | null
 }
 
@@ -47,6 +51,7 @@ export interface AdminReportDetail extends AdminReport {
   events: StatusEvent[]
   routing: RoutingEntry[]
   photoUrls: string[]
+  video: { url: string; durationSeconds: number | null } | null
 }
 
 export interface AdminOffice extends OfficeRef {
@@ -102,7 +107,7 @@ export interface TriagePreview {
   severity: Severity
   is_critical: boolean
   matched_keywords: string[]
-  suggested_office_name: string | null
+  suggested_office_names: string[]
 }
 
 export interface AuditEntry {

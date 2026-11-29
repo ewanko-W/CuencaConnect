@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CategoryLabel } from '../../components/icons/CategoryLabel'
+import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '../../components/reports/StatusBadge'
@@ -40,12 +40,13 @@ export function OutboxList() {
             <li key={draft.clientUuid} className="list__item">
               <div>
                 <strong>
-                  <CategoryLabel category={draft.category} />
+                  <CategoryList categories={draft.categories} />
                 </strong>
                 <p className="small">{draft.description}</p>
                 <p className="muted small">
                   {t('resident.myReports.savedAgo', { time: formatRelative(draft.createdAt) })}
                   {draft.photos.length > 0 && ` · ${t('resident.myReports.photoCount', { count: draft.photos.length })}`}
+                  {draft.video && ` · ${t('resident.myReports.videoCount')}`}
                 </p>
                 {messages[draft.clientUuid] && <p className="field-error small">{messages[draft.clientUuid]}</p>}
               </div>
@@ -112,7 +113,7 @@ function SubmittedList() {
           <Link to={`/app/reports/${report.id}`} className="list__item list__item--link card">
             <div>
               <strong>
-                <CategoryLabel category={report.category} />
+                <CategoryList categories={report.categories} />
               </strong>
               <p className="small clamp-2">{report.description}</p>
               <p className="muted small">

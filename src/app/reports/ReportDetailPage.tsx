@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { CategoryLabel } from '../../components/icons/CategoryLabel'
+import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { StatusBadge } from '../../components/reports/StatusBadge'
@@ -43,7 +43,7 @@ export function ReportDetailPage() {
         <>
           <header className="report-header">
             <h1>
-              <CategoryLabel category={report.category} size={28} />
+              <CategoryList categories={report.categories} size={28} />
             </h1>
             <StatusBadge status={report.status} />
           </header>
@@ -69,6 +69,20 @@ export function ReportDetailPage() {
               {t('resident.detail.nearbyResidents')} <VoteCounts confirms={report.confirm_count} disputes={report.dispute_count} />
             </p>
           </section>
+
+          {report.videoUrl && (
+            <section className="card">
+              <h2>{t('resident.detail.video')}</h2>
+              <video
+                className="video-player"
+                src={report.videoUrl}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={t('resident.detail.videoLabel')}
+              />
+            </section>
+          )}
 
           {report.photoUrls.length > 0 && (
             <section className="card">

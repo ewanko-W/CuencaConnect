@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { CategoryLabel } from '../../components/icons/CategoryLabel'
+import { CategoryList } from '../../components/icons/CategoryLabel'
+import { categoryNames } from '../../components/icons/categoryNames'
 import { useMemo, useState } from 'react'
 import { Marker } from 'react-leaflet'
 import { BaseMap } from '../../components/map/BaseMap'
@@ -67,9 +68,9 @@ function NearbyMap() {
           <Marker
             key={r.id}
             position={[r.approx_lat, r.approx_lng]}
-            icon={pinIcon(r.category, r.is_mine ? 'mine' : 'default')}
+            icon={pinIcon(r.categories[0] ?? 'other', r.is_mine ? 'mine' : 'default')}
             title={t('resident.map.pinTitle', {
-              category: t(`categories.${r.category}`),
+              category: categoryNames(r.categories, t),
               distance: formatDistance(r.distance_m),
             })}
             eventHandlers={{ click: () => setSelectedId(r.id) }}
@@ -102,7 +103,7 @@ function NearbyMap() {
                 <button type="button" className="list__item list__item--button card" onClick={() => setSelectedId(r.id)}>
                   <span>
                     <strong>
-                      <CategoryLabel category={r.category} />
+                      <CategoryList categories={r.categories} />
                     </strong>
                     <span className="muted small">
                       {' '}
@@ -138,11 +139,11 @@ export function IncidentCard({
   return (
     <article
       className="card stack incident-card"
-      aria-label={t('resident.map.incident', { category: t(`categories.${report.category}`) })}
+      aria-label={t('resident.map.incident', { category: categoryNames(report.categories, t) })}
     >
       <header className="report-header">
         <h2>
-          <CategoryLabel category={report.category} size={22} />
+          <CategoryList categories={report.categories} size={22} />
         </h2>
         <button type="button" className="button button--small" onClick={onClose} aria-label={t('resident.map.closeDetails')}>
           <X size={18} aria-hidden="true" />

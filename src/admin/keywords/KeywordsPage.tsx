@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
 import { SeverityBadge } from '../../components/admin/SeverityBadge'
+import { CategoryPicker } from '../../components/reports/CategoryPicker'
 import {
   addKeyword,
   deleteKeyword,
@@ -231,7 +232,7 @@ export function AddKeywordForm({
 function TriageTester() {
   const { t } = useTranslation()
   const [text, setText] = useState('')
-  const [category, setCategory] = useState<ReportCategory>('other')
+  const [categories, setCategories] = useState<ReportCategory[]>(['other'])
   const [result, setResult] = useState<TriagePreview | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -239,7 +240,7 @@ function TriageTester() {
     event.preventDefault()
     setError(null)
     try {
-      setResult(await previewTriage(text, category))
+      setResult(await previewTriage(text, categories))
     } catch (err) {
       setError(err instanceof Error ? translateServerError(err.message) : t('admin.tester.failed'))
     }
@@ -252,17 +253,8 @@ function TriageTester() {
         <span>{t('admin.tester.sample')}</span>
         <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('admin.tester.samplePlaceholder')} />
       </label>
-      <label className="field">
-        <span>{t('admin.tester.category')}</span>
-        <select value={category} onChange={(e) => setCategory(e.target.value as ReportCategory)}>
-          {REPORT_CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {t(`categories.${c}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button type="submit" className="button" disabled={!text.trim()}>
+      <CategoryPicker legend={t('admin.tester.categories')} value={categories} onChange={setCategories} />
+      <button type="submit" className="button" disabled={!text.trim() || categories.length === 0}>
         {t('admin.tester.preview')}
       </button>
       {error && <p className="alert alert--error small">{error}</p>}
@@ -274,8 +266,8 @@ function TriageTester() {
           </dd>
           <dt>{t('admin.tester.matched')}</dt>
           <dd>{result.matched_keywords.length ? result.matched_keywords.join(', ') : t('admin.tester.noKeywords')}</dd>
-          <dt>{t('admin.tester.suggestedOffice')}</dt>
-          <dd>{result.suggested_office_name ?? t('common.none')}</dd>
+          <dt>{t('admin.tester.suggestedOffices')}</dt>
+          <dd>{result.suggested_office_names.length ? result.suggested_office_names.join(', ') : t('common.none')}</dd>
         </dl>
       )}
     </form>

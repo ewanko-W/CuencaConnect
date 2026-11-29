@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 454. Reviewed: 0.
+Strings: 483. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -104,6 +104,10 @@ Strings: 454. Reviewed: 0.
 | `serverErrors.alreadyAssigned` | The report is already assigned to this office. | Nakatalaga na ang ulat sa opisinang ito. |  |
 | `serverErrors.closedReport` | Closed reports cannot be routed. Reopen the report first. | Hindi maipapasa ang saradong ulat. Buksan muna itong muli. |  |
 | `serverErrors.notAllowed` | You do not have permission to do this. | Wala kang pahintulot na gawin ito. |  |
+| `serverErrors.chooseCategory` | Choose at least one category. | Pumili ng kahit isang kategorya. |  |
+| `serverErrors.tooManyCategories` | A report can have at most 3 categories. | Hanggang 3 kategorya lamang ang puwede sa isang ulat. |  |
+| `serverErrors.duplicateCategory` | Choose each category only once. | Isang beses lamang puwedeng piliin ang bawat kategorya. |  |
+| `serverErrors.tooManyVideos` | A report can have at most 1 video. | Isang video lamang ang puwede sa isang ulat. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -228,6 +232,24 @@ Strings: 454. Reviewed: 0.
 | `resident.report.errors.photoFormat` | This photo format is not supported. Please take the photo again or choose a JPEG or PNG image. | Hindi suportado ang format ng larawang ito. Kumuha muli ng larawan o pumili ng JPEG o PNG. |  |
 | `resident.report.errors.photoSize` | This photo is larger than 5 MB. Please take it again at a lower resolution. | Mas malaki sa 5 MB ang larawang ito. Kumuha muli sa mas mababang resolusyon. |  |
 | `resident.report.errors.photoEmpty` | This photo is empty. | Walang laman ang larawang ito. |  |
+| `resident.report.errors.tooManyCategories` | Choose at most {{max}} categories. | Pumili ng hindi hihigit sa {{max}} kategorya. |  |
+| `resident.report.errors.duplicateCategory` | Choose each category only once. | Isang beses lamang puwedeng piliin ang bawat kategorya. |  |
+| `resident.report.categoriesHint` | Choose up to {{max}}. The first one you choose is the main category. | Pumili ng hanggang {{max}}. Ang una mong pipiliin ang pangunahing kategorya. |  |
+| `resident.report.categoryLimit` | You can choose at most {{max}}. Remove one to choose another. | Hanggang {{max}} lamang ang puwedeng piliin. Mag-alis ng isa para pumili ng iba. |  |
+| `resident.report.video.legend` | Video (optional, up to {{seconds}} seconds) | Video (opsyonal, hanggang {{seconds}} segundo) |  |
+| `resident.report.video.hint` | MP4, MOV, or WebM, up to 50 MB. Avoid filming people's faces. | MP4, MOV, o WebM, hanggang 50 MB. Iwasang kunan ang mukha ng mga tao. |  |
+| `resident.report.video.choose` | Record or choose a video | Mag-record o pumili ng video |  |
+| `resident.report.video.checking` | Checking the video… | Sinusuri ang video… |  |
+| `resident.report.video.attached` | Video attached: {{seconds}} s, {{size}} MB | May kalakip na video: {{seconds}} segundo, {{size}} MB |  |
+| `resident.report.video.remove` | Remove video | Alisin ang video |  |
+| `resident.report.video.previewLabel` | Preview of the attached video | Silip ng kalakip na video |  |
+| `resident.report.video.uploading` | Uploading video: {{percent}}% | Ina-upload ang video: {{percent}}% |  |
+| `resident.report.video.errors.format` | This video format is not supported. Use MP4, MOV, or WebM. | Hindi suportado ang format ng video na ito. Gumamit ng MP4, MOV, o WebM. |  |
+| `resident.report.video.errors.empty` | This video is empty. | Walang laman ang video na ito. |  |
+| `resident.report.video.errors.size` | This video is larger than 50 MB. Record a shorter clip or use a lower quality setting. | Lampas sa 50 MB ang video na ito. Mag-record ng mas maikling clip o gumamit ng mas mababang kalidad. |  |
+| `resident.report.video.errors.duration` | This video is longer than {{max}} seconds. Record a shorter clip. | Lampas sa {{max}} segundo ang video na ito. Mag-record ng mas maikling clip. |  |
+| `resident.report.video.errors.unreadable` | This video could not be read. Try recording it again. | Hindi mabasa ang video na ito. Subukang i-record itong muli. |  |
+| `resident.report.mainCategoryIs` | Main category: {{category}} | Pangunahing kategorya: {{category}} |  |
 | `resident.geo.denied` | Location permission was denied. Drag the pin or tap the map to set the location. | Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.unavailable` | Your location is unavailable. Drag the pin or tap the map to set the location. | Hindi makuha ang iyong lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.timeout` | Finding your location took too long. Try again or set the pin manually. | Masyadong natagalan ang paghahanap ng iyong lokasyon. Subukang muli o manwal na ilagay ang pin. |  |
@@ -248,6 +270,7 @@ Strings: 454. Reviewed: 0.
 | `resident.myReports.empty` | You have not sent any reports yet. | Wala ka pang naipapadalang ulat. |  |
 | `resident.myReports.listLabel` | Submitted reports | Mga naipadalang ulat |  |
 | `resident.myReports.offlineSaved` | You were offline. | Offline ka noon. |  |
+| `resident.myReports.videoCount` | 1 video | 1 video |  |
 | `resident.detail.back` | My reports | Aking mga ulat |  |
 | `resident.detail.justSubmitted` | Report sent. The municipality will review it. | Naipadala ang ulat. Susuriin ito ng munisipyo. |  |
 | `resident.detail.loading` | Loading report… | Nilo-load ang ulat… |  |
@@ -260,6 +283,8 @@ Strings: 454. Reviewed: 0.
 | `resident.detail.nearbyResidents` | Nearby residents: | Mga kalapit na residente: |  |
 | `resident.detail.photos` | Photos | Mga larawan |  |
 | `resident.detail.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
+| `resident.detail.video` | Video | Video |  |
+| `resident.detail.videoLabel` | Video of the incident | Video ng insidente |  |
 | `resident.map.title` | Nearby incidents | Mga kalapit na insidente |  |
 | `resident.map.locating` | Finding your location… | Hinahanap ang iyong lokasyon… |  |
 | `resident.map.intro` | Active incidents within {{distance}}. Locations are approximate. | Mga aktibong insidente sa loob ng {{distance}}. Tinatayang lokasyon lamang ang ipinapakita. |  |
@@ -345,10 +370,14 @@ Strings: 454. Reviewed: 0.
 | `admin.report.sourceGps` | GPS | GPS |  |
 | `admin.report.sourceAdjusted` | adjusted | inayos |  |
 | `admin.report.sourceManual` | manual | manwal |  |
+| `admin.report.categories` | Categories | Mga kategorya |  |
+| `admin.report.video` | Video | Video |  |
+| `admin.report.videoLabel` | Video attached to the report | Video na kalakip ng ulat |  |
+| `admin.report.duration` | {{seconds}} s | {{seconds}} segundo |  |
 | `admin.routing.title` | Route to office | Ipasa sa opisina |  |
 | `admin.routing.assignedTo` | Assigned to &lt;strong&gt;{{office}}&lt;/strong&gt;. | Nakatalaga sa &lt;strong&gt;{{office}}&lt;/strong&gt;. |  |
 | `admin.routing.notRouted` | Not routed yet. | Hindi pa naipapasa. |  |
-| `admin.routing.suggests` | Triage suggests {{office}}. | Mungkahi ng triage: {{office}}. |  |
+| `admin.routing.suggests` | Triage suggests {{offices}}. | Mungkahi ng triage: {{offices}}. |  |
 | `admin.routing.office` | Office | Opisina |  |
 | `admin.routing.selectOffice` | Select an office | Pumili ng opisina |  |
 | `admin.routing.suggestedTag` |  (suggested) |  (mungkahi) |  |
@@ -429,14 +458,14 @@ Strings: 454. Reviewed: 0.
 | `admin.tester.title` | Test the lists | Subukan ang mga listahan |  |
 | `admin.tester.sample` | Sample report text | Halimbawang teksto ng ulat |  |
 | `admin.tester.samplePlaceholder` | May sunog sa likod ng palengke… | May sunog sa likod ng palengke… |  |
-| `admin.tester.category` | Category chosen by the resident | Kategoryang pinili ng residente |  |
 | `admin.tester.preview` | Preview triage | Silipin ang triage |  |
 | `admin.tester.failed` | Preview failed. | Hindi nasilip ang triage. |  |
 | `admin.tester.resultLabel` | Triage result | Resulta ng triage |  |
 | `admin.tester.priority` | Priority | Prayoridad |  |
 | `admin.tester.matched` | Matched | Tumugma |  |
 | `admin.tester.noKeywords` | No keywords | Walang keyword |  |
-| `admin.tester.suggestedOffice` | Suggested office | Mungkahing opisina |  |
+| `admin.tester.categories` | Categories chosen by the resident | Mga kategoryang pinili ng residente |  |
+| `admin.tester.suggestedOffices` | Suggested offices | Mga mungkahing opisina |  |
 | `admin.thresholds.title` | Community verification | Beripikasyon ng komunidad |  |
 | `admin.thresholds.explain` | A report is &lt;strong&gt;community-confirmed&lt;/strong&gt; when it has at least {{minConfirms}} confirmations and {{ratio}}× as many confirmations as disputes. It is &lt;strong&gt;disputed&lt;/strong&gt; when it has at least {{minDisputes}} disputes and {{ratio}}× as many disputes as confirmations. Disputed routine reports are hidden from the residents' map; &lt;strong&gt;critical reports are never hidden&lt;/strong&gt;. | Ang ulat ay &lt;strong&gt;kinumpirma ng komunidad&lt;/strong&gt; kapag mayroon itong hindi bababa sa {{minConfirms}} kumpirmasyon at {{ratio}}× na mas maraming kumpirmasyon kaysa pagkuwestiyon. Ito ay &lt;strong&gt;kinukuwestiyon&lt;/strong&gt; kapag mayroon itong hindi bababa sa {{minDisputes}} pagkuwestiyon at {{ratio}}× na mas maraming pagkuwestiyon kaysa kumpirmasyon. Itinatago sa mapa ng mga residente ang mga karaniwang ulat na kinukuwestiyon; &lt;strong&gt;hindi kailanman itinatago ang mga kritikal na ulat&lt;/strong&gt;. |  |
 | `admin.thresholds.confirms` | Confirmations needed | Kailangang kumpirmasyon |  |

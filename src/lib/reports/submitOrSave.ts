@@ -1,5 +1,5 @@
 import i18n from '../../i18n'
-import { isRetryableError, sendReport } from './api'
+import { isRetryableError, sendReport, type SendOptions } from './api'
 import { deleteDraft, saveDraft } from './outbox'
 import type { ReportDraft } from './types'
 
@@ -8,7 +8,7 @@ export type SubmitOutcome =
   | { kind: 'saved'; reason: 'offline' | 'network'; message: string }
 
 export interface SubmitDeps {
-  send: (draft: ReportDraft) => Promise<string>
+  send: (draft: ReportDraft, options?: SendOptions) => Promise<string>
   save: (draft: ReportDraft) => Promise<void>
   remove: (clientUuid: string) => Promise<void>
   isOnline: () => boolean
@@ -26,14 +26,18 @@ const defaultDeps: SubmitDeps = {
  * the draft is kept in the outbox for a later retry. Rule violations (e.g.,
  * not verified, outside Cuenca) are thrown so the form can show them.
  */
-export async function submitOrSave(draft: ReportDraft, deps: SubmitDeps = defaultDeps): Promise<SubmitOutcome> {
+export async function submitOrSave(
+  draft: ReportDraft,
+  deps: SubmitDeps = defaultDeps,
+  options: SendOptions = {},
+): Promise<SubmitOutcome> {
   if (!deps.isOnline()) {
     await deps.save({ ...draft, lastError: i18n.t('resident.myReports.offlineSaved') })
     return { kind: 'saved', reason: 'offline', message: i18n.t('resident.report.savedOffline') }
   }
 
   try {
-    const reportId = await deps.send(draft)
+    const reportId = await deps.send(draft, options)
     await deps.remove(draft.clientUuid) // in case it was a retry of a saved draft
     return { kind: 'sent', reportId }
   } catch (error) {

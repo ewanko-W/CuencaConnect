@@ -18,3 +18,16 @@ export function CategoryLabel({ category, size }: { category: ReportCategory; si
     </span>
   )
 }
+
+/** All categories of a report, main category first. */
+export function CategoryList({ categories, size }: { categories: ReportCategory[]; size?: number }) {
+  return (
+    <span className="category-list">
+      {categories.map((category) => (
+        <span key={category} className="category-list__item">
+          <CategoryLabel category={category} size={size} />
+        </span>
+      ))}
+    </span>
+  )
+}

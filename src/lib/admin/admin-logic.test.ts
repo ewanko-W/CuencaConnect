@@ -13,11 +13,11 @@ describe('report filters', () => {
     expect(filterConditions(DEFAULT_FILTERS)).toEqual([{ op: 'in', column: 'status', value: ACTIVE_STATUSES }])
   })
 
-  it('maps category, status, priority, and barangay to columns', () => {
+  it('maps category (any of the report\'s categories), status, priority, and barangay to columns', () => {
     expect(
       filterConditions({ category: 'fire', status: 'resolved', severity: 'critical', barangayId: 6 }),
     ).toEqual([
-      { op: 'eq', column: 'category', value: 'fire' },
+      { op: 'contains', column: 'categories', value: ['fire'] },
       { op: 'eq', column: 'status', value: 'resolved' },
       { op: 'eq', column: 'severity', value: 'critical' },
       { op: 'eq', column: 'barangay_id', value: 6 },

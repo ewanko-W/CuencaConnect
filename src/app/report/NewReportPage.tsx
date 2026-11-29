@@ -1,4 +1,3 @@
-import { CategoryIcon } from '../../components/icons/CategoryLabel'
 import { Camera, LocateFixed, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
@@ -6,6 +5,8 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEv
 import { Link, useNavigate } from 'react-router-dom'
 import { LocationPicker } from '../../components/map/LocationPicker'
 import { VerificationGate } from '../../components/VerificationGate'
+import { CategoryPicker } from '../../components/reports/CategoryPicker'
+import { VideoField } from '../../components/reports/VideoField'
 import { fetchBarangays } from '../../lib/auth/api'
 import { useAuth } from '../../lib/auth/AuthContext'
 import { CUENCA_CENTER, isWithinCuenca, type LatLng } from '../../lib/geo/cuenca'
@@ -15,12 +16,7 @@ import { validatePhoto } from '../../lib/reports/photoValidation'
 import { useOutbox } from '../../lib/reports/OutboxContext'
 import { submitOrSave } from '../../lib/reports/submitOrSave'
 import { useAsyncData } from '../../lib/useAsyncData'
-import {
-  REPORT_CATEGORIES,
-  type LocationSource,
-  type ReportCategory,
-  type ReportDraft,
-} from '../../lib/reports/types'
+import type { LocationSource, ReportCategory, ReportDraft, VideoAttachment } from '../../lib/reports/types'
 import {
   DESCRIPTION_MAX,
   MAX_PHOTOS,
@@ -61,7 +57,9 @@ function ReportForm() {
   const [manualLocation, setManualLocation] = useState<LatLng | null>(null)
   const location: LatLng | null = manualLocation ?? (gpsFix ? { lat: gpsFix.lat, lng: gpsFix.lng } : null)
   const locationSource: LocationSource = manualLocation ? (gpsFix ? 'adjusted' : 'manual') : 'gps'
-  const [category, setCategory] = useState<ReportCategory | null>(null)
+  const [categories, setCategories] = useState<ReportCategory[]>([])
+  const [video, setVideo] = useState<VideoAttachment | null>(null)
+  const [videoProgress, setVideoProgress] = useState<number | null>(null)
   const [description, setDescription] = useState('')
   const [photos, setPhotos] = useState<Photo[]>([])
   const [errors, setErrors] = useState<ReportFormErrors>({})
@@ -105,14 +103,14 @@ function ReportForm() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     setSubmitError(null)
-    const found = validateReportForm({ category, description, location, photoCount: photos.length })
+    const found = validateReportForm({ categories, description, location, photoCount: photos.length })
     setErrors(found)
-    if (Object.keys(found).length > 0 || !location || !category || !session) return
+    if (Object.keys(found).length > 0 || !location || !session) return
 
     const draft: ReportDraft = {
       clientUuid: crypto.randomUUID(),
       userId: session.user.id,
-      category,
+      categories,
       description: description.trim(),
       lat: location.lat,
       lng: location.lng,
@@ -120,6 +118,7 @@ function ReportForm() {
       locationSource,
       barangayId,
       photos: photos.map((p) => p.blob),
+      video,
       createdAt: new Date().toISOString(),
       attempts: 0,
       lastError: null,
@@ -127,7 +126,9 @@ function ReportForm() {
 
     setSubmitting(true)
     try {
-      const outcome = await submitOrSave(draft)
+      const outcome = await submitOrSave(draft, undefined, {
+        onVideoProgress: video ? setVideoProgress : undefined,
+      })
       if (outcome.kind === 'sent') {
         navigate(`/app/reports/${outcome.reportId}`, { state: { justSubmitted: true } })
       } else {
@@ -138,6 +139,7 @@ function ReportForm() {
       setSubmitError(err instanceof Error ? translateServerError(err.message) : t('resident.report.sendFailed'))
     } finally {
       setSubmitting(false)
+      setVideoProgress(null)
     }
   }
 
@@ -243,33 +245,18 @@ function ReportForm() {
         )}
       </fieldset>
 
-      {/* 3. Category */}
-      <fieldset className="card">
-        <legend>{t('resident.report.whatHappened')}</legend>
-        <div className="category-grid" role="radiogroup" aria-label={t('resident.report.category')}>
-          {REPORT_CATEGORIES.map((c) => (
-            <label key={c} className={`category-option${category === c ? ' category-option--selected' : ''}`}>
-              <input
-                type="radio"
-                name="category"
-                value={c}
-                checked={category === c}
-                onChange={() => setCategory(c)}
-                className="visually-hidden"
-              />
-              <span className="category-option__icon">
-                <CategoryIcon category={c} size={22} />
-              </span>
-              <span className="category-option__text">
-                {t(`categories.${c}`)}
-              </span>
-            </label>
-          ))}
-        </div>
-        {errors.category && <p className="field-error small">{errors.category}</p>}
-      </fieldset>
+      {/* 3. Video */}
+      <VideoField value={video} onChange={setVideo} progress={videoProgress} />
 
-      {/* 4. Description */}
+      {/* 4. Categories */}
+      <CategoryPicker
+        legend={t('resident.report.whatHappened')}
+        value={categories}
+        onChange={setCategories}
+        error={errors.categories}
+      />
+
+      {/* 5. Description */}
       <fieldset className="card">
         <legend>{t('resident.report.describe')}</legend>
         <label className="field">

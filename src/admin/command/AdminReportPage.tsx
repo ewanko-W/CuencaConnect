@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
-import { CategoryLabel } from '../../components/icons/CategoryLabel'
+import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { useState, type FormEvent } from 'react'
 import { Marker } from 'react-leaflet'
@@ -49,7 +49,7 @@ export function AdminReportPage() {
         <>
           <header className="report-header">
             <h1>
-              <CategoryLabel category={r.category} size={28} />
+              <CategoryList categories={r.categories} size={28} />
             </h1>
             <div className="badge-row">
               <SeverityBadge severity={r.severity} />
@@ -103,8 +103,25 @@ export function AdminReportPage() {
               </section>
 
               <BaseMap center={{ lat: r.lat, lng: r.lng }} zoom={17} label={t('admin.report.mapLabel')} className="map">
-                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.category, r.severity ?? 'default')} />
+                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other', r.severity ?? 'default')} />
               </BaseMap>
+
+              {r.video && (
+                <section className="card">
+                  <h2>{t('admin.report.video')}</h2>
+                  <video
+                    className="video-player"
+                    src={r.video.url}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={t('admin.report.videoLabel')}
+                  />
+                  {r.video.durationSeconds !== null && (
+                    <p className="muted small">{t('admin.report.duration', { seconds: r.video.durationSeconds })}</p>
+                  )}
+                </section>
+              )}
 
               {r.photoUrls.length > 0 && (
                 <section className="card">
@@ -162,7 +179,7 @@ export function RoutingCard({
   onDone: () => void
 }) {
   const { t } = useTranslation()
-  const initial = report.assigned_office?.id ?? report.suggested_office?.id ?? ''
+  const initial = report.assigned_office?.id ?? report.suggested_offices[0]?.id ?? ''
   const [officeId, setOfficeId] = useState<number | ''>(initial)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
@@ -203,8 +220,10 @@ export function RoutingCard({
         ) : (
           <strong className="text-critical">{t('admin.routing.notRouted')}</strong>
         )}{' '}
-        {report.suggested_office && (
-          <span className="muted">{t('admin.routing.suggests', { office: report.suggested_office.name })}</span>
+        {report.suggested_offices.length > 0 && (
+          <span className="muted">
+            {t('admin.routing.suggests', { offices: report.suggested_offices.map((o) => o.name).join(', ') })}
+          </span>
         )}
       </p>
       {routable ? (
@@ -215,7 +234,7 @@ export function RoutingCard({
               <option value="">{t('admin.routing.selectOffice')}</option>
               {offices.map((o) => (
                 <option key={o.id} value={o.id}>
-                  {o.name} ({o.code}){o.id === report.suggested_office?.id ? t('admin.routing.suggestedTag') : ''}
+                  {o.name} ({o.code}){report.suggested_office_ids.includes(o.id) ? t('admin.routing.suggestedTag') : ''}
                 </option>
               ))}
             </select>

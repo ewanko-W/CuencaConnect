@@ -48,7 +48,7 @@ const MEO = { id: 5, name: 'Municipal Engineering Office', code: 'MEO' }
 function report(overrides: Partial<AdminReport> = {}): AdminReport {
   return {
     id: 'r1',
-    category: 'fire',
+    categories: ['fire'],
     description: 'May sunog sa likod ng palengke.',
     status: 'submitted',
     severity: 'critical',
@@ -62,7 +62,8 @@ function report(overrides: Partial<AdminReport> = {}): AdminReport {
     community_status: 'disputed',
     matched_keywords: ['sunog'],
     barangay: { id: 6, name: 'Dita' },
-    suggested_office: BFP,
+    suggested_office_ids: [BFP.id],
+    suggested_offices: [BFP],
     assigned_office: null,
     ...overrides,
   }
@@ -78,6 +79,7 @@ function detail(overrides: Partial<AdminReportDetail> = {}): AdminReportDetail {
     events: [{ status: 'submitted', note: null, created_at: '2026-11-27T01:00:00Z' }],
     routing: [],
     photoUrls: [],
+    video: null,
     ...overrides,
   }
 }
@@ -116,7 +118,15 @@ describe('Command Center', () => {
   it('lists reports by priority and applies filters from the filter bar', async () => {
     vi.mocked(adminApi.fetchAdminReports).mockResolvedValue([
       report(),
-      report({ id: 'r2', category: 'road', severity: 'low', is_critical: false, suggested_office: MEO, description: 'Pothole' }),
+      report({
+        id: 'r2',
+        categories: ['road', 'utilities'],
+        severity: 'low',
+        is_critical: false,
+        suggested_office_ids: [MEO.id],
+        suggested_offices: [MEO],
+        description: 'Pothole',
+      }),
     ])
     vi.mocked(adminApi.fetchOpenCriticalReports).mockResolvedValue([])
     const user = userEvent.setup()
@@ -155,6 +165,28 @@ describe('Admin report detail', () => {
 
     expect(adminApi.routeReport).toHaveBeenCalledWith('r1', 2, 'Nearest station')
     expect(await within(routing).findByRole('status')).toHaveTextContent('Sent to Bureau of Fire Protection - Cuenca')
+  })
+
+  it('shows every category, one suggested office per category, and the video', async () => {
+    const MHO = { id: 4, name: 'Municipal Health Office', code: 'MHO' }
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
+      detail({
+        categories: ['fire', 'medical'],
+        suggested_office_ids: [BFP.id, MHO.id],
+        suggested_offices: [BFP, MHO],
+        video: { url: 'https://example.test/video.mp4', durationSeconds: 24.5 },
+      }),
+    )
+    renderWithAuth('/admin/command/r1', admin())
+
+    const heading = await screen.findByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent('Fire')
+    expect(heading).toHaveTextContent('Medical')
+    const routing = screen.getByRole('form', { name: 'Route to office' })
+    expect(routing).toHaveTextContent('Triage suggests Bureau of Fire Protection - Cuenca, Municipal Health Office.')
+    await waitFor(() => expect(within(routing).getByRole('combobox', { name: 'Office' })).toHaveValue('2'))
+    expect(screen.getByLabelText('Video attached to the report')).toHaveAttribute('src', 'https://example.test/video.mp4')
+    expect(screen.getByText('24.5 s')).toBeInTheDocument()
   })
 
   it('does not offer Received/In progress/Resolved before routing', async () => {
@@ -265,7 +297,7 @@ describe('Keyword lists', () => {
       severity: 'critical',
       is_critical: true,
       matched_keywords: ['sunog'],
-      suggested_office_name: 'Bureau of Fire Protection - Cuenca',
+      suggested_office_names: ['Bureau of Fire Protection - Cuenca', 'Municipal Health Office'],
     })
     const user = userEvent.setup()
     renderWithAuth('/admin/keywords', admin())
@@ -274,7 +306,8 @@ describe('Keyword lists', () => {
     const result = await screen.findByLabelText('Triage result')
     expect(result).toHaveTextContent('Critical')
     expect(result).toHaveTextContent('Bureau of Fire Protection - Cuenca')
-    expect(adminApi.previewTriage).toHaveBeenCalledWith('May sunog dito', 'other')
+    expect(result).toHaveTextContent('Municipal Health Office')
+    expect(adminApi.previewTriage).toHaveBeenCalledWith('May sunog dito', ['other'])
   })
 })
 

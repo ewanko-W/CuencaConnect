@@ -112,7 +112,11 @@
     "activeOffice": "Choose an active office.",
     "alreadyAssigned": "The report is already assigned to this office.",
     "closedReport": "Closed reports cannot be routed. Reopen the report first.",
-    "notAllowed": "You do not have permission to do this."
+    "notAllowed": "You do not have permission to do this.",
+    "chooseCategory": "Choose at least one category.",
+    "tooManyCategories": "A report can have at most 3 categories.",
+    "duplicateCategory": "Choose each category only once.",
+    "tooManyVideos": "A report can have at most 1 video."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -266,8 +270,30 @@
         "photos": "Attach at most {{max}} photos.",
         "photoFormat": "This photo format is not supported. Please take the photo again or choose a JPEG or PNG image.",
         "photoSize": "This photo is larger than 5 MB. Please take it again at a lower resolution.",
-        "photoEmpty": "This photo is empty."
-      }
+        "photoEmpty": "This photo is empty.",
+        "tooManyCategories": "Choose at most {{max}} categories.",
+        "duplicateCategory": "Choose each category only once."
+      },
+      "categoriesHint": "Choose up to {{max}}. The first one you choose is the main category.",
+      "categoryLimit": "You can choose at most {{max}}. Remove one to choose another.",
+      "video": {
+        "legend": "Video (optional, up to {{seconds}} seconds)",
+        "hint": "MP4, MOV, or WebM, up to 50 MB. Avoid filming people's faces.",
+        "choose": "Record or choose a video",
+        "checking": "Checking the video…",
+        "attached": "Video attached: {{seconds}} s, {{size}} MB",
+        "remove": "Remove video",
+        "previewLabel": "Preview of the attached video",
+        "uploading": "Uploading video: {{percent}}%",
+        "errors": {
+          "format": "This video format is not supported. Use MP4, MOV, or WebM.",
+          "empty": "This video is empty.",
+          "size": "This video is larger than 50 MB. Record a shorter clip or use a lower quality setting.",
+          "duration": "This video is longer than {{max}} seconds. Record a shorter clip.",
+          "unreadable": "This video could not be read. Try recording it again."
+        }
+      },
+      "mainCategoryIs": "Main category: {{category}}"
     },
     "geo": {
       "denied": "Location permission was denied. Drag the pin or tap the map to set the location.",
@@ -291,7 +317,8 @@
       "loading": "Loading your reports…",
       "empty": "You have not sent any reports yet.",
       "listLabel": "Submitted reports",
-      "offlineSaved": "You were offline."
+      "offlineSaved": "You were offline.",
+      "videoCount": "1 video"
     },
     "detail": {
       "back": "My reports",
@@ -305,7 +332,9 @@
       "sourceAdjusted": "adjusted on the map",
       "nearbyResidents": "Nearby residents:",
       "photos": "Photos",
-      "photoAlt": "Report photo {{number}}"
+      "photoAlt": "Report photo {{number}}",
+      "video": "Video",
+      "videoLabel": "Video of the incident"
     },
     "map": {
       "title": "Nearby incidents",
@@ -408,13 +437,17 @@
       "fromTo": "From {{from}} to ",
       "sourceGps": "GPS",
       "sourceAdjusted": "adjusted",
-      "sourceManual": "manual"
+      "sourceManual": "manual",
+      "categories": "Categories",
+      "video": "Video",
+      "videoLabel": "Video attached to the report",
+      "duration": "{{seconds}} s"
     },
     "routing": {
       "title": "Route to office",
       "assignedTo": "Assigned to <strong>{{office}}</strong>.",
       "notRouted": "Not routed yet.",
-      "suggests": "Triage suggests {{office}}.",
+      "suggests": "Triage suggests {{offices}}.",
       "office": "Office",
       "selectOffice": "Select an office",
       "suggestedTag": " (suggested)",
@@ -509,14 +542,14 @@
       "title": "Test the lists",
       "sample": "Sample report text",
       "samplePlaceholder": "May sunog sa likod ng palengke…",
-      "category": "Category chosen by the resident",
       "preview": "Preview triage",
       "failed": "Preview failed.",
       "resultLabel": "Triage result",
       "priority": "Priority",
       "matched": "Matched",
       "noKeywords": "No keywords",
-      "suggestedOffice": "Suggested office"
+      "categories": "Categories chosen by the resident",
+      "suggestedOffices": "Suggested offices"
     },
     "thresholds": {
       "title": "Community verification",
