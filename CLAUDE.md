@@ -30,8 +30,11 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Roles and access
 - Roles: resident, office_staff, admin. Role is stored in profiles.role.
 - Admins and office staff are created manually, never by public sign-up.
-- Office staff must have profiles.office_id and see only reports assigned
-  to their office.
+- Office staff must have profiles.office_id and see only reports routed to
+  their office (a route that was not removed; a returned route keeps read
+  access). Other offices' remarks and return reasons are never visible.
+- Residents never read the reports table directly: they use my_reports()
+  and my_report_detail(), which return office names and statuses only.
 - Enforce access with Row Level Security, not only route guards.
 - Keep business logic in the database (constraints, triggers, RPCs, RLS).
 
@@ -51,7 +54,16 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Reports, routing, and triage
 - Routing is centralized. Triage sets only suggested_office_ids (one per
   category) and never routes. Only admins route reports, at /admin/command,
-  through the route_report RPC, which writes routing_history and audit_log.
+  through route_report (one or more offices), which writes
+  report_route_history (append-only) and audit_log. Routing a pending
+  report accepts it; review_report accepts, rejects, marks as duplicate, or
+  reopens (a reason is required except to accept).
+- Each office works on its own route only (set_route_status, return_report
+  with a reason, add_route_remark). An admin may remove an office only while
+  its route is still new, with a reason (remove_report_route).
+- The overall status (reports.status) is derived by trigger from the review
+  and the routes, never set by hand: all offices returned puts the report
+  back in the admin queue; all remaining offices resolved resolves it.
 - A report has 1 to 3 categories, stored in report_categories (the first
   is the main category). Triage uses the most severe category as its
   baseline and is escalate-only.

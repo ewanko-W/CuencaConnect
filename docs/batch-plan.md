@@ -131,6 +131,8 @@ The resident and admin areas, keyword triage, community votes, security hardenin
 **Limitation to note.** The 60-second limit is checked from the metadata the phone reports, and the database stores that duration. Truly verifying the duration on the server would need a media-processing service, which free Edge Functions don't provide.
 
 ## Batch 4: Routing to multiple offices
+
+> **As built (2026-12-01).** The overall status is kept in `reports.status` instead of a new `progress` column. A trigger derives it from `review_status` and the routes, and nobody can set it by hand. One new value, `accepted`, was added: the report was accepted but no office is working on it. This keeps the resident timeline, vote locking, and the map unchanged. The mapping is: pending → `submitted`; rejected/duplicate → the same; accepted with no working office → `accepted`; all remaining offices resolved → `resolved`; any office received or working → `in_progress`; otherwise → `routed`. `reports.office_ids` is a trigger-maintained copy of the routed offices, used for the office filter. The office dashboard screens come in Batch 5; the office RPCs and their pgTAP tests are already in this batch.
 **Migration** `…_report_routes.sql`
 
 *New types*

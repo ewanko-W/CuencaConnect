@@ -270,6 +270,6 @@ The approved plan for the next six batches is in [`batch-plan.md`](batch-plan.md
 | 1. UI fixes: lucide icons instead of emojis, highlighted active navigation, text wrapping at 360/768/1280 px, approximate-GPS handling | Done |
 | 2. English and Filipino: react-i18next with `en.json` and `fil.json`, EN \| FIL toggle, `profiles.language`, key-parity and hardcoded-text checks, [`translation-review.md`](translation-review.md) | Done |
 | 3. Multiple categories (`categories`, `report_categories`, one suggested office per category) and one video per report (`report-videos` bucket, resumable upload) | Done |
-| 4. Routing to multiple offices (`report_routes`) | Pending |
+| 4. Routing to multiple offices: `report_routes`, append-only `report_route_history`, review decisions, derived overall status, residents read their reports through RPCs | Done |
 | 5. Office dashboard | Pending |
 | 6. Alerts, Web Push, privacy notice v3, `nearby_reports` | Pending |

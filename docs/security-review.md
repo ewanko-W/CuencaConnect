@@ -13,7 +13,7 @@
 | | No RPC callable without signing in | Pass | `010_security`: anon execute |
 | | Role, office and verification status cannot be changed through the API | Pass | `001_profiles_roles` |
 | | Admins see all reports; critical reports are never hidden | Pass | `003`, `005`, `009` |
-| | Office staff see only reports assigned to their office | Pass | `005_routing_status` |
+| | Office staff see only reports routed to their office; a removed office loses access to the report and its media; other offices' remarks stay hidden | Pass | `005_routing_status`, `014_report_routes` |
 | Functions | Every `SECURITY DEFINER` function pins `search_path` | Pass | `010_security` |
 | | Views run with the caller's rights (`security_invoker`) | Pass | `010_security` |
 | | Internal helpers (`triage_text`, `write_audit`) not callable by clients | Pass | `010_security` |

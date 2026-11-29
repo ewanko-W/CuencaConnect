@@ -173,7 +173,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Feature | Route | Who |
 |---|---|---|
 | Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
-| My reports, with unsent drafts (Retry / Delete) and a status timeline | `/app/reports` | Verified residents |
+| My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status | `/app/reports` | Verified residents |
 | Nearby active incidents with **Confirm / Dispute** (one vote per user per report) | `/app/map` | Verified residents |
 | Alerts, delivered live | `/app/alerts` | All residents |
 | Hotlines and offices | `/app/directory` | All residents |
@@ -182,7 +182,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Feature | Route |
 |---|---|
 | Map and priority table with filters; open critical reports are always shown | `/admin/command` |
-| Report detail: triage result, routing to an office, status updates, timeline | `/admin/command/:id` |
+| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
 | Broadcast alerts to all of Cuenca or to selected barangays | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
 | Append-only audit log of admin actions | `/admin/audit` |
