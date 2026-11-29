@@ -172,7 +172,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 ### Resident app (`/app`)
 | Feature | Route | Who |
 |---|---|---|
-| Report an incident: GPS with a draggable pin, camera photos (up to 3), bilingual categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
+| Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
 | My reports, with unsent drafts (Retry / Delete) and a status timeline | `/app/reports` | Verified residents |
 | Nearby active incidents with **Confirm / Dispute** (one vote per user per report) | `/app/map` | Verified residents |
 | Alerts, delivered live | `/app/alerts` | All residents |
@@ -190,7 +190,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 ## 4. Security and privacy
 - **Database-enforced access.** Row Level Security is enabled on every table, and business rules live in the database. Each rule is covered by pgTAP tests (`supabase/tests`).
 - **Secrets.** Secrets stay out of Git: `.env.local` is ignored, and `npm run check:secrets` scans tracked files. The anon key is public by design, and RLS protects the data.
-- **Uploads.** Photos go to a private bucket: JPEG, PNG or WebP only, 5 MB each, at most 3 per report, and only for the uploader's own open report. Photos are re-encoded on the phone, which removes the hidden GPS data in the image file.
+- **Uploads.** Photos go to a private bucket: JPEG, PNG or WebP only, 5 MB each, at most 3 per report, and only for the uploader's own open report. Photos are re-encoded on the phone, which removes the hidden GPS data in the image file. One video per report goes to a second private bucket (`report-videos`): MP4, MOV or WebM, 50 MB, 60 seconds, uploaded with resumable (TUS) upload. The duration is read from the video's metadata on the phone; the free tier has no server-side media processing, so videos are not re-encoded and may keep the phone's location metadata. Only the reporter and administrators can view them.
 - **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.

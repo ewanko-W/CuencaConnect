@@ -9,7 +9,7 @@ simulated data only.
 React + TypeScript + Vite (PWA: web manifest and service worker);
 Supabase (Auth, Postgres + PostGIS, Storage, Realtime, Edge Functions);
 Leaflet + OpenStreetMap; lucide-react icons; react-i18next (English and
-Filipino); Vitest; pgTAP.
+Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 
 ## Structure
 
@@ -49,9 +49,15 @@ Filipino); Vitest; pgTAP.
   view. ID images are purged 7 days after the decision.
 
 ### Reports, routing, and triage
-- Routing is centralized. Triage sets only suggested_office_id. Only admins
-  route reports, at /admin/command, through the route_report RPC, which
-  writes routing_history and audit_log.
+- Routing is centralized. Triage sets only suggested_office_ids (one per
+  category) and never routes. Only admins route reports, at /admin/command,
+  through the route_report RPC, which writes routing_history and audit_log.
+- A report has 1 to 3 categories, stored in report_categories (the first
+  is the main category). Triage uses the most severe category as its
+  baseline and is escalate-only.
+- Evidence: at most 3 photos (JPEG/PNG/WebP, 5 MB) and 1 video (MP4/MOV/
+  WebM, 50 MB, 60 seconds) per report, in private buckets, uploaded only
+  for the reporter's own open report. Videos use resumable (TUS) upload.
 - Critical reports must always be visible to all admins, whether routed or
   unrouted and regardless of votes.
 - Keyword triage uses editable English and Filipino keyword lists

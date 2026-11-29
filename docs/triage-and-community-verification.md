@@ -28,8 +28,8 @@ A report whose text matches an active keyword of severity `critical` is marked c
    - *sunog* (fire) does not match *sunugan* (burning site).
 
    Punctuation, hyphens and emoji count as word boundaries, so *nag-fire*, *SUNOG!!!* and *🔥sunog🔥* all match.
-3. **Severity.** The report's severity is the highest of two values: the baseline for its category (for example, fire is `high` and road is `low`) and the most severe matched keyword.
-4. **Office suggestion.** Triage sets only `suggested_office_id`. It never routes a report; routing remains an administrator decision, made through `route_report`.
+3. **Severity.** A report has one to three categories. Its severity is the highest of two values: the baseline of its most severe category (for example, fire is `high` and road is `low`, so a fire-and-road report starts at `high`) and the most severe matched keyword. Baselines are stored in the `categories` table.
+4. **Office suggestion.** Triage sets only `suggested_office_ids`: one active office per category, in the order the resident chose them, without repeats. For the category *other*, the category hint of the strongest matched keyword is used. Triage never routes a report; routing remains an administrator decision, made through `route_report`.
 
 ### 1.4 Re-triage rules
 - **Escalate only.** Re-triage can raise a report's severity but never lowers it, and it never clears `is_critical`. Neither votes nor edits to the keyword lists can downgrade an incident that has already been classified critical.
