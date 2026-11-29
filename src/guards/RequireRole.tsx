@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { FullPageStatus } from '../components/FullPageStatus'
 import { useAuth } from '../lib/auth/AuthContext'
@@ -17,11 +18,12 @@ export interface RedirectState {
  * Security in the database, so bypassing this guard exposes no data.
  */
 export function RequireRole({ allow, loginPath }: { allow: Role[]; loginPath: string }) {
+  const { t } = useTranslation()
   const auth = useAuth()
   const location = useLocation()
 
   if (auth.status === 'loading') {
-    return <FullPageStatus>Loading…</FullPageStatus>
+    return <FullPageStatus>{t('common.loading')}</FullPageStatus>
   }
 
   if (auth.status === 'signedOut') {
@@ -32,9 +34,13 @@ export function RequireRole({ allow, loginPath }: { allow: Role[]; loginPath: st
   if (!auth.profile) {
     return (
       <FullPageStatus>
-        <p>We could not load your profile{auth.profileError ? `: ${auth.profileError}` : '.'}</p>
+        <p>
+          {auth.profileError
+            ? t('common.profileErrorWithReason', { reason: auth.profileError })
+            : t('common.profileError')}
+        </p>
         <button type="button" className="button" onClick={() => void auth.signOut()}>
-          Sign out
+          {t('common.signOut')}
         </button>
       </FullPageStatus>
     )

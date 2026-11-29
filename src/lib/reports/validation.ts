@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import { isWithinCuenca, type LatLng } from '../geo/cuenca'
 import type { ReportCategory } from './types'
 
@@ -17,21 +18,21 @@ export type ReportFormErrors = Partial<Record<'category' | 'description' | 'loca
 /** UX validation; submit_report and table constraints enforce the same rules. */
 export function validateReportForm(input: ReportFormInput): ReportFormErrors {
   const errors: ReportFormErrors = {}
-  if (!input.category) errors.category = 'Choose what kind of incident this is.'
+  if (!input.category) errors.category = i18n.t('resident.report.errors.category')
 
   const length = input.description.trim().length
   if (length < DESCRIPTION_MIN) {
-    errors.description = `Describe what happened in at least ${DESCRIPTION_MIN} characters.`
+    errors.description = i18n.t('resident.report.errors.descriptionShort', { min: DESCRIPTION_MIN })
   } else if (length > DESCRIPTION_MAX) {
-    errors.description = `Keep the description under ${DESCRIPTION_MAX} characters.`
+    errors.description = i18n.t('resident.report.errors.descriptionLong', { max: DESCRIPTION_MAX })
   }
 
   if (!input.location) {
-    errors.location = 'Set the location of the incident on the map.'
+    errors.location = i18n.t('resident.report.errors.location')
   } else if (!isWithinCuenca(input.location)) {
-    errors.location = 'The pin is outside Cuenca. Drag it to where the incident is.'
+    errors.location = i18n.t('resident.report.errors.outsideCuenca')
   }
 
-  if (input.photoCount > MAX_PHOTOS) errors.photos = `Attach at most ${MAX_PHOTOS} photos.`
+  if (input.photoCount > MAX_PHOTOS) errors.photos = i18n.t('resident.report.errors.photos', { max: MAX_PHOTOS })
   return errors
 }

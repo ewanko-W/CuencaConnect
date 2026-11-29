@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import type { ReportStatus } from '../reports/types'
 
 export interface StatusAction {
@@ -26,21 +27,8 @@ const TRANSITIONS: Record<ReportStatus, ReportStatus[]> = {
 const CLOSED: ReportStatus[] = ['resolved', 'rejected', 'duplicate']
 
 function label(from: ReportStatus, to: ReportStatus): string {
-  if (CLOSED.includes(from)) return 'Reopen'
-  switch (to) {
-    case 'acknowledged':
-      return 'Received'
-    case 'in_progress':
-      return 'In progress'
-    case 'resolved':
-      return 'Resolved'
-    case 'rejected':
-      return 'Reject'
-    case 'duplicate':
-      return 'Duplicate'
-    default:
-      return to
-  }
+  if (CLOSED.includes(from)) return i18n.t('admin.statusCard.actions.reopen')
+  return i18n.t(`admin.statusCard.actions.${to}`)
 }
 
 export function statusActions(status: ReportStatus, isRouted: boolean): StatusAction[] {

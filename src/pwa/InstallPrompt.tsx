@@ -1,14 +1,18 @@
+import { Download } from 'lucide-react'
+import { Trans, useTranslation } from 'react-i18next'
 import { useInstallPrompt } from './useInstallPrompt'
 
 export function InstallPrompt() {
+  const { t } = useTranslation()
   const { canPrompt, showIosHint, promptInstall } = useInstallPrompt()
 
   if (canPrompt) {
     return (
       <div className="card install-card">
-        <p>Install CuencaConnect on your phone for quick access to reports and alerts.</p>
-        <button type="button" className="button button--primary" onClick={() => void promptInstall()}>
-          Install app
+        <p>{t('install.prompt')}</p>
+        <button type="button" className="button button--primary with-icon" onClick={() => void promptInstall()}>
+          <Download size={18} aria-hidden="true" />
+          {t('install.button')}
         </button>
       </div>
     )
@@ -18,7 +22,7 @@ export function InstallPrompt() {
     return (
       <div className="card install-card">
         <p>
-          To install on iPhone or iPad, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.
+          <Trans i18nKey="install.ios" components={{ strong: <strong /> }} />
         </p>
       </div>
     )

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { isRetryableError, OFFLINE_LOAD_MESSAGE } from './network'
+import i18n from '../i18n'
+import { isRetryableError, offlineLoadMessage } from './network'
+import { translateServerError } from './serverErrors'
 
 export interface AsyncData<T> {
   data: T | null
@@ -35,10 +37,10 @@ export function useAsyncData<T>(load: () => Promise<T>, deps: unknown[]): AsyncD
             key,
             data: r.data,
             error: isRetryableError(err)
-              ? OFFLINE_LOAD_MESSAGE
+              ? offlineLoadMessage()
               : err instanceof Error
-                ? err.message
-                : 'Something went wrong.',
+                ? translateServerError(err.message)
+                : i18n.t('common.somethingWentWrong'),
           })),
       )
     return () => {

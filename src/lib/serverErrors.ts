@@ -1,0 +1,32 @@
+import i18n from '../i18n'
+import type en from '../i18n/locales/en.json'
+
+type ServerErrorKey = keyof (typeof en)['serverErrors']
+
+/**
+ * The database raises its rule violations in English (e.g., from
+ * submit_report or cast_vote). Known messages are shown in the user's
+ * language; anything else is shown as received.
+ */
+const PATTERNS: [RegExp, ServerErrorKey][] = [
+  [/ID verification is required/i, 'verificationRequired'],
+  [/outside the Municipality of Cuenca/i, 'outsideCuenca'],
+  [/Too many reports in the last hour/i, 'rateLimited'],
+  [/cannot vote on your own report/i, 'ownReportVote'],
+  [/Voting is closed/i, 'votingClosed'],
+  [/Sign in to submit a report|JWT expired/i, 'signInRequired'],
+  [/at most 3 photos/i, 'tooManyPhotos'],
+  [/Route the report to an office first/i, 'routeFirst'],
+  [/A note is required/i, 'noteRequired'],
+  [/Choose an active office/i, 'activeOffice'],
+  [/already assigned to this office/i, 'alreadyAssigned'],
+  [/Closed reports cannot be routed/i, 'closedReport'],
+  [/permission denied|row-level security|Only admins/i, 'notAllowed'],
+]
+
+export function translateServerError(message: string): string {
+  for (const [pattern, key] of PATTERNS) {
+    if (pattern.test(message)) return i18n.t(`serverErrors.${key}`)
+  }
+  return message
+}

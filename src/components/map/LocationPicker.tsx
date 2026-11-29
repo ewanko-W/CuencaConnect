@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo } from 'react'
 import { Circle, Marker, useMap, useMapEvents } from 'react-leaflet'
 import type { LatLng } from '../../lib/geo/cuenca'
@@ -35,6 +36,7 @@ export function LocationPicker({
   fallbackCenter: LatLng
   onChange: (position: LatLng) => void
 }) {
+  const { t } = useTranslation()
   const icon = useMemo(() => pinIcon('location', 'draft'), [])
   const handlers = useMemo(
     () => ({
@@ -47,7 +49,7 @@ export function LocationPicker({
   )
 
   return (
-    <BaseMap center={value ?? fallbackCenter} label="Incident location map. Drag the pin to adjust." className="map map--picker">
+    <BaseMap center={value ?? fallbackCenter} label={t('resident.report.mapLabel')} className="map map--picker">
       <Recenter target={recenterOn} />
       <TapToMove onMove={onChange} />
       {value && accuracy !== null && accuracy > 0 && (
@@ -60,7 +62,7 @@ export function LocationPicker({
           icon={icon}
           eventHandlers={handlers}
           keyboard
-          title="Incident location (drag to adjust)"
+          title={t('resident.report.pinTitle')}
         />
       )}
     </BaseMap>

@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isRetryableError } from '../network'
 import { supabase } from '../supabaseClient'
@@ -17,7 +18,7 @@ export const MEDIA_BUCKET = 'report-media'
 const SIGNED_URL_SECONDS = 300
 
 function client(): SupabaseClient {
-  if (!supabase) throw new Error('Supabase is not configured.')
+  if (!supabase) throw new Error(i18n.t('common.notConfigured'))
   return supabase
 }
 

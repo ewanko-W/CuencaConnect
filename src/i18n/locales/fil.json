@@ -1,0 +1,568 @@
+{
+  "common": {
+    "loading": "Naglo-load…",
+    "signOut": "Mag-sign out",
+    "tryAgain": "Subukang muli",
+    "cancel": "Kanselahin",
+    "close": "Isara",
+    "delete": "Burahin",
+    "retry": "Subukang ipadala muli",
+    "save": "I-save",
+    "none": "Wala",
+    "unknown": "Hindi alam",
+    "notSet": "Hindi nakatakda",
+    "language": {
+      "label": "Wika",
+      "en": "English",
+      "fil": "Filipino"
+    },
+    "time": {
+      "justNow": "ngayon lang",
+      "minutesAgo": "{{count}} minuto na ang nakalipas",
+      "hoursAgo": "{{count}} oras na ang nakalipas",
+      "daysAgo": "{{count}} araw na ang nakalipas"
+    },
+    "notFound": {
+      "title": "Hindi makita ang pahina",
+      "link": "Pumunta sa app para sa mga residente"
+    },
+    "profileError": "Hindi namin ma-load ang iyong profile.",
+    "profileErrorWithReason": "Hindi namin ma-load ang iyong profile: {{reason}}",
+    "notConfigured": "Hindi pa naka-configure ang Supabase. Kopyahin ang .env.example bilang .env.local at ilagay ang mga value.",
+    "somethingWentWrong": "May nangyaring mali.",
+    "offlineLoad": "Offline ka. Maglo-load ang pahinang ito kapag bumalik ang iyong koneksyon.",
+    "add": "Idagdag",
+    "reset": "I-reset",
+    "saving": "Sine-save…",
+    "sending": "Ipinapadala…",
+    "system": "Sistema",
+    "notSaved": "Hindi na-save."
+  },
+  "categories": {
+    "fire": "Sunog",
+    "flood": "Baha",
+    "medical": "Medikal",
+    "crime": "Krimen",
+    "road": "Daan",
+    "utilities": "Kuryente/​Tubig",
+    "waste": "Basura",
+    "other": "Iba pa"
+  },
+  "status": {
+    "submitted": "Naipadala",
+    "routed": "Ipinasa sa opisina",
+    "acknowledged": "Natanggap",
+    "in_progress": "Inaaksyunan",
+    "resolved": "Naresolba",
+    "rejected": "Hindi tinanggap",
+    "duplicate": "Doble",
+    "pending": "Hinihintay",
+    "timelineLabel": "Takbo ng status ng ulat"
+  },
+  "priority": {
+    "critical": "Kritikal",
+    "high": "Mataas",
+    "medium": "Katamtaman",
+    "low": "Mababa",
+    "notTriaged": "Hindi pa nasusuri"
+  },
+  "alertLevel": {
+    "emergency": "Emergency",
+    "warning": "Babala",
+    "advisory": "Paalala"
+  },
+  "community": {
+    "pending": "Naghihintay ng kumpirmasyon",
+    "confirmed": "Kinumpirma ng komunidad",
+    "disputed": "Kinukuwestiyon",
+    "tooltip": "Batay sa mga boto ng Kumpirmahin/Kuwestiyunin ng mga beripikadong residente",
+    "disputedCriticalNote": "Kinuwestiyon ng ilang residente ang ulat na ito, pero nananatili itong nakikita dahil maaaring emergency ito. Sinusuri ito ng munisipyo."
+  },
+  "votes": {
+    "confirmed": "{{count}} kumumpirma",
+    "disputed": "{{count}} kumuwestiyon",
+    "question": "Totoo ba ang insidenteng ito?",
+    "confirm": "Kumpirmahin",
+    "dispute": "Kuwestiyunin",
+    "removeHint": "Pindutin muli ang iyong pinili para bawiin ang iyong boto.",
+    "notSaved": "Hindi na-save ang iyong boto.",
+    "ownReport": "Ito ang iyong ulat. Hindi ka puwedeng bumoto rito."
+  },
+  "offline": {
+    "title": "Offline ka.",
+    "resident": "Puwede ka pa ring gumawa ng ulat: mase-save ito sa teleponong ito at awtomatikong ipapadala kapag nakakonekta ka na. Maaaring luma na ang mga alerto at ang mapa. Kung emergency, tumawag sa 911.",
+    "staff": "Maaaring luma na ang mga listahan at hindi mase-save ang mga pagbabago hangga't hindi bumabalik ang koneksyon.",
+    "auth": "Kumonekta sa internet para mag-sign in o gumawa ng account."
+  },
+  "install": {
+    "prompt": "I-install ang CuencaConnect sa iyong telepono para mabilis na makapag-ulat at makita ang mga alerto.",
+    "button": "I-install ang app",
+    "ios": "Para i-install sa iPhone o iPad, pindutin ang <strong>Share</strong>, at piliin ang <strong>Add to Home Screen</strong>."
+  },
+  "serverErrors": {
+    "verificationRequired": "Kailangan munang maberipika ang iyong ID.",
+    "outsideCuenca": "Nasa labas ng Bayan ng Cuenca ang lokasyon.",
+    "rateLimited": "Masyadong maraming ulat sa nakaraang oras. Kung emergency, tumawag sa 911 o sa hotline sa direktoryo.",
+    "ownReportVote": "Hindi ka puwedeng bumoto sa sarili mong ulat.",
+    "votingClosed": "Sarado na ang botohan para sa ulat na ito.",
+    "signInRequired": "Mag-sign in muli.",
+    "tooManyPhotos": "Hanggang 3 larawan lamang ang puwede sa isang ulat.",
+    "routeFirst": "Ipasa muna ang ulat sa isang opisina.",
+    "noteRequired": "Kailangan ng tala para tanggihan, markahang doble, o buksang muli ang ulat.",
+    "activeOffice": "Pumili ng aktibong opisina.",
+    "alreadyAssigned": "Nakatalaga na ang ulat sa opisinang ito.",
+    "closedReport": "Hindi maipapasa ang saradong ulat. Buksan muna itong muli.",
+    "notAllowed": "Wala kang pahintulot na gawin ito."
+  },
+  "map": {
+    "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
+  },
+  "auth": {
+    "title": {
+      "app": "Pag-sign in ng residente",
+      "admin": "Pag-sign in ng admin",
+      "office": "Pag-sign in ng kawani ng opisina"
+    },
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Mag-sign in",
+    "signingIn": "Nagsa-sign in…",
+    "signInFailed": "Hindi nakapag-sign in.",
+    "newHere": "Bago sa CuencaConnect?",
+    "createAccountLink": "Gumawa ng account bilang residente",
+    "staffAccounts": "Ang mga account ng kawani ay ginagawa ng administrator ng munisipyo.",
+    "register": {
+      "title": "Gumawa ng account bilang residente",
+      "displayName": "Pangalang ipapakita",
+      "barangay": "Barangay",
+      "selectBarangay": "Piliin ang iyong barangay",
+      "passwordHint": "Password (hindi bababa sa {{min}} karakter, may letra at numero)",
+      "confirmPassword": "Kumpirmahin ang password",
+      "consent": "Nabasa ko at sumasang-ayon ako sa abiso sa privacy.",
+      "submit": "Gumawa ng account",
+      "submitting": "Ginagawa ang account…",
+      "failed": "Hindi natapos ang pagpaparehistro.",
+      "loadBarangaysFailed": "Hindi ma-load ang mga barangay.",
+      "alreadyRegistered": "Nakarehistro ka na?",
+      "signInLink": "Mag-sign in",
+      "checkEmailTitle": "Tingnan ang iyong email",
+      "checkEmailBody": "Nagpadala kami ng link ng kumpirmasyon sa {{email}}. Buksan ito, saka mag-sign in.",
+      "goToSignIn": "Pumunta sa pag-sign in"
+    },
+    "errors": {
+      "displayName": "Maglagay ng pangalang ipapakita na 2 hanggang 60 karakter.",
+      "barangay": "Piliin ang iyong barangay.",
+      "email": "Maglagay ng tamang email address.",
+      "password": "Gumamit ng hindi bababa sa {{min}} karakter na may letra at numero.",
+      "confirmPassword": "Hindi magkatugma ang mga password.",
+      "consent": "Kailangan mong sumang-ayon sa abiso sa privacy para makapagparehistro.",
+      "registrationRejected": "Hindi tinanggap ang pagpaparehistro. Tiyaking pumili ka ng barangay at sumang-ayon sa abiso sa privacy.",
+      "invalidCredentials": "Mali ang email o password.",
+      "emailNotConfirmed": "Kumpirmahin muna ang iyong email address, saka mag-sign in."
+    },
+    "privacy": {
+      "title": "Abiso sa privacy (bersyon {{version}})",
+      "intro": "Ang CuencaConnect ay isang capstone prototype para sa Bayan ng Cuenca, Batangas. Alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173), kinokolekta lamang namin ang kailangan:",
+      "account": "<strong>Datos ng account:</strong> email address, pangalang ipapakita, at barangay, na ginagamit para makapag-sign in ka at makatanggap ng mga alerto para sa iyong lugar.",
+      "reports": "<strong>Datos ng ulat:</strong> ang paglalarawan, mga larawan, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrator ng munisipyo at sa opisinang humahawak ng ulat.",
+      "map": "<strong>Mapa ng mga kalapit na insidente:</strong> maaaring makita ng ibang beripikadong residente ang kategorya, status, at tinatayang lokasyon (mga 50 metro) ng iyong mga aktibong ulat, nang walang pangalan, paglalarawan, o larawan, para makumpirma o makuwestiyon nila ang mga ito. Muling ine-encode sa iyong device ang mga larawan, kaya natatanggal ang nakatagong datos ng lokasyon (EXIF).",
+      "id": "<strong>Beripikasyon ng ID:</strong> larawan ng ID na inisyu ng gobyerno, na ginagamit lamang para maberipika ka. Itinatala namin ang uri ng ID at ang resulta, hindi kailanman ang numero ng ID, at binubura ang larawan 7 araw pagkatapos ng pagsusuri.",
+      "rights": "Maaari mong hilingin sa administrator ng munisipyo na ipakita, itama, o burahin ang iyong datos. Simulated na datos lamang ang ginagamit ng prototype na ito."
+    }
+  },
+  "resident": {
+    "nav": {
+      "label": "Nabigasyon ng residente",
+      "quickLinks": "Mabibilis na link",
+      "home": "Home",
+      "report": "Mag-ulat",
+      "myReports": "Aking mga ulat",
+      "map": "Mapa",
+      "alerts": "Mga alerto",
+      "hotlines": "Mga hotline at opisina",
+      "profile": "Profile",
+      "unsent": "{{count}} hindi pa naipapadala",
+      "urgent": "{{count}} agaran"
+    },
+    "home": {
+      "greeting": "Kumusta, {{name}}",
+      "seeAllAlerts": "Tingnan ang lahat ng {{count}} alerto",
+      "waitingToSend": "{{count}} ulat ang naghihintay na maipadala.",
+      "review": "Suriin",
+      "reportIncident": "Mag-ulat ng insidente",
+      "nearbyIncidents": "Mga kalapit na insidente",
+      "myReports": "Aking mga ulat",
+      "hotlines": "Mga hotline",
+      "accountStatus": "Status ng account",
+      "verification": {
+        "unverified": "Hindi pa beripikado ang iyong account. Kailangan ang beripikasyon ng ID bago ka makapag-ulat o makaboto.",
+        "pending": "Sinusuri pa ng munisipyo ang iyong ID.",
+        "approved": "Beripikado na ang iyong account. Puwede ka nang mag-ulat ng insidente at kumpirmahin o kuwestiyunin ang mga kalapit na ulat.",
+        "rejected": "Hindi naaprubahan ang beripikasyon ng iyong ID. Maaari kang magsumite ng bagong ID."
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "displayName": "Pangalang ipapakita",
+      "email": "Email",
+      "verification": "Beripikasyon",
+      "language": "Wika"
+    },
+    "verificationStatus": {
+      "unverified": "Hindi beripikado",
+      "pending": "Sinusuri",
+      "approved": "Beripikado",
+      "rejected": "Hindi naaprubahan"
+    },
+    "gate": {
+      "title": {
+        "reporting": "Kailangan ng beripikadong account para makapag-ulat",
+        "map": "Kailangan ng beripikadong account para makita ang mapa ng insidente"
+      },
+      "unverified": "Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto.",
+      "pending": "Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito.",
+      "rejected": "Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID.",
+      "stillAvailable": "Mababasa mo pa rin ang mga <alertsLink>alerto</alertsLink> at ang <directoryLink>direktoryo ng mga hotline</directoryLink>."
+    },
+    "report": {
+      "title": "Mag-ulat ng insidente",
+      "where": "Saan ito nangyari?",
+      "mapLabel": "Mapa ng lokasyon ng insidente. I-drag ang pin para ayusin.",
+      "pinTitle": "Lokasyon ng insidente (i-drag para ayusin)",
+      "locating": "Hinahanap ang iyong lokasyon…",
+      "approximate": "Tinatayang lokasyon lamang ang ibinigay ng iyong device ({{accuracy}}). Pindutin ang mapa o i-drag ang pin sa lugar ng insidente.",
+      "gpsLocation": "Lokasyon mula sa GPS (katumpakan na mga {{meters}} m). I-drag ang pin kung mali ito.",
+      "manualPin": "Manwal na inilagay ang pin.",
+      "tapToPlace": "Pindutin ang mapa para ilagay ang pin.",
+      "outsideCuenca": "Nasa labas ng Cuenca ang lugar na ito.",
+      "useMyLocation": "Gamitin ang kasalukuyan kong lokasyon",
+      "barangay": "Barangay kung saan ito nangyari",
+      "barangayNotSure": "Hindi sigurado (gamitin ang aking barangay)",
+      "photo": "Larawan (opsyonal, hanggang {{max}})",
+      "takePhotoLabel": "Kumuha ng larawan",
+      "takePhoto": "Kumuha ng larawan",
+      "photoAlt": "Larawan {{number}}",
+      "removePhoto": "Alisin ang larawan {{number}}",
+      "whatHappened": "Ano ang nangyari?",
+      "category": "Kategorya",
+      "describe": "Ilarawan ito",
+      "description": "Paglalarawan",
+      "descriptionPlaceholder": "Ano ang nangyayari? May nasaktan ba? May palatandaan ba sa lugar?",
+      "descriptionHint": "{{count}}/{{max}}. Huwag isama ang pangalan o personal na detalye ng ibang tao.",
+      "send": "Ipadala ang ulat",
+      "sending": "Ipinapadala…",
+      "sendFailed": "Hindi naipadala ang ulat.",
+      "savedTitle": "Naka-save sa device na ito",
+      "savedBody": "{{message}} Awtomatiko itong ipapadala kapag online ka na, o puwede mo itong subukang ipadala muli mula sa Aking mga ulat.",
+      "goToMyReports": "Pumunta sa Aking mga ulat",
+      "savedOffline": "Offline ka. Naka-save ang ulat sa device na ito.",
+      "savedNetwork": "Nabigo ang koneksyon. Naka-save ang ulat sa device na ito.",
+      "errors": {
+        "category": "Piliin kung anong uri ng insidente ito.",
+        "descriptionShort": "Ilarawan ang nangyari sa hindi bababa sa {{min}} karakter.",
+        "descriptionLong": "Panatilihing mas maikli sa {{max}} karakter ang paglalarawan.",
+        "location": "Itakda sa mapa ang lokasyon ng insidente.",
+        "outsideCuenca": "Nasa labas ng Cuenca ang pin. I-drag ito sa lugar ng insidente.",
+        "photos": "Hanggang {{max}} larawan lamang ang puwedeng ilakip.",
+        "photoFormat": "Hindi suportado ang format ng larawang ito. Kumuha muli ng larawan o pumili ng JPEG o PNG.",
+        "photoSize": "Mas malaki sa 5 MB ang larawang ito. Kumuha muli sa mas mababang resolusyon.",
+        "photoEmpty": "Walang laman ang larawang ito."
+      }
+    },
+    "geo": {
+      "denied": "Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon.",
+      "unavailable": "Hindi makuha ang iyong lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon.",
+      "timeout": "Masyadong natagalan ang paghahanap ng iyong lokasyon. Subukang muli o manwal na ilagay ang pin.",
+      "failed": "Hindi makuha ang iyong lokasyon.",
+      "unsupported": "Hindi sinusuportahan ng device na ito ang lokasyon mula sa GPS.",
+      "accuracyMeters": "mga {{count}} m",
+      "accuracyKilometers": "mga {{count}} km"
+    },
+    "myReports": {
+      "title": "Aking mga ulat",
+      "waitingTitle": "Naghihintay na maipadala ({{count}})",
+      "waitingNote": "Sa device na ito lamang naka-save ang mga ulat na ito.",
+      "savedAgo": "Na-save {{time}}",
+      "photoCount": "{{count}} larawan",
+      "sending": "Ipinapadala…",
+      "sent": "Naipadala.",
+      "couldNotSend": "Hindi naipadala.",
+      "deleteConfirm": "Burahin sa device na ito ang ulat na hindi pa naipapadala?",
+      "loading": "Nilo-load ang iyong mga ulat…",
+      "empty": "Wala ka pang naipapadalang ulat.",
+      "listLabel": "Mga naipadalang ulat",
+      "offlineSaved": "Offline ka noon."
+    },
+    "detail": {
+      "back": "Aking mga ulat",
+      "justSubmitted": "Naipadala ang ulat. Susuriin ito ng munisipyo.",
+      "loading": "Nilo-load ang ulat…",
+      "reported": "Iniulat noong {{date}}",
+      "status": "Status",
+      "details": "Mga detalye",
+      "location": "Lokasyon: {{lat}}, {{lng}} ({{source}})",
+      "sourceGps": "GPS",
+      "sourceAdjusted": "inayos sa mapa",
+      "nearbyResidents": "Mga kalapit na residente:",
+      "photos": "Mga larawan",
+      "photoAlt": "Larawan ng ulat {{number}}"
+    },
+    "map": {
+      "title": "Mga kalapit na insidente",
+      "locating": "Hinahanap ang iyong lokasyon…",
+      "intro": "Mga aktibong insidente sa loob ng {{distance}}. Tinatayang lokasyon lamang ang ipinapakita.",
+      "label": "Mapa ng mga kalapit na insidente",
+      "loading": "Nilo-load ang mga insidente…",
+      "none": "Walang aktibong insidente sa malapit",
+      "count": "{{count}} aktibong insidente",
+      "pinTitle": "{{category}}, {{distance}} ang layo",
+      "away": "{{distance}} ang layo",
+      "reportedAgo": "iniulat {{time}}",
+      "yourReport": "Iyong ulat",
+      "incident": "Insidente: {{category}}",
+      "closeDetails": "Isara ang detalye ng insidente",
+      "haveYouSeen": "Nakita mo ba ito? Nakakatulong ang iyong boto para matukoy ng mga responder kung alin ang uunahin."
+    },
+    "alerts": {
+      "title": "Mga alerto",
+      "live": "Live",
+      "connecting": "Kumokonekta…",
+      "offline": "Offline",
+      "loading": "Nilo-load ang mga alerto…",
+      "offlineCached": "Ipinapakita ang mga alertong na-load bago ka nag-offline. Lalabas ang mga bagong alerto kapag nakakonekta ka na.",
+      "none": "Walang aktibong alerto para sa iyong lugar.",
+      "forBarangay": "Para sa iyong barangay",
+      "forCuenca": "Para sa buong Cuenca",
+      "until": "hanggang {{date}}"
+    },
+    "directory": {
+      "title": "Mga hotline at opisina",
+      "emergency": "Pambansang Emergency Hotline",
+      "emergencyServices": "pulis, bumbero, medikal",
+      "loading": "Nilo-load ang mga opisina…",
+      "listLabel": "Mga opisina ng munisipyo",
+      "call": "Tawagan ang {{name}}",
+      "noHotline": "Walang nakalistang hotline",
+      "sampleNote": "Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline."
+    }
+  },
+  "admin": {
+    "nav": {
+      "title": "CuencaConnect Admin",
+      "label": "Nabigasyon ng admin",
+      "command": "Command Center",
+      "alerts": "Mga alerto",
+      "keywords": "Mga keyword",
+      "audit": "Talaan ng audit"
+    },
+    "filters": {
+      "label": "Mga filter ng ulat",
+      "category": "Kategorya",
+      "allCategories": "Lahat ng kategorya",
+      "status": "Status",
+      "open": "Bukas pa",
+      "allStatuses": "Lahat ng status",
+      "priority": "Prayoridad",
+      "allPriorities": "Lahat ng prayoridad",
+      "barangay": "Barangay",
+      "allBarangays": "Lahat ng barangay"
+    },
+    "map": {
+      "label": "Mapa ng mga ulat"
+    },
+    "command": {
+      "title": "Command Center",
+      "intro": "Suriin ang mga papasok na ulat at ipasa ang mga ito sa tumutugong opisina.",
+      "criticalTitle": "Kritikal, bukas ({{count}})",
+      "criticalNote": "Laging ipinapakita, anuman ang mga filter.",
+      "barangayNotSet": "Hindi nakatakda ang barangay",
+      "routedTo": "Ipinasa sa {{office}}",
+      "notRouted": "HINDI PA NAIPAPASA",
+      "suggested": "Mungkahi: {{office}}",
+      "tableLabel": "Mga ulat ayon sa prayoridad",
+      "count": "{{count}} ulat, pinakamataas na prayoridad muna",
+      "colPriority": "Prayoridad",
+      "colReport": "Ulat",
+      "colStatus": "Status",
+      "colOffice": "Opisina",
+      "noMatches": "Walang ulat na tugma sa mga filter na ito."
+    },
+    "report": {
+      "back": "Command Center",
+      "loading": "Nilo-load ang ulat…",
+      "report": "Ulat",
+      "reported": "Iniulat noong",
+      "reporter": "Nag-ulat",
+      "barangay": "Barangay",
+      "location": "Lokasyon",
+      "community": "Komunidad",
+      "disputedCritical": "Kinuwestiyon, pero nananatiling kritikal ang prayoridad: hindi kailanman itinatago o ibinababa ng mga pagkuwestiyon ang mga kritikal na ulat.",
+      "keywords": "Mga keyword",
+      "noKeywords": "Walang tumugma",
+      "score": "Iskor ng prayoridad",
+      "mapLabel": "Lokasyon ng ulat",
+      "photos": "Mga larawan",
+      "photoAlt": "Larawan ng ulat {{number}}",
+      "timeline": "Takbo ng ulat",
+      "routingHistory": "Kasaysayan ng pagpasa",
+      "fromTo": "Mula {{from}} papunta sa ",
+      "sourceGps": "GPS",
+      "sourceAdjusted": "inayos",
+      "sourceManual": "manwal"
+    },
+    "routing": {
+      "title": "Ipasa sa opisina",
+      "assignedTo": "Nakatalaga sa <strong>{{office}}</strong>.",
+      "notRouted": "Hindi pa naipapasa.",
+      "suggests": "Mungkahi ng triage: {{office}}.",
+      "office": "Opisina",
+      "selectOffice": "Pumili ng opisina",
+      "suggestedTag": " (mungkahi)",
+      "note": "Panloob na tala (opsyonal, hindi makikita ng residente)",
+      "routing": "Ipinapasa…",
+      "reroute": "Ipasa muli",
+      "route": "Ipasa ang ulat",
+      "closed": "Hindi maipapasa ang saradong ulat. Buksan muna itong muli.",
+      "sentTo": "Naipasa sa {{office}}.",
+      "theOffice": "opisina",
+      "failed": "Hindi naipasa."
+    },
+    "statusCard": {
+      "title": "Baguhin ang status",
+      "routeFirst": "Ipasa ang ulat sa isang opisina para mamarkahan itong natanggap, inaaksyunan, o naresolba.",
+      "note": "Tala para sa residente",
+      "required": "(kailangan)",
+      "optional": "(opsyonal)",
+      "confirm": "Kumpirmahin: {{action}}",
+      "failed": "Hindi nabago ang status.",
+      "actions": {
+        "reopen": "Buksang muli",
+        "acknowledged": "Natanggap",
+        "in_progress": "Inaaksyunan",
+        "resolved": "Naresolba",
+        "rejected": "Tanggihan",
+        "duplicate": "Doble",
+        "submitted": "Buksang muli",
+        "routed": "Naipasa"
+      }
+    },
+    "alerts": {
+      "title": "Mga alerto",
+      "intro": "Magpadala ng mga paalala, babala, at emergency sa mga residente. Agad itong lalabas sa app.",
+      "recent": "Mga kamakailang alerto",
+      "deactivated": "Hindi na aktibo",
+      "expired": "Nag-expire na",
+      "active": "Aktibo",
+      "allCuenca": "Buong Cuenca",
+      "until": "hanggang {{date}}",
+      "deactivateConfirm": "Ihinto ang alertong ito? Hindi na ito makikita ng mga residente.",
+      "deactivate": "Ihinto",
+      "newAlert": "Bagong alerto",
+      "level": "Antas",
+      "alertTitle": "Pamagat",
+      "message": "Mensahe",
+      "sendTo": "Ipadala sa",
+      "selectedBarangays": "Mga piling barangay",
+      "barangays": "Mga barangay",
+      "expiresAfter": "Mag-e-expire pagkalipas ng",
+      "hours": "{{count}} oras",
+      "days": "{{count}} araw",
+      "noExpiry": "Walang expiry (manwal na ihinto)",
+      "broadcastDone": "Naipadala ang alerto. Agad itong makikita ng mga residente.",
+      "broadcast": "Ipadala ang alerto",
+      "audienceAll": "LAHAT ng residente ng Cuenca",
+      "audienceBarangays": "{{count}} barangay",
+      "broadcastConfirm": "Ipadala ang {{level}} na ito sa {{audience}}?",
+      "notSent": "Hindi naipadala ang alerto.",
+      "errors": {
+        "title": "Maglagay ng pamagat na may hindi bababa sa 3 titik.",
+        "body": "Ilagay ang mensahe para sa mga residente.",
+        "barangays": "Pumili ng kahit isang barangay."
+      }
+    },
+    "keywords": {
+      "title": "Mga keyword sa triage",
+      "intro": "Ang ulat na may keyword (buong salita o parirala) ay itinataas sa hindi bababa sa prayoridad nito. Ang mga kritikal na keyword ay nagmamarka sa ulat bilang kritikal. Agad na nalalapat ang mga pagbabago sa mga bagong ulat.",
+      "languageTabs": "Wika ng keyword",
+      "lang": {
+        "en": "English",
+        "fil": "Filipino"
+      },
+      "tableLabel": "Mga keyword sa {{language}}",
+      "term": "Termino",
+      "priority": "Prayoridad",
+      "categoryHint": "Mungkahing kategorya",
+      "active": "Aktibo",
+      "actions": "Mga aksyon",
+      "empty": "Wala pang keyword sa {{language}}.",
+      "priorityFor": "Prayoridad para sa {{term}}",
+      "categoryFor": "Mungkahing kategorya para sa {{term}}",
+      "isActive": "Aktibo ang {{term}}",
+      "deleteTerm": "Burahin ang {{term}}",
+      "deleteConfirm": "Burahin ang keyword na \"{{term}}\"?",
+      "addLabel": "Magdagdag ng keyword sa {{language}}",
+      "newTerm": "Bagong keyword o parirala sa {{language}}",
+      "placeholderEn": "hal. collapsed",
+      "placeholderFil": "hal. gumuho"
+    },
+    "tester": {
+      "title": "Subukan ang mga listahan",
+      "sample": "Halimbawang teksto ng ulat",
+      "samplePlaceholder": "May sunog sa likod ng palengke…",
+      "category": "Kategoryang pinili ng residente",
+      "preview": "Silipin ang triage",
+      "failed": "Hindi nasilip ang triage.",
+      "resultLabel": "Resulta ng triage",
+      "priority": "Prayoridad",
+      "matched": "Tumugma",
+      "noKeywords": "Walang keyword",
+      "suggestedOffice": "Mungkahing opisina"
+    },
+    "thresholds": {
+      "title": "Beripikasyon ng komunidad",
+      "explain": "Ang ulat ay <strong>kinumpirma ng komunidad</strong> kapag mayroon itong hindi bababa sa {{minConfirms}} kumpirmasyon at {{ratio}}× na mas maraming kumpirmasyon kaysa pagkuwestiyon. Ito ay <strong>kinukuwestiyon</strong> kapag mayroon itong hindi bababa sa {{minDisputes}} pagkuwestiyon at {{ratio}}× na mas maraming pagkuwestiyon kaysa kumpirmasyon. Itinatago sa mapa ng mga residente ang mga karaniwang ulat na kinukuwestiyon; <strong>hindi kailanman itinatago ang mga kritikal na ulat</strong>.",
+      "confirms": "Kailangang kumpirmasyon",
+      "disputes": "Kailangang pagkuwestiyon",
+      "ratio": "Ratio",
+      "saved": "Na-save. Muling sinuri ang lahat ng ulat gamit ang mga bagong threshold.",
+      "save": "I-save ang mga threshold"
+    },
+    "audit": {
+      "title": "Talaan ng audit",
+      "intro": "Bawat aksyon ng admin, pinakabago muna. Hindi maaaring baguhin o burahin ang mga entry.",
+      "show": "Ipakita",
+      "tableLabel": "Mga entry ng audit",
+      "when": "Kailan",
+      "who": "Sino",
+      "action": "Aksyon",
+      "details": "Mga detalye",
+      "filters": {
+        "all": "Lahat ng aksyon",
+        "report": "Pagpasa at status ng ulat",
+        "alerts": "Mga alerto",
+        "keywords": "Mga keyword",
+        "offices": "Mga opisina"
+      },
+      "summary": {
+        "routed": "Ipinasa sa opisina #{{office}}",
+        "statusChanged": "{{from}} papuntang {{to}}",
+        "broadcast": "Ipinadala ang {{level}}: {{title}}",
+        "keywordAdded": "Idinagdag ang \"{{term}}\" ({{lang}}, {{severity}})",
+        "keywordDeleted": "Binura ang \"{{term}}\" ({{lang}})",
+        "changed": "Binago ang {{fields}}",
+        "note": " ({{note}})"
+      }
+    }
+  },
+  "office": {
+    "nav": {
+      "title": "CuencaConnect Office",
+      "label": "Nabigasyon ng opisina",
+      "inbox": "Inbox"
+    },
+    "home": {
+      "title": "Inbox ng opisina",
+      "intro": "Dito lalabas ang mga ulat na ipinasa sa iyong opisina."
+    }
+  }
+}

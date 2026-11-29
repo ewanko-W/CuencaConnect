@@ -10,8 +10,11 @@ const KEY = 'cc.profile.v1'
 
 export function saveCachedProfile(profile: Profile): void {
   try {
-    const { id, role, display_name, barangay_id, office_id, verification_status } = profile
-    localStorage.setItem(KEY, JSON.stringify({ id, role, display_name, barangay_id, office_id, verification_status }))
+    const { id, role, display_name, barangay_id, office_id, verification_status, language } = profile
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ id, role, display_name, barangay_id, office_id, verification_status, language }),
+    )
   } catch {
     // Storage may be unavailable (private mode); the app still works online.
   }

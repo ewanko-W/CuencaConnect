@@ -1,5 +1,7 @@
 import { CategoryIcon } from '../../components/icons/CategoryLabel'
 import { Camera, LocateFixed, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { translateServerError } from '../../lib/serverErrors'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LocationPicker } from '../../components/map/LocationPicker'
@@ -14,7 +16,6 @@ import { useOutbox } from '../../lib/reports/OutboxContext'
 import { submitOrSave } from '../../lib/reports/submitOrSave'
 import { useAsyncData } from '../../lib/useAsyncData'
 import {
-  CATEGORY_INFO,
   REPORT_CATEGORIES,
   type LocationSource,
   type ReportCategory,
@@ -33,10 +34,11 @@ interface Photo {
 }
 
 export function NewReportPage() {
+  const { t } = useTranslation()
   return (
     <section className="stack">
-      <h1>Report an incident</h1>
-      <VerificationGate feature="Reporting">
+      <h1>{t('resident.report.title')}</h1>
+      <VerificationGate feature="reporting">
         <ReportForm />
       </VerificationGate>
     </section>
@@ -44,6 +46,7 @@ export function NewReportPage() {
 }
 
 function ReportForm() {
+  const { t } = useTranslation()
   const { session, profile } = useAuth()
   const barangays = useAsyncData(fetchBarangays, [])
   const [barangayId, setBarangayId] = useState<number | null>(profile?.barangay_id ?? null)
@@ -132,7 +135,7 @@ function ReportForm() {
         setSavedMessage(outcome.message)
       }
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'The report could not be sent.')
+      setSubmitError(err instanceof Error ? translateServerError(err.message) : t('resident.report.sendFailed'))
     } finally {
       setSubmitting(false)
     }
@@ -141,10 +144,10 @@ function ReportForm() {
   if (savedMessage) {
     return (
       <div className="card stack" role="status">
-        <h2>Saved on this device</h2>
-        <p>{savedMessage} It will be sent automatically when you are back online, or you can retry from My reports.</p>
+        <h2>{t('resident.report.savedTitle')}</h2>
+        <p>{t('resident.report.savedBody', { message: savedMessage })}</p>
         <Link className="button button--primary" to="/app/reports">
-          Go to My reports
+          {t('resident.report.goToMyReports')}
         </Link>
       </div>
     )
@@ -156,7 +159,7 @@ function ReportForm() {
     <form className="stack report-form" onSubmit={handleSubmit} noValidate>
       {/* 1. Location */}
       <fieldset className="card">
-        <legend>Where is it?</legend>
+        <legend>{t('resident.report.where')}</legend>
         <LocationPicker
           value={location}
           accuracy={locationSource === 'gps' && gpsFix ? gpsFix.accuracy : null}
@@ -165,38 +168,37 @@ function ReportForm() {
           onChange={moveLocation}
         />
         <div className="location-status" aria-live="polite">
-          {geo.status === 'locating' && <p className="muted small">Finding your location…</p>}
+          {geo.status === 'locating' && <p className="muted small">{t('resident.report.locating')}</p>}
           {geo.status === 'error' && <p className="alert alert--warning small">{geo.message}</p>}
           {approximateFix && !manualLocation && (
             <p className="alert alert--warning small">
-              Your device gave only an approximate location ({describeAccuracy(approximateFix.accuracy)}). Tap the map
-              or drag the pin to where the incident is.
+              {t('resident.report.approximate', { accuracy: describeAccuracy(approximateFix.accuracy) })}
             </p>
           )}
           {location && (
             <p className="muted small">
               {locationSource === 'gps' && gpsFix
-                ? `GPS location (accuracy about ${Math.round(gpsFix.accuracy)} m). Drag the pin if it is off.`
-                : 'Pin placed manually.'}
+                ? t('resident.report.gpsLocation', { meters: Math.round(gpsFix.accuracy) })
+                : t('resident.report.manualPin')}
             </p>
           )}
           {!location && geo.status !== 'locating' && (
-            <p className="muted small">Tap the map to place the pin.</p>
+            <p className="muted small">{t('resident.report.tapToPlace')}</p>
           )}
-          {outsideCuenca && <p className="field-error small">This spot is outside Cuenca.</p>}
+          {outsideCuenca && <p className="field-error small">{t('resident.report.outsideCuenca')}</p>}
           {errors.location && <p className="field-error small">{errors.location}</p>}
         </div>
         <button type="button" className="button button--small" onClick={locateMe}>
           <LocateFixed size={18} aria-hidden="true" />
-          Use my current location
+          {t('resident.report.useMyLocation')}
         </button>
         <label className="field">
-          <span>Barangay where it happened</span>
+          <span>{t('resident.report.barangay')}</span>
           <select
             value={barangayId ?? ''}
             onChange={(e) => setBarangayId(e.target.value ? Number(e.target.value) : null)}
           >
-            <option value="">Not sure (use my barangay)</option>
+            <option value="">{t('resident.report.barangayNotSure')}</option>
             {(barangays.data ?? []).map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -208,21 +210,21 @@ function ReportForm() {
 
       {/* 2. Photo */}
       <fieldset className="card">
-        <legend>Photo (optional, up to {MAX_PHOTOS})</legend>
+        <legend>{t('resident.report.photo', { max: MAX_PHOTOS })}</legend>
         <input
           ref={fileInput}
           className="visually-hidden"
           type="file"
           accept="image/*"
           capture="environment"
-          aria-label="Take a photo"
+          aria-label={t('resident.report.takePhotoLabel')}
           onChange={(e) => void addPhotos(e)}
         />
         <div className="photo-grid">
           {photos.map((photo, i) => (
             <figure key={photo.url} className="photo-thumb">
-              <img src={photo.url} alt={`Photo ${i + 1}`} />
-              <button type="button" className="photo-thumb__remove" onClick={() => removePhoto(i)} aria-label={`Remove photo ${i + 1}`}>
+              <img src={photo.url} alt={t('resident.report.photoAlt', { number: i + 1 })} />
+              <button type="button" className="photo-thumb__remove" onClick={() => removePhoto(i)} aria-label={t('resident.report.removePhoto', { number: i + 1 })}>
                 <X size={18} aria-hidden="true" />
               </button>
             </figure>
@@ -236,15 +238,15 @@ function ReportForm() {
         {photos.length < MAX_PHOTOS && (
           <button type="button" className="button" onClick={() => fileInput.current?.click()}>
             <Camera size={18} aria-hidden="true" />
-            Take photo
+            {t('resident.report.takePhoto')}
           </button>
         )}
       </fieldset>
 
       {/* 3. Category */}
       <fieldset className="card">
-        <legend>What happened?</legend>
-        <div className="category-grid" role="radiogroup" aria-label="Category">
+        <legend>{t('resident.report.whatHappened')}</legend>
+        <div className="category-grid" role="radiogroup" aria-label={t('resident.report.category')}>
           {REPORT_CATEGORIES.map((c) => (
             <label key={c} className={`category-option${category === c ? ' category-option--selected' : ''}`}>
               <input
@@ -259,8 +261,7 @@ function ReportForm() {
                 <CategoryIcon category={c} size={22} />
               </span>
               <span className="category-option__text">
-                {CATEGORY_INFO[c].label}
-                <small className="muted"> / {CATEGORY_INFO[c].filipino}</small>
+                {t(`categories.${c}`)}
               </span>
             </label>
           ))}
@@ -270,20 +271,20 @@ function ReportForm() {
 
       {/* 4. Description */}
       <fieldset className="card">
-        <legend>Describe it</legend>
+        <legend>{t('resident.report.describe')}</legend>
         <label className="field">
-          <span className="visually-hidden">Description</span>
+          <span className="visually-hidden">{t('resident.report.description')}</span>
           <textarea
             rows={4}
             maxLength={DESCRIPTION_MAX}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What is happening? Is anyone hurt? Any landmarks?"
+            placeholder={t('resident.report.descriptionPlaceholder')}
             aria-invalid={Boolean(errors.description)}
           />
         </label>
         <p className="muted small">
-          {description.trim().length}/{DESCRIPTION_MAX}. Do not include other people's names or personal details.
+          {t('resident.report.descriptionHint', { count: description.trim().length, max: DESCRIPTION_MAX })}
         </p>
         {errors.description && <p className="field-error small">{errors.description}</p>}
       </fieldset>
@@ -295,7 +296,7 @@ function ReportForm() {
       )}
 
       <button type="submit" className="button button--primary button--block" disabled={submitting}>
-        {submitting ? 'Sending…' : 'Send report'}
+        {submitting ? t('resident.report.sending') : t('resident.report.send')}
       </button>
     </form>
   )

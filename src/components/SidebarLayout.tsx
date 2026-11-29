@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { LogOut, type LucideIcon } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../lib/auth/AuthContext'
@@ -12,6 +13,7 @@ export interface SidebarLink {
 
 /** Desktop-first shell with a left sidebar, used by /admin and /office. */
 export function SidebarLayout({ title, label, links }: { title: string; label: string; links: SidebarLink[] }) {
+  const { t } = useTranslation()
   const { profile, signOut } = useAuth()
 
   return (
@@ -30,7 +32,7 @@ export function SidebarLayout({ title, label, links }: { title: string; label: s
           <span className="muted">{profile?.display_name}</span>
           <button type="button" className="button button--small with-icon" onClick={() => void signOut()}>
             <LogOut size={16} aria-hidden="true" />
-            Sign out
+            {t('common.signOut')}
           </button>
         </div>
       </aside>

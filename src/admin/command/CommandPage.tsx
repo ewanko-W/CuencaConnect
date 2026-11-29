@@ -1,4 +1,6 @@
 import { TriangleAlert } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { CategoryLabel } from '../../components/icons/CategoryLabel'
 import { useEffect, useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -14,22 +16,23 @@ import { fetchBarangays } from '../../lib/auth/api'
 import { formatRelative } from '../../lib/format'
 import { useAsyncData } from '../../lib/useAsyncData'
 
-function officeLabel(r: AdminReport): string {
+function officeLabel(r: AdminReport, t: TFunction): string {
   if (r.assigned_office) return r.assigned_office.code
-  if (r.suggested_office) return `Suggested: ${r.suggested_office.code}`
+  if (r.suggested_office) return t('admin.command.suggested', { office: r.suggested_office.code })
   return '—'
 }
 
 /** Critical reports that are still open, regardless of the filters. */
 export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
+  const { t } = useTranslation()
   if (reports.length === 0) return null
   return (
     <section className="critical-panel" aria-labelledby="critical-title">
       <h2 id="critical-title" className="with-icon">
         <TriangleAlert size={20} aria-hidden="true" />
-        <span>Critical, open ({reports.length})</span>
+        <span>{t('admin.command.criticalTitle', { count: reports.length })}</span>
       </h2>
-      <p className="small">Always shown, whatever the filters.</p>
+      <p className="small">{t('admin.command.criticalNote')}</p>
       <ul className="critical-panel__list">
         {reports.map((r) => (
           <li key={r.id}>
@@ -37,8 +40,12 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
               <strong>
                 <CategoryLabel category={r.category} />
               </strong>
-              <span>{r.barangay?.name ?? 'Barangay not set'}</span>
-              <span>{r.assigned_office ? `Routed to ${r.assigned_office.code}` : 'NOT ROUTED'}</span>
+              <span>{r.barangay?.name ?? t('admin.command.barangayNotSet')}</span>
+              <span>
+                {r.assigned_office
+                  ? t('admin.command.routedTo', { office: r.assigned_office.code })
+                  : t('admin.command.notRouted')}
+              </span>
               <CommunityBadge status={r.community_status} />
               <span>{formatRelative(r.created_at)}</span>
             </Link>
@@ -50,6 +57,7 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
 }
 
 export function CommandPage() {
+  const { t } = useTranslation()
   const [search, setSearch] = useSearchParams()
   const navigate = useNavigate()
   const filters = useMemo(() => filtersFromSearch(search), [search])
@@ -80,8 +88,8 @@ export function CommandPage() {
   return (
     <section className="stack">
       <header className="page-header">
-        <h1>Command Center</h1>
-        <p className="muted">Triage incoming reports and route them to the responding office.</p>
+        <h1>{t('admin.command.title')}</h1>
+        <p className="muted">{t('admin.command.intro')}</p>
       </header>
 
       <CriticalPanel reports={critical.data ?? []} />
@@ -92,7 +100,7 @@ export function CommandPage() {
         <div className="alert alert--error" role="alert">
           {reports.error}{' '}
           <button type="button" className="button button--small" onClick={reports.reload}>
-            Try again
+            {t('common.tryAgain')}
           </button>
         </div>
       )}
@@ -101,16 +109,16 @@ export function CommandPage() {
         <ReportsMap reports={list} onSelect={open} />
 
         <div className="table-wrap">
-          <table className="data-table" aria-label="Reports by priority">
+          <table className="data-table" aria-label={t('admin.command.tableLabel')}>
             <caption className="muted small">
-              {reports.loading && !reports.data ? 'Loading…' : `${list.length} report(s), highest priority first`}
+              {reports.loading && !reports.data ? t('common.loading') : t('admin.command.count', { count: list.length })}
             </caption>
             <thead>
               <tr>
-                <th scope="col">Priority</th>
-                <th scope="col">Report</th>
-                <th scope="col">Status</th>
-                <th scope="col">Office</th>
+                <th scope="col">{t('admin.command.colPriority')}</th>
+                <th scope="col">{t('admin.command.colReport')}</th>
+                <th scope="col">{t('admin.command.colStatus')}</th>
+                <th scope="col">{t('admin.command.colOffice')}</th>
               </tr>
             </thead>
             <tbody>
@@ -125,7 +133,7 @@ export function CommandPage() {
                     </Link>
                     <div className="small clamp-2">{r.description}</div>
                     <div className="muted small">
-                      {r.barangay?.name ?? 'Barangay not set'} · {formatRelative(r.created_at)}
+                      {r.barangay?.name ?? t('admin.command.barangayNotSet')} · {formatRelative(r.created_at)}
                     </div>
                   </td>
                   <td>
@@ -134,13 +142,13 @@ export function CommandPage() {
                       <CommunityBadge status={r.community_status} />
                     </div>
                   </td>
-                  <td className="small">{officeLabel(r)}</td>
+                  <td className="small">{officeLabel(r, t)}</td>
                 </tr>
               ))}
               {!reports.loading && list.length === 0 && (
                 <tr>
                   <td colSpan={4} className="muted">
-                    No reports match these filters.
+                    {t('admin.command.noMatches')}
                   </td>
                 </tr>
               )}

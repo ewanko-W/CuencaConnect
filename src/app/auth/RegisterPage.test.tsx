@@ -53,6 +53,7 @@ describe('RegisterPage', () => {
         password: 'longenough1',
         displayName: 'Maria Santos',
         barangayId: 6,
+        language: 'en',
       }),
     )
   })

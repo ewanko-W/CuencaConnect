@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isRetryableError, OFFLINE_LOAD_MESSAGE } from '../network'
+import i18n from '../../i18n'
+import { isRetryableError, offlineLoadMessage } from '../network'
 import { supabase } from '../supabaseClient'
 import { AlertsContext, type AlertsState } from './AlertsContext'
 import { sortAlerts, type Alert } from './types'
@@ -12,10 +13,10 @@ type FetchResult = { alerts: Alert[]; error: null } | { alerts: null; error: str
 async function fetchAlerts(client: SupabaseClient): Promise<FetchResult> {
   try {
     const { data, error } = await client.from('alerts').select(ALERT_COLUMNS)
-    if (error) return { alerts: null, error: isRetryableError(error) ? OFFLINE_LOAD_MESSAGE : error.message }
+    if (error) return { alerts: null, error: isRetryableError(error) ? offlineLoadMessage() : error.message }
     return { alerts: sortAlerts(data as Alert[]), error: null }
   } catch (err) {
-    return { alerts: null, error: isRetryableError(err) ? OFFLINE_LOAD_MESSAGE : 'Could not load alerts.' }
+    return { alerts: null, error: isRetryableError(err) ? offlineLoadMessage() : i18n.t('common.somethingWentWrong') }
   }
 }
 

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import { translateServerError } from '../../lib/serverErrors'
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useState } from 'react'
 import { castVote, withdrawVote } from '../../lib/reports/api'
@@ -20,6 +22,7 @@ export function VoteButtons({
   disabledReason?: string
   onChange?: (result: VoteResult) => void
 }) {
+  const { t } = useTranslation()
   const [result, setResult] = useState<VoteResult>(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -32,7 +35,7 @@ export function VoteButtons({
       setResult(next)
       onChange?.(next)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Your vote was not saved.')
+      setError(err instanceof Error ? translateServerError(err.message) : t('votes.notSaved'))
     } finally {
       setBusy(false)
     }
@@ -40,7 +43,7 @@ export function VoteButtons({
 
   return (
     <div className="vote">
-      <div className="vote__buttons" role="group" aria-label="Is this incident real?">
+      <div className="vote__buttons" role="group" aria-label={t('votes.question')}>
         <button
           type="button"
           className="button vote__button vote__button--confirm"
@@ -48,7 +51,7 @@ export function VoteButtons({
           disabled={busy || Boolean(disabledReason)}
           onClick={() => void choose('confirm')}
         >
-          <ThumbsUp size={18} aria-hidden="true" /> Confirm <span className="vote__count">{result.confirm_count}</span>
+          <ThumbsUp size={18} aria-hidden="true" /> {t('votes.confirm')} <span className="vote__count">{result.confirm_count}</span>
         </button>
         <button
           type="button"
@@ -57,12 +60,12 @@ export function VoteButtons({
           disabled={busy || Boolean(disabledReason)}
           onClick={() => void choose('dispute')}
         >
-          <ThumbsDown size={18} aria-hidden="true" /> Dispute <span className="vote__count">{result.dispute_count}</span>
+          <ThumbsDown size={18} aria-hidden="true" /> {t('votes.dispute')} <span className="vote__count">{result.dispute_count}</span>
         </button>
       </div>
       {disabledReason && <p className="muted small">{disabledReason}</p>}
       {result.my_vote && !disabledReason && (
-        <p className="muted small">Tap your choice again to remove your vote.</p>
+        <p className="muted small">{t('votes.removeHint')}</p>
       )}
       {error && (
         <p className="field-error small" role="alert">

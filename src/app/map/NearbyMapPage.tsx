@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { CategoryLabel } from '../../components/icons/CategoryLabel'
 import { useMemo, useState } from 'react'
 import { Marker } from 'react-leaflet'
@@ -12,16 +13,17 @@ import { formatRelative } from '../../lib/format'
 import { CUENCA_CENTER, formatDistance, isWithinCuenca, type LatLng } from '../../lib/geo/cuenca'
 import { isUsableFix, useGeolocation } from '../../lib/geo/useGeolocation'
 import { fetchNearbyReports } from '../../lib/reports/api'
-import { CATEGORY_INFO, type NearbyReport, type VoteResult } from '../../lib/reports/types'
+import type { NearbyReport, VoteResult } from '../../lib/reports/types'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 const RADIUS_M = 3000
 
 export function NearbyMapPage() {
+  const { t } = useTranslation()
   return (
     <section className="stack">
-      <h1>Nearby incidents</h1>
-      <VerificationGate feature="The incident map">
+      <h1>{t('resident.map.title')}</h1>
+      <VerificationGate feature="map">
         <NearbyMap />
       </VerificationGate>
     </section>
@@ -29,6 +31,7 @@ export function NearbyMapPage() {
 }
 
 function NearbyMap() {
+  const { t } = useTranslation()
   const { state: geo, fix } = useGeolocation({ auto: true })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [overrides, setOverrides] = useState<Record<string, VoteResult>>({})
@@ -55,17 +58,20 @@ function NearbyMap() {
     <div className="stack">
       <p className="muted small" aria-live="polite">
         {geo.status === 'locating'
-          ? 'Finding your location…'
-          : `Active incidents within ${formatDistance(RADIUS_M)}. Locations are approximate.`}
+          ? t('resident.map.locating')
+          : t('resident.map.intro', { distance: formatDistance(RADIUS_M) })}
       </p>
 
-      <BaseMap center={center} zoom={15} label="Map of nearby incidents" className="map map--nearby">
+      <BaseMap center={center} zoom={15} label={t('resident.map.label')} className="map map--nearby">
         {reports.map((r) => (
           <Marker
             key={r.id}
             position={[r.approx_lat, r.approx_lng]}
             icon={pinIcon(r.category, r.is_mine ? 'mine' : 'default')}
-            title={`${CATEGORY_INFO[r.category].label}, ${formatDistance(r.distance_m)} away`}
+            title={t('resident.map.pinTitle', {
+              category: t(`categories.${r.category}`),
+              distance: formatDistance(r.distance_m),
+            })}
             eventHandlers={{ click: () => setSelectedId(r.id) }}
           />
         ))}
@@ -75,12 +81,12 @@ function NearbyMap() {
         <IncidentCard key={selected.id} report={selected} onVote={recordVote} onClose={() => setSelectedId(null)} />
       )}
 
-      {loading && !data && <p role="status">Loading incidents…</p>}
+      {loading && !data && <p role="status">{t('resident.map.loading')}</p>}
       {error && (
         <div className="alert alert--error" role="alert">
           <p>{error}</p>
           <button type="button" className="button button--small" onClick={reload}>
-            Try again
+            {t('common.tryAgain')}
           </button>
         </div>
       )}
@@ -88,7 +94,7 @@ function NearbyMap() {
       {data && (
         <section aria-labelledby="incident-list-title">
           <h2 id="incident-list-title">
-            {reports.length === 0 ? 'No active incidents nearby' : `${reports.length} active incident(s)`}
+            {reports.length === 0 ? t('resident.map.none') : t('resident.map.count', { count: reports.length })}
           </h2>
           <ul className="list">
             {reports.map((r) => (
@@ -101,11 +107,11 @@ function NearbyMap() {
                     <span className="muted small">
                       {' '}
                       · {formatDistance(r.distance_m)} · {formatRelative(r.created_at)}
-                      {r.is_mine && ' · Your report'}
+                      {r.is_mine && ` · ${t('resident.map.yourReport')}`}
                     </span>
                   </span>
                   <span className="badge-row">
-                    {r.is_critical && <span className="badge badge--sev-critical">Critical</span>}
+                    {r.is_critical && <span className="badge badge--sev-critical">{t('priority.critical')}</span>}
                     <CommunityBadge status={r.community_status} />
                     <StatusBadge status={r.status} />
                   </span>
@@ -128,31 +134,35 @@ export function IncidentCard({
   onVote: (id: string, result: VoteResult) => void
   onClose: () => void
 }) {
-  const info = CATEGORY_INFO[report.category]
+  const { t } = useTranslation()
   return (
-    <article className="card stack incident-card" aria-label={`${info.label} incident`}>
+    <article
+      className="card stack incident-card"
+      aria-label={t('resident.map.incident', { category: t(`categories.${report.category}`) })}
+    >
       <header className="report-header">
         <h2>
-          <CategoryLabel category={report.category} showFilipino size={22} />
+          <CategoryLabel category={report.category} size={22} />
         </h2>
-        <button type="button" className="button button--small" onClick={onClose} aria-label="Close incident details">
+        <button type="button" className="button button--small" onClick={onClose} aria-label={t('resident.map.closeDetails')}>
           <X size={18} aria-hidden="true" />
         </button>
       </header>
       <p className="badge-row">
-        {report.is_critical && <span className="badge badge--sev-critical">Critical</span>}
+        {report.is_critical && <span className="badge badge--sev-critical">{t('priority.critical')}</span>}
         <StatusBadge status={report.status} />
         <CommunityBadge status={report.community_status} />
       </p>
       <p className="muted small">
-        {formatDistance(report.distance_m)} away · reported {formatRelative(report.created_at)}
+        {t('resident.map.away', { distance: formatDistance(report.distance_m) })} ·{' '}
+        {t('resident.map.reportedAgo', { time: formatRelative(report.created_at) })}
       </p>
       {report.is_critical && report.community_status === 'disputed' && <DisputedCriticalNote />}
-      <p className="small">Have you seen this? Your vote helps responders prioritize.</p>
+      <p className="small">{t('resident.map.haveYouSeen')}</p>
       <VoteButtons
         reportId={report.id}
         initial={{ confirm_count: report.confirm_count, dispute_count: report.dispute_count, my_vote: report.my_vote }}
-        disabledReason={report.is_mine ? 'This is your report. You cannot vote on it.' : undefined}
+        disabledReason={report.is_mine ? t('votes.ownReport') : undefined}
         onChange={(result) => onVote(report.id, result)}
       />
     </article>

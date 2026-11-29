@@ -1,13 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import type { ReportFilters, StatusFilter } from '../../lib/admin/types'
-import { PRIORITY_LABELS, SEVERITIES } from '../../lib/admin/types'
+import { SEVERITIES } from '../../lib/admin/types'
 import type { Barangay } from '../../lib/auth/types'
-import { CATEGORY_INFO, REPORT_CATEGORIES, STATUS_LABELS, type ReportStatus } from '../../lib/reports/types'
-
-const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
-  { value: 'active', label: 'Open (not closed)' },
-  { value: 'all', label: 'All statuses' },
-  ...(Object.keys(STATUS_LABELS) as ReportStatus[]).map((s) => ({ value: s, label: STATUS_LABELS[s] })),
-]
+import { REPORT_CATEGORIES, REPORT_STATUSES } from '../../lib/reports/types'
 
 export function FilterBar({
   filters,
@@ -18,25 +13,31 @@ export function FilterBar({
   barangays: Barangay[]
   onChange: (next: ReportFilters) => void
 }) {
+  const { t } = useTranslation()
+  const statusOptions: { value: StatusFilter; label: string }[] = [
+    { value: 'active', label: t('admin.filters.open') },
+    { value: 'all', label: t('admin.filters.allStatuses') },
+    ...REPORT_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })),
+  ]
   const set = <K extends keyof ReportFilters>(key: K, value: ReportFilters[K]) => onChange({ ...filters, [key]: value })
 
   return (
-    <form className="filter-bar" aria-label="Report filters" onSubmit={(e) => e.preventDefault()}>
+    <form className="filter-bar" aria-label={t('admin.filters.label')} onSubmit={(e) => e.preventDefault()}>
       <label className="field field--inline">
-        <span>Category</span>
+        <span>{t('admin.filters.category')}</span>
         <select value={filters.category} onChange={(e) => set('category', e.target.value as ReportFilters['category'])}>
-          <option value="">All categories</option>
+          <option value="">{t('admin.filters.allCategories')}</option>
           {REPORT_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_INFO[c].label}
+              {t(`categories.${c}`)}
             </option>
           ))}
         </select>
       </label>
       <label className="field field--inline">
-        <span>Status</span>
+        <span>{t('admin.filters.status')}</span>
         <select value={filters.status} onChange={(e) => set('status', e.target.value as StatusFilter)}>
-          {STATUS_OPTIONS.map((o) => (
+          {statusOptions.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -44,23 +45,23 @@ export function FilterBar({
         </select>
       </label>
       <label className="field field--inline">
-        <span>Priority</span>
+        <span>{t('admin.filters.priority')}</span>
         <select value={filters.severity} onChange={(e) => set('severity', e.target.value as ReportFilters['severity'])}>
-          <option value="">All priorities</option>
+          <option value="">{t('admin.filters.allPriorities')}</option>
           {SEVERITIES.map((s) => (
             <option key={s} value={s}>
-              {PRIORITY_LABELS[s]}
+              {t(`priority.${s}`)}
             </option>
           ))}
         </select>
       </label>
       <label className="field field--inline">
-        <span>Barangay</span>
+        <span>{t('admin.filters.barangay')}</span>
         <select
           value={filters.barangayId === '' ? '' : String(filters.barangayId)}
           onChange={(e) => set('barangayId', e.target.value ? Number(e.target.value) : '')}
         >
-          <option value="">All barangays</option>
+          <option value="">{t('admin.filters.allBarangays')}</option>
           {barangays.map((b) => (
             <option key={b.id} value={b.id}>
               {b.name}
@@ -73,7 +74,7 @@ export function FilterBar({
         className="button button--small"
         onClick={() => onChange({ category: '', status: 'active', severity: '', barangayId: '' })}
       >
-        Reset
+        {t('common.reset')}
       </button>
     </form>
   )

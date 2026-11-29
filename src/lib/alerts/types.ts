@@ -12,12 +12,6 @@ export interface Alert {
 
 export const LEVEL_RANK: Record<AlertLevel, number> = { emergency: 0, warning: 1, advisory: 2 }
 
-export const LEVEL_LABELS: Record<AlertLevel, string> = {
-  emergency: 'Emergency',
-  warning: 'Warning',
-  advisory: 'Advisory',
-}
-
 /** Most urgent first, then newest first. */
 export function sortAlerts(alerts: Alert[]): Alert[] {
   return [...alerts].sort(

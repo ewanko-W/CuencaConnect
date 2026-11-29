@@ -10,6 +10,8 @@ export interface Profile {
   barangay_id: number | null
   office_id: number | null
   verification_status: VerificationStatus
+  /** UI and notification language. */
+  language: 'en' | 'fil'
 }
 
 export interface Barangay {

@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth/AuthContext'
 import { AuthProvider } from '../lib/auth/AuthProvider'
 import { clearCachedProfile, loadCachedProfile, saveCachedProfile } from '../lib/auth/profileCache'
 import type { Profile } from '../lib/auth/types'
-import { OFFLINE_LOAD_MESSAGE } from '../lib/network'
+import { offlineLoadMessage } from '../lib/network'
 import { useAsyncData } from '../lib/useAsyncData'
 import { OfflineBanner } from './OfflineBanner'
 import { AlertsPage } from '../app/alerts/AlertsPage'
@@ -63,7 +63,7 @@ describe('useAsyncData offline behaviour', () => {
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockResolvedValueOnce('Loaded alerts')
     render(<Loader load={load} />)
-    expect(await screen.findByText(OFFLINE_LOAD_MESSAGE)).toBeInTheDocument()
+    expect(await screen.findByText(offlineLoadMessage())).toBeInTheDocument()
 
     act(() => setOnline(true))
     expect(await screen.findByText('Loaded alerts')).toBeInTheDocument()
@@ -77,6 +77,7 @@ const profile: Profile = {
   barangay_id: 6,
   office_id: null,
   verification_status: 'approved',
+  language: 'en',
 }
 
 function fakeClient(profileResult: () => Promise<{ data: Profile | null; error: { message: string } | null }>) {
@@ -150,7 +151,7 @@ describe('starting the installed app offline', () => {
     )
     await screen.findByText('Maria Santos (resident)')
     expect(Object.keys(JSON.parse(localStorage.getItem('cc.profile.v1') ?? '{}')).sort()).toEqual(
-      ['barangay_id', 'display_name', 'id', 'office_id', 'role', 'verification_status'],
+      ['barangay_id', 'display_name', 'id', 'language', 'office_id', 'role', 'verification_status'],
     )
     await act(async () => screen.getByRole('button', { name: 'Sign out' }).click())
     await waitFor(() => expect(loadCachedProfile('user-1')).toBeNull())
@@ -171,7 +172,7 @@ describe('alerts feed offline', () => {
         <AlertsPage />
       </AlertsProvider>,
     )
-    expect(await screen.findByText(OFFLINE_LOAD_MESSAGE)).toBeInTheDocument()
+    expect(await screen.findByText(offlineLoadMessage())).toBeInTheDocument()
     expect(screen.getByText('Offline')).toBeInTheDocument()
     expect(screen.queryByText('Loading alerts…')).not.toBeInTheDocument()
   })

@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { MEDIA_BUCKET } from '../reports/api'
 import type { ReportCategory, ReportStatus, StatusEvent } from '../reports/types'
@@ -20,7 +21,7 @@ import type {
 } from './types'
 
 function client(): SupabaseClient {
-  if (!supabase) throw new Error('Supabase is not configured.')
+  if (!supabase) throw new Error(i18n.t('common.notConfigured'))
   return supabase
 }
 

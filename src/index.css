@@ -1566,3 +1566,57 @@ fieldset > legend + * {
 .badge-stack {
   align-items: flex-start;
 }
+
+/* ---------- Language toggle (Batch 2) ---------- */
+.auth-page__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.auth-page__top .brand {
+  margin: 0;
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-muted);
+}
+
+.language-toggle__option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language-toggle__option[aria-pressed='true'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.language-toggle__option:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* A fieldset is min-content wide by default, so one long option (e.g. a
+   Filipino label in a select) could widen the page at 360 px. */
+fieldset {
+  min-width: 0;
+}
+
+select {
+  max-width: 100%;
+}

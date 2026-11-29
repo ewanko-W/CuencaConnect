@@ -1,5 +1,8 @@
+import i18n from '../../i18n'
 import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { LanguageToggle } from '../../components/i18n/LanguageToggle'
 import { PrivacyNotice } from '../../components/PrivacyNotice'
 import { fetchBarangays, signUpResident } from '../../lib/auth/api'
 import type { Barangay } from '../../lib/auth/types'
@@ -11,6 +14,7 @@ import {
   type RegistrationInput,
 } from '../../lib/auth/validation'
 import { OfflineBanner } from '../../pwa/OfflineBanner'
+import { currentLanguage } from '../../i18n'
 
 const EMPTY: RegistrationInput = {
   displayName: '',
@@ -22,6 +26,7 @@ const EMPTY: RegistrationInput = {
 }
 
 export function RegisterPage() {
+  const { t } = useTranslation()
   const [values, setValues] = useState<RegistrationInput>(EMPTY)
   const [errors, setErrors] = useState<RegistrationErrors>({})
   const [barangays, setBarangays] = useState<Barangay[]>([])
@@ -34,7 +39,7 @@ export function RegisterPage() {
     let active = true
     fetchBarangays()
       .then((list) => active && setBarangays(list))
-      .catch((err: unknown) => active && setLoadError(err instanceof Error ? err.message : 'Could not load barangays.'))
+      .catch((err: unknown) => active && setLoadError(err instanceof Error ? err.message : i18n.t('auth.register.loadBarangaysFailed')))
     return () => {
       active = false
     }
@@ -58,12 +63,13 @@ export function RegisterPage() {
         password: values.password,
         displayName: values.displayName,
         barangayId: Number(values.barangayId),
+        language: currentLanguage(),
       })
       // When email confirmation is off, the session arrives through the
       // AuthProvider and RedirectIfSignedIn navigates to /app.
       if (result.needsEmailConfirmation) setCheckEmail(true)
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Registration failed.')
+      setSubmitError(err instanceof Error ? err.message : t('auth.register.failed'))
     } finally {
       setSubmitting(false)
     }
@@ -73,9 +79,9 @@ export function RegisterPage() {
     return (
       <main className="auth-page">
         <section className="card">
-          <h1>Check your email</h1>
-          <p>We sent a confirmation link to {values.email.trim()}. Open it, then sign in.</p>
-          <Link to="/app/login">Go to sign in</Link>
+          <h1>{t('auth.register.checkEmailTitle')}</h1>
+          <p>{t('auth.register.checkEmailBody', { email: values.email.trim() })}</p>
+          <Link to="/app/login">{t('auth.register.goToSignIn')}</Link>
         </section>
       </main>
     )
@@ -84,12 +90,15 @@ export function RegisterPage() {
   return (
     <main className="auth-page">
       <form className="card form" onSubmit={handleSubmit} noValidate>
-        <p className="brand brand--dark">CuencaConnect</p>
-        <h1>Create a resident account</h1>
+        <div className="auth-page__top">
+          <p className="brand brand--dark">CuencaConnect</p>
+          <LanguageToggle />
+        </div>
+        <h1>{t('auth.register.title')}</h1>
         <OfflineBanner context="auth" />
 
         <label className="field">
-          <span>Display name</span>
+          <span>{t('auth.register.displayName')}</span>
           <input
             autoComplete="nickname"
             value={values.displayName}
@@ -101,14 +110,14 @@ export function RegisterPage() {
         </label>
 
         <label className="field">
-          <span>Barangay</span>
+          <span>{t('auth.register.barangay')}</span>
           <select
             value={values.barangayId}
             onChange={(e) => update('barangayId', e.target.value)}
             aria-invalid={Boolean(errors.barangayId)}
             aria-describedby={errors.barangayId ? 'err-barangayId' : undefined}
           >
-            <option value="">Select your barangay</option>
+            <option value="">{t('auth.register.selectBarangay')}</option>
             {barangays.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -120,7 +129,7 @@ export function RegisterPage() {
         </label>
 
         <label className="field">
-          <span>Email</span>
+          <span>{t('auth.email')}</span>
           <input
             type="email"
             autoComplete="email"
@@ -133,7 +142,7 @@ export function RegisterPage() {
         </label>
 
         <label className="field">
-          <span>Password (at least {PASSWORD_MIN_LENGTH} characters, letters and numbers)</span>
+          <span>{t('auth.register.passwordHint', { min: PASSWORD_MIN_LENGTH })}</span>
           <input
             type="password"
             autoComplete="new-password"
@@ -146,7 +155,7 @@ export function RegisterPage() {
         </label>
 
         <label className="field">
-          <span>Confirm password</span>
+          <span>{t('auth.register.confirmPassword')}</span>
           <input
             type="password"
             autoComplete="new-password"
@@ -170,7 +179,7 @@ export function RegisterPage() {
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? 'err-consent' : undefined}
           />
-          <span>I have read and agree to the privacy notice.</span>
+          <span>{t('auth.register.consent')}</span>
         </label>
         {errors.consent && <small id="err-consent" className="field-error">{errors.consent}</small>}
 
@@ -181,11 +190,11 @@ export function RegisterPage() {
         )}
 
         <button type="submit" className="button button--primary" disabled={submitting}>
-          {submitting ? 'Creating account…' : 'Create account'}
+          {submitting ? t('auth.register.submitting') : t('auth.register.submit')}
         </button>
 
         <p className="muted">
-          Already registered? <Link to="/app/login">Sign in</Link>
+          {t('auth.register.alreadyRegistered')} <Link to="/app/login">{t('auth.register.signInLink')}</Link>
         </p>
       </form>
     </main>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { FullPageStatus } from '../components/FullPageStatus'
@@ -11,11 +12,12 @@ import type { RedirectState } from './RequireRole'
  * otherwise to their role's home.
  */
 export function RedirectIfSignedIn({ children }: { children: ReactNode }) {
+  const { t } = useTranslation()
   const auth = useAuth()
   const location = useLocation()
 
   if (auth.status === 'loading') {
-    return <FullPageStatus>Loading…</FullPageStatus>
+    return <FullPageStatus>{t('common.loading')}</FullPageStatus>
   }
 
   if (auth.status === 'signedIn' && auth.profile) {

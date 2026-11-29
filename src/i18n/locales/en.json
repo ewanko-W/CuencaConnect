@@ -1,0 +1,568 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "signOut": "Sign out",
+    "tryAgain": "Try again",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "retry": "Retry",
+    "save": "Save",
+    "none": "None",
+    "unknown": "Unknown",
+    "notSet": "Not set",
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "fil": "Filipino"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{{count}} min ago",
+      "hoursAgo": "{{count}} h ago",
+      "daysAgo": "{{count}} d ago"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "link": "Go to the resident app"
+    },
+    "profileError": "We could not load your profile.",
+    "profileErrorWithReason": "We could not load your profile: {{reason}}",
+    "notConfigured": "Supabase is not configured. Copy .env.example to .env.local and set the values.",
+    "somethingWentWrong": "Something went wrong.",
+    "offlineLoad": "You are offline. This page will load when your connection returns.",
+    "add": "Add",
+    "reset": "Reset",
+    "saving": "Saving…",
+    "sending": "Sending…",
+    "system": "System",
+    "notSaved": "Not saved."
+  },
+  "categories": {
+    "fire": "Fire",
+    "flood": "Flood",
+    "medical": "Medical",
+    "crime": "Crime",
+    "road": "Road",
+    "utilities": "Utilities",
+    "waste": "Waste",
+    "other": "Other"
+  },
+  "status": {
+    "submitted": "Submitted",
+    "routed": "Sent to office",
+    "acknowledged": "Received",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "rejected": "Not accepted",
+    "duplicate": "Duplicate",
+    "pending": "Pending",
+    "timelineLabel": "Report status timeline"
+  },
+  "priority": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "notTriaged": "Not triaged"
+  },
+  "alertLevel": {
+    "emergency": "Emergency",
+    "warning": "Warning",
+    "advisory": "Advisory"
+  },
+  "community": {
+    "pending": "Awaiting confirmation",
+    "confirmed": "Community-confirmed",
+    "disputed": "Disputed",
+    "tooltip": "Based on Confirm/Dispute votes from verified residents",
+    "disputedCriticalNote": "Several residents disputed this report, but it stays visible because it may be an emergency. The municipality reviews it."
+  },
+  "votes": {
+    "confirmed": "{{count}} confirmed",
+    "disputed": "{{count}} disputed",
+    "question": "Is this incident real?",
+    "confirm": "Confirm",
+    "dispute": "Dispute",
+    "removeHint": "Tap your choice again to remove your vote.",
+    "notSaved": "Your vote was not saved.",
+    "ownReport": "This is your report. You cannot vote on it."
+  },
+  "offline": {
+    "title": "You are offline.",
+    "resident": "You can still write a report: it is saved on this phone and sent automatically when you reconnect. Alerts and the map may be out of date. In an emergency, call 911.",
+    "staff": "Lists may be out of date and changes cannot be saved until the connection returns.",
+    "auth": "Connect to the internet to sign in or create an account."
+  },
+  "install": {
+    "prompt": "Install CuencaConnect on your phone for quick access to reports and alerts.",
+    "button": "Install app",
+    "ios": "To install on iPhone or iPad, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>."
+  },
+  "serverErrors": {
+    "verificationRequired": "ID verification is required first.",
+    "outsideCuenca": "The location is outside the Municipality of Cuenca.",
+    "rateLimited": "Too many reports in the last hour. For emergencies, call 911 or a hotline in the directory.",
+    "ownReportVote": "You cannot vote on your own report.",
+    "votingClosed": "Voting is closed for this report.",
+    "signInRequired": "Please sign in again.",
+    "tooManyPhotos": "A report can have at most 3 photos.",
+    "routeFirst": "Route the report to an office first.",
+    "noteRequired": "A note is required to reject, mark as duplicate, or reopen a report.",
+    "activeOffice": "Choose an active office.",
+    "alreadyAssigned": "The report is already assigned to this office.",
+    "closedReport": "Closed reports cannot be routed. Reopen the report first.",
+    "notAllowed": "You do not have permission to do this."
+  },
+  "map": {
+    "attributionNote": "Map data from OpenStreetMap"
+  },
+  "auth": {
+    "title": {
+      "app": "Resident sign in",
+      "admin": "Admin sign in",
+      "office": "Office staff sign in"
+    },
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signInFailed": "Sign-in failed.",
+    "newHere": "New to CuencaConnect?",
+    "createAccountLink": "Create a resident account",
+    "staffAccounts": "Staff accounts are created by the municipal administrator.",
+    "register": {
+      "title": "Create a resident account",
+      "displayName": "Display name",
+      "barangay": "Barangay",
+      "selectBarangay": "Select your barangay",
+      "passwordHint": "Password (at least {{min}} characters, letters and numbers)",
+      "confirmPassword": "Confirm password",
+      "consent": "I have read and agree to the privacy notice.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "failed": "Registration failed.",
+      "loadBarangaysFailed": "Could not load barangays.",
+      "alreadyRegistered": "Already registered?",
+      "signInLink": "Sign in",
+      "checkEmailTitle": "Check your email",
+      "checkEmailBody": "We sent a confirmation link to {{email}}. Open it, then sign in.",
+      "goToSignIn": "Go to sign in"
+    },
+    "errors": {
+      "displayName": "Enter a display name of 2 to 60 characters.",
+      "barangay": "Select your barangay.",
+      "email": "Enter a valid email address.",
+      "password": "Use at least {{min}} characters with both letters and numbers.",
+      "confirmPassword": "Passwords do not match.",
+      "consent": "You must agree to the privacy notice to register.",
+      "registrationRejected": "Registration was not accepted. Check that you selected a barangay and agreed to the privacy notice.",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailNotConfirmed": "Please confirm your email address first, then sign in."
+    },
+    "privacy": {
+      "title": "Privacy notice (version {{version}})",
+      "intro": "CuencaConnect is a capstone prototype for the Municipality of Cuenca, Batangas. In line with the Data Privacy Act of 2012 (Republic Act No. 10173), we collect only what is needed:",
+      "account": "<strong>Account data:</strong> email address, display name, and barangay, used to sign you in and send alerts for your area.",
+      "reports": "<strong>Report data:</strong> the description, photos, and location of incidents you report, shared only with municipal administrators and the office handling the report.",
+      "map": "<strong>Nearby incidents map:</strong> other verified residents may see the category, status, and an approximate location (about 50 meters) of your active reports, without your name, description, or photos, so they can confirm or dispute them. Photos are re-encoded on your device, which removes hidden location data (EXIF).",
+      "id": "<strong>ID verification:</strong> a photo of a government ID, used only to verify you. We record the ID type and result, never the ID number, and delete the image 7 days after review.",
+      "rights": "You may request access to, correction of, or deletion of your data through the municipal administrator. This prototype uses simulated data only."
+    }
+  },
+  "resident": {
+    "nav": {
+      "label": "Resident navigation",
+      "quickLinks": "Quick links",
+      "home": "Home",
+      "report": "Report",
+      "myReports": "My reports",
+      "map": "Map",
+      "alerts": "Alerts",
+      "hotlines": "Hotlines and offices",
+      "profile": "Profile",
+      "unsent": "{{count}} unsent",
+      "urgent": "{{count}} urgent"
+    },
+    "home": {
+      "greeting": "Hello, {{name}}",
+      "seeAllAlerts": "See all {{count}} alerts",
+      "waitingToSend": "{{count}} report(s) waiting to send.",
+      "review": "Review",
+      "reportIncident": "Report an incident",
+      "nearbyIncidents": "Nearby incidents",
+      "myReports": "My reports",
+      "hotlines": "Hotlines",
+      "accountStatus": "Account status",
+      "verification": {
+        "unverified": "Your account is not yet verified. ID verification is required before you can submit reports or vote.",
+        "pending": "Your ID is being reviewed by the municipality.",
+        "approved": "Your account is verified. You can report incidents and confirm or dispute nearby reports.",
+        "rejected": "Your ID verification was not approved. You may submit a new ID."
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "displayName": "Display name",
+      "email": "Email",
+      "verification": "Verification",
+      "language": "Language"
+    },
+    "verificationStatus": {
+      "unverified": "Not verified",
+      "pending": "Under review",
+      "approved": "Verified",
+      "rejected": "Not approved"
+    },
+    "gate": {
+      "title": {
+        "reporting": "Reporting requires a verified account",
+        "map": "The incident map requires a verified account"
+      },
+      "unverified": "ID verification is required before you can report incidents, view the incident map, or vote.",
+      "pending": "Your ID is being reviewed. You can report incidents once it is approved.",
+      "rejected": "Your ID verification was not approved. Please submit a new ID.",
+      "stillAvailable": "You can still read <alertsLink>alerts</alertsLink> and the <directoryLink>hotline directory</directoryLink>."
+    },
+    "report": {
+      "title": "Report an incident",
+      "where": "Where is it?",
+      "mapLabel": "Incident location map. Drag the pin to adjust.",
+      "pinTitle": "Incident location (drag to adjust)",
+      "locating": "Finding your location…",
+      "approximate": "Your device gave only an approximate location ({{accuracy}}). Tap the map or drag the pin to where the incident is.",
+      "gpsLocation": "GPS location (accuracy about {{meters}} m). Drag the pin if it is off.",
+      "manualPin": "Pin placed manually.",
+      "tapToPlace": "Tap the map to place the pin.",
+      "outsideCuenca": "This spot is outside Cuenca.",
+      "useMyLocation": "Use my current location",
+      "barangay": "Barangay where it happened",
+      "barangayNotSure": "Not sure (use my barangay)",
+      "photo": "Photo (optional, up to {{max}})",
+      "takePhotoLabel": "Take a photo",
+      "takePhoto": "Take photo",
+      "photoAlt": "Photo {{number}}",
+      "removePhoto": "Remove photo {{number}}",
+      "whatHappened": "What happened?",
+      "category": "Category",
+      "describe": "Describe it",
+      "description": "Description",
+      "descriptionPlaceholder": "What is happening? Is anyone hurt? Any landmarks?",
+      "descriptionHint": "{{count}}/{{max}}. Do not include other people's names or personal details.",
+      "send": "Send report",
+      "sending": "Sending…",
+      "sendFailed": "The report could not be sent.",
+      "savedTitle": "Saved on this device",
+      "savedBody": "{{message}} It will be sent automatically when you are back online, or you can retry from My reports.",
+      "goToMyReports": "Go to My reports",
+      "savedOffline": "You are offline. The report is saved on this device.",
+      "savedNetwork": "The connection failed. The report is saved on this device.",
+      "errors": {
+        "category": "Choose what kind of incident this is.",
+        "descriptionShort": "Describe what happened in at least {{min}} characters.",
+        "descriptionLong": "Keep the description under {{max}} characters.",
+        "location": "Set the location of the incident on the map.",
+        "outsideCuenca": "The pin is outside Cuenca. Drag it to where the incident is.",
+        "photos": "Attach at most {{max}} photos.",
+        "photoFormat": "This photo format is not supported. Please take the photo again or choose a JPEG or PNG image.",
+        "photoSize": "This photo is larger than 5 MB. Please take it again at a lower resolution.",
+        "photoEmpty": "This photo is empty."
+      }
+    },
+    "geo": {
+      "denied": "Location permission was denied. Drag the pin or tap the map to set the location.",
+      "unavailable": "Your location is unavailable. Drag the pin or tap the map to set the location.",
+      "timeout": "Finding your location took too long. Try again or set the pin manually.",
+      "failed": "Could not get your location.",
+      "unsupported": "This device does not support GPS location.",
+      "accuracyMeters": "about {{count}} m",
+      "accuracyKilometers": "about {{count}} km"
+    },
+    "myReports": {
+      "title": "My reports",
+      "waitingTitle": "Waiting to send ({{count}})",
+      "waitingNote": "These reports are saved on this device only.",
+      "savedAgo": "Saved {{time}}",
+      "photoCount": "{{count}} photo(s)",
+      "sending": "Sending…",
+      "sent": "Sent.",
+      "couldNotSend": "Could not send.",
+      "deleteConfirm": "Delete this unsent report from this device?",
+      "loading": "Loading your reports…",
+      "empty": "You have not sent any reports yet.",
+      "listLabel": "Submitted reports",
+      "offlineSaved": "You were offline."
+    },
+    "detail": {
+      "back": "My reports",
+      "justSubmitted": "Report sent. The municipality will review it.",
+      "loading": "Loading report…",
+      "reported": "Reported {{date}}",
+      "status": "Status",
+      "details": "Details",
+      "location": "Location: {{lat}}, {{lng}} ({{source}})",
+      "sourceGps": "GPS",
+      "sourceAdjusted": "adjusted on the map",
+      "nearbyResidents": "Nearby residents:",
+      "photos": "Photos",
+      "photoAlt": "Report photo {{number}}"
+    },
+    "map": {
+      "title": "Nearby incidents",
+      "locating": "Finding your location…",
+      "intro": "Active incidents within {{distance}}. Locations are approximate.",
+      "label": "Map of nearby incidents",
+      "loading": "Loading incidents…",
+      "none": "No active incidents nearby",
+      "count": "{{count}} active incident(s)",
+      "pinTitle": "{{category}}, {{distance}} away",
+      "away": "{{distance}} away",
+      "reportedAgo": "reported {{time}}",
+      "yourReport": "Your report",
+      "incident": "{{category}} incident",
+      "closeDetails": "Close incident details",
+      "haveYouSeen": "Have you seen this? Your vote helps responders prioritize."
+    },
+    "alerts": {
+      "title": "Alerts",
+      "live": "Live",
+      "connecting": "Connecting…",
+      "offline": "Offline",
+      "loading": "Loading alerts…",
+      "offlineCached": "Showing the alerts loaded before you went offline. New alerts appear when you reconnect.",
+      "none": "There are no active alerts for your area.",
+      "forBarangay": "For your barangay",
+      "forCuenca": "For all of Cuenca",
+      "until": "until {{date}}"
+    },
+    "directory": {
+      "title": "Hotlines and offices",
+      "emergency": "National Emergency Hotline",
+      "emergencyServices": "police, fire, medical",
+      "loading": "Loading offices…",
+      "listLabel": "Municipal offices",
+      "call": "Call {{name}}",
+      "noHotline": "No hotline listed",
+      "sampleNote": "Prototype: the office numbers are sample data, not real hotlines."
+    }
+  },
+  "admin": {
+    "nav": {
+      "title": "CuencaConnect Admin",
+      "label": "Admin navigation",
+      "command": "Command Center",
+      "alerts": "Alerts",
+      "keywords": "Keywords",
+      "audit": "Audit log"
+    },
+    "filters": {
+      "label": "Report filters",
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "open": "Open (not closed)",
+      "allStatuses": "All statuses",
+      "priority": "Priority",
+      "allPriorities": "All priorities",
+      "barangay": "Barangay",
+      "allBarangays": "All barangays"
+    },
+    "map": {
+      "label": "Map of reports"
+    },
+    "command": {
+      "title": "Command Center",
+      "intro": "Triage incoming reports and route them to the responding office.",
+      "criticalTitle": "Critical, open ({{count}})",
+      "criticalNote": "Always shown, whatever the filters.",
+      "barangayNotSet": "Barangay not set",
+      "routedTo": "Routed to {{office}}",
+      "notRouted": "NOT ROUTED",
+      "suggested": "Suggested: {{office}}",
+      "tableLabel": "Reports by priority",
+      "count": "{{count}} report(s), highest priority first",
+      "colPriority": "Priority",
+      "colReport": "Report",
+      "colStatus": "Status",
+      "colOffice": "Office",
+      "noMatches": "No reports match these filters."
+    },
+    "report": {
+      "back": "Command Center",
+      "loading": "Loading report…",
+      "report": "Report",
+      "reported": "Reported",
+      "reporter": "Reporter",
+      "barangay": "Barangay",
+      "location": "Location",
+      "community": "Community",
+      "disputedCritical": "Disputed, but kept at critical priority: disputes never hide or downgrade critical reports.",
+      "keywords": "Keywords",
+      "noKeywords": "None matched",
+      "score": "Priority score",
+      "mapLabel": "Report location",
+      "photos": "Photos",
+      "photoAlt": "Report photo {{number}}",
+      "timeline": "Timeline",
+      "routingHistory": "Routing history",
+      "fromTo": "From {{from}} to ",
+      "sourceGps": "GPS",
+      "sourceAdjusted": "adjusted",
+      "sourceManual": "manual"
+    },
+    "routing": {
+      "title": "Route to office",
+      "assignedTo": "Assigned to <strong>{{office}}</strong>.",
+      "notRouted": "Not routed yet.",
+      "suggests": "Triage suggests {{office}}.",
+      "office": "Office",
+      "selectOffice": "Select an office",
+      "suggestedTag": " (suggested)",
+      "note": "Internal note (optional, not shown to the resident)",
+      "routing": "Routing…",
+      "reroute": "Re-route",
+      "route": "Route report",
+      "closed": "Closed reports cannot be routed. Reopen it first.",
+      "sentTo": "Sent to {{office}}.",
+      "theOffice": "the office",
+      "failed": "Routing failed."
+    },
+    "statusCard": {
+      "title": "Update status",
+      "routeFirst": "Route the report to an office to mark it received, in progress, or resolved.",
+      "note": "Note for the resident",
+      "required": "(required)",
+      "optional": "(optional)",
+      "confirm": "Confirm: {{action}}",
+      "failed": "The status was not changed.",
+      "actions": {
+        "reopen": "Reopen",
+        "acknowledged": "Received",
+        "in_progress": "In progress",
+        "resolved": "Resolved",
+        "rejected": "Reject",
+        "duplicate": "Duplicate",
+        "submitted": "Reopen",
+        "routed": "Routed"
+      }
+    },
+    "alerts": {
+      "title": "Alerts",
+      "intro": "Broadcast advisories, warnings, and emergencies to residents. Delivered live to the app.",
+      "recent": "Recent alerts",
+      "deactivated": "Deactivated",
+      "expired": "Expired",
+      "active": "Active",
+      "allCuenca": "All of Cuenca",
+      "until": "until {{date}}",
+      "deactivateConfirm": "Deactivate this alert? Residents will no longer see it.",
+      "deactivate": "Deactivate",
+      "newAlert": "New alert",
+      "level": "Level",
+      "alertTitle": "Title",
+      "message": "Message",
+      "sendTo": "Send to",
+      "selectedBarangays": "Selected barangays",
+      "barangays": "Barangays",
+      "expiresAfter": "Expires after",
+      "hours": "{{count}} hours",
+      "days": "{{count}} days",
+      "noExpiry": "No expiry (deactivate manually)",
+      "broadcastDone": "Alert broadcast. Residents will see it immediately.",
+      "broadcast": "Broadcast alert",
+      "audienceAll": "ALL residents of Cuenca",
+      "audienceBarangays": "{{count}} barangay(s)",
+      "broadcastConfirm": "Broadcast this {{level}} to {{audience}}?",
+      "notSent": "The alert was not sent.",
+      "errors": {
+        "title": "Enter a title of at least 3 characters.",
+        "body": "Enter the message for residents.",
+        "barangays": "Select at least one barangay."
+      }
+    },
+    "keywords": {
+      "title": "Triage keywords",
+      "intro": "A report that contains a keyword (whole word or phrase) is raised to at least that priority. Critical keywords mark the report critical. Changes apply to new reports immediately.",
+      "languageTabs": "Keyword language",
+      "lang": {
+        "en": "English",
+        "fil": "Filipino"
+      },
+      "tableLabel": "{{language}} keywords",
+      "term": "Term",
+      "priority": "Priority",
+      "categoryHint": "Category hint",
+      "active": "Active",
+      "actions": "Actions",
+      "empty": "No {{language}} keywords yet.",
+      "priorityFor": "Priority for {{term}}",
+      "categoryFor": "Category hint for {{term}}",
+      "isActive": "{{term}} is active",
+      "deleteTerm": "Delete {{term}}",
+      "deleteConfirm": "Delete the keyword \"{{term}}\"?",
+      "addLabel": "Add {{language}} keyword",
+      "newTerm": "New {{language}} keyword or phrase",
+      "placeholderEn": "e.g. collapsed",
+      "placeholderFil": "e.g. gumuho"
+    },
+    "tester": {
+      "title": "Test the lists",
+      "sample": "Sample report text",
+      "samplePlaceholder": "May sunog sa likod ng palengke…",
+      "category": "Category chosen by the resident",
+      "preview": "Preview triage",
+      "failed": "Preview failed.",
+      "resultLabel": "Triage result",
+      "priority": "Priority",
+      "matched": "Matched",
+      "noKeywords": "No keywords",
+      "suggestedOffice": "Suggested office"
+    },
+    "thresholds": {
+      "title": "Community verification",
+      "explain": "A report is <strong>community-confirmed</strong> when it has at least {{minConfirms}} confirmations and {{ratio}}× as many confirmations as disputes. It is <strong>disputed</strong> when it has at least {{minDisputes}} disputes and {{ratio}}× as many disputes as confirmations. Disputed routine reports are hidden from the residents' map; <strong>critical reports are never hidden</strong>.",
+      "confirms": "Confirmations needed",
+      "disputes": "Disputes needed",
+      "ratio": "Ratio",
+      "saved": "Saved. All reports were re-evaluated with the new thresholds.",
+      "save": "Save thresholds"
+    },
+    "audit": {
+      "title": "Audit log",
+      "intro": "Every admin action, newest first. Entries cannot be edited or deleted.",
+      "show": "Show",
+      "tableLabel": "Audit entries",
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "details": "Details",
+      "filters": {
+        "all": "All actions",
+        "report": "Report routing and status",
+        "alerts": "Alerts",
+        "keywords": "Keywords",
+        "offices": "Offices"
+      },
+      "summary": {
+        "routed": "Routed to office #{{office}}",
+        "statusChanged": "{{from}} to {{to}}",
+        "broadcast": "Broadcast {{level}}: {{title}}",
+        "keywordAdded": "Added \"{{term}}\" ({{lang}}, {{severity}})",
+        "keywordDeleted": "Deleted \"{{term}}\" ({{lang}})",
+        "changed": "Changed {{fields}}",
+        "note": " ({{note}})"
+      }
+    }
+  },
+  "office": {
+    "nav": {
+      "title": "CuencaConnect Office",
+      "label": "Office navigation",
+      "inbox": "Inbox"
+    },
+    "home": {
+      "title": "Office inbox",
+      "intro": "Reports routed to your office appear here."
+    }
+  }
+}

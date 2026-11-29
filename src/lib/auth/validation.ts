@@ -12,6 +12,8 @@ export interface RegistrationInput {
   consent: boolean
 }
 
+import i18n from '../../i18n'
+
 export type RegistrationErrors = Partial<Record<keyof RegistrationInput, string>>
 
 export const PASSWORD_MIN_LENGTH = 8
@@ -23,23 +25,23 @@ export function validateRegistration(input: RegistrationInput): RegistrationErro
   const name = input.displayName.trim()
 
   if (name.length < 2 || name.length > 60) {
-    errors.displayName = 'Enter a display name of 2 to 60 characters.'
+    errors.displayName = i18n.t('auth.errors.displayName')
   }
   if (!/^\d+$/.test(input.barangayId)) {
-    errors.barangayId = 'Select your barangay.'
+    errors.barangayId = i18n.t('auth.errors.barangay')
   }
   if (!EMAIL_PATTERN.test(input.email.trim())) {
-    errors.email = 'Enter a valid email address.'
+    errors.email = i18n.t('auth.errors.email')
   }
   // Matches Supabase Auth: minimum_password_length 8, password_requirements letters_digits.
   if (input.password.length < PASSWORD_MIN_LENGTH || !/[A-Za-z]/.test(input.password) || !/\d/.test(input.password)) {
-    errors.password = `Use at least ${PASSWORD_MIN_LENGTH} characters with both letters and numbers.`
+    errors.password = i18n.t('auth.errors.password', { min: PASSWORD_MIN_LENGTH })
   }
   if (input.confirmPassword !== input.password) {
-    errors.confirmPassword = 'Passwords do not match.'
+    errors.confirmPassword = i18n.t('auth.errors.confirmPassword')
   }
   if (!input.consent) {
-    errors.consent = 'You must agree to the privacy notice to register.'
+    errors.consent = i18n.t('auth.errors.consent')
   }
   return errors
 }

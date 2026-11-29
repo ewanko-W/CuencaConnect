@@ -2,15 +2,8 @@ import type { AlertLevel } from '../alerts/types'
 import type { CommunityStatus, ReportCategory, ReportStatus, StatusEvent } from '../reports/types'
 
 export type Severity = 'low' | 'medium' | 'high' | 'critical'
+/** "Priority" in the dashboard is the triage severity (labels: priority.* translation keys). */
 export const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low']
-
-/** "Priority" in the dashboard is the triage severity (critical down to low). */
-export const PRIORITY_LABELS: Record<Severity, string> = {
-  critical: 'Critical',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
-}
 
 export interface OfficeRef {
   id: number

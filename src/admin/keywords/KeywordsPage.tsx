@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
+import { translateServerError } from '../../lib/serverErrors'
 import { SeverityBadge } from '../../components/admin/SeverityBadge'
 import {
   addKeyword,
@@ -10,7 +12,6 @@ import {
   updateThresholds,
 } from '../../lib/admin/api'
 import {
-  PRIORITY_LABELS,
   SEVERITIES,
   type CommunityThresholds,
   type Keyword,
@@ -18,12 +19,11 @@ import {
   type Severity,
   type TriagePreview,
 } from '../../lib/admin/types'
-import { CATEGORY_INFO, REPORT_CATEGORIES, type ReportCategory } from '../../lib/reports/types'
+import { REPORT_CATEGORIES, type ReportCategory } from '../../lib/reports/types'
 import { useAsyncData } from '../../lib/useAsyncData'
 
-const LANG_LABELS: Record<KeywordLang, string> = { en: 'English', fil: 'Filipino' }
-
 export function KeywordsPage() {
+  const { t } = useTranslation()
   const keywords = useAsyncData(fetchKeywords, [])
   const [lang, setLang] = useState<KeywordLang>('fil')
   const [error, setError] = useState<string | null>(null)
@@ -38,23 +38,20 @@ export function KeywordsPage() {
       await action()
       keywords.reload()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The change was not saved.')
+      setError(err instanceof Error ? translateServerError(err.message) : t('common.notSaved'))
     }
   }
 
   return (
     <section className="stack">
       <header className="page-header">
-        <h1>Triage keywords</h1>
-        <p className="muted">
-          A report that contains a keyword (whole word or phrase) is raised to at least that priority. Critical keywords
-          mark the report critical. Changes apply to new reports immediately.
-        </p>
+        <h1>{t('admin.keywords.title')}</h1>
+        <p className="muted">{t('admin.keywords.intro')}</p>
       </header>
 
       <div className="two-column two-column--wide-left">
         <section className="stack">
-          <div className="tabs" role="tablist" aria-label="Keyword language">
+          <div className="tabs" role="tablist" aria-label={t('admin.keywords.languageTabs')}>
             {(['fil', 'en'] as KeywordLang[]).map((l) => (
               <button
                 key={l}
@@ -66,7 +63,7 @@ export function KeywordsPage() {
                 className="tabs__tab"
                 onClick={() => setLang(l)}
               >
-                {LANG_LABELS[l]} ({counts[l]})
+                {t(`admin.keywords.lang.${l}`)} ({counts[l]})
               </button>
             ))}
           </div>
@@ -79,15 +76,15 @@ export function KeywordsPage() {
               </p>
             )}
             <div className="table-wrap">
-              <table className="data-table" aria-label={`${LANG_LABELS[lang]} keywords`}>
+              <table className="data-table" aria-label={t('admin.keywords.tableLabel', { language: t(`admin.keywords.lang.${lang}`) })}>
                 <thead>
                   <tr>
-                    <th scope="col">Term</th>
-                    <th scope="col">Priority</th>
-                    <th scope="col">Category hint</th>
-                    <th scope="col">Active</th>
+                    <th scope="col">{t('admin.keywords.term')}</th>
+                    <th scope="col">{t('admin.keywords.priority')}</th>
+                    <th scope="col">{t('admin.keywords.categoryHint')}</th>
+                    <th scope="col">{t('admin.keywords.active')}</th>
                     <th scope="col">
-                      <span className="visually-hidden">Actions</span>
+                      <span className="visually-hidden">{t('admin.keywords.actions')}</span>
                     </th>
                   </tr>
                 </thead>
@@ -98,7 +95,7 @@ export function KeywordsPage() {
                   {!keywords.loading && list.length === 0 && (
                     <tr>
                       <td colSpan={5} className="muted">
-                        No {LANG_LABELS[lang]} keywords yet.
+                        {t('admin.keywords.empty', { language: t(`admin.keywords.lang.${lang}`) })}
                       </td>
                     </tr>
                   )}
@@ -118,6 +115,7 @@ export function KeywordsPage() {
 }
 
 function KeywordRow({ keyword: k, onChange }: { keyword: Keyword; onChange: (action: () => Promise<void>) => Promise<void> }) {
+  const { t } = useTranslation()
   return (
     <tr className={k.is_active ? undefined : 'is-muted'}>
       <th scope="row" className="term">
@@ -125,29 +123,29 @@ function KeywordRow({ keyword: k, onChange }: { keyword: Keyword; onChange: (act
       </th>
       <td>
         <select
-          aria-label={`Priority for ${k.term}`}
+          aria-label={t('admin.keywords.priorityFor', { term: k.term })}
           value={k.severity}
           onChange={(e) => void onChange(() => updateKeyword(k.id, { severity: e.target.value as Severity }))}
         >
           {SEVERITIES.map((s) => (
             <option key={s} value={s}>
-              {PRIORITY_LABELS[s]}
+              {t(`priority.${s}`)}
             </option>
           ))}
         </select>
       </td>
       <td>
         <select
-          aria-label={`Category hint for ${k.term}`}
+          aria-label={t('admin.keywords.categoryFor', { term: k.term })}
           value={k.category ?? ''}
           onChange={(e) =>
             void onChange(() => updateKeyword(k.id, { category: (e.target.value || null) as ReportCategory | null }))
           }
         >
-          <option value="">None</option>
+          <option value="">{t('common.none')}</option>
           {REPORT_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_INFO[c].label}
+              {t(`categories.${c}`)}
             </option>
           ))}
         </select>
@@ -155,7 +153,7 @@ function KeywordRow({ keyword: k, onChange }: { keyword: Keyword; onChange: (act
       <td>
         <input
           type="checkbox"
-          aria-label={`${k.term} is active`}
+          aria-label={t('admin.keywords.isActive', { term: k.term })}
           checked={k.is_active}
           onChange={(e) => void onChange(() => updateKeyword(k.id, { is_active: e.target.checked }))}
         />
@@ -164,12 +162,12 @@ function KeywordRow({ keyword: k, onChange }: { keyword: Keyword; onChange: (act
         <button
           type="button"
           className="button button--small button--danger"
-          aria-label={`Delete ${k.term}`}
+          aria-label={t('admin.keywords.deleteTerm', { term: k.term })}
           onClick={() => {
-            if (window.confirm(`Delete the keyword "${k.term}"?`)) void onChange(() => deleteKeyword(k.id))
+            if (window.confirm(t('admin.keywords.deleteConfirm', { term: k.term }))) void onChange(() => deleteKeyword(k.id))
           }}
         >
-          Delete
+          {t('common.delete')}
         </button>
       </td>
     </tr>
@@ -183,6 +181,8 @@ export function AddKeywordForm({
   lang: KeywordLang
   onAdd: (input: { term: string; lang: KeywordLang; category: ReportCategory | null; severity: Severity }) => Promise<void>
 }) {
+  const { t } = useTranslation()
+  const language = t(`admin.keywords.lang.${lang}`)
   const [term, setTerm] = useState('')
   const [severity, setSeverity] = useState<Severity>('high')
   const [category, setCategory] = useState<ReportCategory | ''>('')
@@ -195,40 +195,41 @@ export function AddKeywordForm({
   }
 
   return (
-    <form className="card inline-form" onSubmit={submit} aria-label={`Add ${LANG_LABELS[lang]} keyword`}>
+    <form className="card inline-form" onSubmit={submit} aria-label={t('admin.keywords.addLabel', { language })}>
       <label className="field field--inline field--grow">
-        <span>New {LANG_LABELS[lang]} keyword or phrase</span>
-        <input value={term} maxLength={60} onChange={(e) => setTerm(e.target.value)} placeholder={lang === 'fil' ? 'hal. gumuho' : 'e.g. collapsed'} />
+        <span>{t('admin.keywords.newTerm', { language })}</span>
+        <input value={term} maxLength={60} onChange={(e) => setTerm(e.target.value)} placeholder={lang === 'fil' ? t('admin.keywords.placeholderFil') : t('admin.keywords.placeholderEn')} />
       </label>
       <label className="field field--inline">
-        <span>Priority</span>
+        <span>{t('admin.keywords.priority')}</span>
         <select value={severity} onChange={(e) => setSeverity(e.target.value as Severity)}>
           {SEVERITIES.map((s) => (
             <option key={s} value={s}>
-              {PRIORITY_LABELS[s]}
+              {t(`priority.${s}`)}
             </option>
           ))}
         </select>
       </label>
       <label className="field field--inline">
-        <span>Category hint</span>
+        <span>{t('admin.keywords.categoryHint')}</span>
         <select value={category} onChange={(e) => setCategory(e.target.value as ReportCategory | '')}>
-          <option value="">None</option>
+          <option value="">{t('common.none')}</option>
           {REPORT_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_INFO[c].label}
+              {t(`categories.${c}`)}
             </option>
           ))}
         </select>
       </label>
       <button type="submit" className="button button--primary" disabled={term.trim().length < 2}>
-        Add
+        {t('common.add')}
       </button>
     </form>
   )
 }
 
 function TriageTester() {
+  const { t } = useTranslation()
   const [text, setText] = useState('')
   const [category, setCategory] = useState<ReportCategory>('other')
   const [result, setResult] = useState<TriagePreview | null>(null)
@@ -240,41 +241,41 @@ function TriageTester() {
     try {
       setResult(await previewTriage(text, category))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Preview failed.')
+      setError(err instanceof Error ? translateServerError(err.message) : t('admin.tester.failed'))
     }
   }
 
   return (
     <form className="card stack" onSubmit={submit} aria-labelledby="tester-title">
-      <h2 id="tester-title">Test the lists</h2>
+      <h2 id="tester-title">{t('admin.tester.title')}</h2>
       <label className="field">
-        <span>Sample report text</span>
-        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="May sunog sa likod ng palengke…" />
+        <span>{t('admin.tester.sample')}</span>
+        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('admin.tester.samplePlaceholder')} />
       </label>
       <label className="field">
-        <span>Category chosen by the resident</span>
+        <span>{t('admin.tester.category')}</span>
         <select value={category} onChange={(e) => setCategory(e.target.value as ReportCategory)}>
           {REPORT_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_INFO[c].label}
+              {t(`categories.${c}`)}
             </option>
           ))}
         </select>
       </label>
       <button type="submit" className="button" disabled={!text.trim()}>
-        Preview triage
+        {t('admin.tester.preview')}
       </button>
       {error && <p className="alert alert--error small">{error}</p>}
       {result && (
-        <dl className="details" aria-label="Triage result">
-          <dt>Priority</dt>
+        <dl className="details" aria-label={t('admin.tester.resultLabel')}>
+          <dt>{t('admin.tester.priority')}</dt>
           <dd>
             <SeverityBadge severity={result.severity} />
           </dd>
-          <dt>Matched</dt>
-          <dd>{result.matched_keywords.length ? result.matched_keywords.join(', ') : 'No keywords'}</dd>
-          <dt>Suggested office</dt>
-          <dd>{result.suggested_office_name ?? 'None'}</dd>
+          <dt>{t('admin.tester.matched')}</dt>
+          <dd>{result.matched_keywords.length ? result.matched_keywords.join(', ') : t('admin.tester.noKeywords')}</dd>
+          <dt>{t('admin.tester.suggestedOffice')}</dt>
+          <dd>{result.suggested_office_name ?? t('common.none')}</dd>
         </dl>
       )}
     </form>
@@ -282,18 +283,20 @@ function TriageTester() {
 }
 
 export function ThresholdsCard() {
+  const { t } = useTranslation()
   const current = useAsyncData(fetchThresholds, [])
   return current.data ? (
     <ThresholdsForm key={current.data.updated_at} initial={current.data} onSaved={current.reload} />
   ) : (
     <section className="card">
-      <h2>Community verification</h2>
-      <p className="muted small">{current.error ?? 'Loading…'}</p>
+      <h2>{t('admin.thresholds.title')}</h2>
+      <p className="muted small">{current.error ?? t('common.loading')}</p>
     </section>
   )
 }
 
 function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; onSaved: () => void }) {
+  const { t } = useTranslation()
   const [values, setValues] = useState({
     min_confirms: initial.min_confirms,
     min_disputes: initial.min_disputes,
@@ -308,10 +311,10 @@ function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; on
     setMessage(null)
     try {
       await updateThresholds(values)
-      setMessage({ kind: 'success', text: 'Saved. All reports were re-evaluated with the new thresholds.' })
+      setMessage({ kind: 'success', text: t('admin.thresholds.saved') })
       onSaved()
     } catch (err) {
-      setMessage({ kind: 'error', text: err instanceof Error ? err.message : 'Not saved.' })
+      setMessage({ kind: 'error', text: err instanceof Error ? translateServerError(err.message) : t('common.notSaved') })
     } finally {
       setBusy(false)
     }
@@ -334,17 +337,18 @@ function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; on
 
   return (
     <form className="card stack" onSubmit={submit} aria-labelledby="thresholds-title">
-      <h2 id="thresholds-title">Community verification</h2>
+      <h2 id="thresholds-title">{t('admin.thresholds.title')}</h2>
       <p className="muted small">
-        A report is <strong>community-confirmed</strong> when it has at least {values.min_confirms} confirmations and{' '}
-        {values.dominance_ratio}× as many confirmations as disputes. It is <strong>disputed</strong> when it has at
-        least {values.min_disputes} disputes and {values.dominance_ratio}× as many disputes as confirmations. Disputed
-        routine reports are hidden from the residents&apos; map; <strong>critical reports are never hidden</strong>.
+        <Trans
+          i18nKey="admin.thresholds.explain"
+          values={{ minConfirms: values.min_confirms, minDisputes: values.min_disputes, ratio: values.dominance_ratio }}
+          components={{ strong: <strong /> }}
+        />
       </p>
       <div className="inline-form">
-        {number('min_confirms', 'Confirmations needed', 1, 100)}
-        {number('min_disputes', 'Disputes needed', 1, 100)}
-        {number('dominance_ratio', 'Ratio', 1, 10, 0.5)}
+        {number('min_confirms', t('admin.thresholds.confirms'), 1, 100)}
+        {number('min_disputes', t('admin.thresholds.disputes'), 1, 100)}
+        {number('dominance_ratio', t('admin.thresholds.ratio'), 1, 10, 0.5)}
       </div>
       {message && (
         <p className={`alert alert--${message.kind} small`} role={message.kind === 'error' ? 'alert' : 'status'}>
@@ -352,7 +356,7 @@ function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; on
         </p>
       )}
       <button type="submit" className="button button--primary" disabled={busy}>
-        {busy ? 'Saving…' : 'Save thresholds'}
+        {busy ? t('common.saving') : t('admin.thresholds.save')}
       </button>
     </form>
   )

@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { CategoryLabel } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link, useLocation, useParams } from 'react-router-dom'
@@ -9,6 +10,7 @@ import { fetchReportDetail } from '../../lib/reports/api'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 export function ReportDetailPage() {
+  const { t } = useTranslation()
   const { id = '' } = useParams()
   const location = useLocation()
   const justSubmitted = (location.state as { justSubmitted?: boolean } | null)?.justSubmitted
@@ -18,21 +20,21 @@ export function ReportDetailPage() {
     <section className="stack">
       <Link to="/app/reports" className="back-link">
         <ArrowLeft size={18} aria-hidden="true" />
-        My reports
+        {t('resident.detail.back')}
       </Link>
 
       {justSubmitted && (
         <p className="alert alert--success" role="status">
-          Report sent. The municipality will review it.
+          {t('resident.detail.justSubmitted')}
         </p>
       )}
 
-      {loading && !report && <p role="status">Loading report…</p>}
+      {loading && !report && <p role="status">{t('resident.detail.loading')}</p>}
       {error && (
         <div className="alert alert--error" role="alert">
           <p>{error}</p>
           <button type="button" className="button button--small" onClick={reload}>
-            Try again
+            {t('common.tryAgain')}
           </button>
         </div>
       )}
@@ -45,31 +47,35 @@ export function ReportDetailPage() {
             </h1>
             <StatusBadge status={report.status} />
           </header>
-          <p className="muted small">Reported {formatDateTime(report.created_at)}</p>
+          <p className="muted small">{t('resident.detail.reported', { date: formatDateTime(report.created_at) })}</p>
 
           <section className="card">
-            <h2>Status</h2>
+            <h2>{t('resident.detail.status')}</h2>
             <StatusTimeline status={report.status} events={report.events} />
           </section>
 
           <section className="card stack">
-            <h2>Details</h2>
+            <h2>{t('resident.detail.details')}</h2>
             <p>{report.description}</p>
             <p className="muted small">
-              Location: {report.lat.toFixed(5)}, {report.lng.toFixed(5)} (
-              {report.location_source === 'gps' ? 'GPS' : 'adjusted on the map'})
+              {t('resident.detail.location', {
+                lat: report.lat.toFixed(5),
+                lng: report.lng.toFixed(5),
+                source:
+                  report.location_source === 'gps' ? t('resident.detail.sourceGps') : t('resident.detail.sourceAdjusted'),
+              })}
             </p>
             <p className="muted small">
-              Nearby residents: <VoteCounts confirms={report.confirm_count} disputes={report.dispute_count} />
+              {t('resident.detail.nearbyResidents')} <VoteCounts confirms={report.confirm_count} disputes={report.dispute_count} />
             </p>
           </section>
 
           {report.photoUrls.length > 0 && (
             <section className="card">
-              <h2>Photos</h2>
+              <h2>{t('resident.detail.photos')}</h2>
               <div className="photo-grid">
                 {report.photoUrls.map((url, i) => (
-                  <img key={url} src={url} alt={`Report photo ${i + 1}`} className="photo-thumb" />
+                  <img key={url} src={url} alt={t('resident.detail.photoAlt', { number: i + 1 })} className="photo-thumb" />
                 ))}
               </div>
             </section>

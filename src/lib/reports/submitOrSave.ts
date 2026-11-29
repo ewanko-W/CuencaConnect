@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import { isRetryableError, sendReport } from './api'
 import { deleteDraft, saveDraft } from './outbox'
 import type { ReportDraft } from './types'
@@ -27,8 +28,8 @@ const defaultDeps: SubmitDeps = {
  */
 export async function submitOrSave(draft: ReportDraft, deps: SubmitDeps = defaultDeps): Promise<SubmitOutcome> {
   if (!deps.isOnline()) {
-    await deps.save({ ...draft, lastError: 'You were offline.' })
-    return { kind: 'saved', reason: 'offline', message: 'You are offline. The report is saved on this device.' }
+    await deps.save({ ...draft, lastError: i18n.t('resident.myReports.offlineSaved') })
+    return { kind: 'saved', reason: 'offline', message: i18n.t('resident.report.savedOffline') }
   }
 
   try {
@@ -42,7 +43,7 @@ export async function submitOrSave(draft: ReportDraft, deps: SubmitDeps = defaul
       attempts: draft.attempts + 1,
       lastError: error instanceof Error ? error.message : 'Network error',
     })
-    return { kind: 'saved', reason: 'network', message: 'The connection failed. The report is saved on this device.' }
+    return { kind: 'saved', reason: 'network', message: i18n.t('resident.report.savedNetwork') }
   }
 }
 

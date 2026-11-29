@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabase } from '../supabaseClient'
 import type { Barangay, Profile } from './types'
@@ -5,11 +6,11 @@ import type { Barangay, Profile } from './types'
 /** Must equal public.current_consent_version() in the database. */
 export const CONSENT_VERSION = '2026-11-v2'
 
-const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status'
+const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status, language'
 
 function requireClient(client: SupabaseClient | null = supabase): SupabaseClient {
   if (!client) {
-    throw new Error('Supabase is not configured. Copy .env.example to .env.local and set the values.')
+    throw new Error(i18n.t('common.notConfigured'))
   }
   return client
 }
@@ -35,6 +36,7 @@ export interface SignUpParams {
   password: string
   displayName: string
   barangayId: number
+  language: 'en' | 'fil'
 }
 
 /**
@@ -52,6 +54,7 @@ export async function signUpResident(params: SignUpParams): Promise<{ needsEmail
         barangay_id: String(params.barangayId),
         consent_given: 'true',
         consent_version: CONSENT_VERSION,
+        language: params.language,
       },
     },
   })
@@ -65,17 +68,17 @@ export async function signInWithEmail(email: string, password: string): Promise<
 }
 
 export function friendlyAuthError(message: string): string {
-  if (/database error saving new user/i.test(message)) {
-    return 'Registration was not accepted. Check that you selected a barangay and agreed to the privacy notice.'
-  }
-  if (/invalid login credentials/i.test(message)) {
-    return 'Incorrect email or password.'
-  }
+  if (/database error saving new user/i.test(message)) return i18n.t('auth.errors.registrationRejected')
+  if (/invalid login credentials/i.test(message)) return i18n.t('auth.errors.invalidCredentials')
   if (/password should|weak password|at least one character/i.test(message)) {
-    return 'Use at least 8 characters with both letters and numbers.'
+    return i18n.t('auth.errors.password', { min: 8 })
   }
-  if (/email not confirmed/i.test(message)) {
-    return 'Please confirm your email address first, then sign in.'
-  }
+  if (/email not confirmed/i.test(message)) return i18n.t('auth.errors.emailNotConfirmed')
   return message
+}
+
+/** Saves the user's language; RLS limits the update to their own profile. */
+export async function updateProfileLanguage(userId: string, language: 'en' | 'fil'): Promise<void> {
+  const { error } = await requireClient().from('profiles').update({ language }).eq('id', userId)
+  if (error) throw new Error(error.message)
 }

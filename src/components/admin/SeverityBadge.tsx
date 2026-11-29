@@ -1,6 +1,8 @@
-import { PRIORITY_LABELS, type Severity } from '../../lib/admin/types'
+import { useTranslation } from 'react-i18next'
+import type { Severity } from '../../lib/admin/types'
 
 export function SeverityBadge({ severity }: { severity: Severity | null }) {
-  if (!severity) return <span className="badge">Not triaged</span>
-  return <span className={`badge badge--sev-${severity}`}>{PRIORITY_LABELS[severity]}</span>
+  const { t } = useTranslation()
+  if (!severity) return <span className="badge">{t('priority.notTriaged')}</span>
+  return <span className={`badge badge--sev-${severity}`}>{t(`priority.${severity}`)}</span>
 }

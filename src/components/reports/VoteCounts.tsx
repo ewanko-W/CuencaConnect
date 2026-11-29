@@ -1,4 +1,5 @@
 import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 /** Confirm/Dispute counts with icons and readable text for screen readers. */
 export function VoteCounts({
@@ -10,15 +11,18 @@ export function VoteCounts({
   disputes: number
   compact?: boolean
 }) {
+  const { t } = useTranslation()
+  const confirmed = t('votes.confirmed', { count: confirms })
+  const disputed = t('votes.disputed', { count: disputes })
   return (
     <span className="vote-counts">
-      <span className="with-icon" title={`${confirms} confirmed`}>
+      <span className="with-icon" title={confirmed}>
         <ThumbsUp size={14} aria-hidden="true" />
-        {compact ? <span aria-label={`${confirms} confirmed`}>{confirms}</span> : `${confirms} confirmed`}
+        {compact ? <span aria-label={confirmed}>{confirms}</span> : confirmed}
       </span>
-      <span className="with-icon" title={`${disputes} disputed`}>
+      <span className="with-icon" title={disputed}>
         <ThumbsDown size={14} aria-hidden="true" />
-        {compact ? <span aria-label={`${disputes} disputed`}>{disputes}</span> : `${disputes} disputed`}
+        {compact ? <span aria-label={disputed}>{disputes}</span> : disputed}
       </span>
     </span>
   )

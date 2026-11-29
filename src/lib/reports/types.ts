@@ -10,19 +10,6 @@ export const REPORT_CATEGORIES = [
 ] as const
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
 
-/** Bilingual labels (English / Filipino). Icons: src/components/icons/categoryIcons.ts. */
-export const CATEGORY_INFO: Record<ReportCategory, { label: string; filipino: string }> = {
-  fire: { label: 'Fire', filipino: 'Sunog' },
-  flood: { label: 'Flood', filipino: 'Baha' },
-  medical: { label: 'Medical', filipino: 'Medikal' },
-  crime: { label: 'Crime', filipino: 'Krimen' },
-  road: { label: 'Road', filipino: 'Daan' },
-  // \u200b (zero-width space) lets the label wrap after the slash on narrow screens.
-  utilities: { label: 'Utilities', filipino: 'Kuryente/\u200bTubig' },
-  waste: { label: 'Waste', filipino: 'Basura' },
-  other: { label: 'Other', filipino: 'Iba pa' },
-}
-
 export type ReportStatus =
   | 'submitted'
   | 'routed'
@@ -32,15 +19,16 @@ export type ReportStatus =
   | 'rejected'
   | 'duplicate'
 
-export const STATUS_LABELS: Record<ReportStatus, string> = {
-  submitted: 'Submitted',
-  routed: 'Sent to office',
-  acknowledged: 'Received',
-  in_progress: 'In progress',
-  resolved: 'Resolved',
-  rejected: 'Not accepted',
-  duplicate: 'Duplicate',
-}
+/** Every status, in display order (labels: status.* translation keys). */
+export const REPORT_STATUSES: ReportStatus[] = [
+  'submitted',
+  'routed',
+  'acknowledged',
+  'in_progress',
+  'resolved',
+  'rejected',
+  'duplicate',
+]
 
 /** The normal path of a report, in order. */
 export const STATUS_FLOW: ReportStatus[] = ['submitted', 'routed', 'acknowledged', 'in_progress', 'resolved']

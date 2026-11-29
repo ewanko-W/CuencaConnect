@@ -1,3 +1,5 @@
+import i18n from '../../i18n'
+import { translateServerError } from '../serverErrors'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { deleteDraft, getDraft, listDrafts } from './outbox'
 import { OutboxContext, type OutboxState } from './OutboxContext'
@@ -33,11 +35,15 @@ export function OutboxProvider({ userId, children }: { userId: string; children:
         const outcome = await retryDraft(draft)
         setMessages((m) => ({
           ...m,
-          [clientUuid]: outcome.kind === 'sent' ? 'Sent.' : outcome.message,
+          [clientUuid]: outcome.kind === 'sent' ? i18n.t('resident.myReports.sent') : outcome.message,
         }))
       } catch (error) {
         // A rule violation: keep the draft so the user can read why and delete it.
-        setMessages((m) => ({ ...m, [clientUuid]: error instanceof Error ? error.message : 'Could not send.' }))
+        setMessages((m) => ({
+          ...m,
+          [clientUuid]:
+            error instanceof Error ? translateServerError(error.message) : i18n.t('resident.myReports.couldNotSend'),
+        }))
       } finally {
         inFlight.current.delete(clientUuid)
         setSending((s) => s.filter((id) => id !== clientUuid))

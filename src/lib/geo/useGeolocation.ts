@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import i18n from '../../i18n'
 import type { LatLng } from './cuenca'
 
 export interface GpsFix extends LatLng {
@@ -18,7 +19,9 @@ export function isUsableFix(fix: GpsFix | null): fix is GpsFix {
 
 /** "about 50 km" / "about 800 m" for messages. */
 export function describeAccuracy(meters: number): string {
-  return meters >= 1000 ? `about ${Math.round(meters / 1000)} km` : `about ${Math.round(meters)} m`
+  return meters >= 1000
+    ? i18n.t('resident.geo.accuracyKilometers', { count: Math.round(meters / 1000) })
+    : i18n.t('resident.geo.accuracyMeters', { count: Math.round(meters) })
 }
 
 export type GeoState =
@@ -30,13 +33,13 @@ export type GeoState =
 function describeError(error: GeolocationPositionError): string {
   switch (error.code) {
     case error.PERMISSION_DENIED:
-      return 'Location permission was denied. Drag the pin or tap the map to set the location.'
+      return i18n.t('resident.geo.denied')
     case error.POSITION_UNAVAILABLE:
-      return 'Your location is unavailable. Drag the pin or tap the map to set the location.'
+      return i18n.t('resident.geo.unavailable')
     case error.TIMEOUT:
-      return 'Finding your location took too long. Try again or set the pin manually.'
+      return i18n.t('resident.geo.timeout')
     default:
-      return 'Could not get your location.'
+      return i18n.t('resident.geo.failed')
   }
 }
 
@@ -44,7 +47,7 @@ function supported(): boolean {
   return typeof navigator !== 'undefined' && Boolean(navigator.geolocation)
 }
 
-const UNSUPPORTED: GeoState = { status: 'error', message: 'This device does not support GPS location.' }
+const unsupported = (): GeoState => ({ status: 'error', message: i18n.t('resident.geo.unsupported') })
 
 /**
  * High-accuracy GPS lookup. Requires HTTPS (or localhost).
@@ -53,7 +56,7 @@ const UNSUPPORTED: GeoState = { status: 'error', message: 'This device does not 
 export function useGeolocation({ auto = false }: { auto?: boolean } = {}) {
   const [state, setState] = useState<GeoState>(() => {
     if (!auto) return { status: 'idle' }
-    return supported() ? { status: 'locating' } : UNSUPPORTED
+    return supported() ? { status: 'locating' } : unsupported()
   })
 
   const request = useCallback((onDone?: (fix: GpsFix | null) => void) => {
@@ -78,7 +81,7 @@ export function useGeolocation({ auto = false }: { auto?: boolean } = {}) {
   /** Asks for a fresh fix (e.g., the "Use my current location" button). */
   const locate = useCallback((): Promise<GpsFix | null> => {
     if (!supported()) {
-      setState(UNSUPPORTED)
+      setState(unsupported())
       return Promise.resolve(null)
     }
     setState({ status: 'locating' })
