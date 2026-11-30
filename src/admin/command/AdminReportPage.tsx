@@ -12,7 +12,8 @@ import { StatusBadge } from '../../components/reports/StatusBadge'
 import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { fetchActiveOffices, fetchAdminReport } from '../../lib/admin/api'
 import { formatDateTime } from '../../lib/format'
-import { ReviewCard, RouteHistory, RoutingCard } from './RoutingCards'
+import { RouteHistory } from '../../components/reports/RouteHistory'
+import { ReviewCard, RoutingCard } from './RoutingCards'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 const SOURCE_KEYS = {

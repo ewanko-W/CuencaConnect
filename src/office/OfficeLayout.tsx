@@ -8,7 +8,7 @@ export function OfficeLayout() {
     <SidebarLayout
       title={t('office.nav.title')}
       label={t('office.nav.label')}
-      links={[{ to: '/office', label: t('office.nav.inbox'), icon: Inbox, end: true }]}
+      links={[{ to: '/office', label: t('office.nav.inbox'), icon: Inbox }]}
     />
   )
 }

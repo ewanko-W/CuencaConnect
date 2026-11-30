@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 520. Reviewed: 0.
+Strings: 573. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -529,7 +529,60 @@ Strings: 520. Reviewed: 0.
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
 | `office.home.title` | Office inbox | Inbox ng opisina |  |
-| `office.home.intro` | Reports routed to your office appear here. | Dito lalabas ang mga ulat na ipinasa sa iyong opisina. |  |
+| `office.home.intro` | Reports the municipality routed to your office. Critical reports are highlighted. | Mga ulat na ipinasa ng munisipyo sa iyong opisina. Naka-highlight ang mga kritikal na ulat. |  |
+| `office.counts.label` | Reports by your status | Mga ulat ayon sa iyong status |  |
+| `office.counts.all` | All | Lahat |  |
+| `office.counts.showOnly` | Show only {{status}} ({{count}}) | Ipakita lamang ang {{status}} ({{count}}) |  |
+| `office.filters.label` | Report filters | Mga filter ng ulat |  |
+| `office.filters.status` | Your status | Iyong status |  |
+| `office.filters.allStatuses` | All statuses | Lahat ng status |  |
+| `office.filters.category` | Category | Kategorya |  |
+| `office.filters.allCategories` | All categories | Lahat ng kategorya |  |
+| `office.filters.from` | From | Mula |  |
+| `office.filters.to` | To | Hanggang |  |
+| `office.list.label` | Reports routed to your office | Mga ulat na ipinasa sa iyong opisina |  |
+| `office.list.loading` | Loading reports… | Nilo-load ang mga ulat… |  |
+| `office.list.empty` | No reports match these filters. | Walang ulat na tugma sa mga filter na ito. |  |
+| `office.list.yourStatus` | Your status | Iyong status |  |
+| `office.list.overall` | Overall: {{status}} | Kabuuan: {{status}} |  |
+| `office.list.barangayNotSet` | Barangay not set | Hindi nakatakda ang barangay |  |
+| `office.list.count` | {{count}} report(s) | {{count}} ulat |  |
+| `office.report.back` | Inbox | Inbox |  |
+| `office.report.loading` | Loading report… | Nilo-load ang ulat… |  |
+| `office.report.critical` | Critical report: respond as soon as possible. | Kritikal na ulat: tumugon sa lalong madaling panahon. |  |
+| `office.report.details` | Details | Mga detalye |  |
+| `office.report.reported` | Reported | Iniulat noong |  |
+| `office.report.barangay` | Barangay | Barangay |  |
+| `office.report.location` | Location | Lokasyon |  |
+| `office.report.community` | Community | Komunidad |  |
+| `office.report.mapLabel` | Report location | Lokasyon ng ulat |  |
+| `office.report.photos` | Photos | Mga larawan |  |
+| `office.report.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
+| `office.report.video` | Video | Video |  |
+| `office.report.videoLabel` | Video attached to the report | Video na kalakip ng ulat |  |
+| `office.report.yourWork` | Your office's work | Gawain ng iyong opisina |  |
+| `office.report.yourStatus` | Your status: | Iyong status: |  |
+| `office.report.markAs.acknowledged` | Mark as received | Markahang natanggap |  |
+| `office.report.markAs.in_progress` | Mark as in progress | Markahang inaaksyunan |  |
+| `office.report.markAs.resolved` | Mark as resolved | Markahang naresolba |  |
+| `office.report.reopen` | Reopen (back to in progress) | Buksang muli (balik sa inaaksyunan) |  |
+| `office.report.remarkOptional` | Remark (optional, seen by the municipality) | Tala (opsyonal, makikita ng munisipyo) |  |
+| `office.report.remarkRequired` | Remark (required, seen by the municipality) | Tala (kailangan, makikita ng munisipyo) |  |
+| `office.report.confirm` | Confirm: {{action}} | Kumpirmahin: {{action}} |  |
+| `office.report.addRemark` | Add a remark | Magdagdag ng tala |  |
+| `office.report.remark` | Remark (seen by the municipality, not by the resident) | Tala (makikita ng munisipyo, hindi ng residente) |  |
+| `office.report.saveRemark` | Save remark | I-save ang tala |  |
+| `office.report.remarkSaved` | Remark saved. | Na-save ang tala. |  |
+| `office.report.return` | Return to the municipality | Ibalik sa munisipyo |  |
+| `office.report.returnReason` | Reason for returning (required, seen by the municipality) | Dahilan ng pagbabalik (kailangan, makikita ng munisipyo) |  |
+| `office.report.confirmReturn` | Return report | Ibalik ang ulat |  |
+| `office.report.returned` | Your office returned this report: {{reason}} | Ibinalik ng iyong opisina ang ulat na ito: {{reason}} |  |
+| `office.report.returnedReadOnly` | You can still read it, but only an administrator can send it to your office again. | Mababasa mo pa rin ito, pero administrator lamang ang makapagpapadala nito muli sa iyong opisina. |  |
+| `office.report.failed` | Not saved. | Hindi na-save. |  |
+| `office.report.otherOffices` | Offices on this report | Mga opisina sa ulat na ito |  |
+| `office.report.timeline` | Timeline (as the resident sees it) | Takbo ng ulat (gaya ng nakikita ng residente) |  |
+| `office.report.history` | Your office's activity | Mga aksyon ng iyong opisina |  |
+| `office.report.historyEmpty` | No activity from your office yet. | Wala pang aksyon mula sa iyong opisina. |  |
 | `routeStatus.new` | Sent | Naipadala |  |
 | `routeStatus.acknowledged` | Received | Natanggap |  |
 | `routeStatus.in_progress` | In progress | Inaaksyunan |  |

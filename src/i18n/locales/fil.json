@@ -631,7 +631,70 @@
     },
     "home": {
       "title": "Inbox ng opisina",
-      "intro": "Dito lalabas ang mga ulat na ipinasa sa iyong opisina."
+      "intro": "Mga ulat na ipinasa ng munisipyo sa iyong opisina. Naka-highlight ang mga kritikal na ulat."
+    },
+    "counts": {
+      "label": "Mga ulat ayon sa iyong status",
+      "all": "Lahat",
+      "showOnly": "Ipakita lamang ang {{status}} ({{count}})"
+    },
+    "filters": {
+      "label": "Mga filter ng ulat",
+      "status": "Iyong status",
+      "allStatuses": "Lahat ng status",
+      "category": "Kategorya",
+      "allCategories": "Lahat ng kategorya",
+      "from": "Mula",
+      "to": "Hanggang"
+    },
+    "list": {
+      "label": "Mga ulat na ipinasa sa iyong opisina",
+      "loading": "Nilo-load ang mga ulat…",
+      "empty": "Walang ulat na tugma sa mga filter na ito.",
+      "yourStatus": "Iyong status",
+      "overall": "Kabuuan: {{status}}",
+      "barangayNotSet": "Hindi nakatakda ang barangay",
+      "count": "{{count}} ulat"
+    },
+    "report": {
+      "back": "Inbox",
+      "loading": "Nilo-load ang ulat…",
+      "critical": "Kritikal na ulat: tumugon sa lalong madaling panahon.",
+      "details": "Mga detalye",
+      "reported": "Iniulat noong",
+      "barangay": "Barangay",
+      "location": "Lokasyon",
+      "community": "Komunidad",
+      "mapLabel": "Lokasyon ng ulat",
+      "photos": "Mga larawan",
+      "photoAlt": "Larawan ng ulat {{number}}",
+      "video": "Video",
+      "videoLabel": "Video na kalakip ng ulat",
+      "yourWork": "Gawain ng iyong opisina",
+      "yourStatus": "Iyong status:",
+      "markAs": {
+        "acknowledged": "Markahang natanggap",
+        "in_progress": "Markahang inaaksyunan",
+        "resolved": "Markahang naresolba"
+      },
+      "reopen": "Buksang muli (balik sa inaaksyunan)",
+      "remarkOptional": "Tala (opsyonal, makikita ng munisipyo)",
+      "remarkRequired": "Tala (kailangan, makikita ng munisipyo)",
+      "confirm": "Kumpirmahin: {{action}}",
+      "addRemark": "Magdagdag ng tala",
+      "remark": "Tala (makikita ng munisipyo, hindi ng residente)",
+      "saveRemark": "I-save ang tala",
+      "remarkSaved": "Na-save ang tala.",
+      "return": "Ibalik sa munisipyo",
+      "returnReason": "Dahilan ng pagbabalik (kailangan, makikita ng munisipyo)",
+      "confirmReturn": "Ibalik ang ulat",
+      "returned": "Ibinalik ng iyong opisina ang ulat na ito: {{reason}}",
+      "returnedReadOnly": "Mababasa mo pa rin ito, pero administrator lamang ang makapagpapadala nito muli sa iyong opisina.",
+      "failed": "Hindi na-save.",
+      "otherOffices": "Mga opisina sa ulat na ito",
+      "timeline": "Takbo ng ulat (gaya ng nakikita ng residente)",
+      "history": "Mga aksyon ng iyong opisina",
+      "historyEmpty": "Wala pang aksyon mula sa iyong opisina."
     }
   },
   "routeStatus": {

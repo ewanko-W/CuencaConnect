@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { RouteStatusBadge } from '../../components/reports/RouteStatusBadge'
 import { removeRoute, reviewReport, routeReport } from '../../lib/admin/api'
 import { canRoute, reviewActions, type ReviewAction } from '../../lib/admin/reviewActions'
-import type { AdminOffice, AdminReportDetail, AdminRoute, RouteHistoryEntry } from '../../lib/admin/types'
-import { formatDateTime, formatRelative } from '../../lib/format'
+import type { AdminOffice, AdminReportDetail, AdminRoute } from '../../lib/admin/types'
+import { formatRelative } from '../../lib/format'
 import type { RouteStatus } from '../../lib/reports/types'
 import { translateServerError } from '../../lib/serverErrors'
 
@@ -301,39 +301,5 @@ function RouteItem({ reportId, route, onDone }: { reportId: string; route: Admin
         )}
       </div>
     </li>
-  )
-}
-
-/** Everything that happened to the routing, with who, when, and why (admins only). */
-export function RouteHistory({ entries }: { entries: RouteHistoryEntry[] }) {
-  const { t } = useTranslation()
-  const routeLabel = (status: string | null) => (status ? t(`routeStatus.${status as RouteStatus}`) : '')
-  return (
-    <section className="card" aria-labelledby="history-title">
-      <h2 id="history-title">{t('admin.history.title')}</h2>
-      {entries.length === 0 ? (
-        <p className="muted small">{t('admin.history.empty')}</p>
-      ) : (
-        <ol className="routing-list">
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <strong>
-                {t(`admin.history.event.${entry.event}`, {
-                  office: entry.office?.name ?? '',
-                  from: routeLabel(entry.from_status),
-                  to: routeLabel(entry.to_status),
-                })}
-              </strong>
-              <span className="muted small">
-                {' '}
-                · {formatDateTime(entry.created_at)}
-                {entry.actor && ` · ${t('admin.history.by', { name: entry.actor.display_name })}`}
-              </span>
-              {entry.note && <p className="small">{entry.note}</p>}
-            </li>
-          ))}
-        </ol>
-      )}
-    </section>
   )
 }

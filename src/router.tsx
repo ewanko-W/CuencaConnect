@@ -19,7 +19,8 @@ import { LoginPage } from './components/auth/LoginPage'
 import { NotFound } from './components/NotFound'
 import { RedirectIfSignedIn } from './guards/RedirectIfSignedIn'
 import { RequireRole } from './guards/RequireRole'
-import { OfficeHome } from './office/OfficeHome'
+import { OfficeDashboardPage } from './office/OfficeDashboardPage'
+import { OfficeReportPage } from './office/OfficeReportPage'
 import { OfficeLayout } from './office/OfficeLayout'
 
 /**
@@ -79,7 +80,15 @@ export const routes: RouteObject[] = [
   {
     path: '/office',
     element: <RequireRole allow={['office_staff']} loginPath="/office/login" />,
-    children: [{ element: <OfficeLayout />, children: [{ index: true, element: <OfficeHome /> }] }],
+    children: [
+      {
+        element: <OfficeLayout />,
+        children: [
+          { index: true, element: <OfficeDashboardPage /> },
+          { path: 'reports/:id', element: <OfficeReportPage /> },
+        ],
+      },
+    ],
   },
 
   { path: '*', element: <NotFound /> },

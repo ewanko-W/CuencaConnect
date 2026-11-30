@@ -631,7 +631,70 @@
     },
     "home": {
       "title": "Office inbox",
-      "intro": "Reports routed to your office appear here."
+      "intro": "Reports the municipality routed to your office. Critical reports are highlighted."
+    },
+    "counts": {
+      "label": "Reports by your status",
+      "all": "All",
+      "showOnly": "Show only {{status}} ({{count}})"
+    },
+    "filters": {
+      "label": "Report filters",
+      "status": "Your status",
+      "allStatuses": "All statuses",
+      "category": "Category",
+      "allCategories": "All categories",
+      "from": "From",
+      "to": "To"
+    },
+    "list": {
+      "label": "Reports routed to your office",
+      "loading": "Loading reports…",
+      "empty": "No reports match these filters.",
+      "yourStatus": "Your status",
+      "overall": "Overall: {{status}}",
+      "barangayNotSet": "Barangay not set",
+      "count": "{{count}} report(s)"
+    },
+    "report": {
+      "back": "Inbox",
+      "loading": "Loading report…",
+      "critical": "Critical report: respond as soon as possible.",
+      "details": "Details",
+      "reported": "Reported",
+      "barangay": "Barangay",
+      "location": "Location",
+      "community": "Community",
+      "mapLabel": "Report location",
+      "photos": "Photos",
+      "photoAlt": "Report photo {{number}}",
+      "video": "Video",
+      "videoLabel": "Video attached to the report",
+      "yourWork": "Your office's work",
+      "yourStatus": "Your status:",
+      "markAs": {
+        "acknowledged": "Mark as received",
+        "in_progress": "Mark as in progress",
+        "resolved": "Mark as resolved"
+      },
+      "reopen": "Reopen (back to in progress)",
+      "remarkOptional": "Remark (optional, seen by the municipality)",
+      "remarkRequired": "Remark (required, seen by the municipality)",
+      "confirm": "Confirm: {{action}}",
+      "addRemark": "Add a remark",
+      "remark": "Remark (seen by the municipality, not by the resident)",
+      "saveRemark": "Save remark",
+      "remarkSaved": "Remark saved.",
+      "return": "Return to the municipality",
+      "returnReason": "Reason for returning (required, seen by the municipality)",
+      "confirmReturn": "Return report",
+      "returned": "Your office returned this report: {{reason}}",
+      "returnedReadOnly": "You can still read it, but only an administrator can send it to your office again.",
+      "failed": "Not saved.",
+      "otherOffices": "Offices on this report",
+      "timeline": "Timeline (as the resident sees it)",
+      "history": "Your office's activity",
+      "historyEmpty": "No activity from your office yet."
     }
   },
   "routeStatus": {
