@@ -25,6 +25,9 @@ export function PrivacyNotice() {
           <Trans i18nKey="auth.privacy.map" components={strong} />
         </li>
         <li>
+          <Trans i18nKey="auth.privacy.push" components={strong} />
+        </li>
+        <li>
           <Trans i18nKey="auth.privacy.id" components={strong} />
         </li>
       </ul>

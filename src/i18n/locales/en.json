@@ -124,7 +124,8 @@
     "notYourOffice": "This report is not routed to your office.",
     "reviewTransition": "This decision is not possible for the report's current review.",
     "ownBarangay": "You already receive alerts for your own barangay.",
-    "followLimit": "You can follow at most 5 barangays."
+    "followLimit": "You can follow at most 5 barangays.",
+    "consentRequired": "Accept the updated privacy notice first (Profile)."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -175,11 +176,12 @@
     "privacy": {
       "title": "Privacy notice (version {{version}})",
       "intro": "CuencaConnect is a capstone prototype for the Municipality of Cuenca, Batangas. In line with the Data Privacy Act of 2012 (Republic Act No. 10173), we collect only what is needed:",
-      "account": "<strong>Account data:</strong> email address, display name, and barangay, used to sign you in and send alerts for your area.",
-      "reports": "<strong>Report data:</strong> the description, photos, and location of incidents you report, shared only with municipal administrators and the office handling the report.",
-      "map": "<strong>Nearby incidents map:</strong> other verified residents may see the category, status, and an approximate location (about 50 meters) of your active reports, without your name, description, or photos, so they can confirm or dispute them. Photos are re-encoded on your device, which removes hidden location data (EXIF).",
+      "account": "<strong>Account data:</strong> email address, display name, barangay, preferred language, and the barangays you follow, used to sign you in and to send alerts for your areas.",
+      "reports": "<strong>Report data:</strong> the description, photos, video, and location of incidents you report, shared only with municipal administrators and the offices handling the report. Offices do not see your name.",
+      "map": "<strong>Reports in your barangays:</strong> verified residents of your barangay, and of barangays they follow, may see the categories, status, exact pin, and hour of your accepted reports, without your name, description, photos, or video, so they can confirm or dispute them. For medical and crime reports they see only the barangay and the date. Photos are re-encoded on your device, which removes hidden location data (EXIF); videos are not changed, so avoid filming faces.",
       "id": "<strong>ID verification:</strong> a photo of a government ID, used only to verify you. We record the ID type and result, never the ID number, and delete the image 7 days after review.",
-      "rights": "You may request access to, correction of, or deletion of your data through the municipal administrator. This prototype uses simulated data only."
+      "rights": "You may request access to, correction of, or deletion of your data through the municipal administrator. This prototype uses simulated data only.",
+      "push": "<strong>Notifications:</strong> if you turn them on, we store your browser's notification address to send you alerts. We never collect or track your device location."
     }
   },
   "resident": {
@@ -411,6 +413,15 @@
       "call": "Call {{name}}",
       "noHotline": "No hotline listed",
       "sampleNote": "Prototype: the office numbers are sample data, not real hotlines."
+    },
+    "consentUpdate": {
+      "title": "Updated privacy notice",
+      "intro": "We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app.",
+      "changes": "What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications.",
+      "agree": "I have read and agree to the updated privacy notice.",
+      "accept": "Accept and continue",
+      "accepting": "Saving…",
+      "failed": "Your acceptance could not be saved. Check your connection and try again."
     }
   },
   "admin": {

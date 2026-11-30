@@ -4,9 +4,9 @@ import { supabase } from '../supabaseClient'
 import type { Barangay, Profile } from './types'
 
 /** Must equal public.current_consent_version() in the database. */
-export const CONSENT_VERSION = '2026-11-v2'
+export const CONSENT_VERSION = '2026-12-v3'
 
-const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status, language'
+const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status, language, consent_version'
 
 function requireClient(client: SupabaseClient | null = supabase): SupabaseClient {
   if (!client) {
@@ -23,6 +23,12 @@ export async function fetchProfile(client: SupabaseClient, userId: string): Prom
     .single()
   if (error) throw new Error(error.message)
   return data as Profile
+}
+
+/** Records acceptance of the current privacy notice (server time, audited). */
+export async function acceptCurrentConsent(): Promise<void> {
+  const { error } = await requireClient().rpc('accept_current_consent')
+  if (error) throw new Error(error.message)
 }
 
 export async function fetchBarangays(): Promise<Barangay[]> {

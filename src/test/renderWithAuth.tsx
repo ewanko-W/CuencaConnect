@@ -15,6 +15,7 @@ export function makeProfile(role: Role, overrides: Partial<Profile> = {}): Profi
     office_id: role === 'office_staff' ? 2 : null,
     verification_status: 'unverified',
     language: 'en',
+    consent_version: role === 'resident' ? '2026-12-v3' : null,
     ...overrides,
   }
 }

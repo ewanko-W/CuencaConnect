@@ -78,6 +78,7 @@ const profile: Profile = {
   office_id: null,
   verification_status: 'approved',
   language: 'en',
+  consent_version: '2026-12-v3',
 }
 
 function fakeClient(profileResult: () => Promise<{ data: Profile | null; error: { message: string } | null }>) {
@@ -151,7 +152,7 @@ describe('starting the installed app offline', () => {
     )
     await screen.findByText('Maria Santos (resident)')
     expect(Object.keys(JSON.parse(localStorage.getItem('cc.profile.v1') ?? '{}')).sort()).toEqual(
-      ['barangay_id', 'display_name', 'id', 'language', 'office_id', 'role', 'verification_status'],
+      ['barangay_id', 'consent_version', 'display_name', 'id', 'language', 'office_id', 'role', 'verification_status'],
     )
     await act(async () => screen.getByRole('button', { name: 'Sign out' }).click())
     await waitFor(() => expect(loadCachedProfile('user-1')).toBeNull())

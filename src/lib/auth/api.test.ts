@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { CONSENT_VERSION, friendlyAuthError } from './api'
 
 describe('auth api helpers', () => {
-  it('uses the consent version defined in the database migration', () => {
-    // Must match public.current_consent_version() in
-    // supabase/migrations/20261127000200_consent_v2_public_map.sql
-    expect(CONSENT_VERSION).toBe('2026-11-v2')
+  it('uses the consent version defined in the latest database migration', () => {
+    const sql = Object.values(
+      import.meta.glob('../../../supabase/migrations/*privacy_notice_v3.sql', { query: '?raw', import: 'default', eager: true }),
+    )[0] as string
+    expect(sql).toContain(`select '${CONSENT_VERSION}'::text`)
+    expect(CONSENT_VERSION).toBe('2026-12-v3')
   })
 
   it('maps database sign-up failures to a helpful message', () => {

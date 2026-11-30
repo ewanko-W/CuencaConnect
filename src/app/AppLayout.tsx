@@ -3,10 +3,12 @@ import { Bell, ClipboardList, House, Map as MapIcon, Phone, CirclePlus, User } f
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
 import { AlertsProvider } from '../lib/alerts/AlertsProvider'
+import { CONSENT_VERSION } from '../lib/auth/api'
 import { useAuth } from '../lib/auth/AuthContext'
 import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
 import { OfflineBanner } from '../pwa/OfflineBanner'
+import { ConsentUpdatePage } from './ConsentUpdatePage'
 
 /** Mobile-first resident shell: top bar plus bottom navigation. */
 export function AppLayout() {
@@ -24,7 +26,10 @@ function AppShell() {
   const { t } = useTranslation()
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
+  const { profile } = useAuth()
   const urgent = alerts.filter((a) => a.level !== 'advisory').length
+  // Residents who accepted an older privacy notice must accept the current one first.
+  const needsConsent = profile?.role === 'resident' && profile.consent_version !== CONSENT_VERSION
 
   return (
     <div className="layout layout--app">
@@ -47,41 +52,41 @@ function AppShell() {
         </nav>
       </header>
       <OfflineBanner context="resident" />
-      <main className="content">
-        <Outlet />
-      </main>
-      <nav className="bottom-nav" aria-label={t('resident.nav.label')}>
-        <NavLink to="/app" end>
-          <House size={22} aria-hidden="true" />
-          <span className="bottom-nav__label">{t('resident.nav.home')}</span>
-        </NavLink>
-        <NavLink to="/app/report">
-          <CirclePlus size={22} aria-hidden="true" />
-          <span className="bottom-nav__label">{t('resident.nav.report')}</span>
-        </NavLink>
-        <NavLink to="/app/reports">
-          <ClipboardList size={22} aria-hidden="true" />
-          <span className="bottom-nav__label">{t('resident.nav.myReports')}</span>
-          {drafts.length > 0 && (
-            <span className="nav-badge" aria-label={t('resident.nav.unsent', { count: drafts.length })}>
-              {drafts.length}
-            </span>
-          )}
-        </NavLink>
-        <NavLink to="/app/map">
-          <MapIcon size={22} aria-hidden="true" />
-          <span className="bottom-nav__label">{t('resident.nav.map')}</span>
-        </NavLink>
-        <NavLink to="/app/alerts">
-          <Bell size={22} aria-hidden="true" />
-          <span className="bottom-nav__label">{t('resident.nav.alerts')}</span>
-          {urgent > 0 && (
-            <span className="nav-badge nav-badge--urgent" aria-label={t('resident.nav.urgent', { count: urgent })}>
-              {urgent}
-            </span>
-          )}
-        </NavLink>
-      </nav>
+      <main className="content">{needsConsent ? <ConsentUpdatePage /> : <Outlet />}</main>
+      {!needsConsent && (
+        <nav className="bottom-nav" aria-label={t('resident.nav.label')}>
+          <NavLink to="/app" end>
+            <House size={22} aria-hidden="true" />
+            <span className="bottom-nav__label">{t('resident.nav.home')}</span>
+          </NavLink>
+          <NavLink to="/app/report">
+            <CirclePlus size={22} aria-hidden="true" />
+            <span className="bottom-nav__label">{t('resident.nav.report')}</span>
+          </NavLink>
+          <NavLink to="/app/reports">
+            <ClipboardList size={22} aria-hidden="true" />
+            <span className="bottom-nav__label">{t('resident.nav.myReports')}</span>
+            {drafts.length > 0 && (
+              <span className="nav-badge" aria-label={t('resident.nav.unsent', { count: drafts.length })}>
+                {drafts.length}
+              </span>
+            )}
+          </NavLink>
+          <NavLink to="/app/map">
+            <MapIcon size={22} aria-hidden="true" />
+            <span className="bottom-nav__label">{t('resident.nav.map')}</span>
+          </NavLink>
+          <NavLink to="/app/alerts">
+            <Bell size={22} aria-hidden="true" />
+            <span className="bottom-nav__label">{t('resident.nav.alerts')}</span>
+            {urgent > 0 && (
+              <span className="nav-badge nav-badge--urgent" aria-label={t('resident.nav.urgent', { count: urgent })}>
+                {urgent}
+              </span>
+            )}
+          </NavLink>
+        </nav>
+      )}
     </div>
   )
 }

@@ -44,6 +44,11 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Consent and ID verification
 - Registration requires explicit consent, recorded with a version and
   timestamp.
+- The current privacy notice is version 2026-12-v3
+  (public.current_consent_version() and CONSENT_VERSION in the app).
+  Residents who accepted an older version must accept it again
+  (accept_current_consent) before reporting, voting, or viewing the map;
+  the app shows the updated notice until they do.
 - Residents must be ID-verified before submitting reports or voting.
   Unverified users may read alerts and the office directory, and may
   follow barangays; nothing else.

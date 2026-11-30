@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 613. Reviewed: 0.
+Strings: 622. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -116,6 +116,7 @@ Strings: 613. Reviewed: 0.
 | `serverErrors.reviewTransition` | This decision is not possible for the report's current review. | Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat. |  |
 | `serverErrors.ownBarangay` | You already receive alerts for your own barangay. | Natatanggap mo na ang mga alerto para sa sarili mong barangay. |  |
 | `serverErrors.followLimit` | You can follow at most 5 barangays. | Hanggang 5 barangay lamang ang maaari mong subaybayan. |  |
+| `serverErrors.consentRequired` | Accept the updated privacy notice first (Profile). | Tanggapin muna ang na-update na abiso sa privacy (Profile). |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -155,11 +156,12 @@ Strings: 613. Reviewed: 0.
 | `auth.errors.emailNotConfirmed` | Please confirm your email address first, then sign in. | Kumpirmahin muna ang iyong email address, saka mag-sign in. |  |
 | `auth.privacy.title` | Privacy notice (version {{version}}) | Abiso sa privacy (bersyon {{version}}) |  |
 | `auth.privacy.intro` | CuencaConnect is a capstone prototype for the Municipality of Cuenca, Batangas. In line with the Data Privacy Act of 2012 (Republic Act No. 10173), we collect only what is needed: | Ang CuencaConnect ay isang capstone prototype para sa Bayan ng Cuenca, Batangas. Alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173), kinokolekta lamang namin ang kailangan: |  |
-| `auth.privacy.account` | &lt;strong&gt;Account data:&lt;/strong&gt; email address, display name, and barangay, used to sign you in and send alerts for your area. | &lt;strong&gt;Datos ng account:&lt;/strong&gt; email address, pangalang ipapakita, at barangay, na ginagamit para makapag-sign in ka at makatanggap ng mga alerto para sa iyong lugar. |  |
-| `auth.privacy.reports` | &lt;strong&gt;Report data:&lt;/strong&gt; the description, photos, and location of incidents you report, shared only with municipal administrators and the office handling the report. | &lt;strong&gt;Datos ng ulat:&lt;/strong&gt; ang paglalarawan, mga larawan, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrator ng munisipyo at sa opisinang humahawak ng ulat. |  |
-| `auth.privacy.map` | &lt;strong&gt;Nearby incidents map:&lt;/strong&gt; other verified residents may see the category, status, and an approximate location (about 50 meters) of your active reports, without your name, description, or photos, so they can confirm or dispute them. Photos are re-encoded on your device, which removes hidden location data (EXIF). | &lt;strong&gt;Mapa ng mga kalapit na insidente:&lt;/strong&gt; maaaring makita ng ibang beripikadong residente ang kategorya, status, at tinatayang lokasyon (mga 50 metro) ng iyong mga aktibong ulat, nang walang pangalan, paglalarawan, o larawan, para makumpirma o makuwestiyon nila ang mga ito. Muling ine-encode sa iyong device ang mga larawan, kaya natatanggal ang nakatagong datos ng lokasyon (EXIF). |  |
+| `auth.privacy.account` | &lt;strong&gt;Account data:&lt;/strong&gt; email address, display name, barangay, preferred language, and the barangays you follow, used to sign you in and to send alerts for your areas. | &lt;strong&gt;Datos ng account:&lt;/strong&gt; email address, display name, barangay, piniling wika, at mga barangay na sinusubaybayan mo, para makapag-sign in ka at makatanggap ng alerto para sa iyong mga lugar. |  |
+| `auth.privacy.reports` | &lt;strong&gt;Report data:&lt;/strong&gt; the description, photos, video, and location of incidents you report, shared only with municipal administrators and the offices handling the report. Offices do not see your name. | &lt;strong&gt;Datos ng ulat:&lt;/strong&gt; ang paglalarawan, mga larawan, video, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrador ng munisipyo at sa mga opisinang humahawak ng ulat. Hindi nakikita ng mga opisina ang iyong pangalan. |  |
+| `auth.privacy.map` | &lt;strong&gt;Reports in your barangays:&lt;/strong&gt; verified residents of your barangay, and of barangays they follow, may see the categories, status, exact pin, and hour of your accepted reports, without your name, description, photos, or video, so they can confirm or dispute them. For medical and crime reports they see only the barangay and the date. Photos are re-encoded on your device, which removes hidden location data (EXIF); videos are not changed, so avoid filming faces. | &lt;strong&gt;Mga ulat sa iyong mga barangay:&lt;/strong&gt; ang mga beripikadong residente ng iyong barangay, at ng mga barangay na sinusubaybayan nila, ay maaaring makakita ng mga kategorya, status, eksaktong pin, at oras ng iyong mga tinanggap na ulat, nang walang pangalan, paglalarawan, larawan, o video, para makumpirma o makuwestiyon nila ito. Para sa mga ulat na medikal at krimen, barangay at petsa lamang ang nakikita nila. Ine-encode muli sa iyong device ang mga larawan, kaya natatanggal ang nakatagong datos ng lokasyon (EXIF); hindi binabago ang mga video, kaya iwasang kunan ang mukha ng mga tao. |  |
 | `auth.privacy.id` | &lt;strong&gt;ID verification:&lt;/strong&gt; a photo of a government ID, used only to verify you. We record the ID type and result, never the ID number, and delete the image 7 days after review. | &lt;strong&gt;Beripikasyon ng ID:&lt;/strong&gt; larawan ng ID na inisyu ng gobyerno, na ginagamit lamang para maberipika ka. Itinatala namin ang uri ng ID at ang resulta, hindi kailanman ang numero ng ID, at binubura ang larawan 7 araw pagkatapos ng pagsusuri. |  |
 | `auth.privacy.rights` | You may request access to, correction of, or deletion of your data through the municipal administrator. This prototype uses simulated data only. | Maaari mong hilingin sa administrator ng munisipyo na ipakita, itama, o burahin ang iyong datos. Simulated na datos lamang ang ginagamit ng prototype na ito. |  |
+| `auth.privacy.push` | &lt;strong&gt;Notifications:&lt;/strong&gt; if you turn them on, we store your browser's notification address to send you alerts. We never collect or track your device location. | &lt;strong&gt;Mga abiso:&lt;/strong&gt; kung i-on mo ang mga ito, iniimbak namin ang notification address ng iyong browser para makapagpadala ng alerto. Hindi namin kinokolekta o sinusubaybayan ang lokasyon ng iyong device. |  |
 | `resident.nav.label` | Resident navigation | Nabigasyon ng residente |  |
 | `resident.nav.quickLinks` | Quick links | Mabibilis na link |  |
 | `resident.nav.home` | Home | Home |  |
@@ -351,6 +353,13 @@ Strings: 613. Reviewed: 0.
 | `resident.directory.call` | Call {{name}} | Tawagan ang {{name}} |  |
 | `resident.directory.noHotline` | No hotline listed | Walang nakalistang hotline |  |
 | `resident.directory.sampleNote` | Prototype: the office numbers are sample data, not real hotlines. | Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline. |  |
+| `resident.consentUpdate.title` | Updated privacy notice | Na-update na abiso sa privacy |  |
+| `resident.consentUpdate.intro` | We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app. | Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app. |  |
+| `resident.consentUpdate.changes` | What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications. | Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso. |  |
+| `resident.consentUpdate.agree` | I have read and agree to the updated privacy notice. | Nabasa ko at sumasang-ayon ako sa na-update na abiso sa privacy. |  |
+| `resident.consentUpdate.accept` | Accept and continue | Tanggapin at magpatuloy |  |
+| `resident.consentUpdate.accepting` | Saving… | Sine-save… |  |
+| `resident.consentUpdate.failed` | Your acceptance could not be saved. Check your connection and try again. | Hindi na-save ang iyong pagtanggap. Suriin ang iyong koneksyon at subukang muli. |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |

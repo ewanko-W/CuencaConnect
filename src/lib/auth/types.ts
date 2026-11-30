@@ -12,6 +12,8 @@ export interface Profile {
   verification_status: VerificationStatus
   /** UI and notification language. */
   language: 'en' | 'fil'
+  /** Version of the privacy notice the user accepted (residents). */
+  consent_version: string | null
 }
 
 export interface Barangay {

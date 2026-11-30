@@ -124,7 +124,8 @@
     "notYourOffice": "Hindi ipinasa sa iyong opisina ang ulat na ito.",
     "reviewTransition": "Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat.",
     "ownBarangay": "Natatanggap mo na ang mga alerto para sa sarili mong barangay.",
-    "followLimit": "Hanggang 5 barangay lamang ang maaari mong subaybayan."
+    "followLimit": "Hanggang 5 barangay lamang ang maaari mong subaybayan.",
+    "consentRequired": "Tanggapin muna ang na-update na abiso sa privacy (Profile)."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -175,11 +176,12 @@
     "privacy": {
       "title": "Abiso sa privacy (bersyon {{version}})",
       "intro": "Ang CuencaConnect ay isang capstone prototype para sa Bayan ng Cuenca, Batangas. Alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173), kinokolekta lamang namin ang kailangan:",
-      "account": "<strong>Datos ng account:</strong> email address, pangalang ipapakita, at barangay, na ginagamit para makapag-sign in ka at makatanggap ng mga alerto para sa iyong lugar.",
-      "reports": "<strong>Datos ng ulat:</strong> ang paglalarawan, mga larawan, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrator ng munisipyo at sa opisinang humahawak ng ulat.",
-      "map": "<strong>Mapa ng mga kalapit na insidente:</strong> maaaring makita ng ibang beripikadong residente ang kategorya, status, at tinatayang lokasyon (mga 50 metro) ng iyong mga aktibong ulat, nang walang pangalan, paglalarawan, o larawan, para makumpirma o makuwestiyon nila ang mga ito. Muling ine-encode sa iyong device ang mga larawan, kaya natatanggal ang nakatagong datos ng lokasyon (EXIF).",
+      "account": "<strong>Datos ng account:</strong> email address, display name, barangay, piniling wika, at mga barangay na sinusubaybayan mo, para makapag-sign in ka at makatanggap ng alerto para sa iyong mga lugar.",
+      "reports": "<strong>Datos ng ulat:</strong> ang paglalarawan, mga larawan, video, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrador ng munisipyo at sa mga opisinang humahawak ng ulat. Hindi nakikita ng mga opisina ang iyong pangalan.",
+      "map": "<strong>Mga ulat sa iyong mga barangay:</strong> ang mga beripikadong residente ng iyong barangay, at ng mga barangay na sinusubaybayan nila, ay maaaring makakita ng mga kategorya, status, eksaktong pin, at oras ng iyong mga tinanggap na ulat, nang walang pangalan, paglalarawan, larawan, o video, para makumpirma o makuwestiyon nila ito. Para sa mga ulat na medikal at krimen, barangay at petsa lamang ang nakikita nila. Ine-encode muli sa iyong device ang mga larawan, kaya natatanggal ang nakatagong datos ng lokasyon (EXIF); hindi binabago ang mga video, kaya iwasang kunan ang mukha ng mga tao.",
       "id": "<strong>Beripikasyon ng ID:</strong> larawan ng ID na inisyu ng gobyerno, na ginagamit lamang para maberipika ka. Itinatala namin ang uri ng ID at ang resulta, hindi kailanman ang numero ng ID, at binubura ang larawan 7 araw pagkatapos ng pagsusuri.",
-      "rights": "Maaari mong hilingin sa administrator ng munisipyo na ipakita, itama, o burahin ang iyong datos. Simulated na datos lamang ang ginagamit ng prototype na ito."
+      "rights": "Maaari mong hilingin sa administrator ng munisipyo na ipakita, itama, o burahin ang iyong datos. Simulated na datos lamang ang ginagamit ng prototype na ito.",
+      "push": "<strong>Mga abiso:</strong> kung i-on mo ang mga ito, iniimbak namin ang notification address ng iyong browser para makapagpadala ng alerto. Hindi namin kinokolekta o sinusubaybayan ang lokasyon ng iyong device."
     }
   },
   "resident": {
@@ -411,6 +413,15 @@
       "call": "Tawagan ang {{name}}",
       "noHotline": "Walang nakalistang hotline",
       "sampleNote": "Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline."
+    },
+    "consentUpdate": {
+      "title": "Na-update na abiso sa privacy",
+      "intro": "Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app.",
+      "changes": "Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso.",
+      "agree": "Nabasa ko at sumasang-ayon ako sa na-update na abiso sa privacy.",
+      "accept": "Tanggapin at magpatuloy",
+      "accepting": "Sine-save…",
+      "failed": "Hindi na-save ang iyong pagtanggap. Suriin ang iyong koneksyon at subukang muli."
     }
   },
   "admin": {

@@ -25,6 +25,7 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/Choose an active office/i, 'activeOffice'],
   [/already assigned to this office/i, 'alreadyAssigned'],
   [/Closed reports cannot be routed/i, 'closedReport'],
+  [/Accept the updated privacy notice/i, 'consentRequired'],
   [/alerts for your own barangay/i, 'ownBarangay'],
   [/at most 5 barangays/i, 'followLimit'],
   [/Choose at least one office/i, 'chooseOffice'],
