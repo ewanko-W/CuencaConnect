@@ -101,6 +101,23 @@ Before each commit, run:
 npm run test && npm run lint && npm run test:db && npm run check:secrets
 ```
 
+### Web Push (optional)
+Alerts always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, the `send-alert-push` Edge Function, and two Vault secrets. Without them, alerts are saved and shown in the app as usual.
+
+1. Generate VAPID keys (once): `npx -y web-push generate-vapid-keys`.
+2. Put the **public** key in `.env.local` as `VITE_VAPID_PUBLIC_KEY`, then restart `npm run dev`.
+3. Copy `supabase/functions/.env.example` to `supabase/functions/.env` (Git ignores it) and fill in `ALERT_PUSH_SECRET` (a long random string), both VAPID keys, and `VAPID_SUBJECT` (`mailto:` and the municipality's contact address).
+4. Serve the function: `npx supabase functions serve --env-file supabase/functions/.env`
+5. In Supabase Studio (`http://127.0.0.1:54323`), SQL Editor, store where the database should send new alerts:
+   ```sql
+   select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-alert-push', 'alert_push_function_url');
+   select vault.create_secret('THE SAME VALUE AS ALERT_PUSH_SECRET', 'alert_push_secret');
+   ```
+   `npm run db:reset` clears Vault, so repeat this step after a reset.
+6. Sign in, open **Profile**, and choose **Turn on notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
+
+On Supabase Cloud: `npx supabase secrets set --env-file supabase/functions/.env`, `npx supabase functions deploy send-alert-push --no-verify-jwt`, and the same two Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push`. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+
 ---
 
 ## 2. Deploy for testing on phones (free, HTTPS)

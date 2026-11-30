@@ -229,6 +229,19 @@
         "add": "Magdagdag ng barangay",
         "choose": "Pumili ng barangay",
         "follow": "Subaybayan"
+      },
+      "push": {
+        "title": "Mga abiso ng alerto",
+        "hint": "Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon.",
+        "on": "Naka-on ang mga abiso sa device na ito.",
+        "off": "Naka-off ang mga abiso sa device na ito.",
+        "turnOn": "I-on ang mga abiso",
+        "turnOff": "I-off ang mga abiso",
+        "denied": "Naka-block ang mga abiso para sa site na ito. Payagan ito sa settings ng browser, at subukang muli.",
+        "failed": "Hindi mabago ang mga abiso. Suriin ang iyong koneksyon at subukang muli.",
+        "ios": "Sa iPhone at iPad, gumagana lamang ang mga abiso kapag idinagdag mo ang CuencaConnect sa Home Screen: pindutin ang Share, piliin ang Add to Home Screen, at buksan ito mula roon.",
+        "unsupported": "Hindi sinusuportahan ng browser na ito ang mga abiso. Lalabas pa rin ang mga alerto sa app.",
+        "notConfigured": "Hindi pa naka-set up ang mga abiso sa server na ito. Lalabas pa rin ang mga alerto sa app."
       }
     },
     "verificationStatus": {

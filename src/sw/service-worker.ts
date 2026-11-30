@@ -37,3 +37,53 @@ registerRoute(
     plugins: [new ExpirationPlugin({ maxEntries: 400, maxAgeSeconds: 7 * 24 * 60 * 60, purgeOnQuotaError: true })],
   }),
 )
+
+// ---------- Web Push (alerts) ----------
+// Payload built by supabase/functions/_shared/pushPayload.ts, already in the
+// recipient's language. The service worker never sees a device location.
+interface AlertPush {
+  title: string
+  body: string
+  lang?: string
+  tag?: string
+  url?: string
+}
+
+self.addEventListener('push', (event) => {
+  let data: AlertPush
+  try {
+    data = event.data?.json() as AlertPush
+  } catch {
+    return
+  }
+  if (!data?.title) return
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      lang: data.lang,
+      tag: data.tag,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      data: { url: data.url ?? '/app/alerts' },
+    }),
+  )
+})
+
+// Opening a notification focuses an open app window or opens the alerts page.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = new URL((event.notification.data as { url?: string } | null)?.url ?? '/app/alerts', self.location.origin)
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      for (const client of windows) {
+        if (new URL(client.url).origin === url.origin) {
+          await client.focus()
+          await client.navigate(url.href)
+          return
+        }
+      }
+      await self.clients.openWindow(url.href)
+    })(),
+  )
+})

@@ -89,6 +89,13 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - The alert form warns (does not block) when the text seems to contain
   personal data (detect_personal_data / alert_text_warnings).
 - Users may follow up to 5 barangays besides their own (followed_barangays).
+- Web Push: push_subscriptions (own rows; added through
+  save_push_subscription). alert_push_recipients (service role only) sends
+  municipality-wide alerts to every subscriber, and barangay alerts to
+  verified residents of the barangay and to its followers, in their
+  language. A new alert calls the send-alert-push Edge Function through
+  pg_net with a shared secret from Vault; the VAPID private key lives only
+  in Edge Function secrets.
 
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.

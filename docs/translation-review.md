@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 602. Reviewed: 0.
+Strings: 613. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -198,6 +198,17 @@ Strings: 602. Reviewed: 0.
 | `resident.profile.followed.add` | Add a barangay | Magdagdag ng barangay |  |
 | `resident.profile.followed.choose` | Choose a barangay | Pumili ng barangay |  |
 | `resident.profile.followed.follow` | Follow | Subaybayan |  |
+| `resident.profile.push.title` | Alert notifications | Mga abiso ng alerto |  |
+| `resident.profile.push.hint` | Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, even when the app is closed. Your location is never used. | Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon. |  |
+| `resident.profile.push.on` | Notifications are on for this device. | Naka-on ang mga abiso sa device na ito. |  |
+| `resident.profile.push.off` | Notifications are off for this device. | Naka-off ang mga abiso sa device na ito. |  |
+| `resident.profile.push.turnOn` | Turn on notifications | I-on ang mga abiso |  |
+| `resident.profile.push.turnOff` | Turn off notifications | I-off ang mga abiso |  |
+| `resident.profile.push.denied` | Notifications are blocked for this site. Allow them in your browser settings, then try again. | Naka-block ang mga abiso para sa site na ito. Payagan ito sa settings ng browser, at subukang muli. |  |
+| `resident.profile.push.failed` | Notifications could not be changed. Check your connection and try again. | Hindi mabago ang mga abiso. Suriin ang iyong koneksyon at subukang muli. |  |
+| `resident.profile.push.ios` | On iPhone and iPad, notifications work only after you add CuencaConnect to your Home Screen: tap Share, then Add to Home Screen, and open it from there. | Sa iPhone at iPad, gumagana lamang ang mga abiso kapag idinagdag mo ang CuencaConnect sa Home Screen: pindutin ang Share, piliin ang Add to Home Screen, at buksan ito mula roon. |  |
+| `resident.profile.push.unsupported` | This browser does not support notifications. Alerts still appear in the app. | Hindi sinusuportahan ng browser na ito ang mga abiso. Lalabas pa rin ang mga alerto sa app. |  |
+| `resident.profile.push.notConfigured` | Notifications are not set up on this server yet. Alerts still appear in the app. | Hindi pa naka-set up ang mga abiso sa server na ito. Lalabas pa rin ang mga alerto sa app. |  |
 | `resident.verificationStatus.unverified` | Not verified | Hindi beripikado |  |
 | `resident.verificationStatus.pending` | Under review | Sinusuri |  |
 | `resident.verificationStatus.approved` | Verified | Beripikado |  |

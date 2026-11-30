@@ -229,6 +229,19 @@
         "add": "Add a barangay",
         "choose": "Choose a barangay",
         "follow": "Follow"
+      },
+      "push": {
+        "title": "Alert notifications",
+        "hint": "Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, even when the app is closed. Your location is never used.",
+        "on": "Notifications are on for this device.",
+        "off": "Notifications are off for this device.",
+        "turnOn": "Turn on notifications",
+        "turnOff": "Turn off notifications",
+        "denied": "Notifications are blocked for this site. Allow them in your browser settings, then try again.",
+        "failed": "Notifications could not be changed. Check your connection and try again.",
+        "ios": "On iPhone and iPad, notifications work only after you add CuencaConnect to your Home Screen: tap Share, then Add to Home Screen, and open it from there.",
+        "unsupported": "This browser does not support notifications. Alerts still appear in the app.",
+        "notConfigured": "Notifications are not set up on this server yet. Alerts still appear in the app."
       }
     },
     "verificationStatus": {
