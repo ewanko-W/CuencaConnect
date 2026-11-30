@@ -17,14 +17,14 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"90000000-0000-4000-8000-000000000009","role":"authenticated"}';
 
 select lives_ok(
-  $$insert into public.alerts (id, title, body, level, scope, target_barangay_ids)
+  $$insert into public.alerts (id, title_en, body_en, level, scope, target_barangay_ids)
     values ('91000000-0000-4000-8000-000000000001', 'Audit alert', 'Broadcast for the audit test.', 'emergency', 'barangay', '{6}')$$,
   'an admin can broadcast an alert');
 select is(
   (select created_by::text from public.alerts where id = '91000000-0000-4000-8000-000000000001'),
   '90000000-0000-4000-8000-000000000009', 'the alert records the admin who created it');
 select results_eq(
-  $$select action, actor_id::text, new_data ->> 'title' from public.audit_log
+  $$select action, actor_id::text, new_data ->> 'title_en' from public.audit_log
     where record_id = '91000000-0000-4000-8000-000000000001'$$,
   $$values ('alerts.insert', '90000000-0000-4000-8000-000000000009', 'Audit alert')$$,
   'broadcasting an alert is written to audit_log');
@@ -36,7 +36,7 @@ select results_eq(
   $$values ('true', 'false')$$,
   'the update is logged with old and new values');
 select throws_ok(
-  $$insert into public.alerts (title, body, scope, target_barangay_ids) values ('Bad', 'Unknown barangay', 'barangay', '{999}')$$,
+  $$insert into public.alerts (title_en, body_en, scope, target_barangay_ids) values ('Bad', 'Unknown barangay', 'barangay', '{999}')$$,
   '23503', null, 'an alert cannot target an unknown barangay');
 select is(
   (select actor_name from public.audit_log_entries where record_id = '91000000-0000-4000-8000-000000000001' limit 1),

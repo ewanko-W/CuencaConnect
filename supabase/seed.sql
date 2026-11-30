@@ -293,22 +293,28 @@ on conflict do nothing;
 -------------------------------------------------------------------------------
 -- Sample alerts
 -------------------------------------------------------------------------------
-insert into public.alerts (id, title, body, level, scope, target_barangay_ids, starts_at, expires_at, created_by)
+insert into public.alerts (id, title_en, body_en, title_fil, body_fil, level, scope, target_barangay_ids, starts_at, expires_at, created_by)
 values
   ('b0000000-0000-4000-8000-000000000001', 'Heavy rainfall advisory',
    'Moderate to heavy rain is expected this afternoon. Avoid low-lying roads and keep emergency kits ready. (Sample alert)',
+   'Paalala: malakas na ulan',
+   'Inaasahan ang katamtaman hanggang malakas na ulan ngayong hapon. Iwasan ang mabababang daan at ihanda ang emergency kit. (Halimbawang alerto)',
    'advisory', 'municipality', '{}', now() - interval '1 hour', now() + interval '2 days',
    '00000000-0000-4000-8000-000000000001'),
   ('b0000000-0000-4000-8000-000000000002', 'Flood warning for Barangay Dita',
    'Water levels near the creek are rising. Residents along the creek should prepare to evacuate to the barangay hall. (Sample alert)',
+   'Babala sa baha para sa Barangay Dita',
+   'Tumataas ang tubig sa sapa. Maghanda sa paglikas papunta sa barangay hall ang mga nakatira sa tabi ng sapa. (Halimbawang alerto)',
    'warning', 'barangay', '{6}', now() - interval '30 minutes', now() + interval '1 day',
    '00000000-0000-4000-8000-000000000001'),
   ('b0000000-0000-4000-8000-000000000003', 'Scheduled water interruption in Ibabao',
    'Water service will be interrupted from 9:00 AM to 3:00 PM for pipe repairs. (Sample alert)',
+   null, null,
    'advisory', 'barangay', '{9}', now() - interval '2 hours', now() + interval '1 day',
    '00000000-0000-4000-8000-000000000001'),
   ('b0000000-0000-4000-8000-000000000004', 'Expired: road clearing operations',
    'Clearing operations have ended. (Sample alert, expired)',
+   null, null,
    'advisory', 'municipality', '{}', now() - interval '5 days', now() - interval '4 days',
    '00000000-0000-4000-8000-000000000001')
 on conflict (id) do nothing;
