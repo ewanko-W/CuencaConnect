@@ -33,6 +33,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Office staff must have profiles.office_id and see only reports routed to
   their office (a route that was not removed; a returned route keeps read
   access). Other offices' remarks and return reasons are never visible.
+- The office dashboard reads through office_status_counts() and
+  office_reports(), which run as SECURITY INVOKER so RLS still applies.
+  Office staff never see the reporter's name (profiles are not readable).
 - Residents never read the reports table directly: they use my_reports()
   and my_report_detail(), which return office names and statuses only.
 - Enforce access with Row Level Security, not only route guards.

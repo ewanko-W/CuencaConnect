@@ -6,7 +6,7 @@ A capstone prototype for location-based civic engagement and emergency reporting
 |---|---|---|
 | Resident PWA (mobile-first, installable) | `/app` | Residents |
 | Command Center (desktop-first, tablet-friendly) | `/admin` | Municipal administrators |
-| Office inbox (placeholder; built in a later phase) | `/office` | Responding-office staff |
+| Office dashboard (inbox and report pages) | `/office` | Responding-office staff |
 
 **Stack.** React, TypeScript and Vite; Supabase (Auth, Postgres with PostGIS, Storage, Realtime); Leaflet with OpenStreetMap; Vitest; pgTAP.
 
@@ -186,6 +186,14 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Broadcast alerts to all of Cuenca or to selected barangays | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
 | Append-only audit log of admin actions | `/admin/audit` |
+
+### Office dashboard (`/office`)
+Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection sees. The demo data routes reports to BFP in every status.
+
+| Feature | Route |
+|---|---|
+| Inbox: counts by the office's own status, filters (status, category, date range), critical reports highlighted | `/office` |
+| Report: details, photos, video, and map; Mark as received, in progress, or resolved; remarks; Return to the municipality with a reason; the other offices on the report and their statuses (never their remarks); the reporter's name is not shown | `/office/reports/:id` |
 
 ## 4. Security and privacy
 - **Database-enforced access.** Row Level Security is enabled on every table, and business rules live in the database. Each rule is covered by pgTAP tests (`supabase/tests`).
