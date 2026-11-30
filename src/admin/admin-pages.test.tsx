@@ -32,6 +32,7 @@ vi.mock('../lib/admin/api', () => ({
   reviewReport: vi.fn(async () => {}),
   fetchAllAlerts: vi.fn(async () => []),
   broadcastAlert: vi.fn(async () => {}),
+  checkAlertText: vi.fn(async () => []),
   setAlertActive: vi.fn(async () => {}),
   fetchKeywords: vi.fn(),
   addKeyword: vi.fn(async () => {}),
@@ -352,9 +353,13 @@ describe('Alert broadcasting', () => {
     const form = await screen.findByRole('form', { name: 'New alert' })
 
     await user.click(within(form).getByRole('radio', { name: 'Emergency' }))
-    await user.type(within(form).getByRole('textbox', { name: 'Title' }), 'Evacuate the creek area')
-    await user.type(within(form).getByRole('textbox', { name: 'Message' }), 'Proceed to the barangay hall now.')
+    await user.type(within(form).getByRole('textbox', { name: 'English title' }), 'Evacuate the creek area')
+    await user.type(within(form).getByRole('textbox', { name: 'English message' }), 'Proceed to the barangay hall now.')
+    await user.type(within(form).getByRole('textbox', { name: 'Filipino title' }), 'Lumikas mula sa tabi ng sapa')
     await user.click(within(form).getByRole('radio', { name: 'Selected barangays' }))
+    await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
+    expect(await within(form).findByRole('alert')).toHaveTextContent('both the Filipino title and message')
+    await user.type(within(form).getByRole('textbox', { name: 'Filipino message' }), 'Pumunta na sa barangay hall.')
     await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
     expect(await within(form).findByRole('alert')).toHaveTextContent('Select at least one barangay')
     expect(adminApi.broadcastAlert).not.toHaveBeenCalled()
@@ -362,14 +367,37 @@ describe('Alert broadcasting', () => {
     await user.click(await within(form).findByRole('checkbox', { name: 'Dita' }))
     await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
     expect(adminApi.broadcastAlert).toHaveBeenCalledWith({
-      title: 'Evacuate the creek area',
-      body: 'Proceed to the barangay hall now.',
+      titleEn: 'Evacuate the creek area',
+      bodyEn: 'Proceed to the barangay hall now.',
+      titleFil: 'Lumikas mula sa tabi ng sapa',
+      bodyFil: 'Pumunta na sa barangay hall.',
       level: 'emergency',
       scope: 'barangay',
       targetBarangayIds: [6],
       expiresInHours: 24,
     })
     expect(await within(form).findByRole('status')).toHaveTextContent('Alert broadcast')
+  })
+
+  it('warns, without blocking, when the text may contain personal data', async () => {
+    vi.mocked(adminApi.checkAlertText).mockResolvedValue(['name', 'phone'])
+    const user = userEvent.setup()
+    renderWithAuth('/admin/alerts', admin())
+    const form = await screen.findByRole('form', { name: 'New alert' })
+    await user.type(within(form).getByRole('textbox', { name: 'English title' }), 'Missing child')
+    await user.type(within(form).getByRole('textbox', { name: 'English message' }), 'Call Kap. Santos at 0917 123 4567.')
+
+    const warning = await within(form).findByRole('status', {}, { timeout: 3000 })
+    expect(warning).toHaveTextContent('Possible personal data')
+    expect(warning).toHaveTextContent("a person's name")
+    expect(warning).toHaveTextContent('a phone number')
+    expect(adminApi.checkAlertText).toHaveBeenLastCalledWith({
+      titleEn: 'Missing child',
+      bodyEn: 'Call Kap. Santos at 0917 123 4567.',
+      titleFil: '',
+      bodyFil: '',
+    })
+    expect(within(form).getByRole('button', { name: 'Broadcast alert' })).toBeEnabled()
   })
 })
 

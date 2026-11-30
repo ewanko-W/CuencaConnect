@@ -45,7 +45,8 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Registration requires explicit consent, recorded with a version and
   timestamp.
 - Residents must be ID-verified before submitting reports or voting.
-  Unverified users may read alerts and the office directory only.
+  Unverified users may read alerts and the office directory, and may
+  follow barangays; nothing else.
 - Verification flow: upload a government ID photo, status pending, an
   admin approves or rejects with a reason (submit_verification,
   review_verification RPCs; accepted_id_types and id_verifications tables).
@@ -81,6 +82,13 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Alerts
 - Alerts use realtime in-app updates and Web Push, targeted by barangay.
   Users' real-time device location is never stored or tracked.
+- Every signed-in user can read every active alert; the app shows the
+  user's own and followed barangays first. Only admins write alerts.
+- Alert text: English title and message required; Filipino optional (both
+  or neither). Residents see their language, falling back to English.
+- The alert form warns (does not block) when the text seems to contain
+  personal data (detect_personal_data / alert_text_warnings).
+- Users may follow up to 5 barangays besides their own (followed_barangays).
 
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.

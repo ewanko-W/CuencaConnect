@@ -122,7 +122,9 @@
     "reasonRequired": "A reason is required.",
     "removeOnlyNew": "An office can be removed only before it starts working on the report.",
     "notYourOffice": "This report is not routed to your office.",
-    "reviewTransition": "This decision is not possible for the report's current review."
+    "reviewTransition": "This decision is not possible for the report's current review.",
+    "ownBarangay": "You already receive alerts for your own barangay.",
+    "followLimit": "You can follow at most 5 barangays."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -216,7 +218,18 @@
       "displayName": "Display name",
       "email": "Email",
       "verification": "Verification",
-      "language": "Language"
+      "language": "Language",
+      "followed": {
+        "title": "Barangays you follow",
+        "hint": "Get alerts for up to {{max}} barangays besides your own, for example where your family lives or where you work.",
+        "own": "Your barangay: {{name}} (always included)",
+        "listLabel": "Followed barangays",
+        "unfollow": "Stop following {{name}}",
+        "full": "You follow {{max}} barangays, the maximum. Remove one to add another.",
+        "add": "Add a barangay",
+        "choose": "Choose a barangay",
+        "follow": "Follow"
+      }
     },
     "verificationStatus": {
       "unverified": "Not verified",
@@ -368,9 +381,13 @@
       "loading": "Loading alerts…",
       "offlineCached": "Showing the alerts loaded before you went offline. New alerts appear when you reconnect.",
       "none": "There are no active alerts for your area.",
-      "forBarangay": "For your barangay",
+      "forBarangay": "For your barangays",
       "forCuenca": "For all of Cuenca",
-      "until": "until {{date}}"
+      "until": "until {{date}}",
+      "scopeLabel": "Show alerts for",
+      "mine": "My barangays",
+      "all": "All of Cuenca",
+      "forOther": "For other barangays"
     },
     "directory": {
       "title": "Hotlines and offices",
@@ -487,8 +504,6 @@
       "deactivate": "Deactivate",
       "newAlert": "New alert",
       "level": "Level",
-      "alertTitle": "Title",
-      "message": "Message",
       "sendTo": "Send to",
       "selectedBarangays": "Selected barangays",
       "barangays": "Barangays",
@@ -505,7 +520,25 @@
       "errors": {
         "title": "Enter a title of at least 3 characters.",
         "body": "Enter the message for residents.",
-        "barangays": "Select at least one barangay."
+        "barangays": "Select at least one barangay.",
+        "filBoth": "Fill in both the Filipino title and message, or leave both empty.",
+        "titleFil": "Enter a Filipino title of at least 3 characters.",
+        "bodyFil": "Enter the Filipino message for residents."
+      },
+      "guidance": "Write short, clear instructions. Do not include residents' names, phone numbers, addresses, or other personal details.",
+      "english": "English (required)",
+      "filipino": "Filipino (optional)",
+      "titleEn": "English title",
+      "messageEn": "English message",
+      "titleFil": "Filipino title",
+      "messageFil": "Filipino message",
+      "warnings": {
+        "title": "Possible personal data. Check the text before broadcasting:",
+        "phone": "a phone number",
+        "email": "an email address",
+        "address": "a house address (block, lot, purok, or house number)",
+        "name": "a person's name",
+        "note": "This is only a warning; you can still broadcast the alert."
       }
     },
     "keywords": {

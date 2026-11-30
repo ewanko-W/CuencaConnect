@@ -1,20 +1,32 @@
 import { Radio, WifiOff } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAlerts } from '../../lib/alerts/AlertsContext'
-import type { Alert } from '../../lib/alerts/types'
+import { alertText, isAlertForBarangays, type Alert } from '../../lib/alerts/types'
 import { formatDateTime } from '../../lib/format'
 import { offlineLoadMessage } from '../../lib/network'
 import { useOnlineStatus } from '../../pwa/useOnlineStatus'
 
+/** One alert in the reader's language (English when there is no Filipino text). */
 export function AlertCard({ alert }: { alert: Alert }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { myBarangayIds } = useAlerts()
+  const text = alertText(alert, i18n.resolvedLanguage ?? 'en')
+  const audience =
+    alert.scope === 'municipality'
+      ? t('resident.alerts.forCuenca')
+      : isAlertForBarangays(alert, myBarangayIds)
+        ? t('resident.alerts.forBarangay')
+        : t('resident.alerts.forOther')
   return (
     <article className={`card alert-card alert-card--${alert.level}`} aria-labelledby={`alert-${alert.id}`}>
       <p className={`badge badge--${alert.level}`}>{t(`alertLevel.${alert.level}`)}</p>
-      <h2 id={`alert-${alert.id}`}>{alert.title}</h2>
-      <p>{alert.body}</p>
+      <h2 id={`alert-${alert.id}`} lang={text.lang}>
+        {text.title}
+      </h2>
+      <p lang={text.lang}>{text.body}</p>
       <p className="muted small">
-        {alert.scope === 'barangay' ? t('resident.alerts.forBarangay') : t('resident.alerts.forCuenca')} · {formatDateTime(alert.starts_at)}
+        {audience} · {formatDateTime(alert.starts_at)}
         {alert.expires_at && ` · ${t('resident.alerts.until', { date: formatDateTime(alert.expires_at) })}`}
       </p>
     </article>
@@ -23,8 +35,15 @@ export function AlertCard({ alert }: { alert: Alert }) {
 
 export function AlertsPage() {
   const { t } = useTranslation()
-  const { alerts, loading, error, live, reload } = useAlerts()
+  const { alerts: mine, allAlerts, myBarangayIds, loading, error, live, reload } = useAlerts()
   const online = useOnlineStatus()
+  const [showAll, setShowAll] = useState(false)
+  // "All of Cuenca" still lists the user's own and followed barangays first.
+  const alerts = showAll
+    ? [...allAlerts].sort(
+        (a, b) => Number(isAlertForBarangays(b, myBarangayIds)) - Number(isAlertForBarangays(a, myBarangayIds)),
+      )
+    : mine
 
   return (
     <section className="stack">
@@ -35,6 +54,15 @@ export function AlertsPage() {
           {!online ? t('resident.alerts.offline') : live ? t('resident.alerts.live') : t('resident.alerts.connecting')}
         </span>
       </header>
+
+      <div className="segmented-toggle" role="group" aria-label={t('resident.alerts.scopeLabel')}>
+        <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>
+          {t('resident.alerts.mine')}
+        </button>
+        <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)}>
+          {t('resident.alerts.all')}
+        </button>
+      </div>
 
       {!online && alerts.length === 0 && <p className="card">{offlineLoadMessage()}</p>}
       {!online && alerts.length > 0 && (

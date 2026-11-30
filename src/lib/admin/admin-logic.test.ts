@@ -79,8 +79,10 @@ describe('review actions mirror the database', () => {
 
 describe('alerts', () => {
   const input: AlertInput = {
-    title: ' Flood warning ',
-    body: ' Move to higher ground. ',
+    titleEn: ' Flood warning ',
+    bodyEn: ' Move to higher ground. ',
+    titleFil: ' Babala sa baha ',
+    bodyFil: ' Lumikas sa mataas na lugar. ',
     level: 'warning',
     scope: 'barangay',
     targetBarangayIds: [6, 9],
@@ -90,8 +92,10 @@ describe('alerts', () => {
   it('builds the row to insert, trimming text and computing expiry', () => {
     const now = new Date('2026-11-27T00:00:00Z')
     expect(alertRow(input, now)).toEqual({
-      title: 'Flood warning',
-      body: 'Move to higher ground.',
+      title_en: 'Flood warning',
+      body_en: 'Move to higher ground.',
+      title_fil: 'Babala sa baha',
+      body_fil: 'Lumikas sa mataas na lugar.',
       level: 'warning',
       scope: 'barangay',
       target_barangay_ids: [6, 9],
@@ -104,9 +108,15 @@ describe('alerts', () => {
     expect(alertRow({ ...input, scope: 'municipality', expiresInHours: null }).target_barangay_ids).toEqual([])
   })
 
+  it('stores empty Filipino text as null (English only)', () => {
+    expect(alertRow({ ...input, titleFil: ' ', bodyFil: '' })).toMatchObject({ title_fil: null, body_fil: null })
+  })
+
   it('validates title, message, and barangay selection', () => {
     expect(validateAlert(input)).toBeNull()
-    expect(validateAlert({ ...input, title: 'x' })).toMatch(/title/)
+    expect(validateAlert({ ...input, titleEn: 'x' })).toMatch(/title/)
+    expect(validateAlert({ ...input, bodyFil: '' })).toMatch(/both the Filipino title and message/)
+    expect(validateAlert({ ...input, titleFil: '', bodyFil: '' })).toBeNull()
     expect(validateAlert({ ...input, targetBarangayIds: [] })).toMatch(/barangay/)
   })
 })

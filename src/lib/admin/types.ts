@@ -122,20 +122,27 @@ export const DEFAULT_FILTERS: ReportFilters = { category: '', status: 'active', 
 
 export interface AdminAlert {
   id: string
-  title: string
-  body: string
+  title_en: string
+  body_en: string
+  title_fil: string | null
+  body_fil: string | null
   level: AlertLevel
   scope: 'municipality' | 'barangay'
   target_barangay_ids: number[]
   starts_at: string
   expires_at: string | null
   is_active: boolean
+  ended_at: string | null
   created_at: string
 }
 
 export interface AlertInput {
-  title: string
-  body: string
+  /** Required. */
+  titleEn: string
+  bodyEn: string
+  /** Optional; both or neither. */
+  titleFil: string
+  bodyFil: string
   level: AlertLevel
   scope: 'municipality' | 'barangay'
   targetBarangayIds: number[]

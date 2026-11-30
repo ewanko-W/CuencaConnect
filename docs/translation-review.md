@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 573. Reviewed: 0.
+Strings: 602. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -114,6 +114,8 @@ Strings: 573. Reviewed: 0.
 | `serverErrors.removeOnlyNew` | An office can be removed only before it starts working on the report. | Maaari lamang alisin ang isang opisina bago ito magsimulang umaksyon sa ulat. |  |
 | `serverErrors.notYourOffice` | This report is not routed to your office. | Hindi ipinasa sa iyong opisina ang ulat na ito. |  |
 | `serverErrors.reviewTransition` | This decision is not possible for the report's current review. | Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat. |  |
+| `serverErrors.ownBarangay` | You already receive alerts for your own barangay. | Natatanggap mo na ang mga alerto para sa sarili mong barangay. |  |
+| `serverErrors.followLimit` | You can follow at most 5 barangays. | Hanggang 5 barangay lamang ang maaari mong subaybayan. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -187,6 +189,15 @@ Strings: 573. Reviewed: 0.
 | `resident.profile.email` | Email | Email |  |
 | `resident.profile.verification` | Verification | Beripikasyon |  |
 | `resident.profile.language` | Language | Wika |  |
+| `resident.profile.followed.title` | Barangays you follow | Mga barangay na sinusubaybayan mo |  |
+| `resident.profile.followed.hint` | Get alerts for up to {{max}} barangays besides your own, for example where your family lives or where you work. | Makatanggap ng alerto para sa hanggang {{max}} barangay bukod sa iyo, halimbawa kung saan nakatira ang pamilya mo o kung saan ka nagtatrabaho. |  |
+| `resident.profile.followed.own` | Your barangay: {{name}} (always included) | Iyong barangay: {{name}} (laging kasama) |  |
+| `resident.profile.followed.listLabel` | Followed barangays | Mga sinusubaybayang barangay |  |
+| `resident.profile.followed.unfollow` | Stop following {{name}} | Ihinto ang pagsubaybay sa {{name}} |  |
+| `resident.profile.followed.full` | You follow {{max}} barangays, the maximum. Remove one to add another. | Sinusubaybayan mo na ang {{max}} barangay, ang pinakamarami. Mag-alis ng isa para magdagdag ng iba. |  |
+| `resident.profile.followed.add` | Add a barangay | Magdagdag ng barangay |  |
+| `resident.profile.followed.choose` | Choose a barangay | Pumili ng barangay |  |
+| `resident.profile.followed.follow` | Follow | Subaybayan |  |
 | `resident.verificationStatus.unverified` | Not verified | Hindi beripikado |  |
 | `resident.verificationStatus.pending` | Under review | Sinusuri |  |
 | `resident.verificationStatus.approved` | Verified | Beripikado |  |
@@ -314,9 +325,13 @@ Strings: 573. Reviewed: 0.
 | `resident.alerts.loading` | Loading alerts… | Nilo-load ang mga alerto… |  |
 | `resident.alerts.offlineCached` | Showing the alerts loaded before you went offline. New alerts appear when you reconnect. | Ipinapakita ang mga alertong na-load bago ka nag-offline. Lalabas ang mga bagong alerto kapag nakakonekta ka na. |  |
 | `resident.alerts.none` | There are no active alerts for your area. | Walang aktibong alerto para sa iyong lugar. |  |
-| `resident.alerts.forBarangay` | For your barangay | Para sa iyong barangay |  |
+| `resident.alerts.forBarangay` | For your barangays | Para sa iyong mga barangay |  |
 | `resident.alerts.forCuenca` | For all of Cuenca | Para sa buong Cuenca |  |
 | `resident.alerts.until` | until {{date}} | hanggang {{date}} |  |
+| `resident.alerts.scopeLabel` | Show alerts for | Ipakita ang mga alerto para sa |  |
+| `resident.alerts.mine` | My barangays | Aking mga barangay |  |
+| `resident.alerts.all` | All of Cuenca | Buong Cuenca |  |
+| `resident.alerts.forOther` | For other barangays | Para sa ibang barangay |  |
 | `resident.directory.title` | Hotlines and offices | Mga hotline at opisina |  |
 | `resident.directory.emergency` | National Emergency Hotline | Pambansang Emergency Hotline |  |
 | `resident.directory.emergencyServices` | police, fire, medical | pulis, bumbero, medikal |  |
@@ -415,8 +430,6 @@ Strings: 573. Reviewed: 0.
 | `admin.alerts.deactivate` | Deactivate | Ihinto |  |
 | `admin.alerts.newAlert` | New alert | Bagong alerto |  |
 | `admin.alerts.level` | Level | Antas |  |
-| `admin.alerts.alertTitle` | Title | Pamagat |  |
-| `admin.alerts.message` | Message | Mensahe |  |
 | `admin.alerts.sendTo` | Send to | Ipadala sa |  |
 | `admin.alerts.selectedBarangays` | Selected barangays | Mga piling barangay |  |
 | `admin.alerts.barangays` | Barangays | Mga barangay |  |
@@ -433,6 +446,22 @@ Strings: 573. Reviewed: 0.
 | `admin.alerts.errors.title` | Enter a title of at least 3 characters. | Maglagay ng pamagat na may hindi bababa sa 3 titik. |  |
 | `admin.alerts.errors.body` | Enter the message for residents. | Ilagay ang mensahe para sa mga residente. |  |
 | `admin.alerts.errors.barangays` | Select at least one barangay. | Pumili ng kahit isang barangay. |  |
+| `admin.alerts.errors.filBoth` | Fill in both the Filipino title and message, or leave both empty. | Punan ang pamagat at mensahe sa Filipino, o iwanang pareho itong blangko. |  |
+| `admin.alerts.errors.titleFil` | Enter a Filipino title of at least 3 characters. | Maglagay ng pamagat sa Filipino na may hindi bababa sa 3 titik. |  |
+| `admin.alerts.errors.bodyFil` | Enter the Filipino message for residents. | Ilagay ang mensahe sa Filipino para sa mga residente. |  |
+| `admin.alerts.guidance` | Write short, clear instructions. Do not include residents' names, phone numbers, addresses, or other personal details. | Sumulat ng maikli at malinaw na tagubilin. Huwag isama ang pangalan, numero ng telepono, address, o iba pang personal na detalye ng mga residente. |  |
+| `admin.alerts.english` | English (required) | English (kailangan) |  |
+| `admin.alerts.filipino` | Filipino (optional) | Filipino (opsyonal) |  |
+| `admin.alerts.titleEn` | English title | Pamagat sa English |  |
+| `admin.alerts.messageEn` | English message | Mensahe sa English |  |
+| `admin.alerts.titleFil` | Filipino title | Pamagat sa Filipino |  |
+| `admin.alerts.messageFil` | Filipino message | Mensahe sa Filipino |  |
+| `admin.alerts.warnings.title` | Possible personal data. Check the text before broadcasting: | Posibleng personal na datos. Suriin ang teksto bago ipadala: |  |
+| `admin.alerts.warnings.phone` | a phone number | numero ng telepono |  |
+| `admin.alerts.warnings.email` | an email address | email address |  |
+| `admin.alerts.warnings.address` | a house address (block, lot, purok, or house number) | address ng bahay (block, lot, purok, o numero ng bahay) |  |
+| `admin.alerts.warnings.name` | a person's name | pangalan ng tao |  |
+| `admin.alerts.warnings.note` | This is only a warning; you can still broadcast the alert. | Babala lamang ito; maaari mo pa ring ipadala ang alerto. |  |
 | `admin.keywords.title` | Triage keywords | Mga keyword sa triage |  |
 | `admin.keywords.intro` | A report that contains a keyword (whole word or phrase) is raised to at least that priority. Critical keywords mark the report critical. Changes apply to new reports immediately. | Ang ulat na may keyword (buong salita o parirala) ay itinataas sa hindi bababa sa prayoridad nito. Ang mga kritikal na keyword ay nagmamarka sa ulat bilang kritikal. Agad na nalalapat ang mga pagbabago sa mga bagong ulat. |  |
 | `admin.keywords.languageTabs` | Keyword language | Wika ng keyword |  |

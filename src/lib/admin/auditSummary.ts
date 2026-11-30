@@ -37,7 +37,7 @@ export function summarize(entry: AuditEntry): string {
     case 'report.status_changed':
       return withNote(t('admin.audit.summary.statusChanged', { from: String(o.status), to: String(n.status) }), n.note)
     case 'alerts.insert':
-      return t('admin.audit.summary.broadcast', { level: String(n.level), title: String(n.title) })
+      return t('admin.audit.summary.broadcast', { level: String(n.level), title: String(n.title_en ?? n.title) })
     case 'keywords.insert':
       return t('admin.audit.summary.keywordAdded', {
         term: String(n.term),

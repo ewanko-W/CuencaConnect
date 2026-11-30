@@ -4,19 +4,29 @@ import i18n from '../../i18n'
 import { isRetryableError, offlineLoadMessage } from '../network'
 import { supabase } from '../supabaseClient'
 import { AlertsContext, type AlertsState } from './AlertsContext'
-import { sortAlerts, type Alert } from './types'
+import { isAlertForBarangays, sortAlerts, type Alert } from './types'
 
-const ALERT_COLUMNS = 'id, title, body, level, scope, starts_at, expires_at'
+const ALERT_COLUMNS = 'id, title_en, body_en, title_fil, body_fil, level, scope, target_barangay_ids, starts_at, expires_at'
 
-type FetchResult = { alerts: Alert[]; error: null } | { alerts: null; error: string }
+type FetchResult = { alerts: Alert[]; barangayIds: number[]; error: null } | { alerts: null; barangayIds: null; error: string }
 
 async function fetchAlerts(client: SupabaseClient): Promise<FetchResult> {
   try {
-    const { data, error } = await client.from('alerts').select(ALERT_COLUMNS)
-    if (error) return { alerts: null, error: isRetryableError(error) ? offlineLoadMessage() : error.message }
-    return { alerts: sortAlerts(data as Alert[]), error: null }
+    const [alerts, mine] = await Promise.all([
+      client.from('alerts').select(ALERT_COLUMNS),
+      client.rpc('my_alert_barangay_ids'),
+    ])
+    const error = alerts.error ?? mine.error
+    if (error) {
+      return { alerts: null, barangayIds: null, error: isRetryableError(error) ? offlineLoadMessage() : error.message }
+    }
+    return { alerts: sortAlerts(alerts.data as Alert[]), barangayIds: (mine.data as number[] | null) ?? [], error: null }
   } catch (err) {
-    return { alerts: null, error: isRetryableError(err) ? offlineLoadMessage() : i18n.t('common.somethingWentWrong') }
+    return {
+      alerts: null,
+      barangayIds: null,
+      error: isRetryableError(err) ? offlineLoadMessage() : i18n.t('common.somethingWentWrong'),
+    }
   }
 }
 
@@ -33,14 +43,18 @@ export function AlertsProvider({
   children: ReactNode
   client?: SupabaseClient | null
 }) {
-  const [alerts, setAlerts] = useState<Alert[]>([])
+  const [allAlerts, setAllAlerts] = useState<Alert[]>([])
+  const [myBarangayIds, setMyBarangayIds] = useState<number[]>([])
   const [loading, setLoading] = useState(client !== null)
   const [error, setError] = useState<string | null>(null)
   const [live, setLive] = useState(false)
 
   const apply = useCallback((result: FetchResult) => {
     setError(result.error)
-    if (result.alerts) setAlerts(result.alerts)
+    if (result.alerts) {
+      setAllAlerts(result.alerts)
+      setMyBarangayIds(result.barangayIds)
+    }
     setLoading(false)
   }, [])
 
@@ -75,9 +89,9 @@ export function AlertsProvider({
     }
   }, [apply, client])
 
-  const value = useMemo<AlertsState>(
-    () => ({ alerts, loading, error, live, reload }),
-    [alerts, loading, error, live, reload],
-  )
+  const value = useMemo<AlertsState>(() => {
+    const alerts = allAlerts.filter((a) => isAlertForBarangays(a, myBarangayIds))
+    return { alerts, allAlerts, myBarangayIds, loading, error, live, reload }
+  }, [allAlerts, myBarangayIds, loading, error, live, reload])
   return <AlertsContext.Provider value={value}>{children}</AlertsContext.Provider>
 }

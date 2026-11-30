@@ -1,7 +1,7 @@
 import { translateServerError } from '../../lib/serverErrors'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { broadcastAlert, fetchAllAlerts, setAlertActive } from '../../lib/admin/api'
+import { broadcastAlert, checkAlertText, fetchAllAlerts, setAlertActive, type PersonalDataKind } from '../../lib/admin/api'
 import type { AlertInput } from '../../lib/admin/types'
 import { validateAlert } from '../../lib/admin/validateAlert'
 import type { AlertLevel } from '../../lib/alerts/types'
@@ -11,8 +11,10 @@ import { formatDateTime } from '../../lib/format'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 const EMPTY: AlertInput = {
-  title: '',
-  body: '',
+  titleEn: '',
+  bodyEn: '',
+  titleFil: '',
+  bodyFil: '',
   level: 'advisory',
   scope: 'municipality',
   targetBarangayIds: [],
@@ -50,8 +52,16 @@ export function AdminAlertsPage() {
                         : t('admin.alerts.active')}
                   </span>
                 </div>
-                <h3>{a.title}</h3>
-                <p className="small">{a.body}</p>
+                <h3>{a.title_en}</h3>
+                <p className="small">{a.body_en}</p>
+                {a.title_fil && (
+                  <div className="alert-translation" lang="fil">
+                    <p className="small">
+                      <strong>{a.title_fil}</strong>
+                    </p>
+                    <p className="small">{a.body_fil}</p>
+                  </div>
+                )}
                 <p className="muted small">
                   {a.scope === 'municipality'
                     ? t('admin.alerts.allCuenca')
@@ -132,14 +142,30 @@ export function AlertComposer({ barangays, onSent }: { barangays: Barangay[]; on
           </label>
         ))}
       </fieldset>
-      <label className="field">
-        <span>{t('admin.alerts.alertTitle')}</span>
-        <input value={input.title} maxLength={120} onChange={(e) => set('title', e.target.value)} />
-      </label>
-      <label className="field">
-        <span>{t('admin.alerts.message')}</span>
-        <textarea rows={4} maxLength={2000} value={input.body} onChange={(e) => set('body', e.target.value)} />
-      </label>
+      <p className="muted small">{t('admin.alerts.guidance')}</p>
+      <fieldset className="stack">
+        <legend>{t('admin.alerts.english')}</legend>
+        <label className="field">
+          <span>{t('admin.alerts.titleEn')}</span>
+          <input value={input.titleEn} maxLength={120} onChange={(e) => set('titleEn', e.target.value)} />
+        </label>
+        <label className="field">
+          <span>{t('admin.alerts.messageEn')}</span>
+          <textarea rows={4} maxLength={2000} value={input.bodyEn} onChange={(e) => set('bodyEn', e.target.value)} />
+        </label>
+      </fieldset>
+      <fieldset className="stack" lang="fil">
+        <legend>{t('admin.alerts.filipino')}</legend>
+        <label className="field">
+          <span>{t('admin.alerts.titleFil')}</span>
+          <input value={input.titleFil} maxLength={120} onChange={(e) => set('titleFil', e.target.value)} />
+        </label>
+        <label className="field">
+          <span>{t('admin.alerts.messageFil')}</span>
+          <textarea rows={4} maxLength={2000} value={input.bodyFil} onChange={(e) => set('bodyFil', e.target.value)} />
+        </label>
+      </fieldset>
+      <PersonalDataWarning input={input} />
       <fieldset className="segmented">
         <legend>{t('admin.alerts.sendTo')}</legend>
         <label className="segmented__option">
@@ -189,5 +215,50 @@ export function AlertComposer({ barangays, onSent }: { barangays: Barangay[]; on
         {busy ? t('common.sending') : t('admin.alerts.broadcast')}
       </button>
     </form>
+  )
+}
+
+/**
+ * Warns (does not block) when the alert text seems to contain personal
+ * data: phone numbers, emails, house addresses, or names. The check runs in
+ * the database (alert_text_warnings) shortly after the admin stops typing.
+ */
+export function PersonalDataWarning({ input }: { input: AlertInput }) {
+  const { t } = useTranslation()
+  const [kinds, setKinds] = useState<PersonalDataKind[]>([])
+  const { titleEn, bodyEn, titleFil, bodyFil } = input
+
+  useEffect(() => {
+    let active = true
+    const timer = window.setTimeout(() => {
+      if (!(titleEn + bodyEn + titleFil + bodyFil).trim()) {
+        setKinds([])
+        return
+      }
+      checkAlertText({ titleEn, bodyEn, titleFil, bodyFil })
+        .then((found) => {
+          if (active) setKinds(found)
+        })
+        .catch(() => {
+          // The warning is a convenience; the alert can still be sent.
+        })
+    }, 600)
+    return () => {
+      active = false
+      window.clearTimeout(timer)
+    }
+  }, [titleEn, bodyEn, titleFil, bodyFil])
+
+  if (kinds.length === 0) return null
+  return (
+    <div className="alert alert--warning small" role="status">
+      <p>{t('admin.alerts.warnings.title')}</p>
+      <ul>
+        {kinds.map((kind) => (
+          <li key={kind}>{t(`admin.alerts.warnings.${kind}`)}</li>
+        ))}
+      </ul>
+      <p>{t('admin.alerts.warnings.note')}</p>
+    </div>
   )
 }

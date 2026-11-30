@@ -122,7 +122,9 @@
     "reasonRequired": "Kailangan ng dahilan.",
     "removeOnlyNew": "Maaari lamang alisin ang isang opisina bago ito magsimulang umaksyon sa ulat.",
     "notYourOffice": "Hindi ipinasa sa iyong opisina ang ulat na ito.",
-    "reviewTransition": "Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat."
+    "reviewTransition": "Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat.",
+    "ownBarangay": "Natatanggap mo na ang mga alerto para sa sarili mong barangay.",
+    "followLimit": "Hanggang 5 barangay lamang ang maaari mong subaybayan."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -216,7 +218,18 @@
       "displayName": "Pangalang ipapakita",
       "email": "Email",
       "verification": "Beripikasyon",
-      "language": "Wika"
+      "language": "Wika",
+      "followed": {
+        "title": "Mga barangay na sinusubaybayan mo",
+        "hint": "Makatanggap ng alerto para sa hanggang {{max}} barangay bukod sa iyo, halimbawa kung saan nakatira ang pamilya mo o kung saan ka nagtatrabaho.",
+        "own": "Iyong barangay: {{name}} (laging kasama)",
+        "listLabel": "Mga sinusubaybayang barangay",
+        "unfollow": "Ihinto ang pagsubaybay sa {{name}}",
+        "full": "Sinusubaybayan mo na ang {{max}} barangay, ang pinakamarami. Mag-alis ng isa para magdagdag ng iba.",
+        "add": "Magdagdag ng barangay",
+        "choose": "Pumili ng barangay",
+        "follow": "Subaybayan"
+      }
     },
     "verificationStatus": {
       "unverified": "Hindi beripikado",
@@ -368,9 +381,13 @@
       "loading": "Nilo-load ang mga alerto…",
       "offlineCached": "Ipinapakita ang mga alertong na-load bago ka nag-offline. Lalabas ang mga bagong alerto kapag nakakonekta ka na.",
       "none": "Walang aktibong alerto para sa iyong lugar.",
-      "forBarangay": "Para sa iyong barangay",
+      "forBarangay": "Para sa iyong mga barangay",
       "forCuenca": "Para sa buong Cuenca",
-      "until": "hanggang {{date}}"
+      "until": "hanggang {{date}}",
+      "scopeLabel": "Ipakita ang mga alerto para sa",
+      "mine": "Aking mga barangay",
+      "all": "Buong Cuenca",
+      "forOther": "Para sa ibang barangay"
     },
     "directory": {
       "title": "Mga hotline at opisina",
@@ -487,8 +504,6 @@
       "deactivate": "Ihinto",
       "newAlert": "Bagong alerto",
       "level": "Antas",
-      "alertTitle": "Pamagat",
-      "message": "Mensahe",
       "sendTo": "Ipadala sa",
       "selectedBarangays": "Mga piling barangay",
       "barangays": "Mga barangay",
@@ -505,7 +520,25 @@
       "errors": {
         "title": "Maglagay ng pamagat na may hindi bababa sa 3 titik.",
         "body": "Ilagay ang mensahe para sa mga residente.",
-        "barangays": "Pumili ng kahit isang barangay."
+        "barangays": "Pumili ng kahit isang barangay.",
+        "filBoth": "Punan ang pamagat at mensahe sa Filipino, o iwanang pareho itong blangko.",
+        "titleFil": "Maglagay ng pamagat sa Filipino na may hindi bababa sa 3 titik.",
+        "bodyFil": "Ilagay ang mensahe sa Filipino para sa mga residente."
+      },
+      "guidance": "Sumulat ng maikli at malinaw na tagubilin. Huwag isama ang pangalan, numero ng telepono, address, o iba pang personal na detalye ng mga residente.",
+      "english": "English (kailangan)",
+      "filipino": "Filipino (opsyonal)",
+      "titleEn": "Pamagat sa English",
+      "messageEn": "Mensahe sa English",
+      "titleFil": "Pamagat sa Filipino",
+      "messageFil": "Mensahe sa Filipino",
+      "warnings": {
+        "title": "Posibleng personal na datos. Suriin ang teksto bago ipadala:",
+        "phone": "numero ng telepono",
+        "email": "email address",
+        "address": "address ng bahay (block, lot, purok, o numero ng bahay)",
+        "name": "pangalan ng tao",
+        "note": "Babala lamang ito; maaari mo pa ring ipadala ang alerto."
       }
     },
     "keywords": {

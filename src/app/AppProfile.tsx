@@ -2,6 +2,7 @@ import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageToggle } from '../components/i18n/LanguageToggle'
 import { useAuth } from '../lib/auth/AuthContext'
+import { FollowedBarangays } from './profile/FollowedBarangays'
 
 export function AppProfile() {
   const { t } = useTranslation()
@@ -22,6 +23,7 @@ export function AppProfile() {
         <h2 id="profile-language">{t('resident.profile.language')}</h2>
         <LanguageToggle />
       </section>
+      <FollowedBarangays />
       <button type="button" className="button with-icon" onClick={() => void signOut()}>
         <LogOut size={18} aria-hidden="true" />
         {t('common.signOut')}

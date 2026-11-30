@@ -176,7 +176,9 @@ export async function fetchAllAlerts(): Promise<AdminAlert[]> {
   return check(
     await client()
       .from('alerts')
-      .select('id, title, body, level, scope, target_barangay_ids, starts_at, expires_at, is_active, created_at')
+      .select(
+        'id, title_en, body_en, title_fil, body_fil, level, scope, target_barangay_ids, starts_at, expires_at, is_active, ended_at, created_at',
+      )
       .order('created_at', { ascending: false })
       .limit(100),
   ) as AdminAlert[]
@@ -184,8 +186,11 @@ export async function fetchAllAlerts(): Promise<AdminAlert[]> {
 
 export function alertRow(input: AlertInput, now: Date = new Date()) {
   return {
-    title: input.title.trim(),
-    body: input.body.trim(),
+    title_en: input.titleEn.trim(),
+    body_en: input.bodyEn.trim(),
+    // Filipino text is optional: both or neither (enforced by the table).
+    title_fil: input.titleFil.trim() || null,
+    body_fil: input.bodyFil.trim() || null,
     level: input.level,
     scope: input.scope,
     target_barangay_ids: input.scope === 'barangay' ? input.targetBarangayIds : [],
@@ -197,6 +202,20 @@ export function alertRow(input: AlertInput, now: Date = new Date()) {
 export async function broadcastAlert(input: AlertInput): Promise<void> {
   // created_by defaults to auth.uid(); the insert is audited by a trigger.
   check(await client().from('alerts').insert(alertRow(input)))
+}
+
+export type PersonalDataKind = 'phone' | 'email' | 'address' | 'name'
+
+/** Kinds of personal data found in the alert text (a warning, not a block). */
+export async function checkAlertText(input: Pick<AlertInput, 'titleEn' | 'bodyEn' | 'titleFil' | 'bodyFil'>): Promise<PersonalDataKind[]> {
+  return check(
+    await client().rpc('alert_text_warnings', {
+      p_title_en: input.titleEn,
+      p_body_en: input.bodyEn,
+      p_title_fil: input.titleFil || null,
+      p_body_fil: input.bodyFil || null,
+    }),
+  ) as PersonalDataKind[]
 }
 
 export async function setAlertActive(id: string, isActive: boolean): Promise<void> {
