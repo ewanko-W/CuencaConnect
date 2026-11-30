@@ -255,7 +255,7 @@
     "gate": {
       "title": {
         "reporting": "Reporting requires a verified account",
-        "map": "The incident map requires a verified account"
+        "map": "Reports in your barangays require a verified account"
       },
       "unverified": "ID verification is required before you can report incidents, view the incident map, or vote.",
       "pending": "Your ID is being reviewed. You can report incidents once it is approved.",
@@ -373,20 +373,22 @@
       "reason": "Reason: {{reason}}"
     },
     "map": {
-      "title": "Nearby incidents",
-      "locating": "Finding your location…",
-      "intro": "Active incidents within {{distance}}. Locations are approximate.",
-      "label": "Map of nearby incidents",
-      "loading": "Loading incidents…",
-      "none": "No active incidents nearby",
-      "count": "{{count}} active incident(s)",
-      "pinTitle": "{{category}}, {{distance}} away",
-      "away": "{{distance}} away",
-      "reportedAgo": "reported {{time}}",
+      "title": "Reports in my barangays",
+      "intro": "Open reports from the last 14 days in your barangay and the barangays you follow. Medical and crime reports show only the barangay and the date.",
+      "followHint": "Follow more barangays in your <profileLink>Profile</profileLink>.",
+      "label": "Map of reports in your barangays",
+      "loading": "Loading reports…",
+      "none": "No open reports in your barangays.",
+      "count": "{{count}} report(s)",
+      "pinTitle": "{{category}}, {{barangay}}",
+      "around": "{{day}}, around {{time}}",
       "yourReport": "Your report",
-      "incident": "{{category}} incident",
-      "closeDetails": "Close incident details",
-      "haveYouSeen": "Have you seen this? Your vote helps responders prioritize."
+      "incident": "{{category}} report",
+      "closeDetails": "Close report details",
+      "haveYouSeen": "Have you seen this? Your vote helps responders prioritize.",
+      "sensitiveCount": "{{count}} medical or crime report(s) in {{barangay}}. Details are hidden to protect the people involved.",
+      "sensitiveLocation": "Exact location hidden (sensitive report).",
+      "sensitiveListLabel": "Medical and crime reports (details hidden)"
     },
     "alerts": {
       "title": "Alerts",

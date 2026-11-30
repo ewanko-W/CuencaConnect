@@ -13,7 +13,7 @@ vi.mock('../lib/reports/api', async (importOriginal) => {
 describe('resident area: verification gating (CLAUDE.md)', () => {
   it.each([
     ['/app/report', /reporting requires a verified account/i],
-    ['/app/map', /the incident map requires a verified account/i],
+    ['/app/map', /reports in your barangays require a verified account/i],
     ['/app/reports', /reporting requires a verified account/i],
   ])('unverified residents see a verification notice on %s', async (path, heading) => {
     renderWithAuth(path, authAs('resident'))
@@ -25,10 +25,10 @@ describe('resident area: verification gating (CLAUDE.md)', () => {
     expect(await screen.findByRole('heading', { name: 'Alerts' })).toBeInTheDocument()
   })
 
-  it('verified residents see the nearby map', async () => {
+  it('verified residents see the map of reports in their barangays', async () => {
     renderWithAuth('/app/map', authAs('resident', { profile: makeProfile('resident', { verification_status: 'approved' }) }))
-    expect(await screen.findByRole('region', { name: 'Map of nearby incidents' })).toBeInTheDocument()
-    expect(await screen.findByRole('heading', { name: 'No active incidents nearby' })).toBeInTheDocument()
+    expect(await screen.findByRole('region', { name: 'Map of reports in your barangays' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'No open reports in your barangays.' })).toBeInTheDocument()
   })
 
   it('the bottom navigation links to every resident feature', async () => {

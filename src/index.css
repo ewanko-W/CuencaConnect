@@ -1911,3 +1911,8 @@ fieldset progress {
 .chip__remove:focus-visible {
   outline: 3px solid var(--color-primary);
 }
+
+.sensitive-count {
+  align-items: flex-start;
+  overflow-wrap: break-word;
+}

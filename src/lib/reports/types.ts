@@ -89,21 +89,46 @@ export interface ReportDetail extends MyReport {
   review_reason: string | null
 }
 
-export interface NearbyReport {
+/**
+ * One row of nearby_reports() ("Reports in my barangays"). Never includes
+ * the reporter, the description, or media.
+ */
+export interface MapReport {
+  kind: 'report'
+  /** Kept so residents can confirm or dispute. */
   id: string
   categories: ReportCategory[]
   status: ReportStatus
-  approx_lat: number
-  approx_lng: number
-  distance_m: number
-  created_at: string
+  /** Medical or crime: shown at the barangay reference point, date only. */
+  is_sensitive: boolean
+  is_critical: boolean
+  community_status: CommunityStatus
+  barangay_id: number
+  barangay_name: string
+  /** Exact pin for non-sensitive reports; the barangay reference point (or null) for sensitive ones. */
+  lat: number | null
+  lng: number | null
+  /** yyyy-mm-dd, Philippine time. */
+  reported_date: string
+  /** 0 to 23 for non-sensitive reports; null for sensitive ones. */
+  reported_hour: number | null
   confirm_count: number
   dispute_count: number
   my_vote: VoteType | null
   is_mine: boolean
-  is_critical: boolean
-  community_status: CommunityStatus
 }
+
+/** Fewer than 3 sensitive reports in a barangay: only their number is shown. */
+export interface SensitiveCount {
+  kind: 'sensitive_count'
+  barangay_id: number
+  barangay_name: string
+  lat: number | null
+  lng: number | null
+  sensitive_count: number
+}
+
+export type NearbyReport = MapReport | SensitiveCount
 
 export interface VoteResult {
   confirm_count: number

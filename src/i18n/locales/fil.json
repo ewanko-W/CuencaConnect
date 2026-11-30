@@ -255,7 +255,7 @@
     "gate": {
       "title": {
         "reporting": "Kailangan ng beripikadong account para makapag-ulat",
-        "map": "Kailangan ng beripikadong account para makita ang mapa ng insidente"
+        "map": "Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay"
       },
       "unverified": "Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto.",
       "pending": "Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito.",
@@ -373,20 +373,22 @@
       "reason": "Dahilan: {{reason}}"
     },
     "map": {
-      "title": "Mga kalapit na insidente",
-      "locating": "Hinahanap ang iyong lokasyon…",
-      "intro": "Mga aktibong insidente sa loob ng {{distance}}. Tinatayang lokasyon lamang ang ipinapakita.",
-      "label": "Mapa ng mga kalapit na insidente",
-      "loading": "Nilo-load ang mga insidente…",
-      "none": "Walang aktibong insidente sa malapit",
-      "count": "{{count}} aktibong insidente",
-      "pinTitle": "{{category}}, {{distance}} ang layo",
-      "away": "{{distance}} ang layo",
-      "reportedAgo": "iniulat {{time}}",
+      "title": "Mga ulat sa aking mga barangay",
+      "intro": "Mga bukas na ulat mula sa nakaraang 14 na araw sa iyong barangay at sa mga barangay na sinusubaybayan mo. Barangay at petsa lamang ang ipinapakita para sa mga ulat na medikal at krimen.",
+      "followHint": "Sumubaybay ng iba pang barangay sa iyong <profileLink>Profile</profileLink>.",
+      "label": "Mapa ng mga ulat sa iyong mga barangay",
+      "loading": "Nilo-load ang mga ulat…",
+      "none": "Walang bukas na ulat sa iyong mga barangay.",
+      "count": "{{count}} ulat",
+      "pinTitle": "{{category}}, {{barangay}}",
+      "around": "{{day}}, bandang {{time}}",
       "yourReport": "Iyong ulat",
-      "incident": "Insidente: {{category}}",
-      "closeDetails": "Isara ang detalye ng insidente",
-      "haveYouSeen": "Nakita mo ba ito? Nakakatulong ang iyong boto para matukoy ng mga responder kung alin ang uunahin."
+      "incident": "Ulat: {{category}}",
+      "closeDetails": "Isara ang detalye ng ulat",
+      "haveYouSeen": "Nakita mo ba ito? Nakatutulong ang iyong boto para unahin ng mga tumutugon.",
+      "sensitiveCount": "{{count}} ulat na medikal o krimen sa {{barangay}}. Nakatago ang mga detalye para protektahan ang mga sangkot.",
+      "sensitiveLocation": "Nakatago ang eksaktong lokasyon (sensitibong ulat).",
+      "sensitiveListLabel": "Mga ulat na medikal at krimen (nakatago ang detalye)"
     },
     "alerts": {
       "title": "Mga alerto",

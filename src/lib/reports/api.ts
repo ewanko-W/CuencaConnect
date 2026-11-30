@@ -164,8 +164,9 @@ export async function signMedia(
   return { photoUrls, videoUrl }
 }
 
-export async function fetchNearbyReports(lat: number, lng: number, radiusM = 3000): Promise<NearbyReport[]> {
-  const { data, error } = await client().rpc('nearby_reports', { p_lat: lat, p_lng: lng, p_radius_m: radiusM })
+/** Reports in the resident's own and followed barangays (no device location is sent). */
+export async function fetchNearbyReports(): Promise<NearbyReport[]> {
+  const { data, error } = await client().rpc('nearby_reports')
   if (error) fail(error.message)
   return data as NearbyReport[]
 }

@@ -225,6 +225,12 @@ Tests 005, 007, 009 and 010 are updated.
 **Seed:** route several demo and simulated reports to BFP, so that `bfp.staff@example.test` has data to work with.
 
 ## Batch 6: Alerts, Web Push, privacy notice v3, `nearby_reports`
+
+> **As built (2026-12-03).** Built as planned, with these notes:
+> - The map lists accepted reports that are still open (not resolved, rejected, or duplicate), since votes are closed on closed reports.
+> - Barangay locations were not available yet. `barangays.reference_point` is empty, so sensitive reports show only the barangay name (no pin) until reference points or boundary polygons are loaded; the database already uses them when present.
+> - Push targeting follows the plan: an unverified resident gets pushes for municipality-wide alerts and for barangays they follow, not for their own barangay until verified (they cannot follow their own barangay).
+> - Without Docker or Deno here, `pg_net` and Vault were replaced by stand-ins in the local pgTAP run, and the Edge Function's logic is tested through `supabase/functions/_shared/pushPayload.ts`; the function itself must be run with `npx supabase functions serve`.
 **Migration** `…_alerts_bilingual_follow.sql`
 - **Alert text:**
   - rename `title`/`body` to `title_en`/`body_en` (required);

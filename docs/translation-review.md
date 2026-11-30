@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 622. Reviewed: 0.
+Strings: 624. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ Strings: 622. Reviewed: 0.
 | `resident.verificationStatus.approved` | Verified | Beripikado |  |
 | `resident.verificationStatus.rejected` | Not approved | Hindi naaprubahan |  |
 | `resident.gate.title.reporting` | Reporting requires a verified account | Kailangan ng beripikadong account para makapag-ulat |  |
-| `resident.gate.title.map` | The incident map requires a verified account | Kailangan ng beripikadong account para makita ang mapa ng insidente |  |
+| `resident.gate.title.map` | Reports in your barangays require a verified account | Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay |  |
 | `resident.gate.unverified` | ID verification is required before you can report incidents, view the incident map, or vote. | Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto. |  |
 | `resident.gate.pending` | Your ID is being reviewed. You can report incidents once it is approved. | Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito. |  |
 | `resident.gate.rejected` | Your ID verification was not approved. Please submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID. |  |
@@ -317,20 +317,22 @@ Strings: 622. Reviewed: 0.
 | `resident.detail.videoLabel` | Video of the incident | Video ng insidente |  |
 | `resident.detail.offices` | Offices working on it | Mga opisinang umaaksyon |  |
 | `resident.detail.reason` | Reason: {{reason}} | Dahilan: {{reason}} |  |
-| `resident.map.title` | Nearby incidents | Mga kalapit na insidente |  |
-| `resident.map.locating` | Finding your location… | Hinahanap ang iyong lokasyon… |  |
-| `resident.map.intro` | Active incidents within {{distance}}. Locations are approximate. | Mga aktibong insidente sa loob ng {{distance}}. Tinatayang lokasyon lamang ang ipinapakita. |  |
-| `resident.map.label` | Map of nearby incidents | Mapa ng mga kalapit na insidente |  |
-| `resident.map.loading` | Loading incidents… | Nilo-load ang mga insidente… |  |
-| `resident.map.none` | No active incidents nearby | Walang aktibong insidente sa malapit |  |
-| `resident.map.count` | {{count}} active incident(s) | {{count}} aktibong insidente |  |
-| `resident.map.pinTitle` | {{category}}, {{distance}} away | {{category}}, {{distance}} ang layo |  |
-| `resident.map.away` | {{distance}} away | {{distance}} ang layo |  |
-| `resident.map.reportedAgo` | reported {{time}} | iniulat {{time}} |  |
+| `resident.map.title` | Reports in my barangays | Mga ulat sa aking mga barangay |  |
+| `resident.map.intro` | Open reports from the last 14 days in your barangay and the barangays you follow. Medical and crime reports show only the barangay and the date. | Mga bukas na ulat mula sa nakaraang 14 na araw sa iyong barangay at sa mga barangay na sinusubaybayan mo. Barangay at petsa lamang ang ipinapakita para sa mga ulat na medikal at krimen. |  |
+| `resident.map.followHint` | Follow more barangays in your &lt;profileLink&gt;Profile&lt;/profileLink&gt;. | Sumubaybay ng iba pang barangay sa iyong &lt;profileLink&gt;Profile&lt;/profileLink&gt;. |  |
+| `resident.map.label` | Map of reports in your barangays | Mapa ng mga ulat sa iyong mga barangay |  |
+| `resident.map.loading` | Loading reports… | Nilo-load ang mga ulat… |  |
+| `resident.map.none` | No open reports in your barangays. | Walang bukas na ulat sa iyong mga barangay. |  |
+| `resident.map.count` | {{count}} report(s) | {{count}} ulat |  |
+| `resident.map.pinTitle` | {{category}}, {{barangay}} | {{category}}, {{barangay}} |  |
+| `resident.map.around` | {{day}}, around {{time}} | {{day}}, bandang {{time}} |  |
 | `resident.map.yourReport` | Your report | Iyong ulat |  |
-| `resident.map.incident` | {{category}} incident | Insidente: {{category}} |  |
-| `resident.map.closeDetails` | Close incident details | Isara ang detalye ng insidente |  |
-| `resident.map.haveYouSeen` | Have you seen this? Your vote helps responders prioritize. | Nakita mo ba ito? Nakakatulong ang iyong boto para matukoy ng mga responder kung alin ang uunahin. |  |
+| `resident.map.incident` | {{category}} report | Ulat: {{category}} |  |
+| `resident.map.closeDetails` | Close report details | Isara ang detalye ng ulat |  |
+| `resident.map.haveYouSeen` | Have you seen this? Your vote helps responders prioritize. | Nakita mo ba ito? Nakatutulong ang iyong boto para unahin ng mga tumutugon. |  |
+| `resident.map.sensitiveCount` | {{count}} medical or crime report(s) in {{barangay}}. Details are hidden to protect the people involved. | {{count}} ulat na medikal o krimen sa {{barangay}}. Nakatago ang mga detalye para protektahan ang mga sangkot. |  |
+| `resident.map.sensitiveLocation` | Exact location hidden (sensitive report). | Nakatago ang eksaktong lokasyon (sensitibong ulat). |  |
+| `resident.map.sensitiveListLabel` | Medical and crime reports (details hidden) | Mga ulat na medikal at krimen (nakatago ang detalye) |  |
 | `resident.alerts.title` | Alerts | Mga alerto |  |
 | `resident.alerts.live` | Live | Live |  |
 | `resident.alerts.connecting` | Connecting… | Kumokonekta… |  |

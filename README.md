@@ -191,8 +191,9 @@ The repository already contains `netlify.toml`, which provides the build setting
 |---|---|---|
 | Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
 | My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status | `/app/reports` | Verified residents |
-| Nearby active incidents with **Confirm / Dispute** (one vote per user per report) | `/app/map` | Verified residents |
-| Alerts, delivered live | `/app/alerts` | All residents |
+| Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report); no device location used | `/app/map` | Verified residents |
+| Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
+| Profile: language, up to 5 followed barangays, alert notifications (Web Push) on or off | `/app/profile` | All residents |
 | Hotlines and offices | `/app/directory` | All residents |
 
 ### Command Center (`/admin`)
@@ -200,7 +201,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 |---|---|
 | Map and priority table with filters; open critical reports are always shown | `/admin/command` |
 | Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
-| Broadcast alerts to all of Cuenca or to selected barangays | `/admin/alerts` |
+| Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
 | Append-only audit log of admin actions | `/admin/audit` |
 

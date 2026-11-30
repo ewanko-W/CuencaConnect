@@ -1,20 +1,24 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { IncidentCard } from '../../app/map/NearbyMapPage'
-import type { NearbyReport } from '../../lib/reports/types'
+import type { MapReport } from '../../lib/reports/types'
 import { CommunityBadge } from './CommunityBadge'
 
 vi.mock('../map/BaseMap', () => ({ BaseMap: () => null }))
 vi.mock('../../lib/reports/api', () => ({ castVote: vi.fn(), withdrawVote: vi.fn(), fetchNearbyReports: vi.fn() }))
 
-const base: NearbyReport = {
+const base: MapReport = {
+  kind: 'report',
   id: 'r1',
   categories: ['fire'],
-  status: 'submitted',
-  approx_lat: 13.91,
-  approx_lng: 121.05,
-  distance_m: 120,
-  created_at: new Date().toISOString(),
+  status: 'routed',
+  is_sensitive: false,
+  barangay_id: 6,
+  barangay_name: 'Dita',
+  lat: 13.91,
+  lng: 121.05,
+  reported_date: '2026-11-30',
+  reported_hour: 15,
   confirm_count: 0,
   dispute_count: 4,
   my_vote: null,
@@ -36,7 +40,7 @@ describe('CommunityBadge', () => {
   })
 })
 
-describe('IncidentCard (nearby map)', () => {
+describe('IncidentCard (reports in my barangays)', () => {
   it('keeps a disputed critical report visible and explains why', () => {
     render(<IncidentCard report={base} onVote={vi.fn()} onClose={vi.fn()} />)
     expect(screen.getByText('Critical')).toBeInTheDocument()
@@ -55,5 +59,19 @@ describe('IncidentCard (nearby map)', () => {
     expect(screen.queryByText('Critical')).not.toBeInTheDocument()
     expect(screen.getByText('Community-confirmed')).toBeInTheDocument()
     expect(screen.queryByRole('note')).not.toBeInTheDocument()
+  })
+
+  it('shows the barangay and day, with the hour only for non-sensitive reports', () => {
+    const { rerender } = render(<IncidentCard report={base} onVote={vi.fn()} onClose={vi.fn()} />)
+    expect(screen.getByText(/Dita · Nov 30, 2026, around 3 PM/)).toBeInTheDocument()
+    rerender(
+      <IncidentCard
+        report={{ ...base, categories: ['medical'], is_sensitive: true, reported_hour: null }}
+        onVote={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('Dita · Nov 30, 2026')).toBeInTheDocument()
+    expect(screen.getByText('Exact location hidden (sensitive report).')).toBeInTheDocument()
   })
 })

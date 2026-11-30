@@ -1,54 +1,53 @@
-import { X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { ShieldAlert, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
+import { Marker } from 'react-leaflet'
+import { Link } from 'react-router-dom'
 import { CategoryList } from '../../components/icons/CategoryLabel'
 import { categoryNames } from '../../components/icons/categoryNames'
-import { useMemo, useState } from 'react'
-import { Marker } from 'react-leaflet'
 import { BaseMap } from '../../components/map/BaseMap'
 import { pinIcon } from '../../components/map/pinIcon'
 import { CommunityBadge, DisputedCriticalNote } from '../../components/reports/CommunityBadge'
 import { StatusBadge } from '../../components/reports/StatusBadge'
 import { VoteButtons } from '../../components/reports/VoteButtons'
 import { VerificationGate } from '../../components/VerificationGate'
-import { formatRelative } from '../../lib/format'
-import { CUENCA_CENTER, formatDistance, isWithinCuenca, type LatLng } from '../../lib/geo/cuenca'
-import { isUsableFix, useGeolocation } from '../../lib/geo/useGeolocation'
+import { formatReportedDay } from '../../lib/format'
+import { CUENCA_CENTER } from '../../lib/geo/cuenca'
 import { fetchNearbyReports } from '../../lib/reports/api'
-import type { NearbyReport, VoteResult } from '../../lib/reports/types'
+import type { MapReport, NearbyReport, SensitiveCount, VoteResult } from '../../lib/reports/types'
 import { useAsyncData } from '../../lib/useAsyncData'
 
-const RADIUS_M = 3000
-
+/**
+ * "Reports in my barangays": open reports in the resident's own and followed
+ * barangays, from nearby_reports(). The device location is never used.
+ */
 export function NearbyMapPage() {
   const { t } = useTranslation()
   return (
     <section className="stack">
       <h1>{t('resident.map.title')}</h1>
       <VerificationGate feature="map">
-        <NearbyMap />
+        <BarangayReports />
       </VerificationGate>
     </section>
   )
 }
 
-function NearbyMap() {
+function isReport(row: NearbyReport): row is MapReport {
+  return row.kind === 'report'
+}
+
+function BarangayReports() {
   const { t } = useTranslation()
-  const { state: geo, fix } = useGeolocation({ auto: true })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [overrides, setOverrides] = useState<Record<string, VoteResult>>({})
-
-  // Outside Cuenca (e.g., testing elsewhere): use the town center instead.
-  const center: LatLng = isUsableFix(fix) && isWithinCuenca(fix) ? { lat: fix.lat, lng: fix.lng } : CUENCA_CENTER
-
-  const { data, error, loading, reload } = useAsyncData(
-    () => fetchNearbyReports(center.lat, center.lng, RADIUS_M),
-    [center.lat, center.lng],
-  )
+  const { data, error, loading, reload } = useAsyncData(fetchNearbyReports, [])
 
   const reports = useMemo(
-    () => (data ?? []).map((r) => ({ ...r, ...(overrides[r.id] ?? {}) })),
+    () => (data ?? []).filter(isReport).map((r) => ({ ...r, ...(overrides[r.id] ?? {}) })),
     [data, overrides],
   )
+  const counts = useMemo(() => (data ?? []).filter((r): r is SensitiveCount => r.kind === 'sensitive_count'), [data])
   const selected = reports.find((r) => r.id === selectedId) ?? null
 
   function recordVote(id: string, result: VoteResult) {
@@ -57,25 +56,33 @@ function NearbyMap() {
 
   return (
     <div className="stack">
-      <p className="muted small" aria-live="polite">
-        {geo.status === 'locating'
-          ? t('resident.map.locating')
-          : t('resident.map.intro', { distance: formatDistance(RADIUS_M) })}
+      <p className="muted small">{t('resident.map.intro')}</p>
+      <p className="small">
+        <Trans i18nKey="resident.map.followHint" components={{ profileLink: <Link to="/app/profile" /> }} />
       </p>
 
-      <BaseMap center={center} zoom={15} label={t('resident.map.label')} className="map map--nearby">
-        {reports.map((r) => (
-          <Marker
-            key={r.id}
-            position={[r.approx_lat, r.approx_lng]}
-            icon={pinIcon(r.categories[0] ?? 'other', r.is_mine ? 'mine' : 'default')}
-            title={t('resident.map.pinTitle', {
-              category: categoryNames(r.categories, t),
-              distance: formatDistance(r.distance_m),
-            })}
-            eventHandlers={{ click: () => setSelectedId(r.id) }}
-          />
-        ))}
+      <BaseMap center={CUENCA_CENTER} zoom={14} label={t('resident.map.label')} className="map map--nearby">
+        {reports
+          .filter((r) => r.lat !== null && r.lng !== null)
+          .map((r) => (
+            <Marker
+              key={r.id}
+              position={[r.lat!, r.lng!]}
+              icon={pinIcon(r.categories[0] ?? 'other', r.is_mine ? 'mine' : r.is_critical ? 'critical' : 'default')}
+              title={t('resident.map.pinTitle', { category: categoryNames(r.categories, t), barangay: r.barangay_name })}
+              eventHandlers={{ click: () => setSelectedId(r.id) }}
+            />
+          ))}
+        {counts
+          .filter((c) => c.lat !== null && c.lng !== null)
+          .map((c) => (
+            <Marker
+              key={`count-${c.barangay_id}`}
+              position={[c.lat!, c.lng!]}
+              icon={pinIcon('location')}
+              title={t('resident.map.sensitiveCount', { count: c.sensitive_count, barangay: c.barangay_name })}
+            />
+          ))}
       </BaseMap>
 
       {selected && (
@@ -93,10 +100,22 @@ function NearbyMap() {
       )}
 
       {data && (
-        <section aria-labelledby="incident-list-title">
+        <section aria-labelledby="incident-list-title" className="stack">
           <h2 id="incident-list-title">
-            {reports.length === 0 ? t('resident.map.none') : t('resident.map.count', { count: reports.length })}
+            {reports.length === 0 && counts.length === 0
+              ? t('resident.map.none')
+              : t('resident.map.count', { count: reports.length + counts.reduce((n, c) => n + c.sensitive_count, 0) })}
           </h2>
+          {counts.length > 0 && (
+            <ul className="list" aria-label={t('resident.map.sensitiveListLabel')}>
+              {counts.map((c) => (
+                <li key={c.barangay_id} className="card with-icon sensitive-count">
+                  <ShieldAlert size={20} aria-hidden="true" />
+                  <span>{t('resident.map.sensitiveCount', { count: c.sensitive_count, barangay: c.barangay_name })}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="list">
             {reports.map((r) => (
               <li key={r.id}>
@@ -107,7 +126,7 @@ function NearbyMap() {
                     </strong>
                     <span className="muted small">
                       {' '}
-                      · {formatDistance(r.distance_m)} · {formatRelative(r.created_at)}
+                      · {r.barangay_name} · {formatReportedDay(r.reported_date, r.reported_hour)}
                       {r.is_mine && ` · ${t('resident.map.yourReport')}`}
                     </span>
                   </span>
@@ -131,7 +150,7 @@ export function IncidentCard({
   onVote,
   onClose,
 }: {
-  report: NearbyReport
+  report: MapReport
   onVote: (id: string, result: VoteResult) => void
   onClose: () => void
 }) {
@@ -155,9 +174,9 @@ export function IncidentCard({
         <CommunityBadge status={report.community_status} />
       </p>
       <p className="muted small">
-        {t('resident.map.away', { distance: formatDistance(report.distance_m) })} ·{' '}
-        {t('resident.map.reportedAgo', { time: formatRelative(report.created_at) })}
+        {report.barangay_name} · {formatReportedDay(report.reported_date, report.reported_hour)}
       </p>
+      {report.is_sensitive && <p className="muted small">{t('resident.map.sensitiveLocation')}</p>}
       {report.is_critical && report.community_status === 'disputed' && <DisputedCriticalNote />}
       <p className="small">{t('resident.map.haveYouSeen')}</p>
       <VoteButtons

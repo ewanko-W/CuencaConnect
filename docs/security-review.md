@@ -28,6 +28,9 @@
 | | Uploads only to the uploader's own folder, for their own open report; at most 3 per report | Pass | `010_security`: upload rules |
 | | Uploaded files cannot be overwritten or deleted through the API | Pass | `010_security` |
 | | Photos re-encoded on the device, removing EXIF GPS data | Pass | `src/lib/reports/image.ts` |
+| Location privacy | The barangay map takes no device location; it never returns the reporter, the description, or media; sensitive reports show only the barangay reference point and the date; fewer than 3 sensitive reports in a barangay become a count | Pass | `019_nearby_reports` |
+| Web Push | Recipients and the delivery log are service-role only; the Edge Function checks a shared secret from Vault; the VAPID private key is never in the app or Git | Pass | `018_push_recipients`, `src/test/pushPayload.test.ts` |
+| Consent | Privacy notice v3 must be accepted (server time, audited) before reporting, voting, or viewing the map | Pass | `020_consent_v3` |
 | Auth | Password of at least 8 characters with letters and digits; re-authentication to change a password | Pass (local config) | `supabase/config.jsonc`; must also be set on the hosted project (README §2.A.4) |
 | Transport and headers | HTTPS; HSTS; CSP; `X-Frame-Options: DENY`; `nosniff`; Permissions-Policy limiting GPS and camera to the site | Pass | `netlify.toml`; Chromium check showed no CSP violations |
 | PWA | Installable (valid manifest, icons, service worker) | Pass | Chromium installability check: no errors |

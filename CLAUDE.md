@@ -38,6 +38,12 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   Office staff never see the reporter's name (profiles are not readable).
 - Residents never read the reports table directly: they use my_reports()
   and my_report_detail(), which return office names and statuses only.
+- The resident map ("Reports in my barangays") uses only nearby_reports(),
+  which takes no device location: accepted, open reports from the last 14
+  days in the user's own and followed barangays (max 50, critical first).
+  It never returns the reporter, description, or media. Sensitive reports
+  (medical, crime) show only the barangay reference point and the date;
+  fewer than 3 in a barangay are shown only as a count.
 - Enforce access with Row Level Security, not only route guards.
 - Keep business logic in the database (constraints, triggers, RPCs, RLS).
 
