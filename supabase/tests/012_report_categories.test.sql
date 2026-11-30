@@ -9,9 +9,9 @@ select plan(36);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('d1000000-0000-4000-8000-000000000001', 'cat.resident@example.test',
-   '{"display_name":"Category Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Category Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('d1000000-0000-4000-8000-000000000002', 'cat.other@example.test',
-   '{"display_name":"Category Other","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Category Other","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('d1000000-0000-4000-8000-000000000009', 'cat.admin@example.test', '{"cc_role":"admin"}');
 update public.profiles set verification_status = 'approved'

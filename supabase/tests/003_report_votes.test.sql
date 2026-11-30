@@ -11,13 +11,13 @@ select plan(28);
 -------------------------------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
   ('40000000-0000-4000-8000-000000000001', 'v.reporter@example.test',
-   '{"display_name":"Vote Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Vote Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('40000000-0000-4000-8000-000000000002', 'v.voter@example.test',
-   '{"display_name":"Vote Voter","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Vote Voter","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('40000000-0000-4000-8000-000000000003', 'v.unverified@example.test',
-   '{"display_name":"Vote Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Vote Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('40000000-0000-4000-8000-000000000004', 'v.second@example.test',
-   '{"display_name":"Vote Second","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Vote Second","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('40000000-0000-4000-8000-000000000009', 'v.admin@example.test', '{"cc_role":"admin"}');
 

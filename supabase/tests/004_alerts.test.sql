@@ -8,9 +8,9 @@ select plan(11);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('60000000-0000-4000-8000-000000000001', 'a.dita@example.test',
-   '{"display_name":"Alert Dita","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Alert Dita","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('60000000-0000-4000-8000-000000000002', 'a.ibabao@example.test',
-   '{"display_name":"Alert Ibabao","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Alert Ibabao","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('60000000-0000-4000-8000-000000000009', 'a.admin@example.test', '{"cc_role":"admin"}');
 

@@ -9,7 +9,7 @@ select plan(31);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('70000000-0000-4000-8000-000000000001', 'rs.resident@example.test',
-   '{"display_name":"Routing Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Routing Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved' where id = '70000000-0000-4000-8000-000000000001';
 
 insert into public.offices (id, code, name, handles_categories, is_active) overriding system value values

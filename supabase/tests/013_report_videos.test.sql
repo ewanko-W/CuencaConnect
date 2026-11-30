@@ -8,11 +8,11 @@ select plan(24);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('e1000000-0000-4000-8000-000000000001', 'vid.a@example.test',
-   '{"display_name":"Video A","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Video A","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('e1000000-0000-4000-8000-000000000002', 'vid.b@example.test',
-   '{"display_name":"Video B","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Video B","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('e1000000-0000-4000-8000-000000000003', 'vid.unverified@example.test',
-   '{"display_name":"Video Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Video Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('e1000000-0000-4000-8000-000000000009', 'vid.admin@example.test', '{"cc_role":"admin"}');
 update public.profiles set verification_status = 'approved'

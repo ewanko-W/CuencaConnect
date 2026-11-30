@@ -8,9 +8,9 @@ select plan(10);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('ab000000-0000-4000-8000-000000000001', 'follow.a@example.test',
-   '{"display_name":"Follow A","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Follow A","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('ab000000-0000-4000-8000-000000000002', 'follow.b@example.test',
-   '{"display_name":"Follow B","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Follow B","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}');
 
 select ok((select relrowsecurity from pg_class where oid = 'public.followed_barangays'::regclass),
   'RLS is enabled on followed_barangays');

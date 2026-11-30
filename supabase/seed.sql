@@ -27,7 +27,7 @@ begin
         '{"display_name":"Demo BFP Staff"}'::jsonb),
       ('00000000-0000-4000-8000-000000000003'::uuid, 'resident@example.test',
         '{"provider":"email","providers":["email"]}'::jsonb,
-        '{"display_name":"Juan Dela Cruz (Demo)","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'::jsonb)
+        '{"display_name":"Juan Dela Cruz (Demo)","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'::jsonb)
     ) as t (id, email, app_meta, user_meta)
   loop
     insert into auth.users (
@@ -67,9 +67,9 @@ begin
   for demo in
     select * from (values
       ('00000000-0000-4000-8000-000000000004'::uuid, 'verified.resident@example.test',
-        '{"display_name":"Maria Santos (Demo)","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'::jsonb),
+        '{"display_name":"Maria Santos (Demo)","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'::jsonb),
       ('00000000-0000-4000-8000-000000000005'::uuid, 'neighbor@example.test',
-        '{"display_name":"Pedro Reyes (Demo)","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}'::jsonb)
+        '{"display_name":"Pedro Reyes (Demo)","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}'::jsonb)
     ) as t (id, email, user_meta)
   loop
     insert into auth.users (
@@ -258,7 +258,7 @@ begin
       demo.email, extensions.crypt('CuencaDemo2026!', extensions.gen_salt('bf')), now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
       jsonb_build_object('display_name', demo.display_name, 'barangay_id', demo.barangay_id,
-                         'consent_given', 'true', 'consent_version', '2026-11-v2'),
+                         'consent_given', 'true', 'consent_version', '2026-12-v3'),
       now(), now(), '', '', '', ''
     ) on conflict (id) do nothing;
 

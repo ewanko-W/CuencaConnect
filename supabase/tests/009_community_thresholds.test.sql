@@ -9,7 +9,7 @@ select plan(26);
 insert into auth.users (id, email, raw_user_meta_data)
 select ('b1000000-0000-4000-8000-00000000000' || n)::uuid, 'ct' || n || '@example.test',
        jsonb_build_object('display_name', 'Community ' || n, 'barangay_id', '6',
-                          'consent_given', 'true', 'consent_version', '2026-11-v2')
+                          'consent_given', 'true', 'consent_version', '2026-12-v3')
 from generate_series(0, 5) n;
 update public.profiles set verification_status = 'approved' where id::text like 'b1000000-%';
 insert into auth.users (id, email, raw_app_meta_data) values

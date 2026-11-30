@@ -7,11 +7,11 @@ select plan(28);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('50000000-0000-4000-8000-000000000001', 'r.verified@example.test',
-   '{"display_name":"Report Verified","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Report Verified","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('50000000-0000-4000-8000-000000000002', 'r.unverified@example.test',
-   '{"display_name":"Report Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Report Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('50000000-0000-4000-8000-000000000003', 'r.other@example.test',
-   '{"display_name":"Report Other","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Report Other","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('50000000-0000-4000-8000-000000000009', 'r.admin@example.test', '{"cc_role":"admin"}');
 update public.profiles set verification_status = 'approved'

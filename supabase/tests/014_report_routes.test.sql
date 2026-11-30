@@ -16,9 +16,9 @@ insert into public.offices (id, code, name, handles_categories) overriding syste
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('f1000000-0000-4000-8000-000000000001', 'route.reporter@example.test',
-   '{"display_name":"Route Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Route Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('f1000000-0000-4000-8000-000000000002', 'route.other@example.test',
-   '{"display_name":"Route Other","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Route Other","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved'
 where id in ('f1000000-0000-4000-8000-000000000001', 'f1000000-0000-4000-8000-000000000002');
 insert into auth.users (id, email, raw_app_meta_data) values

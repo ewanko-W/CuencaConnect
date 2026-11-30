@@ -6,11 +6,11 @@ select plan(11);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('d1000000-0000-4000-8000-000000000001', 'lang.default@example.test',
-   '{"display_name":"Lang Default","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Lang Default","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('d1000000-0000-4000-8000-000000000002', 'lang.fil@example.test',
-   '{"display_name":"Lang Filipino","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2","language":"fil"}'),
+   '{"display_name":"Lang Filipino","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3","language":"fil"}'),
   ('d1000000-0000-4000-8000-000000000003', 'lang.bogus@example.test',
-   '{"display_name":"Lang Bogus","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2","language":"es"}');
+   '{"display_name":"Lang Bogus","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3","language":"es"}');
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data) values
   ('d1000000-0000-4000-8000-000000000009', 'lang.admin@example.test', '{"cc_role":"admin"}', '{"language":"fil"}');
 

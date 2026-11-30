@@ -13,7 +13,7 @@ insert into public.offices (id, code, name, handles_categories) overriding syste
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('a7000000-0000-4000-8000-000000000001', 'dash.reporter@example.test',
-   '{"display_name":"Dash Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Dash Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved' where id = 'a7000000-0000-4000-8000-000000000001';
 insert into auth.users (id, email, raw_app_meta_data) values
   ('a7000000-0000-4000-8000-00000000000a', 'dash.staff.x@example.test', '{"cc_role":"office_staff","cc_office_id":"960"}'),

@@ -81,11 +81,11 @@ select is(
 -------------------------------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
   ('c1000000-0000-4000-8000-000000000001', 'sec.a@example.test',
-   '{"display_name":"Security A","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Security A","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('c1000000-0000-4000-8000-000000000002', 'sec.b@example.test',
-   '{"display_name":"Security B","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Security B","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('c1000000-0000-4000-8000-000000000003', 'sec.unverified@example.test',
-   '{"display_name":"Security Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Security Unverified","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved'
 where id in ('c1000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-000000000002');
 

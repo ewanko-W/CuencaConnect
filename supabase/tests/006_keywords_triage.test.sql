@@ -7,7 +7,7 @@ select plan(25);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('80000000-0000-4000-8000-000000000001', 'kw.resident@example.test',
-   '{"display_name":"Keyword Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Keyword Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved' where id = '80000000-0000-4000-8000-000000000001';
 insert into auth.users (id, email, raw_app_meta_data) values
   ('80000000-0000-4000-8000-000000000009', 'kw.admin@example.test', '{"cc_role":"admin"}');

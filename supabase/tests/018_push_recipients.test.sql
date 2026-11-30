@@ -13,15 +13,15 @@ select plan(21);
 -- R5 verified, Dita, push turned off (no subscription).
 insert into auth.users (id, email, raw_user_meta_data) values
   ('ac000000-0000-4000-8000-000000000001', 'push.r1@example.test',
-   '{"display_name":"Push R1","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2","language":"fil"}'),
+   '{"display_name":"Push R1","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3","language":"fil"}'),
   ('ac000000-0000-4000-8000-000000000002', 'push.r2@example.test',
-   '{"display_name":"Push R2","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Push R2","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('ac000000-0000-4000-8000-000000000003', 'push.r3@example.test',
-   '{"display_name":"Push R3","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}'),
+   '{"display_name":"Push R3","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}'),
   ('ac000000-0000-4000-8000-000000000004', 'push.r4@example.test',
-   '{"display_name":"Push R4","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2","language":"fil"}'),
+   '{"display_name":"Push R4","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3","language":"fil"}'),
   ('ac000000-0000-4000-8000-000000000005', 'push.r5@example.test',
-   '{"display_name":"Push R5","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Push R5","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved'
 where id in ('ac000000-0000-4000-8000-000000000001', 'ac000000-0000-4000-8000-000000000002',
              'ac000000-0000-4000-8000-000000000005');

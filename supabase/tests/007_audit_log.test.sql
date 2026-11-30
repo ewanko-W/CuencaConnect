@@ -6,7 +6,7 @@ select plan(14);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('90000000-0000-4000-8000-000000000001', 'au.resident@example.test',
-   '{"display_name":"Audit Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Audit Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data, raw_user_meta_data) values
   ('90000000-0000-4000-8000-000000000009', 'au.admin@example.test', '{"cc_role":"admin"}', '{"display_name":"Audit Admin"}');
 

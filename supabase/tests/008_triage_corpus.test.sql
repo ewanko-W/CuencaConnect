@@ -10,7 +10,7 @@ create extension if not exists pgtap with schema extensions;
 -------------------------------------------------------------------------------
 insert into auth.users (id, email, raw_user_meta_data) values
   ('a1000000-0000-4000-8000-000000000001', 'corpus@example.test',
-   '{"display_name":"Corpus Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Corpus Reporter","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('a1000000-0000-4000-8000-000000000009', 'corpus.admin@example.test', '{"cc_role":"admin"}');
 

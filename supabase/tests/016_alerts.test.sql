@@ -10,7 +10,7 @@ select plan(22);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('a9000000-0000-4000-8000-000000000001', 'bi.resident@example.test',
-   '{"display_name":"Bilingual Resident","barangay_id":"9","consent_given":"true","consent_version":"2026-11-v2"}');
+   '{"display_name":"Bilingual Resident","barangay_id":"9","consent_given":"true","consent_version":"2026-12-v3"}');
 insert into auth.users (id, email, raw_app_meta_data) values
   ('a9000000-0000-4000-8000-000000000009', 'bi.admin@example.test', '{"cc_role":"admin"}'),
   ('a9000000-0000-4000-8000-000000000008', 'bi.staff@example.test', '{"cc_role":"office_staff","cc_office_id":"2"}');
