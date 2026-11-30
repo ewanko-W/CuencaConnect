@@ -41,8 +41,8 @@ select throws_ok(
   '42501', null, 'reports cannot be inserted directly, bypassing submit_report');
 
 select throws_ok(
-  $$select * from public.nearby_reports(13.91, 121.05, 3000)$$,
-  '42501', null, 'an unverified resident cannot view nearby incidents');
+  $$select * from public.nearby_reports()$$,
+  '42501', null, 'an unverified resident cannot view reports in their barangays');
 
 reset role;
 
@@ -136,11 +136,18 @@ select lives_ok(
   $$select public.submit_report('51000000-0000-4000-8000-000000000006', '{road}', 'Pothole near the plaza fountain.', 13.91012, 121.05031)$$,
   'a second verified resident submits a nearby report');
 
+-- Only accepted reports are shown: the admin accepts both.
+reset role;
+update public.reports set review_status = 'accepted'
+where client_uuid in ('51000000-0000-4000-8000-000000000005', '51000000-0000-4000-8000-000000000006');
+set local role authenticated;
+set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000003","role":"authenticated"}';
+
 select set_eq(
-  $$select categories[1]::text, is_mine, approx_lat, approx_lng from public.nearby_reports(13.9100, 121.0500, 2000)
-    where distance_m < 60$$,
-  $$values ('road', true, 13.91::float8, 121.0505::float8), ('fire', false, 13.91::float8, 121.05::float8)$$,
-  'nearby_reports lists active incidents with approximate (grid-snapped) locations');
+  $$select categories[1]::text, is_mine, barangay_name from public.nearby_reports() where status = 'accepted'
+    and lat between 13.90 and 13.92$$,
+  $$values ('road', true, 'Ibabao')$$,
+  'the map lists accepted reports in the resident''s own barangay only');
 
 select ok(
   not exists (
@@ -150,10 +157,11 @@ select ok(
   ),
   'nearby_reports exposes neither the reporter nor the description');
 
+insert into public.followed_barangays (barangay_id) values (6);
 select is(
-  (select count(*)::int from public.nearby_reports(13.9100, 121.0500, 2000) r
-   where 'fire' = any (r.categories) and r.distance_m < 100),
-  1, 'the other resident''s report appears on the map');
+  (select count(*)::int from public.nearby_reports() r
+   where 'fire' = any (r.categories) and r.lat = 13.91 and r.barangay_name = 'Dita'),
+  1, 'a report in a followed barangay appears, with its exact pin (not sensitive)');
 
 reset role;
 
@@ -166,14 +174,14 @@ update public.reports set review_status = 'accepted' where client_uuid = '510000
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000003","role":"authenticated"}';
 select is(
-  (select count(*)::int from public.nearby_reports(13.9100, 121.0500, 2000) where 'fire' = any (categories) and distance_m < 100),
-  0, 'resolved reports are not shown on the nearby map');
+  (select count(*)::int from public.nearby_reports() where 'fire' = any (categories) and lat = 13.91),
+  0, 'resolved reports are not shown on the map');
 reset role;
 
 select results_eq(
   $$select h.status::text from public.report_status_history h join public.reports r on r.id = h.report_id
     where r.client_uuid = '51000000-0000-4000-8000-000000000005' order by h.id$$,
-  $$values ('submitted'), ('resolved')$$,
+  $$values ('submitted'), ('accepted'), ('resolved')$$,
   'status changes are appended to the timeline');
 
 -------------------------------------------------------------------------------

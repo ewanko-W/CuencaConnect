@@ -27,6 +27,8 @@ insert into public.reports (id, client_uuid, reporter_id, description, lat, lng)
 insert into public.report_categories (report_id, category, position) values
   ('b2000000-0000-4000-8000-000000000001', 'road', 1),
   ('b2000000-0000-4000-8000-000000000002', 'fire', 1);
+-- Both are accepted reports in the voters' barangay (Dita).
+update public.reports set review_status = 'accepted', barangay_id = 6 where id::text like 'b2000000-%';
 
 create function pg_temp.vote_as(p_voter int, p_report text, p_vote public.vote_type) returns void
 language plpgsql as $$
@@ -75,14 +77,14 @@ select is(pg_temp.status_of('b2000000-0000-4000-8000-000000000001'), 'disputed',
 set local role authenticated;
 select pg_temp.vote_as(1, 'b2000000-0000-4000-8000-000000000001', 'dispute'); -- sets claims for voter 1
 select is(
-  (select count(*)::int from public.nearby_reports(13.8700, 121.0200, 500) where id = 'b2000000-0000-4000-8000-000000000001'),
-  0, 'a disputed routine report is hidden from other residents'' nearby map');
+  (select count(*)::int from public.nearby_reports() where id = 'b2000000-0000-4000-8000-000000000001'),
+  0, 'a disputed routine report is hidden from other residents'' map');
 reset role;
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"b1000000-0000-4000-8000-000000000000","role":"authenticated"}';
 select results_eq(
-  $$select is_mine, community_status::text from public.nearby_reports(13.8700, 121.0200, 500)
+  $$select is_mine, community_status::text from public.nearby_reports()
     where id = 'b2000000-0000-4000-8000-000000000001'$$,
   $$values (true, 'disputed')$$,
   'the reporter still sees their own disputed report, labelled disputed');
@@ -107,13 +109,13 @@ select results_eq(
 set local role authenticated;
 select pg_temp.vote_as(1, 'b2000000-0000-4000-8000-000000000002', 'dispute');
 select results_eq(
-  $$select is_critical, community_status::text from public.nearby_reports(13.8700, 121.0200, 500)
+  $$select is_critical, community_status::text from public.nearby_reports()
     where id = 'b2000000-0000-4000-8000-000000000002'$$,
   $$values (true, 'disputed')$$,
-  'a disputed CRITICAL report stays on the residents'' nearby map');
+  'a disputed CRITICAL report stays on the residents'' map');
 select is(
-  (select id::text from public.nearby_reports(13.8700, 121.0200, 500) limit 1),
-  'b2000000-0000-4000-8000-000000000002', 'critical reports are listed first on the nearby map');
+  (select id::text from public.nearby_reports() where id::text like 'b2000000-%' limit 1),
+  'b2000000-0000-4000-8000-000000000002', 'critical reports are listed first on the map');
 reset role;
 
 set local role authenticated;

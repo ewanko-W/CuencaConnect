@@ -33,6 +33,9 @@ insert into public.reports (id, client_uuid, reporter_id, description, lat, lng)
 insert into public.report_categories (report_id, category, position) values
   ('41000000-0000-4000-8000-000000000001', 'flood', 1),
   ('41000000-0000-4000-8000-000000000002', 'road', 1);
+-- Report 1 is accepted and in Dita; the second voter (Ibabao) follows Dita.
+update public.reports set review_status = 'accepted', barangay_id = 6 where id = '41000000-0000-4000-8000-000000000001';
+insert into public.followed_barangays (user_id, barangay_id) values ('40000000-0000-4000-8000-000000000004', 6);
 -- Close the report: an office resolved it (the overall status is derived).
 insert into public.report_routes (report_id, office_id, status)
 select id, (select min(id) from public.offices), 'resolved' from public.reports where id = '41000000-0000-4000-8000-000000000002';
@@ -162,7 +165,7 @@ select is(
   1, 'a voter sees only their own vote');
 
 select results_eq(
-  $$select my_vote::text, is_mine from public.nearby_reports(13.9100, 121.0500, 1000)
+  $$select my_vote::text, is_mine from public.nearby_reports()
     where id = '41000000-0000-4000-8000-000000000001'$$,
   $$values ('dispute', false)$$,
   'nearby_reports returns the caller''s own vote');

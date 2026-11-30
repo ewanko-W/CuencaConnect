@@ -90,6 +90,7 @@ create temp table resident_reports as
   select id from public.reports where reporter_id = 'd1000000-0000-4000-8000-000000000001';
 grant select on resident_reports to authenticated;
 
+update public.reports set review_status = 'accepted' where client_uuid = 'd2000000-0000-4000-8000-000000000001';
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"d1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select is(
@@ -97,9 +98,9 @@ select is(
    where c.report_id in (select id from resident_reports)),
   0, 'another resident cannot read those categories');
 select is(
-  (select categories from public.nearby_reports(13.9100, 121.0500, 500)
+  (select categories from public.nearby_reports()
    where categories = '{flood,road}'::public.report_category[] limit 1),
-  '{flood,road}'::public.report_category[], 'the nearby map returns the categories, main category first');
+  '{flood,road}'::public.report_category[], 'the barangay map returns the categories, main category first');
 reset role;
 
 -------------------------------------------------------------------------------
