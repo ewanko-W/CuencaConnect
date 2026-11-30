@@ -53,7 +53,22 @@ select pg_temp.login('000000000005');
 select public.delete_push_subscription('https://push.example.test/r5');
 reset role;
 
--- No Vault secrets yet: inserting alerts must not call the Edge Function.
+-- Stand-ins for Vault and pg_net, for this transaction only (rolled back):
+-- the configuration starts empty, and requests are recorded, not sent.
+-- This works the same on a local Supabase stack and without one.
+create temp table sent_requests (url text, body jsonb, headers jsonb);
+create temp table push_config (url text, secret text);
+create or replace function public.alert_push_config()
+returns table (url text, secret text) language sql as $$
+  select c.url, c.secret from pg_temp.push_config c
+  union all select null, null where not exists (select 1 from pg_temp.push_config)
+$$;
+create or replace function public.alert_push_post(p_url text, p_body jsonb, p_headers jsonb)
+returns void language sql as $$
+  insert into pg_temp.sent_requests values (p_url, p_body, p_headers)
+$$;
+
+-- Not configured yet: inserting alerts must not call the Edge Function.
 insert into public.alerts (id, title_en, body_en, title_fil, body_fil, level, scope, target_barangay_ids) values
   ('ad000000-0000-4000-8000-000000000001', 'Town advisory', 'For everyone.', 'Paalala sa bayan', 'Para sa lahat.',
    'advisory', 'municipality', '{}'),
@@ -148,20 +163,18 @@ select is((select count(*)::int from public.alert_push_deliveries where status =
 -------------------------------------------------------------------------------
 -- Trigger: Edge Function call through pg_net, configured in Vault
 -------------------------------------------------------------------------------
-select is((select count(*)::int from net._test_requests), 0,
-  'without Vault secrets, a new alert is saved but not pushed');
-insert into vault.decrypted_secrets (name, decrypted_secret) values
-  ('alert_push_function_url', 'https://functions.example.test/send-alert-push'),
-  ('alert_push_secret', 'test-secret');
+select is((select count(*)::int from pg_temp.sent_requests), 0,
+  'without the Vault secrets, a new alert is saved but not pushed');
+insert into pg_temp.push_config values ('https://functions.example.test/send-alert-push', 'test-secret');
 insert into public.alerts (id, title_en, body_en) values
   ('ad000000-0000-4000-8000-000000000003', 'Road closure', 'Use the national highway.');
 select results_eq(
-  $$select url, body ->> 'alert_id', headers ->> 'x-alert-push-secret' from net._test_requests$$,
+  $$select url, body ->> 'alert_id', headers ->> 'x-alert-push-secret' from pg_temp.sent_requests$$,
   $$values ('https://functions.example.test/send-alert-push', 'ad000000-0000-4000-8000-000000000003', 'test-secret')$$,
   'a new alert calls the Edge Function with its id and the shared secret');
 insert into public.alerts (title_en, body_en, starts_at) values
   ('Scheduled advisory', 'Starts tomorrow.', now() + interval '1 day');
-select is((select count(*)::int from net._test_requests), 1, 'alerts scheduled for later are not pushed at creation');
+select is((select count(*)::int from pg_temp.sent_requests), 1, 'alerts scheduled for later are not pushed at creation');
 
 select * from finish();
 rollback;
