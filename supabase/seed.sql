@@ -177,6 +177,14 @@ begin
   update public.report_routes set status = 'resolved'
   where report_id = 'a0000000-0000-4000-8000-000000000005' and office_id = 5;
 
+  -- Report 6 (critical fire): sent to the Bureau of Fire Protection, which
+  -- has not opened it yet (so bfp.staff@example.test has work to do).
+  insert into public.report_routes (report_id, office_id) values ('a0000000-0000-4000-8000-000000000006', 2)
+  on conflict do nothing;
+  perform set_config('cc.status_note', 'Sent to Bureau of Fire Protection - Cuenca.', true);
+  update public.reports set review_status = 'accepted', reviewed_at = now()
+  where id = 'a0000000-0000-4000-8000-000000000006';
+
   -- Report 1 (flood and road): sent to two offices; Engineering received it.
   insert into public.report_routes (report_id, office_id) values
     ('a0000000-0000-4000-8000-000000000001', 1),
@@ -202,6 +210,8 @@ begin
     ('a0000000-0000-4000-8000-000000000005', 5, 'routed', null, 'new', null),
     ('a0000000-0000-4000-8000-000000000005', 5, 'status_changed', 'new', 'in_progress', 'Crew dispatched'),
     ('a0000000-0000-4000-8000-000000000005', 5, 'status_changed', 'in_progress', 'resolved', 'Branch removed'),
+    ('a0000000-0000-4000-8000-000000000006', null, 'accepted', 'pending', 'accepted', null),
+    ('a0000000-0000-4000-8000-000000000006', 2, 'routed', null, 'new', 'Critical fire near the market'),
     ('a0000000-0000-4000-8000-000000000001', null, 'accepted', 'pending', 'accepted', null),
     ('a0000000-0000-4000-8000-000000000001', 1, 'routed', null, 'new', 'Flooding: check drainage'),
     ('a0000000-0000-4000-8000-000000000001', 5, 'routed', null, 'new', 'Flooded road'),

@@ -49,7 +49,7 @@ select is(
                             'review_report', 'remove_report_route', 'admin_report_routes', 'set_route_status',
                             'return_report', 'add_route_remark', 'my_route_detail', 'my_reports', 'my_report_detail',
                             'my_route', 'can_view_report', 'can_view_report_media', 'office_can_view_report',
-                            'is_own_open_report')
+                            'is_own_open_report', 'office_status_counts', 'office_reports')
           and has_function_privilege('anon', p.oid, 'execute')
         order by 1),
   '{}'::text[], 'anonymous visitors cannot call any RPC');
