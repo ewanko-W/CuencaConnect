@@ -47,5 +47,8 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     css: false,
+    // Tests use mocked data only: ignore the Supabase settings in .env.local
+    // so a running local stack is never contacted (src/test/isolation.test.ts).
+    env: { VITE_SUPABASE_URL: '', VITE_SUPABASE_ANON_KEY: '', VITE_VAPID_PUBLIC_KEY: '' },
   },
 })
