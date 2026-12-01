@@ -28,7 +28,7 @@ const cell = (text) =>
 /** Reads the "Reviewed" marks from an existing document, keyed by key + texts. */
 export function readReviewed(markdown) {
   const reviewed = new Map()
-  for (const line of markdown.split('\n')) {
+  for (const line of markdown.split(/\r?\n/)) {
     const m = /^\| `([^`]+)` \| (.*) \| (.*) \| (yes|) \|$/.exec(line)
     if (m) reviewed.set(m[1], { en: m[2], fil: m[3], mark: m[4] })
   }
@@ -76,7 +76,9 @@ export function loadLocales(root) {
 
 export function expectedReview(root) {
   const path = join(root, REVIEW_PATH)
-  const previous = existsSync(path) ? readFileSync(path, 'utf8') : ''
+  // Windows checkouts may use CRLF line endings; compare and parse as LF so
+  // the "Reviewed" marks are kept and the freshness test does not fail.
+  const previous = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : ''
   const { en, fil } = loadLocales(root)
   return { path, previous, next: renderReview(en, fil, previous) }
 }

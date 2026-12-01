@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 // @ts-expect-error: plain ESM build script without type declarations
 import { checkProject } from '../../scripts/check-i18n.mjs'
 // @ts-expect-error: plain ESM build script without type declarations
-import { expectedReview, flatten } from '../../scripts/i18n-review.mjs'
+import { expectedReview, flatten, renderReview } from '../../scripts/i18n-review.mjs'
 import en from './locales/en.json'
 import fil from './locales/fil.json'
 
@@ -45,5 +45,11 @@ describe('docs/translation-review.md', () => {
   it('is up to date with the translation files (run npm run i18n:review)', () => {
     const { previous, next } = expectedReview(ROOT)
     expect(previous).toBe(next)
+  })
+
+  it('keeps the Reviewed marks when the document has Windows (CRLF) line endings', () => {
+    const lf = renderReview({ a: 'Hello' }, { a: 'Kumusta' }).replace('| Kumusta |  |', '| Kumusta | yes |')
+    const crlf = lf.replace(/\n/g, '\r\n')
+    expect(renderReview({ a: 'Hello' }, { a: 'Kumusta' }, crlf)).toContain('| `a` | Hello | Kumusta | yes |')
   })
 })
