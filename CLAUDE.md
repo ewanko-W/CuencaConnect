@@ -134,6 +134,19 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   Individual ratings and follows are readable only by their owner, not
   by admins; others see only project_rating_summary. Any signed-in user
   may follow a project.
+- Polls are a secret ballot: polls, poll_options (2 to 6), poll_votes
+  (one per resident per poll; no update or delete). Only ID-verified
+  residents with the current consent vote, while the poll is open and
+  for their barangay. Admins never read individual votes and votes are
+  not audited; poll_results gives totals (residents: after voting or
+  closing); poll_results_by_barangay is admin-only and groups barangays
+  with fewer than 3 votes. A poll is locked after its first vote (only
+  close_poll_now). Admins save polls with save_poll.
+- Suggestions are visible only to their author and to admins (the inbox
+  shows the barangay, not the name); verified residents with the current
+  consent send at most 5 in 24 hours; admins change only status and
+  reply ("answered" needs a reply). my_participation() returns the
+  caller's own counts only.
 - Admin create, update, and delete actions on civic tables are written to
   audit_log (audit_row_change on admin-only tables, audit_admin_change on
   tables residents also write to).
