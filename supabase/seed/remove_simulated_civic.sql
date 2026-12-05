@@ -2,6 +2,14 @@
 -- announcements, the sample Citizen's Charter (requirements and steps are
 -- removed with their services), and the sample office hours and contact
 -- numbers. Audit log entries are kept (the audit log is append-only).
+-- Requires the Batch 7a migrations (20261205000100, 20261205000200).
+do $$
+begin
+  if to_regclass('public.announcements') is null or to_regclass('public.office_services') is null then
+    raise exception 'Nothing to remove: the Batch 7a tables do not exist.';
+  end if;
+end $$;
+
 delete from public.announcements where id::text like '5e7a0000-%';
 delete from public.office_services where id::text like '5e7b0000-%';
 update public.offices

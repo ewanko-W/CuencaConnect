@@ -60,10 +60,19 @@ New features often add migrations. If a page shows "This feature is not availabl
   ```bash
   npm run db:reset
   ```
-- **Supabase Cloud** (`https://<ref>.supabase.co`): apply the new migrations, then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3).
+- **Supabase Cloud** (`https://<ref>.supabase.co`): apply the migrations **before** running any seed file, in this order. `YOUR_PROJECT_REF` is the `<ref>` part of the URL.
+  ```bash
+  npx supabase link --project-ref YOUR_PROJECT_REF
+  ```
+  ```bash
+  npx supabase migration list
+  ```
   ```bash
   npx supabase db push
   ```
+  Run `npx supabase migration list` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7a tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
+
+  Do not paste migration files into the SQL Editor: that skips the migration history, so the next `db push` would try to apply them again and fail.
 
 If the message stays for more than a minute, reload the API schema by running `notify pgrst, 'reload schema';` in the SQL Editor.
 
@@ -162,7 +171,7 @@ The repository already contains `netlify.toml`, which provides the build setting
    ```bash
    npx supabase db push
    ```
-3. Load the safe seed data. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`, then `supabase/seed/simulated_civic.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
+3. Load the safe seed data **after** step 2 has applied the migrations. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`, then `supabase/seed/simulated_civic.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
 4. Configure Auth (dashboard → **Authentication**):
    - **URL Configuration:** set the Site URL to `https://YOUR-SITE.netlify.app` and add `https://YOUR-SITE.netlify.app/**` to Redirect URLs. You will know the Netlify address after part B; come back to this step then.
    - **Sign In / Providers → Email:** keep **Confirm email** turned on.

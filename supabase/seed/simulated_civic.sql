@@ -9,9 +9,19 @@
 -- * Deterministic ids (prefix 5e7a... for announcements, 5e7b... for
 --   services) and idempotent: each part does nothing if its rows exist.
 -- * Safe for the hosted demo: no accounts, no personal data.
--- * Requires supabase/seed/reference_data.sql (offices) first.
+-- * Requires the Batch 7a migrations (20261205000100, 20261205000200) and
+--   supabase/seed/reference_data.sql (offices) first.
 --
 -- Remove everything it created with supabase/seed/remove_simulated_civic.sql.
+
+-- Stop with a clear instruction (instead of "relation does not exist") when
+-- the database does not have the Batch 7a migrations yet.
+do $$
+begin
+  if to_regclass('public.announcements') is null or to_regclass('public.office_services') is null then
+    raise exception 'The Batch 7a tables are missing. Apply the migrations first (npx supabase db push, or npm run db:reset locally), then run this file again.';
+  end if;
+end $$;
 
 -------------------------------------------------------------------------------
 -- Announcements
