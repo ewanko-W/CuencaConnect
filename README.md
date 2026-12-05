@@ -1,0 +1,294 @@
+# CuencaConnect
+
+A capstone prototype for location-based civic engagement and emergency reporting for the Municipality of Cuenca, Batangas. **All data is simulated.**
+
+| Area | Path | Users |
+|---|---|---|
+| Resident PWA (mobile-first, installable) | `/app` | Residents |
+| Command Center (desktop-first, tablet-friendly) | `/admin` | Municipal administrators |
+| Office dashboard (inbox and report pages) | `/office` | Responding-office staff |
+
+**Stack.** React, TypeScript and Vite; Supabase (Auth, Postgres with PostGIS, Storage, Realtime); Leaflet with OpenStreetMap; Vitest; pgTAP.
+
+**Documentation**
+- [`docs/implementation-plan.md`](docs/implementation-plan.md): design, schema, routes, and build phases
+- [`docs/triage-and-community-verification.md`](docs/triage-and-community-verification.md): how priority and community votes work
+- [`docs/security-review.md`](docs/security-review.md): security checklist, findings, and remaining risks
+- [`docs/provisioning-staff.md`](docs/provisioning-staff.md): creating admin and office-staff accounts
+- [`CLAUDE.md`](CLAUDE.md): project rules
+
+---
+
+## 1. Local setup
+
+### Requirements
+- Node.js 20 or later, and npm
+- Docker Desktop, running (the local Supabase stack runs in Docker)
+- Optional: `psql`, the PostgreSQL client, for `npm run db:simulate`
+
+### Steps
+1. Get the code and install dependencies:
+   ```bash
+   git clone https://github.com/ewanko-W/CuencaConnect.git
+   ```
+   ```bash
+   cd CuencaConnect
+   ```
+   ```bash
+   npm install
+   ```
+2. Start the local Supabase stack. The first run downloads the Docker images. When it finishes it prints the **API URL** and the **anon key**.
+   ```bash
+   npm run db:start
+   ```
+3. Create the database and load the seed data (migrations, reference data, demo accounts and simulated reports):
+   ```bash
+   npm run db:reset
+   ```
+4. Create your local environment file. Copy `.env.example` to `.env.local`, then paste the API URL and anon key printed in step 2. `.env.local` is ignored by Git; never commit it.
+   ```bash
+   cp .env.example .env.local
+   ```
+5. Start the app and open <http://localhost:5173/app>. The browser allows GPS on `localhost` without HTTPS.
+   ```bash
+   npm run dev
+   ```
+
+### After pulling new changes
+New features often add migrations. If a page shows "This feature is not available yet. The database needs the latest update" (or the technical message `Could not find the table … in the schema cache`), the database the app uses is missing them. Check `VITE_SUPABASE_URL` in `.env.local`:
+- **Local** (`http://127.0.0.1:54321`): run `npm run db:reset`. It applies every migration and reloads all seed data; it also clears local test data and the Vault secrets, so repeat the Web Push step below if you use push.
+  ```bash
+  npm run db:reset
+  ```
+- **Supabase Cloud** (`https://<ref>.supabase.co`): apply the migrations **before** running any seed file, in this order. `YOUR_PROJECT_REF` is the `<ref>` part of the URL.
+  ```bash
+  npx supabase link --project-ref YOUR_PROJECT_REF
+  ```
+  ```bash
+  npx supabase migration list --remote
+  ```
+  ```bash
+  npx supabase db push --remote
+  ```
+  Supabase CLI 3 targets the **local** database unless you pass `--remote`; without it, `db push` only reports "Local database is up to date" and leaves Supabase Cloud unchanged. Run `npx supabase migration list --remote` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7 tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
+
+  Do not paste migration files into the SQL Editor: that skips the migration history, so the next `db push` would try to apply them again and fail.
+
+If the message stays for more than a minute, reload the API schema by running `notify pgrst, 'reload schema';` in the SQL Editor.
+
+### Demo accounts (local only)
+All demo accounts use the password `CuencaDemo2026!`. They are created by `supabase/seed.sql` and must **never** be created on a hosted project.
+
+| Email | Role | Area |
+|---|---|---|
+| `resident@example.test` | Resident, unverified (alerts and directory only) | `/app` |
+| `verified.resident@example.test` | Resident, verified, Barangay Dita | `/app` |
+| `neighbor@example.test` | Resident, verified, Barangay Ibabao | `/app` |
+| `ana.demo@`, `jose.demo@`, `liza.demo@example.test` | Residents, verified (their votes show the community statuses) | `/app` |
+| `bfp.staff@example.test` | Office staff (BFP) | `/office` |
+| `admin@example.test` | Administrator | `/admin` |
+
+### Seed data
+`npm run db:reset` loads these files in order (see `supabase/config.jsonc`):
+
+| File | Contents | Safe on the hosted demo? |
+|---|---|---|
+| `supabase/seed/reference_data.sql` | Offices (placeholder hotlines) and the starter English and Filipino keywords | Yes |
+| `supabase/seed.sql` | Demo accounts with a known password, demo reports and alerts | **No, local only** |
+| `supabase/seed/simulated_reports.sql` | 12 simulated residents who cannot sign in, plus 60 simulated reports in English, Filipino and Taglish, with statuses, timelines and votes | Yes |
+| `supabase/seed/simulated_civic.sql` | Simulated civic content: 8 news posts (one pinned, one archived, two for single barangays), office hours and sample contact numbers, 13 Citizen's Charter services with their requirements and steps, 6 projects (one unpublished draft) with progress updates, 4 polls (open for all, closed, open for Dita only, and an upcoming draft), and, if the `sim-01`…`sim-12` residents exist, their project ratings, poll votes, and 8 suggestions in every status (some with replies) | Yes |
+
+Simulated reports can also be added to, or removed from, any database. Both commands use `DATABASE_URL`, or the local database if it is unset:
+```bash
+npm run db:simulate
+```
+```bash
+npm run db:simulate:remove
+```
+
+The simulated civic content works the same way. Its removal file deletes only the simulated rows (by their fixed id prefixes) and the sample office hours and numbers:
+```bash
+npm run db:simulate:civic
+```
+```bash
+npm run db:simulate:civic:remove
+```
+
+### Commands
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Development server (the service worker is off in development) |
+| `npm run build` | Type-check and production build (includes the service worker) |
+| `npm run preview` | Serve the production build at <http://localhost:4173> |
+| `npm run test` | Front-end tests (Vitest) |
+| `npm run test:db` | Database tests (pgTAP), via `supabase test db` |
+| `npm run lint` | Lint (oxlint) |
+| `npm run check:secrets` | Fail if a tracked file looks like it contains a key or password |
+| `npm run db:reset` | Recreate the local database and load all seed files |
+| `npm run db:types` | Regenerate the TypeScript database types |
+
+Before each commit, run:
+```bash
+npm run test && npm run lint && npm run test:db && npm run check:secrets
+```
+
+### Web Push (optional)
+Alerts always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, the `send-alert-push` Edge Function, and two Vault secrets. Without them, alerts are saved and shown in the app as usual.
+
+1. Generate VAPID keys (once): `npx -y web-push generate-vapid-keys`.
+2. Put the **public** key in `.env.local` as `VITE_VAPID_PUBLIC_KEY`, then restart `npm run dev`.
+3. Copy `supabase/functions/.env.example` to `supabase/functions/.env` (Git ignores it) and fill in `ALERT_PUSH_SECRET` (a long random string), both VAPID keys, and `VAPID_SUBJECT` (`mailto:` and the municipality's contact address).
+4. Serve the function: `npx supabase functions serve --env-file supabase/functions/.env`
+5. In Supabase Studio (`http://127.0.0.1:54323`), SQL Editor, store where the database should send new alerts:
+   ```sql
+   select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-alert-push', 'alert_push_function_url');
+   select vault.create_secret('THE SAME VALUE AS ALERT_PUSH_SECRET', 'alert_push_secret');
+   ```
+   `npm run db:reset` clears Vault, so repeat this step after a reset.
+6. Sign in, open **Profile**, and choose **Turn On Notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
+
+On Supabase Cloud: `npx supabase secrets set --env-file supabase/functions/.env`, `npx supabase functions deploy send-alert-push --no-verify-jwt`, and the same two Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push`. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+
+---
+
+## 2. Deploy for testing on phones (free, HTTPS)
+
+Phones allow GPS and installing the app only on **HTTPS** sites. The camera works through the photo picker either way. This setup uses two free services:
+- **Supabase Cloud** (free plan): database, auth, storage and realtime;
+- **Netlify** (free plan): hosts the app with automatic HTTPS.
+
+The repository already contains `netlify.toml`, which provides the build settings, the single-page-app fallback, and the security headers.
+
+### A. Supabase Cloud
+1. Create a free project at <https://supabase.com/dashboard>, choosing the region closest to the Philippines (Singapore). Save the database password in a password manager, **not** in the repository.
+2. Link the project and apply the migrations from your computer:
+   ```bash
+   npx supabase login
+   ```
+   ```bash
+   npx supabase link --project-ref YOUR_PROJECT_REF
+   ```
+   ```bash
+   npx supabase db push --remote
+   ```
+   Keep `--remote`: Supabase CLI 3 otherwise targets the local database.
+3. Load the safe seed data **after** step 2 has applied the migrations. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`, then `supabase/seed/simulated_civic.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
+4. Configure Auth (dashboard → **Authentication**):
+   - **URL Configuration:** set the Site URL to `https://YOUR-SITE.netlify.app` and add `https://YOUR-SITE.netlify.app/**` to Redirect URLs. You will know the Netlify address after part B; come back to this step then.
+   - **Sign In / Providers → Email:** keep **Confirm email** turned on.
+   - **Password security:** set the minimum length to 8 and require letters and digits. This matches the app and `supabase/config.jsonc`, which only applies to the local stack.
+5. Create your administrator account by following [`docs/provisioning-staff.md`](docs/provisioning-staff.md), using a strong password of your own.
+6. After every later `git pull` that adds migrations, run `npx supabase db push --remote` again, then any new `supabase/seed/simulated_*.sql` file in the SQL Editor (they are safe to run twice).
+7. Copy the **Project URL** and the **anon (public) key** from **Project Settings → API**. Never put the `service_role` key in the app or in Netlify.
+
+### B. Netlify
+1. Sign in at <https://app.netlify.com> with GitHub, choose **Add new site → Import an existing project**, and pick the `CuencaConnect` repository and branch. Netlify reads the build settings from `netlify.toml`.
+2. Before deploying, add the environment variables under **Site configuration → Environment variables**:
+   - `VITE_SUPABASE_URL`: the Project URL
+   - `VITE_SUPABASE_ANON_KEY`: the anon key
+3. Deploy. The site is published at `https://YOUR-SITE.netlify.app`, with HTTPS already enabled.
+4. Go back to step A.4 and enter this address in Supabase Auth.
+
+### C. Test on real phones
+1. On the phone, open `https://YOUR-SITE.netlify.app/app` and register a resident account. Confirm the email.
+2. Until the ID-verification screens are built, mark test residents as verified in the SQL Editor:
+   ```sql
+   update public.profiles set verification_status = 'approved'
+   where id = (select id from auth.users where email = 'tester@example.com');
+   ```
+3. Work through this checklist:
+
+| Check | Android (Chrome) | iPhone (Safari, iOS 16.4 or later) |
+|---|---|---|
+| Install | Menu → **Install App**, or the in-app **Install App** button | **Share → Add to Home Screen** |
+| GPS | Allow location when asked; the pin and accuracy circle appear | Allow location; check that **Settings → Privacy → Location Services → Safari Websites** is on |
+| Correct location | Drag the pin or tap the map | Same |
+| Camera | **Take Photo** opens the rear camera | **Take photo → Take Photo** |
+| Offline | Turn on airplane mode: the offline banner appears; send a report and it is **saved on this phone**; turn airplane mode off and it is sent automatically | Same |
+| Live alerts | Keep **Alerts** open; broadcast from `/admin/alerts` on a computer | Same |
+
+**Troubleshooting**
+- **"The location is outside the Municipality of Cuenca":** you are testing outside Cuenca. Drag the pin into town. Reports are limited to the municipality on purpose.
+- **No location prompt:** reset the site's location permission in the browser settings and reload.
+- **The app looks out of date after a new deploy:** close and reopen the installed app. The service worker updates in the background.
+- **Supabase project paused:** free projects pause after a week without activity. Restore it from the dashboard.
+
+**Other free hosts.** Vercel and Cloudflare Pages also work. They need the same single-page-app fallback (every path served by `index.html`) and the headers from `netlify.toml`, configured in their own formats.
+
+---
+
+## 3. Features
+
+### Resident app (`/app`)
+| Feature | Route | Who |
+|---|---|---|
+| Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
+| My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status | `/app/reports` | Verified residents |
+| Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report); no device location used | `/app/map` | Verified residents |
+| Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
+| Profile: language, up to 5 followed barangays, alert notifications (Web Push) on or off | `/app/profile` | All residents |
+| Hotlines and offices, with office hours and a link to each office's services | `/app/directory` | All residents |
+| Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
+| News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |
+| Citizen's Charter (service guide): search by keyword or office; requirements checklist, numbered steps, fees (for information only), processing time, office hours and numbers | `/app/services`, `/app/services/:id` | All residents |
+| Project Transparency Board: municipal projects as a list or on a map, filtered by status, barangay, or "Projects I follow"; budget, fund source, contractor, schedule, progress bar, photos, and progress updates; Follow | `/app/projects`, `/app/projects/:id` | All residents |
+| Project rating: one 1–5 star rating per resident per project, changeable but not removable, with no comments; only for projects whose work has started; the public sees only the average and the count | `/app/projects/:id` | ID-verified residents with the current privacy notice |
+| Polls: read the questions of open, upcoming, and closed polls for the resident's barangay or all of Cuenca | `/app/polls`, `/app/polls/:id` | All residents |
+| Voting: one secret vote per poll, which cannot be changed or withdrawn, while the poll is open; results (bars with counts and percentages) after voting or once the poll closes | `/app/polls/:id` | ID-verified residents with the current privacy notice |
+| Suggestion Box: a topic and a message (at most 5 a day), with an emergency reminder; the history of the resident's own suggestions with their status and the admin's reply | `/app/suggestions` | Sending: ID-verified residents with the current privacy notice; history: the author |
+| My participation (Home): the resident's own counts of reports sent, confirmations given, polls answered, and suggestions sent | `/app` | All residents (own activity only) |
+| Weather in Cuenca (first card on Home): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
+
+### Command Center (`/admin`)
+| Feature | Route |
+|---|---|
+| Map and priority table with filters; open critical reports are always shown | `/admin/command` |
+| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
+| Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
+| English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
+| News: drafts, publishing to all of Cuenca or selected barangays, pinning, archiving, a photo (public, without faces or personal data), and the personal-data warning | `/admin/announcements` |
+| Citizen's Charter: each office's hours and contact numbers, and its services with reorderable requirements and steps, published or kept as drafts | `/admin/services` |
+| Projects: create, edit, publish, or delete a project with its location on the map; up to 10 photos; progress updates (the latest one sets the progress percentage) | `/admin/projects`, `/admin/projects/new`, `/admin/projects/:id` |
+| Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
+| Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
+| Append-only audit log of admin actions | `/admin/audit` |
+
+### Weather in Cuenca (Open-Meteo)
+The card is informational only: it never creates alerts or reports. The same rules apply to the Flutter app later.
+
+| Item | Rule |
+|---|---|
+| Request | `GET https://api.open-meteo.com/v1/forecast` (no API key, no cookies, no referrer) with `latitude`, `longitude` (2 decimals), `current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`, `daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`, `wind_speed_unit=kmh`, `timezone=Asia/Manila`, `forecast_days=5` |
+| Place | Always the Cuenca town centre (13.9094, 121.0503). The device location is never used. |
+| Condition | The WMO `weather_code` is mapped to 12 short labels (English and Filipino) and icons in `src/lib/weather/weather.ts` (`weatherCondition`). |
+| Chance of rain | Today's `precipitation_probability_max` |
+| Cache | One entry in `localStorage` (`cc.weather.v2`), reused for 30 minutes; it holds only the forecast. "Last updated" shows when it was fetched. Entries from the earlier version (`cc.weather.v1`, `cc.weather.place`) are removed. |
+| Offline | If the request fails, saved weather up to 24 hours old is shown with an offline note; otherwise a friendly message with a retry button. |
+| Travel notice | "Weather may affect travel. Check official advisories." when today's chance of rain is 70% or more or the wind is 40 km/h or more. |
+| Credit | "Weather data by Open-Meteo.com" (CC BY 4.0) and a link to PAGASA advisories under the card. |
+
+The Netlify Content Security Policy allows `https://api.open-meteo.com` in `connect-src`.
+
+### Office dashboard (`/office`)
+Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection sees. The demo data routes reports to BFP in every status.
+
+| Feature | Route |
+|---|---|
+| Inbox: counts by the office's own status, filters (status, category, date range), critical reports highlighted | `/office` |
+| Report: details, photos, video, and map; Mark as received, in progress, or resolved; remarks; Return to the municipality with a reason; the other offices on the report and their statuses (never their remarks); the reporter's name is not shown | `/office/reports/:id` |
+
+### Title Case
+Headings, navigation labels, and button labels use Title Case (APA 7) in English and Filipino, for example **My Participation**, **Reports in My Barangays**, and **Aking mga Ulat**. Minor words of three letters or fewer stay lowercase unless they come first; Filipino function words (at, ng, sa, ang, mga, na, para, bilang) and the root after an affix hyphen (**I-save**) stay lowercase too. Messages and other sentences keep sentence case. The rule is in `src/i18n/titleCase.ts`, and `src/test/title-case.test.ts` checks every such label, so new screens must follow it.
+
+## 4. Security and privacy
+- **Database-enforced access.** Row Level Security is enabled on every table, and business rules live in the database. Each rule is covered by pgTAP tests (`supabase/tests`).
+- **Secrets.** Secrets stay out of Git: `.env.local` is ignored, and `npm run check:secrets` scans tracked files. The anon key is public by design, and RLS protects the data.
+- **Uploads.** Photos go to a private bucket: JPEG, PNG or WebP only, 5 MB each, at most 3 per report, and only for the uploader's own open report. Photos are re-encoded on the phone, which removes the hidden GPS data in the image file. One video per report goes to a second private bucket (`report-videos`): MP4, MOV or WebM, 50 MB, 60 seconds, uploaded with resumable (TUS) upload. The duration is read from the video's metadata on the phone; the free tier has no server-side media processing, so videos are not re-encoded and may keep the phone's location metadata. Only the reporter and administrators can view them.
+- **Civic content.** News and Citizen's Charter content is written only by administrators, and residents see only published content (news only for all of Cuenca or their own barangay). News photos go to the public `civic-media` bucket, which only administrators can write to. Every administrator change is recorded in the audit log.
+- **Projects.** Only administrators write projects, photos, and progress updates; residents see only published projects, and office staff also see their own office's drafts. A project has no comments. Ratings are limited to one per resident per project (primary key), only for ID-verified residents with the current privacy notice and only once work has started. Individual ratings are visible only to the resident who gave them, not even to administrators; everyone else sees only the average and the count (`project_rating_summary`).
+- **Polls (secret ballot).** One vote per resident per poll (primary key), only from ID-verified residents with the current privacy notice, while the poll is open and only for their barangay; a vote cannot be changed or withdrawn. Residents read only their own vote; administrators cannot read individual votes at all, and votes are never written to the audit log. Results are totals only (`poll_results`), shown to residents after they vote or once the poll closes. Per-barangay totals are for administrators only and group barangays with fewer than 3 votes, so a single vote cannot be singled out. A poll is locked after its first vote.
+- **Suggestions.** Visible only to their author and to administrators (office staff see none). The inbox shows the sender's barangay, not the name. Residents cannot change or delete a suggestion; administrators can change only the status and the reply, and those changes are audited.
+- **Weather.** The weather card calls Open-Meteo from the browser without credentials or a referrer, always for the Cuenca town centre; the device location is never used. The card never triggers alerts.
+- **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
+
+See [`docs/security-review.md`](docs/security-review.md) for the full review.

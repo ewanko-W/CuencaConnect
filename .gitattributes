@@ -1,0 +1,16 @@
+# Keep LF line endings in every checkout (Windows included), so generated
+# files such as docs/translation-review.md, SQL migrations, and shell scripts
+# are identical on every group member's computer.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.woff binary
+*.woff2 binary

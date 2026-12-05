@@ -1,70 +1,199 @@
-\# CuencaConnect
+# CuencaConnect
 
 Capstone prototype: location-based civic engagement and emergency
-
 reporting for the Municipality of Cuenca, Batangas. Student project,
-
 simulated data only.
 
-
-
-\## Stack
+## Stack
 
 React + TypeScript + Vite (PWA: web manifest and service worker);
+Supabase (Auth, Postgres + PostGIS, Storage, Realtime, Edge Functions);
+Leaflet + OpenStreetMap; lucide-react icons; react-i18next (English and
+Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 
-Supabase (Auth, Postgres + PostGIS, Storage, Realtime); Leaflet +
+## Structure
 
-OpenStreetMap; Vitest.
+- /app/* resident area: mobile-first, installable PWA
+- /admin/* administrative dashboard (Command Center): desktop-first,
+  usable on tablets
+- /office/* office dashboard for responding offices
+- Shared code in src/
+- All business rules (roles, triage, verification, routing, access control)
+  live in Supabase (migrations, RLS, functions) so a native app can reuse
+  them later.
+- supabase/migrations holds every schema change
+- supabase/tests holds pgTAP tests; supabase/functions holds Edge Functions
+- The approved implementation plan is in docs/implementation-plan.md
 
+## Rules
 
+### Roles and access
+- Roles: resident, office_staff, admin. Role is stored in profiles.role.
+- Admins and office staff are created manually, never by public sign-up.
+- Office staff must have profiles.office_id and see only reports routed to
+  their office (a route that was not removed; a returned route keeps read
+  access). Other offices' remarks and return reasons are never visible.
+- The office dashboard reads through office_status_counts() and
+  office_reports(), which run as SECURITY INVOKER so RLS still applies.
+  Office staff never see the reporter's name (profiles are not readable).
+- Residents never read the reports table directly: they use my_reports()
+  and my_report_detail(), which return office names and statuses only.
+- The resident map ("Reports in my barangays") uses only nearby_reports(),
+  which takes no device location: accepted, open reports from the last 14
+  days in the user's own and followed barangays (max 50, critical first).
+  It never returns the reporter, description, or media. Sensitive reports
+  (medical, crime) show only the barangay reference point and the date;
+  fewer than 3 in a barangay are shown only as a count.
+- Enforce access with Row Level Security, not only route guards.
+- Keep business logic in the database (constraints, triggers, RPCs, RLS).
 
-\## Structure
+### Consent and ID verification
+- Registration requires explicit consent, recorded with a version and
+  timestamp.
+- The current privacy notice is version 2026-12-v3
+  (public.current_consent_version() and CONSENT_VERSION in the app).
+  Residents who accepted an older version must accept it again
+  (accept_current_consent) before reporting, voting, or viewing the map;
+  the app shows the updated notice until they do.
+- Residents must be ID-verified before submitting reports or voting.
+  Unverified users may read alerts, the office directory, news, the
+  Citizen's Charter, projects, and poll questions, and may follow
+  barangays; nothing else.
+- Verification flow: upload a government ID photo, status pending, an
+  admin approves or rejects with a reason (submit_verification,
+  review_verification RPCs; accepted_id_types and id_verifications tables).
+- Store only the ID type and verification status. Never store the ID number.
+- ID images live in a private bucket. They are viewed only through ~60-second
+  signed URLs issued by an Edge Function that writes an audit_log row per
+  view. ID images are purged 7 days after the decision.
 
-\- /app/\* resident area: mobile-first, installable PWA
+### Reports, routing, and triage
+- Routing is centralized. Triage sets only suggested_office_ids (one per
+  category) and never routes. Only admins route reports, at /admin/command,
+  through route_report (one or more offices), which writes
+  report_route_history (append-only) and audit_log. Routing a pending
+  report accepts it; review_report accepts, rejects, marks as duplicate, or
+  reopens (a reason is required except to accept).
+- Each office works on its own route only (set_route_status, return_report
+  with a reason, add_route_remark). An admin may remove an office only while
+  its route is still new, with a reason (remove_report_route).
+- The overall status (reports.status) is derived by trigger from the review
+  and the routes, never set by hand: all offices returned puts the report
+  back in the admin queue; all remaining offices resolved resolves it.
+- A report has 1 to 3 categories, stored in report_categories (the first
+  is the main category). Triage uses the most severe category as its
+  baseline and is escalate-only.
+- Evidence: at most 3 photos (JPEG/PNG/WebP, 5 MB) and 1 video (MP4/MOV/
+  WebM, 50 MB, 60 seconds) per report, in private buckets, uploaded only
+  for the reporter's own open report. Videos use resumable (TUS) upload.
+- Critical reports must always be visible to all admins, whether routed or
+  unrouted and regardless of votes.
+- Keyword triage uses editable English and Filipino keyword lists
+  stored in the database.
 
-\- /admin/\* administrative dashboard: desktop-first
+### Alerts
+- Alerts use realtime in-app updates and Web Push, targeted by barangay.
+  Users' real-time device location is never stored or tracked.
+- Every signed-in user can read every active alert; the app shows the
+  user's own and followed barangays first. Only admins write alerts.
+- Alert text: English title and message required; Filipino optional (both
+  or neither). Residents see their language, falling back to English.
+- The alert form warns (does not block) when the text seems to contain
+  personal data (detect_personal_data / alert_text_warnings).
+- Users may follow up to 5 barangays besides their own (followed_barangays).
+- Web Push: push_subscriptions (own rows; added through
+  save_push_subscription). alert_push_recipients (service role only) sends
+  municipality-wide alerts to every subscriber, and barangay alerts to
+  verified residents of the barangay and to its followers, in their
+  language. A new alert calls the send-alert-push Edge Function through
+  pg_net with a shared secret from Vault; the VAPID private key lives only
+  in Edge Function secrets.
 
-\- All business rules (roles, triage, verification, access control) live in
+### Civic engagement (Batch 7; plan in docs/batch-7-plan.md)
+- News (announcements): admins write; signed-in users read published
+  posts for all barangays (empty target_barangay_ids) or their own
+  barangay; office staff read every published post. Only published posts
+  may be pinned; archiving unpins.
+- Citizen's Charter: office_services, service_requirements, service_steps;
+  offices.office_hours and contact_numbers. Published services of active
+  offices are public to signed-in users; office staff also read their own
+  office's drafts. Admins save a service with its lists in one step
+  (save_office_service). Fees are shown for information only; no payments.
+- The responsible party of a service step is a position or unit, never a
+  person's name.
+- civic-media is a public-read bucket that only admins write to
+  (announcements/, projects/, project-updates/). Photos must not show
+  faces or personal data; the forms warn about this.
+- Projects (Project Transparency Board): admins write projects,
+  project_photos (max 10), and project_updates (the latest update sets
+  percent_complete); residents read published projects through
+  project_list; office staff also read their own office's drafts.
+  Projects have no comments. One 1-5 rating per resident per project
+  (rate_project; changeable, not removable), only for ID-verified
+  residents with the current consent and only once work has started.
+  Individual ratings and follows are readable only by their owner, not
+  by admins; others see only project_rating_summary. Any signed-in user
+  may follow a project.
+- Polls are a secret ballot: polls, poll_options (2 to 6), poll_votes
+  (one per resident per poll; no update or delete). Only ID-verified
+  residents with the current consent vote, while the poll is open and
+  for their barangay. Admins never read individual votes and votes are
+  not audited; poll_results gives totals (residents: after voting or
+  closing); poll_results_by_barangay is admin-only and groups barangays
+  with fewer than 3 votes. A poll is locked after its first vote (only
+  close_poll_now). Admins save polls with save_poll.
+- Suggestions are visible only to their author and to admins (the inbox
+  shows the barangay, not the name); verified residents with the current
+  consent send at most 5 in 24 hours; admins change only status and
+  reply ("answered" needs a reply). my_participation() returns the
+  caller's own counts only.
+- Admin create, update, and delete actions on civic tables are written to
+  audit_log (audit_row_change on admin-only tables, audit_admin_change on
+  tables residents also write to).
 
-&#x20; Supabase (migrations, RLS, functions) so a native app can reuse them later.
+### Security, privacy, and UI
+- Never commit secrets. Use .env.local and keep .env.example updated.
+- Mobile-first UI. Geolocation needs HTTPS.
+- No emojis in the UI. Use lucide-react icons, each with a visible text
+  label or an aria-label (decorative icons are aria-hidden).
+- The active tab or page is always highlighted in every navigation bar
+  (NavLink active state and aria-current="page").
+- Text wraps inside its container at 360 px, 768 px, and 1280 px widths.
+- Data Privacy Act: collect only what is needed. No real personal data
+  in seed data.
+- Weather card (first card on the resident Home, informational only,
+  never creates alerts): Open-Meteo, no key, always for the Cuenca town
+  centre (the device location is never used), cached 30 minutes in
+  localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"
+  and a PAGASA link.
+- Headings, navigation labels, and button labels use Title Case (APA 7)
+  in English and Filipino: src/i18n/titleCase.ts; the guard test
+  src/test/title-case.test.ts checks every such label. Minor words of
+  three letters or fewer stay lowercase ("Reports in My Barangays");
+  Filipino function words and affix roots too ("Aking mga Ulat",
+  "I-save ang Rating"). Messages and sentences stay in sentence case.
 
-\- Alerts use in-app realtime updates, not browser push.
+### Languages
+- The UI is in English and Filipino. All UI text uses translation keys in
+  src/i18n/locales/en.json and fil.json; no hardcoded strings in components.
+  New screens use translation keys from the start.
+- The language is chosen with the EN | FIL toggle (login, register, profile),
+  detected from the browser on first visit (fallback English), remembered in
+  the browser and in profiles.language ('en' or 'fil').
+- Every Filipino string is listed in docs/translation-review.md for group
+  review (regenerate with npm run i18n:review).
+- User content (reports, alert text, office and barangay names) is never
+  translated.
 
+### Testing
+- Every database rule needs a pgTAP test.
 
+## Commands
 
-\## Rules
+npm run dev | npm run test | npm run lint | npm run build | npm run test:db
+npm run check:i18n | npm run i18n:review | npm run check:secrets
 
-\- Roles: resident, admin. Role is stored in profiles.role.
+## Workflow
 
-\- Admins are created manually, never by public sign-up.
-
-\- Enforce access with Row Level Security, not only route guards.
-
-\- Critical reports must always be visible to admins, regardless of votes.
-
-\- Keyword triage uses editable English and Filipino keyword lists
-
-&#x20; stored in the database.
-
-\- Never commit secrets. Use .env.local and keep .env.example updated.
-
-\- Mobile-first UI. Geolocation needs HTTPS.
-
-\- Data Privacy Act: collect only what is needed. No real personal data
-
-&#x20; in seed data.
-
-
-
-\## Commands
-
-npm run dev | npm run test | npm run lint | npm run build
-
-
-
-\## Workflow
-
-Plan first. Run tests and lint before each commit. Small commits with
-
-descriptive messages.
-
+Plan first. Before each commit, run npm run test, npm run lint,
+npm run build, and npm run test:db. Small commits with descriptive messages.

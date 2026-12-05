@@ -1,0 +1,170 @@
+import { TriangleAlert } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
+import { CategoryList } from '../../components/icons/CategoryLabel'
+import { useEffect, useMemo } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { FilterBar } from '../../components/admin/FilterBar'
+import { ReportsMap } from '../../components/admin/ReportsMap'
+import { SeverityBadge } from '../../components/admin/SeverityBadge'
+import { CommunityBadge } from '../../components/reports/CommunityBadge'
+import { StatusBadge } from '../../components/reports/StatusBadge'
+import { fetchActiveOffices, fetchAdminReports, fetchOpenCriticalReports, subscribeToReports } from '../../lib/admin/api'
+import { filtersFromSearch, filtersToSearch } from '../../lib/admin/filters'
+import { workingRoutes, type AdminReport, type ReportFilters } from '../../lib/admin/types'
+import { fetchBarangays } from '../../lib/auth/api'
+import { formatRelative } from '../../lib/format'
+import { useAsyncData } from '../../lib/useAsyncData'
+
+function officeLabel(r: AdminReport, t: TFunction): string {
+  const working = workingRoutes(r)
+  if (working.length > 0) return working.map((route) => route.office.code).join(', ')
+  if (r.suggested_offices.length > 0) {
+    return t('admin.command.suggested', { office: r.suggested_offices.map((o) => o.code).join(', ') })
+  }
+  return '—'
+}
+
+/** Critical reports that are still open, regardless of the filters. */
+export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
+  const { t } = useTranslation()
+  if (reports.length === 0) return null
+  return (
+    <section className="critical-panel" aria-labelledby="critical-title">
+      <h2 id="critical-title" className="with-icon">
+        <TriangleAlert size={20} aria-hidden="true" />
+        <span>{t('admin.command.criticalTitle', { count: reports.length })}</span>
+      </h2>
+      <p className="small">{t('admin.command.criticalNote')}</p>
+      <ul className="critical-panel__list">
+        {reports.map((r) => (
+          <li key={r.id}>
+            <Link to={`/admin/command/${r.id}`} className="critical-panel__item">
+              <strong>
+                <CategoryList categories={r.categories} />
+              </strong>
+              <span>{r.barangay?.name ?? t('admin.command.barangayNotSet')}</span>
+              <span>
+                {workingRoutes(r).length > 0
+                  ? t('admin.command.routedTo', { office: workingRoutes(r).map((route) => route.office.code).join(', ') })
+                  : t('admin.command.notRouted')}
+              </span>
+              <CommunityBadge status={r.community_status} />
+              <span>{formatRelative(r.created_at)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function CommandPage() {
+  const { t } = useTranslation()
+  const [search, setSearch] = useSearchParams()
+  const navigate = useNavigate()
+  const filters = useMemo(() => filtersFromSearch(search), [search])
+  const filterKey = search.toString()
+
+  const reports = useAsyncData(() => fetchAdminReports(filters), [filterKey])
+  const critical = useAsyncData(fetchOpenCriticalReports, [])
+  const barangays = useAsyncData(fetchBarangays, [])
+  const offices = useAsyncData(fetchActiveOffices, [])
+
+  const { reload: reloadReports } = reports
+  const { reload: reloadCritical } = critical
+  useEffect(
+    () =>
+      subscribeToReports(() => {
+        reloadReports()
+        reloadCritical()
+      }),
+    [reloadReports, reloadCritical],
+  )
+
+  function changeFilters(next: ReportFilters) {
+    setSearch(filtersToSearch(next), { replace: true })
+  }
+
+  const list = reports.data ?? []
+  const open = (id: string) => navigate(`/admin/command/${id}`)
+
+  return (
+    <section className="stack">
+      <header className="page-header">
+        <h1>{t('admin.command.title')}</h1>
+        <p className="muted">{t('admin.command.intro')}</p>
+      </header>
+
+      <CriticalPanel reports={critical.data ?? []} />
+
+      <FilterBar
+        filters={filters}
+        barangays={barangays.data ?? []}
+        offices={offices.data ?? []}
+        onChange={changeFilters}
+      />
+
+      {reports.error && (
+        <div className="alert alert--error" role="alert">
+          {reports.error}{' '}
+          <button type="button" className="button button--small" onClick={reports.reload}>
+            {t('common.tryAgain')}
+          </button>
+        </div>
+      )}
+
+      <div className="command-grid">
+        <ReportsMap reports={list} onSelect={open} />
+
+        <div className="table-wrap">
+          <table className="data-table" aria-label={t('admin.command.tableLabel')}>
+            <caption className="muted small">
+              {reports.loading && !reports.data ? t('common.loading') : t('admin.command.count', { count: list.length })}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('admin.command.colPriority')}</th>
+                <th scope="col">{t('admin.command.colReport')}</th>
+                <th scope="col">{t('admin.command.colStatus')}</th>
+                <th scope="col">{t('admin.command.colOffice')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((r) => (
+                <tr key={r.id} className={r.is_critical ? 'row--critical' : undefined}>
+                  <td>
+                    <SeverityBadge severity={r.severity} />
+                  </td>
+                  <td>
+                    <Link to={`/admin/command/${r.id}`} className="table-link">
+                      <CategoryList categories={r.categories} />
+                    </Link>
+                    <div className="small clamp-2">{r.description}</div>
+                    <div className="muted small">
+                      {r.barangay?.name ?? t('admin.command.barangayNotSet')} · {formatRelative(r.created_at)}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="badge-stack">
+                      <StatusBadge status={r.status} />
+                      <CommunityBadge status={r.community_status} />
+                    </div>
+                  </td>
+                  <td className="small">{officeLabel(r, t)}</td>
+                </tr>
+              ))}
+              {!reports.loading && list.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="muted">
+                    {t('admin.command.noMatches')}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )
+}
