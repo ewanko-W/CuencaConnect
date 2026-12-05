@@ -125,7 +125,8 @@
     "reviewTransition": "This decision is not possible for the report's current review.",
     "ownBarangay": "You already receive alerts for your own barangay.",
     "followLimit": "You can follow at most 5 barangays.",
-    "consentRequired": "Accept the updated privacy notice first (Profile)."
+    "consentRequired": "Accept the updated privacy notice first (Profile).",
+    "notSetUp": "This feature is not available yet. The database needs the latest update; please tell the administrator."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"

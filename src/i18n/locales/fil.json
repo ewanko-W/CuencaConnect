@@ -125,7 +125,8 @@
     "reviewTransition": "Hindi puwede ang desisyong ito sa kasalukuyang pagsusuri ng ulat.",
     "ownBarangay": "Natatanggap mo na ang mga alerto para sa sarili mong barangay.",
     "followLimit": "Hanggang 5 barangay lamang ang maaari mong subaybayan.",
-    "consentRequired": "Tanggapin muna ang na-update na abiso sa privacy (Profile)."
+    "consentRequired": "Tanggapin muna ang na-update na abiso sa privacy (Profile).",
+    "notSetUp": "Hindi pa magagamit ang bahaging ito. Kailangan ng database ang pinakabagong update; pakisabi sa administrator."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"

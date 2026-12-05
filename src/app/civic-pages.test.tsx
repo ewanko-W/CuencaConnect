@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import * as announcements from '../lib/civic/announcements'
 import * as services from '../lib/civic/services'
 import type { Announcement, ServiceDetail } from '../lib/civic/types'
 import { authAs, renderWithAuth } from '../test/renderWithAuth'
@@ -107,6 +108,16 @@ describe('resident Home: community links and news feed', () => {
     const feed = screen.getByRole('list', { name: 'Announcements' })
     expect(within(feed).getAllByRole('link')).toHaveLength(1)
     expect(screen.getByRole('link', { name: 'See all news' })).toHaveAttribute('href', '/app/news?category=ordinance')
+  })
+
+  it('explains a database that lacks the news table, with Try again', async () => {
+    vi.mocked(announcements.fetchFeed).mockRejectedValueOnce(
+      new Error("Could not find the table 'public.announcements' in the schema cache"),
+    )
+    renderWithAuth('/app', authAs('resident'))
+    expect(await screen.findByRole('alert')).toHaveTextContent('This feature is not available yet.')
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(await screen.findByRole('list', { name: 'Announcements' })).toBeInTheDocument()
   })
 })
 

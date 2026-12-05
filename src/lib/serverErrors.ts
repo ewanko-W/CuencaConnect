@@ -34,6 +34,9 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/not routed to your office/i, 'notYourOffice'],
   [/Cannot change the review/i, 'reviewTransition'],
   [/permission denied|row-level security|Only admins/i, 'notAllowed'],
+  // PostgREST cannot find a table (PGRST205) or function (PGRST202): the
+  // database is missing a migration.
+  [/schema cache|PGRST20[25]/i, 'notSetUp'],
 ]
 
 export function translateServerError(message: string): string {

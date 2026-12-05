@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 795. Reviewed: 0.
+Strings: 796. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -117,6 +117,7 @@ Strings: 795. Reviewed: 0.
 | `serverErrors.ownBarangay` | You already receive alerts for your own barangay. | Natatanggap mo na ang mga alerto para sa sarili mong barangay. |  |
 | `serverErrors.followLimit` | You can follow at most 5 barangays. | Hanggang 5 barangay lamang ang maaari mong subaybayan. |  |
 | `serverErrors.consentRequired` | Accept the updated privacy notice first (Profile). | Tanggapin muna ang na-update na abiso sa privacy (Profile). |  |
+| `serverErrors.notSetUp` | This feature is not available yet. The database needs the latest update; please tell the administrator. | Hindi pa magagamit ang bahaging ito. Kailangan ng database ang pinakabagong update; pakisabi sa administrator. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
