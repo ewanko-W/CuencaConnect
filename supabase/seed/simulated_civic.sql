@@ -9,17 +9,21 @@
 -- * Deterministic ids (prefix 5e7a... for announcements, 5e7b... for
 --   services) and idempotent: each part does nothing if its rows exist.
 -- * Safe for the hosted demo: no accounts, no personal data.
--- * Requires the Batch 7a migrations (20261205000100, 20261205000200) and
---   supabase/seed/reference_data.sql (offices) first.
+-- * Batch 7b: 6 projects (every status, one unpublished draft) with
+--   progress updates, and ratings from the simulated residents of
+--   simulated_reports.sql when they exist. No photos (no seed images).
+-- * Requires the Batch 7 migrations (20261205000100, 20261205000200,
+--   20261205000300) and supabase/seed/reference_data.sql (offices) first.
 --
 -- Remove everything it created with supabase/seed/remove_simulated_civic.sql.
 
 -- Stop with a clear instruction (instead of "relation does not exist") when
--- the database does not have the Batch 7a migrations yet.
+-- the database does not have the Batch 7 migrations yet.
 do $$
 begin
-  if to_regclass('public.announcements') is null or to_regclass('public.office_services') is null then
-    raise exception 'The Batch 7a tables are missing. Apply the migrations first (npx supabase db push, or npm run db:reset locally), then run this file again.';
+  if to_regclass('public.announcements') is null or to_regclass('public.office_services') is null
+     or to_regclass('public.projects') is null then
+    raise exception 'The Batch 7 tables are missing. Apply the migrations first (npx supabase db push --remote, or npm run db:reset locally), then run this file again.';
   end if;
 end $$;
 
@@ -195,5 +199,77 @@ begin
     ('5e7b0000-0000-4000-8000-000000000601', 1, 'Call or visit the office with the list of items', 'Schedule the collection', null, '10 minutes', 'Solid Waste Management Section'),
     ('5e7b0000-0000-4000-8000-000000000602', 1, 'Submit the requirements', 'Schedule a site visit', null, '15 minutes', 'Environmental Protection Section'),
     ('5e7b0000-0000-4000-8000-000000000602', 2, 'Accompany the site visit', 'Inspect the tree and prepare the endorsement', null, '1 day', 'Environmental Protection Section');
+end;
+$$;
+
+-------------------------------------------------------------------------------
+-- Projects (Batch 7b): ids 5e7c0000-...; contractors and fund sources are
+-- fictitious. Ratings come from the simulated residents (sim-01..sim-12)
+-- only when simulated_reports.sql has created them.
+-------------------------------------------------------------------------------
+do $$
+declare
+  v_base smallint[] := array[4, 2, 5, 4];
+  v_count int[] := array[8, 10, 12, 6];
+  v_user uuid;
+begin
+  if exists (select 1 from public.projects where id::text like '5e7c0000-%') then
+    raise notice 'Simulated projects already exist; nothing to do.';
+    return;
+  end if;
+
+  insert into public.projects
+    (id, name, description, office_id, barangay_id, lat, lng, budget, fund_source, contractor,
+     start_date, target_end_date, actual_end_date, status, is_published)
+  values
+    ('5e7c0000-0000-4000-8000-000000000001', 'Concreting of the Dita barangay road (simulated)',
+     'Concreting of about 600 meters of the barangay road, with shoulders and a side drain. One lane stays open while work is ongoing. Sample project for the prototype.',
+     5, 6, 13.9125, 121.0462, 3200000, '20% Development Fund (simulated)', 'Sample Builders Co. (simulated)',
+     '2026-09-15', '2027-02-28', null, 'ongoing', true),
+    ('5e7c0000-0000-4000-8000-000000000002', 'Drainage canal improvement in Ibabao (simulated)',
+     'Widening and lining of the drainage canal along the low-lying part of the barangay to reduce flooding. Sample project for the prototype.',
+     5, 9, 13.9031, 121.0587, 1850000, 'Disaster risk reduction fund (simulated)', 'Sample Construction Services (simulated)',
+     '2026-07-01', '2026-11-30', null, 'delayed', true),
+    ('5e7c0000-0000-4000-8000-000000000003', 'Rural Health Unit roof repair (simulated)',
+     'Replacement of the leaking roof and ceiling of the Rural Health Unit, done in phases so the clinic stayed open. Sample project for the prototype.',
+     4, 14, 13.9097, 121.0509, 650000, 'General Fund (simulated)', 'Sample Roofing Works (simulated)',
+     '2026-03-01', '2026-06-30', '2026-06-20', 'completed', true),
+    ('5e7c0000-0000-4000-8000-000000000004', 'Solar streetlights along the municipal road (simulated)',
+     'Installation of 80 solar-powered streetlights along the main municipal road, for all barangays. Sample project for the prototype.',
+     5, null, 13.9180, 121.0440, 2400000, 'National grant (simulated)', 'Sample Electrical Supply (simulated)',
+     '2026-10-01', '2027-01-31', null, 'ongoing', true),
+    ('5e7c0000-0000-4000-8000-000000000005', 'Evacuation center expansion in Dalipit West (simulated)',
+     'Additional rooms, toilets, and a water tank for the barangay evacuation center. Bidding is scheduled; work has not started. Sample project for the prototype.',
+     1, 5, 13.8985, 121.0420, 5000000, 'Disaster risk reduction fund (simulated)', null,
+     '2027-02-01', '2027-10-31', null, 'planned', true),
+    ('5e7c0000-0000-4000-8000-000000000006', 'Materials recovery facility in San Felipe (simulated)',
+     'A materials recovery facility for sorting recyclable waste. Draft entry: not yet visible to residents. Sample project for the prototype.',
+     6, 12, 13.9240, 121.0610, 1200000, 'General Fund (simulated)', null,
+     null, null, null, 'planned', false);
+
+  insert into public.project_updates (project_id, update_date, note, percent_complete) values
+    ('5e7c0000-0000-4000-8000-000000000001', '2026-09-20', 'Contractor mobilized; traffic signs installed.', 10),
+    ('5e7c0000-0000-4000-8000-000000000001', '2026-10-25', 'Subbase and the side drain completed.', 35),
+    ('5e7c0000-0000-4000-8000-000000000001', '2026-11-28', 'First lane poured; curing for 14 days.', 60),
+    ('5e7c0000-0000-4000-8000-000000000002', '2026-07-10', 'Excavation of the canal started.', 20),
+    ('5e7c0000-0000-4000-8000-000000000002', '2026-09-05', 'Work paused because of heavy rains and flooding.', 40),
+    ('5e7c0000-0000-4000-8000-000000000002', '2026-11-15', 'Work resumed; new target completion under review.', 45),
+    ('5e7c0000-0000-4000-8000-000000000003', '2026-04-01', 'Old roofing removed from the first wing.', 30),
+    ('5e7c0000-0000-4000-8000-000000000003', '2026-05-15', 'New roof installed on both wings.', 75),
+    ('5e7c0000-0000-4000-8000-000000000003', '2026-06-20', 'Ceiling finished; project turned over.', 100),
+    ('5e7c0000-0000-4000-8000-000000000004', '2026-10-20', 'First 16 streetlights installed.', 20),
+    ('5e7c0000-0000-4000-8000-000000000004', '2026-11-25', '36 of 80 streetlights installed and working.', 45);
+
+  for p in 1..4 loop
+    for i in 1..v_count[p] loop
+      v_user := ('5100' || lpad(i::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid;
+      if exists (select 1 from public.profiles where id = v_user) then
+        insert into public.project_ratings (project_id, user_id, rating)
+        values (('5e7c0000-0000-4000-8000-00000000000' || p)::uuid, v_user,
+                greatest(1, least(5, v_base[p] + (i % 3) - 1)))
+        on conflict do nothing;
+      end if;
+    end loop;
+  end loop;
 end;
 $$;
