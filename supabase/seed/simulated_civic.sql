@@ -12,8 +12,11 @@
 -- * Batch 7b: 6 projects (every status, one unpublished draft) with
 --   progress updates, and ratings from the simulated residents of
 --   simulated_reports.sql when they exist. No photos (no seed images).
--- * Requires the Batch 7 migrations (20261205000100, 20261205000200,
---   20261205000300) and supabase/seed/reference_data.sql (offices) first.
+-- * Batch 7c: 4 polls (open for all, closed, open for Dita only, and an
+--   upcoming draft) with votes from the simulated residents when they
+--   exist, and suggestions in every status, some with replies.
+-- * Requires the Batch 7 migrations (20261205000100 to 20261205000500)
+--   and supabase/seed/reference_data.sql (offices) first.
 --
 -- Remove everything it created with supabase/seed/remove_simulated_civic.sql.
 
@@ -22,7 +25,8 @@
 do $$
 begin
   if to_regclass('public.announcements') is null or to_regclass('public.office_services') is null
-     or to_regclass('public.projects') is null then
+     or to_regclass('public.projects') is null or to_regclass('public.polls') is null
+     or to_regclass('public.suggestions') is null then
     raise exception 'The Batch 7 tables are missing. Apply the migrations first (npx supabase db push --remote, or npm run db:reset locally), then run this file again.';
   end if;
 end $$;
@@ -270,6 +274,95 @@ begin
         on conflict do nothing;
       end if;
     end loop;
+  end loop;
+end;
+$$;
+
+-------------------------------------------------------------------------------
+-- Polls and suggestions (Batch 7c): polls 5e7d0000-..., options
+-- 5e7d1000-..., suggestions 5e7e0000-.... Votes and suggestions come from
+-- the simulated residents (sim-01..sim-12) only when they exist; the
+-- Dita-only poll gets votes only from simulated residents of Dita.
+-------------------------------------------------------------------------------
+do $$
+declare
+  v_user uuid;
+  v_barangay smallint;
+  -- The option each simulated resident picks, per poll (1-based).
+  v_pick1 int[] := array[1, 1, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1];
+  v_pick2 int[] := array[2, 1, 2, 2, 3, 2, 1, 2, 2, 1, 2, 3];
+  v_pick3 int[] := array[1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1];
+begin
+  if exists (select 1 from public.polls where id::text like '5e7d0000-%') then
+    return;
+  end if;
+
+  insert into public.polls (id, question, description, target_barangay_ids, opens_at, closes_at, is_published) values
+    ('5e7d0000-0000-4000-8000-000000000001', 'Which day works best for the municipal clean-up drive? (simulated)',
+     'The Municipal Environment Office plans a town-wide clean-up drive next month. Simulated poll for the prototype.',
+     '{}', now() - interval '3 days', now() + interval '10 days', true),
+    ('5e7d0000-0000-4000-8000-000000000002', 'What time should the free health caravan start? (simulated)',
+     'The Municipal Health Office asked residents for the most convenient time. Simulated poll for the prototype.',
+     '{}', now() - interval '30 days', now() - interval '5 days', true),
+    ('5e7d0000-0000-4000-8000-000000000003', 'Where should the new waiting shed in Barangay Dita be built? (simulated)',
+     null, '{6}', now() - interval '2 days', now() + interval '12 days', true),
+    ('5e7d0000-0000-4000-8000-000000000004', 'Which theme should next year''s town fiesta use? (simulated)',
+     'Draft poll, not yet published. Simulated poll for the prototype.',
+     '{}', now() + interval '5 days', now() + interval '20 days', false);
+
+  insert into public.poll_options (id, poll_id, position, label) values
+    ('5e7d1000-0000-4000-8000-000000000011', '5e7d0000-0000-4000-8000-000000000001', 1, 'Saturday morning'),
+    ('5e7d1000-0000-4000-8000-000000000012', '5e7d0000-0000-4000-8000-000000000001', 2, 'Sunday morning'),
+    ('5e7d1000-0000-4000-8000-000000000013', '5e7d0000-0000-4000-8000-000000000001', 3, 'Either day is fine'),
+    ('5e7d1000-0000-4000-8000-000000000021', '5e7d0000-0000-4000-8000-000000000002', 1, '7:00 AM'),
+    ('5e7d1000-0000-4000-8000-000000000022', '5e7d0000-0000-4000-8000-000000000002', 2, '9:00 AM'),
+    ('5e7d1000-0000-4000-8000-000000000023', '5e7d0000-0000-4000-8000-000000000002', 3, '1:00 PM'),
+    ('5e7d1000-0000-4000-8000-000000000031', '5e7d0000-0000-4000-8000-000000000003', 1, 'Near the barangay chapel'),
+    ('5e7d1000-0000-4000-8000-000000000032', '5e7d0000-0000-4000-8000-000000000003', 2, 'Near the elementary school'),
+    ('5e7d1000-0000-4000-8000-000000000041', '5e7d0000-0000-4000-8000-000000000004', 1, 'Coffee heritage'),
+    ('5e7d1000-0000-4000-8000-000000000042', '5e7d0000-0000-4000-8000-000000000004', 2, 'Mount Maculot'),
+    ('5e7d1000-0000-4000-8000-000000000043', '5e7d0000-0000-4000-8000-000000000004', 3, 'Local food and crafts');
+
+  for i in 1..12 loop
+    v_user := ('5100' || lpad(i::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid;
+    select p.barangay_id into v_barangay from public.profiles p where p.id = v_user and p.role = 'resident';
+    continue when not found;
+
+    insert into public.poll_votes (poll_id, option_id, voter_id, created_at) values
+      ('5e7d0000-0000-4000-8000-000000000001', ('5e7d1000-0000-4000-8000-00000000001' || v_pick1[i])::uuid, v_user,
+       now() - make_interval(hours => i * 5)),
+      ('5e7d0000-0000-4000-8000-000000000002', ('5e7d1000-0000-4000-8000-00000000002' || v_pick2[i])::uuid, v_user,
+       now() - make_interval(days => 6 + i));
+    if v_barangay = 6 then
+      insert into public.poll_votes (poll_id, option_id, voter_id, created_at)
+      values ('5e7d0000-0000-4000-8000-000000000003', ('5e7d1000-0000-4000-8000-00000000003' || v_pick3[i])::uuid, v_user,
+              now() - make_interval(hours => i * 3));
+    end if;
+
+    if i <= 8 then
+      insert into public.suggestions (id, user_id, category, message, status, reply, replied_at, created_at)
+      select ('5e7e0000-0000-4000-8000-0000000000' || lpad(i::text, 2, '0'))::uuid, v_user, s.category, s.message,
+             s.status, s.reply, case when s.reply is not null then now() - make_interval(days => i) end,
+             now() - make_interval(days => i + 2)
+      from (values
+        (1, 'infrastructure'::public.suggestion_category,
+         'Please add a pedestrian lane and a waiting shed near the public market. (Simulated suggestion.)',
+         'answered'::public.suggestion_status,
+         'Thank you. The Municipal Engineering Office included the waiting shed in next year''s plan. (Simulated reply.)'),
+        (2, 'environment', 'Schedule the garbage collection earlier in the morning in our area. (Simulated suggestion.)',
+         'under_review', null),
+        (3, 'health_sanitation', 'Hold the free check-up in the barangay hall on a Saturday. (Simulated suggestion.)',
+         'answered', 'The Municipal Health Office will hold a Saturday session next month. (Simulated reply.)'),
+        (4, 'peace_order', 'Add more lights on the road to the elementary school. (Simulated suggestion.)', 'received', null),
+        (5, 'permits_business', 'Allow online appointments for the business permit renewal. (Simulated suggestion.)',
+         'under_review', 'We are reviewing this with the Business Permits and Licensing Office. (Simulated reply.)'),
+        (6, 'events_tourism', 'Feature local coffee farms during the town fiesta. (Simulated suggestion.)', 'received', null),
+        (7, 'app_feedback', 'Please add a dark mode to the CuencaConnect app. (Simulated suggestion.)', 'received', null),
+        (8, 'other', 'Post the schedule of the mobile library in the app. (Simulated suggestion.)', 'answered',
+         'Noted. The schedule will be posted under News. (Simulated reply.)')
+      ) as s(n, category, message, status, reply)
+      where s.n = i;
+    end if;
   end loop;
 end;
 $$;

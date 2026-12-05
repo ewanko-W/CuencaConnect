@@ -1,8 +1,9 @@
 -- Removes everything created by simulated_civic.sql: the simulated
 -- announcements, the sample Citizen's Charter (requirements and steps are
 -- removed with their services), and the sample office hours and contact
--- numbers, and the simulated projects (their photos, updates, follows,
--- and ratings are removed with them). Audit log entries are kept (the
+-- numbers, the simulated projects (their photos, updates, follows, and
+-- ratings are removed with them), and the simulated polls (with their
+-- options and votes) and suggestions. Audit log entries are kept (the
 -- audit log is append-only).
 -- Requires the Batch 7a migrations (20261205000100, 20261205000200); the
 -- projects are removed when the Batch 7b migration (20261205000300) exists.
@@ -13,6 +14,14 @@ begin
   end if;
   if to_regclass('public.projects') is not null then
     delete from public.projects where id::text like '5e7c0000-%';
+  end if;
+  if to_regclass('public.polls') is not null then
+    -- Votes first: a poll with votes cannot be deleted.
+    delete from public.poll_votes where poll_id::text like '5e7d0000-%';
+    delete from public.polls where id::text like '5e7d0000-%';
+  end if;
+  if to_regclass('public.suggestions') is not null then
+    delete from public.suggestions where id::text like '5e7e0000-%';
   end if;
 end $$;
 
