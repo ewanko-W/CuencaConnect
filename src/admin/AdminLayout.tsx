@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, Languages, Map as MapIcon, Megaphone, Newspaper, ScrollText } from 'lucide-react'
+import { BookOpenText, HardHat, Languages, Map as MapIcon, Megaphone, Newspaper, ScrollText } from 'lucide-react'
 import { SidebarLayout } from '../components/SidebarLayout'
 
 export function AdminLayout() {
@@ -22,6 +22,7 @@ export function AdminLayout() {
           links: [
             { to: '/admin/announcements', label: t('admin.nav.announcements'), icon: Newspaper },
             { to: '/admin/services', label: t('admin.nav.services'), icon: BookOpenText },
+            { to: '/admin/projects', label: t('admin.nav.projects'), icon: HardHat },
           ],
         },
         {

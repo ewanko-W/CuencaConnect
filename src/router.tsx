@@ -2,6 +2,8 @@ import { Navigate, type RouteObject } from 'react-router-dom'
 import { AdminAlertsPage } from './admin/alerts/AdminAlertsPage'
 import { AdminAnnouncementsPage } from './admin/announcements/AdminAnnouncementsPage'
 import { AdminServicesPage } from './admin/services/AdminServicesPage'
+import { AdminProjectEditorPage } from './admin/projects/AdminProjectEditorPage'
+import { AdminProjectsPage } from './admin/projects/AdminProjectsPage'
 import { AuditPage } from './admin/audit/AuditPage'
 import { AdminReportPage } from './admin/command/AdminReportPage'
 import { CommandPage } from './admin/command/CommandPage'
@@ -21,6 +23,8 @@ import { MyReportsPage } from './app/reports/MyReportsPage'
 import { ReportDetailPage } from './app/reports/ReportDetailPage'
 import { ServiceDetailPage } from './app/services/ServiceDetailPage'
 import { ServicesPage } from './app/services/ServicesPage'
+import { ProjectDetailPage } from './app/projects/ProjectDetailPage'
+import { ProjectsPage } from './app/projects/ProjectsPage'
 import { LoginPage } from './components/auth/LoginPage'
 import { NotFound } from './components/NotFound'
 import { RedirectIfSignedIn } from './guards/RedirectIfSignedIn'
@@ -61,6 +65,8 @@ export const routes: RouteObject[] = [
           { path: 'news/:id', element: <NewsDetailPage /> },
           { path: 'services', element: <ServicesPage /> },
           { path: 'services/:id', element: <ServiceDetailPage /> },
+          { path: 'projects', element: <ProjectsPage /> },
+          { path: 'projects/:id', element: <ProjectDetailPage /> },
           { path: 'profile', element: <AppProfile /> },
         ],
       },
@@ -82,6 +88,8 @@ export const routes: RouteObject[] = [
           { path: 'keywords', element: <KeywordsPage /> },
           { path: 'announcements', element: <AdminAnnouncementsPage /> },
           { path: 'services', element: <AdminServicesPage /> },
+          { path: 'projects', element: <AdminProjectsPage /> },
+          { path: 'projects/:id', element: <AdminProjectEditorPage /> },
           { path: 'audit', element: <AuditPage /> },
         ],
       },

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, CirclePlus, ClipboardList, Map as MapIcon, Newspaper, Phone } from 'lucide-react'
+import { BookOpenText, CirclePlus, ClipboardList, HardHat, Map as MapIcon, Newspaper, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
@@ -60,6 +60,10 @@ export function AppHome() {
           <Link to="/app/services" className="community-link">
             <BookOpenText size={24} aria-hidden="true" />
             <span>{t('resident.home.servicesLink')}</span>
+          </Link>
+          <Link to="/app/projects" className="community-link">
+            <HardHat size={24} aria-hidden="true" />
+            <span>{t('resident.home.projectsLink')}</span>
           </Link>
         </nav>
       </section>

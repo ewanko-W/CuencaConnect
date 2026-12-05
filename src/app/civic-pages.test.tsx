@@ -94,6 +94,7 @@ describe('resident Home: community links and news feed', () => {
     const links = await screen.findByRole('navigation', { name: 'Community features' })
     expect(within(links).getByRole('link', { name: 'News and announcements' })).toHaveAttribute('href', '/app/news')
     expect(within(links).getByRole('link', { name: "Citizen's Charter" })).toHaveAttribute('href', '/app/services')
+    expect(within(links).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/app/projects')
     const feed = await screen.findByRole('list', { name: 'Announcements' })
     const titles = within(feed).getAllByRole('link').map((l) => l.querySelector('strong')?.textContent)
     expect(titles).toEqual(['Water interruption', 'Clean-up day', 'Waste ordinance'])
