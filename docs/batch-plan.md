@@ -338,3 +338,6 @@ Tests 005, 007, 009 and 010 are updated.
   - **Batch 5:** sign in as `bfp.staff@example.test`.
   - **Batch 6:** following barangays, push on localhost, `nearby_reports` privacy.
 - I pause after each batch for your go-ahead.
+
+## After Batch 6
+Batch 7 (civic engagement: news, the Citizen's Charter, projects, polls, suggestions) has its own plan in [`batch-7-plan.md`](batch-7-plan.md).

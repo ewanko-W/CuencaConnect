@@ -74,6 +74,7 @@ All demo accounts use the password `CuencaDemo2026!`. They are created by `supab
 | `supabase/seed/reference_data.sql` | Offices (placeholder hotlines) and the starter English and Filipino keywords | Yes |
 | `supabase/seed.sql` | Demo accounts with a known password, demo reports and alerts | **No, local only** |
 | `supabase/seed/simulated_reports.sql` | 12 simulated residents who cannot sign in, plus 60 simulated reports in English, Filipino and Taglish, with statuses, timelines and votes | Yes |
+| `supabase/seed/simulated_civic.sql` | Simulated civic content: 8 news posts (one pinned, one archived, two for single barangays), office hours and sample contact numbers, and 13 Citizen's Charter services with their requirements and steps | Yes |
 
 Simulated reports can also be added to, or removed from, any database. Both commands use `DATABASE_URL`, or the local database if it is unset:
 ```bash
@@ -81,6 +82,14 @@ npm run db:simulate
 ```
 ```bash
 npm run db:simulate:remove
+```
+
+The simulated civic content works the same way. Its removal file deletes only the simulated rows (by their fixed id prefixes) and the sample office hours and numbers:
+```bash
+npm run db:simulate:civic
+```
+```bash
+npm run db:simulate:civic:remove
 ```
 
 ### Commands
@@ -140,7 +149,7 @@ The repository already contains `netlify.toml`, which provides the build setting
    ```bash
    npx supabase db push
    ```
-3. Load the safe seed data. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
+3. Load the safe seed data. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`, then `supabase/seed/simulated_civic.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
 4. Configure Auth (dashboard → **Authentication**):
    - **URL Configuration:** set the Site URL to `https://YOUR-SITE.netlify.app` and add `https://YOUR-SITE.netlify.app/**` to Redirect URLs. You will know the Netlify address after part B; come back to this step then.
    - **Sign In / Providers → Email:** keep **Confirm email** turned on.
@@ -194,7 +203,10 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report); no device location used | `/app/map` | Verified residents |
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
 | Profile: language, up to 5 followed barangays, alert notifications (Web Push) on or off | `/app/profile` | All residents |
-| Hotlines and offices | `/app/directory` | All residents |
+| Hotlines and offices, with office hours and a link to each office's services | `/app/directory` | All residents |
+| Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
+| News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |
+| Citizen's Charter (service guide): search by keyword or office; requirements checklist, numbered steps, fees (for information only), processing time, office hours and numbers | `/app/services`, `/app/services/:id` | All residents |
 
 ### Command Center (`/admin`)
 | Feature | Route |
@@ -203,6 +215,8 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
 | Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
+| News: drafts, publishing to all of Cuenca or selected barangays, pinning, archiving, a photo (public, without faces or personal data), and the personal-data warning | `/admin/announcements` |
+| Citizen's Charter: each office's hours and contact numbers, and its services with reorderable requirements and steps, published or kept as drafts | `/admin/services` |
 | Append-only audit log of admin actions | `/admin/audit` |
 
 ### Office dashboard (`/office`)
@@ -217,6 +231,7 @@ Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection se
 - **Database-enforced access.** Row Level Security is enabled on every table, and business rules live in the database. Each rule is covered by pgTAP tests (`supabase/tests`).
 - **Secrets.** Secrets stay out of Git: `.env.local` is ignored, and `npm run check:secrets` scans tracked files. The anon key is public by design, and RLS protects the data.
 - **Uploads.** Photos go to a private bucket: JPEG, PNG or WebP only, 5 MB each, at most 3 per report, and only for the uploader's own open report. Photos are re-encoded on the phone, which removes the hidden GPS data in the image file. One video per report goes to a second private bucket (`report-videos`): MP4, MOV or WebM, 50 MB, 60 seconds, uploaded with resumable (TUS) upload. The duration is read from the video's metadata on the phone; the free tier has no server-side media processing, so videos are not re-encoded and may keep the phone's location metadata. Only the reporter and administrators can view them.
+- **Civic content.** News and Citizen's Charter content is written only by administrators, and residents see only published content (news only for all of Cuenca or their own barangay). News photos go to the public `civic-media` bucket, which only administrators can write to. Every administrator change is recorded in the audit log.
 - **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.

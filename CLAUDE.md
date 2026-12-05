@@ -56,8 +56,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   (accept_current_consent) before reporting, voting, or viewing the map;
   the app shows the updated notice until they do.
 - Residents must be ID-verified before submitting reports or voting.
-  Unverified users may read alerts and the office directory, and may
-  follow barangays; nothing else.
+  Unverified users may read alerts, the office directory, news, the
+  Citizen's Charter, projects, and poll questions, and may follow
+  barangays; nothing else.
 - Verification flow: upload a government ID photo, status pending, an
   admin approves or rejects with a reason (submit_verification,
   review_verification RPCs; accepted_id_types and id_verifications tables).
@@ -107,6 +108,25 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   language. A new alert calls the send-alert-push Edge Function through
   pg_net with a shared secret from Vault; the VAPID private key lives only
   in Edge Function secrets.
+
+### Civic engagement (Batch 7; plan in docs/batch-7-plan.md)
+- News (announcements): admins write; signed-in users read published
+  posts for all barangays (empty target_barangay_ids) or their own
+  barangay; office staff read every published post. Only published posts
+  may be pinned; archiving unpins.
+- Citizen's Charter: office_services, service_requirements, service_steps;
+  offices.office_hours and contact_numbers. Published services of active
+  offices are public to signed-in users; office staff also read their own
+  office's drafts. Admins save a service with its lists in one step
+  (save_office_service). Fees are shown for information only; no payments.
+- The responsible party of a service step is a position or unit, never a
+  person's name.
+- civic-media is a public-read bucket that only admins write to
+  (announcements/, projects/, project-updates/). Photos must not show
+  faces or personal data; the forms warn about this.
+- Admin create, update, and delete actions on civic tables are written to
+  audit_log (audit_row_change on admin-only tables, audit_admin_change on
+  tables residents also write to).
 
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.

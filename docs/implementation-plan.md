@@ -273,3 +273,12 @@ The approved plan for the next six batches is in [`batch-plan.md`](batch-plan.md
 | 4. Routing to multiple offices: `report_routes`, append-only `report_route_history`, review decisions, derived overall status, residents read their reports through RPCs | Done |
 | 5. Office dashboard: inbox with counts and filters (`office_status_counts`, `office_reports`, security invoker), report page with the office's own actions, demo reports routed to BFP | Done |
 | 6. Alerts in English and Filipino with a personal-data warning, followed barangays, Web Push (`send-alert-push` Edge Function), privacy notice v3 with re-consent, and the barangay-based `nearby_reports` ("Reports in my barangays") | Done |
+
+## Revision 4: Batch 7, civic engagement (approved 2026-12-05)
+The approved plan is in [`batch-7-plan.md`](batch-7-plan.md). It adds news, a Project Transparency Board, the Citizen's Charter, polls, a suggestion box, and a "My participation" card, drawing on Naga City's MyNaga app while staying within the approved scope (no payments, no medical records).
+
+| Batch | Status |
+|---|---|
+| 7a. News (`announcements`, public `civic-media` bucket) and the Citizen's Charter (`office_services`, `service_requirements`, `service_steps`, `search_services`, `save_office_service`; office hours and contact numbers) | Done |
+| 7b. Project Transparency Board: projects, photos, progress updates, follows, one 1–5 rating per resident (no comments) | Planned |
+| 7c. Polls (secret ballot, one vote per poll), Suggestion Box, and "My participation" | Planned |
