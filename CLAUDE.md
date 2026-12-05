@@ -161,11 +161,17 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Text wraps inside its container at 360 px, 768 px, and 1280 px widths.
 - Data Privacy Act: collect only what is needed. No real personal data
   in seed data.
-- Weather card (resident Home, informational only, never creates alerts):
-  Open-Meteo, no key, cached 30 minutes in localStorage (cc.weather.v1).
-  The default place is the Cuenca town centre; a device location is used
-  only with permission, rounded to 2 decimals, kept in memory, and never
-  stored. Credit "Weather data by Open-Meteo.com" and a PAGASA link.
+- Weather card (first card on the resident Home, informational only,
+  never creates alerts): Open-Meteo, no key, always for the Cuenca town
+  centre (the device location is never used), cached 30 minutes in
+  localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"
+  and a PAGASA link.
+- Headings, navigation labels, and button labels use Title Case (APA 7)
+  in English and Filipino: src/i18n/titleCase.ts; the guard test
+  src/test/title-case.test.ts checks every such label. Minor words of
+  three letters or fewer stay lowercase ("Reports in My Barangays");
+  Filipino function words and affix roots too ("Aking mga Ulat",
+  "I-save ang Rating"). Messages and sentences stay in sentence case.
 
 ### Languages
 - The UI is in English and Filipino. All UI text uses translation keys in

@@ -145,7 +145,7 @@ Alerts always appear in the app in real time. Web Push also notifies phones and 
    select vault.create_secret('THE SAME VALUE AS ALERT_PUSH_SECRET', 'alert_push_secret');
    ```
    `npm run db:reset` clears Vault, so repeat this step after a reset.
-6. Sign in, open **Profile**, and choose **Turn on notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
+6. Sign in, open **Profile**, and choose **Turn On Notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
 
 On Supabase Cloud: `npx supabase secrets set --env-file supabase/functions/.env`, `npx supabase functions deploy send-alert-push --no-verify-jwt`, and the same two Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push`. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
 
@@ -200,10 +200,10 @@ The repository already contains `netlify.toml`, which provides the build setting
 
 | Check | Android (Chrome) | iPhone (Safari, iOS 16.4 or later) |
 |---|---|---|
-| Install | Menu → **Install app**, or the in-app **Install app** button | **Share → Add to Home Screen** |
+| Install | Menu → **Install App**, or the in-app **Install App** button | **Share → Add to Home Screen** |
 | GPS | Allow location when asked; the pin and accuracy circle appear | Allow location; check that **Settings → Privacy → Location Services → Safari Websites** is on |
 | Correct location | Drag the pin or tap the map | Same |
-| Camera | **Take photo** opens the rear camera | **Take photo → Take Photo** |
+| Camera | **Take Photo** opens the rear camera | **Take photo → Take Photo** |
 | Offline | Turn on airplane mode: the offline banner appears; send a report and it is **saved on this phone**; turn airplane mode off and it is sent automatically | Same |
 | Live alerts | Keep **Alerts** open; broadcast from `/admin/alerts` on a computer | Same |
 
@@ -237,7 +237,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Voting: one secret vote per poll, which cannot be changed or withdrawn, while the poll is open; results (bars with counts and percentages) after voting or once the poll closes | `/app/polls/:id` | ID-verified residents with the current privacy notice |
 | Suggestion Box: a topic and a message (at most 5 a day), with an emergency reminder; the history of the resident's own suggestions with their status and the admin's reply | `/app/suggestions` | Sending: ID-verified residents with the current privacy notice; history: the author |
 | My participation (Home): the resident's own counts of reports sent, confirmations given, polls answered, and suggestions sent | `/app` | All residents (own activity only) |
-| Weather (Home): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre or (if allowed) the resident's location; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
+| Weather in Cuenca (first card on Home): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
 
 ### Command Center (`/admin`)
 | Feature | Route |
@@ -253,16 +253,16 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
 | Append-only audit log of admin actions | `/admin/audit` |
 
-### Weather card (Open-Meteo)
+### Weather in Cuenca (Open-Meteo)
 The card is informational only: it never creates alerts or reports. The same rules apply to the Flutter app later.
 
 | Item | Rule |
 |---|---|
 | Request | `GET https://api.open-meteo.com/v1/forecast` (no API key, no cookies, no referrer) with `latitude`, `longitude` (2 decimals), `current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`, `daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`, `wind_speed_unit=kmh`, `timezone=Asia/Manila`, `forecast_days=5` |
-| Place | The Cuenca town centre (13.9094, 121.0503) by default. The device location is used only when the resident taps **Use my location** or the browser already allows location; it is rounded to about 1 km and kept in memory only. The resident's choice (town centre or device), not the location, is remembered. |
+| Place | Always the Cuenca town centre (13.9094, 121.0503). The device location is never used. |
 | Condition | The WMO `weather_code` is mapped to 12 short labels (English and Filipino) and icons in `src/lib/weather/weather.ts` (`weatherCondition`). |
 | Chance of rain | Today's `precipitation_probability_max` |
-| Cache | One entry in `localStorage` (`cc.weather.v1`), reused for 30 minutes; it holds the forecast and the place type, never coordinates. "Last updated" shows when it was fetched. |
+| Cache | One entry in `localStorage` (`cc.weather.v2`), reused for 30 minutes; it holds only the forecast. "Last updated" shows when it was fetched. Entries from the earlier version (`cc.weather.v1`, `cc.weather.place`) are removed. |
 | Offline | If the request fails, saved weather up to 24 hours old is shown with an offline note; otherwise a friendly message with a retry button. |
 | Travel notice | "Weather may affect travel. Check official advisories." when today's chance of rain is 70% or more or the wind is 40 km/h or more. |
 | Credit | "Weather data by Open-Meteo.com" (CC BY 4.0) and a link to PAGASA advisories under the card. |
@@ -277,6 +277,9 @@ Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection se
 | Inbox: counts by the office's own status, filters (status, category, date range), critical reports highlighted | `/office` |
 | Report: details, photos, video, and map; Mark as received, in progress, or resolved; remarks; Return to the municipality with a reason; the other offices on the report and their statuses (never their remarks); the reporter's name is not shown | `/office/reports/:id` |
 
+### Title Case
+Headings, navigation labels, and button labels use Title Case (APA 7) in English and Filipino, for example **My Participation**, **Reports in My Barangays**, and **Aking mga Ulat**. Minor words of three letters or fewer stay lowercase unless they come first; Filipino function words (at, ng, sa, ang, mga, na, para, bilang) and the root after an affix hyphen (**I-save**) stay lowercase too. Messages and other sentences keep sentence case. The rule is in `src/i18n/titleCase.ts`, and `src/test/title-case.test.ts` checks every such label, so new screens must follow it.
+
 ## 4. Security and privacy
 - **Database-enforced access.** Row Level Security is enabled on every table, and business rules live in the database. Each rule is covered by pgTAP tests (`supabase/tests`).
 - **Secrets.** Secrets stay out of Git: `.env.local` is ignored, and `npm run check:secrets` scans tracked files. The anon key is public by design, and RLS protects the data.
@@ -285,7 +288,7 @@ Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection se
 - **Projects.** Only administrators write projects, photos, and progress updates; residents see only published projects, and office staff also see their own office's drafts. A project has no comments. Ratings are limited to one per resident per project (primary key), only for ID-verified residents with the current privacy notice and only once work has started. Individual ratings are visible only to the resident who gave them, not even to administrators; everyone else sees only the average and the count (`project_rating_summary`).
 - **Polls (secret ballot).** One vote per resident per poll (primary key), only from ID-verified residents with the current privacy notice, while the poll is open and only for their barangay; a vote cannot be changed or withdrawn. Residents read only their own vote; administrators cannot read individual votes at all, and votes are never written to the audit log. Results are totals only (`poll_results`), shown to residents after they vote or once the poll closes. Per-barangay totals are for administrators only and group barangays with fewer than 3 votes, so a single vote cannot be singled out. A poll is locked after its first vote.
 - **Suggestions.** Visible only to their author and to administrators (office staff see none). The inbox shows the sender's barangay, not the name. Residents cannot change or delete a suggestion; administrators can change only the status and the reply, and those changes are audited.
-- **Weather.** The weather card calls Open-Meteo from the browser without credentials or a referrer. A device location is used only with the resident's permission, rounded to about 1 km, and never stored (not in the browser cache, not in Supabase); the card explains this while it is in use. The card never triggers alerts.
+- **Weather.** The weather card calls Open-Meteo from the browser without credentials or a referrer, always for the Cuenca town centre; the device location is never used. The card never triggers alerts.
 - **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.
