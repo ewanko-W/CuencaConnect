@@ -45,12 +45,12 @@ describe('ReportDetailPage', () => {
     vi.mocked(reportsApi.fetchReportDetail).mockResolvedValue(detail())
     renderWithAuth('/app/reports/r1', resident())
 
-    const offices = await screen.findByRole('region', { name: 'Offices working on it' })
+    const offices = await screen.findByRole('region', { name: 'Offices Working on It' })
     const items = within(offices).getAllByRole('listitem')
     expect(items[0]).toHaveTextContent('Municipal Disaster Risk Reduction and Management Office')
     expect(items[0]).toHaveTextContent('Sent')
     expect(items[1]).toHaveTextContent('Municipal Engineering Office')
-    expect(items[1]).toHaveTextContent('In progress')
+    expect(items[1]).toHaveTextContent('In Progress')
     expect(screen.getByRole('list', { name: 'Report status timeline' })).toHaveTextContent(
       'Sent to MDRRMO, Municipal Engineering Office.',
     )
@@ -62,6 +62,6 @@ describe('ReportDetailPage', () => {
     )
     renderWithAuth('/app/reports/r1', resident())
     expect(await screen.findByText('Reason: Not an incident the municipality handles.')).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Offices working on it' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Offices Working on It' })).not.toBeInTheDocument()
   })
 })

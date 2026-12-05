@@ -16,12 +16,12 @@ Strings: 1141. Reviewed: 0.
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
 | `common.loading` | Loading… | Naglo-load… |  |
-| `common.signOut` | Sign out | Mag-sign out |  |
-| `common.tryAgain` | Try again | Subukang muli |  |
+| `common.signOut` | Sign Out | Mag-sign Out |  |
+| `common.tryAgain` | Try Again | Subukang Muli |  |
 | `common.cancel` | Cancel | Kanselahin |  |
 | `common.close` | Close | Isara |  |
 | `common.delete` | Delete | Burahin |  |
-| `common.retry` | Retry | Subukang ipadala muli |  |
+| `common.retry` | Retry | Subukang Ipadala Muli |  |
 | `common.save` | Save | I-save |  |
 | `common.none` | None | Wala |  |
 | `common.unknown` | Unknown | Hindi alam |  |
@@ -33,7 +33,7 @@ Strings: 1141. Reviewed: 0.
 | `common.time.minutesAgo` | {{count}} min ago | {{count}} minuto na ang nakalipas |  |
 | `common.time.hoursAgo` | {{count}} h ago | {{count}} oras na ang nakalipas |  |
 | `common.time.daysAgo` | {{count}} d ago | {{count}} araw na ang nakalipas |  |
-| `common.notFound.title` | Page not found | Hindi makita ang pahina |  |
+| `common.notFound.title` | Page Not Found | Hindi Makita ang Pahina |  |
 | `common.notFound.link` | Go to the resident app | Pumunta sa app para sa mga residente |  |
 | `common.profileError` | We could not load your profile. | Hindi namin ma-load ang iyong profile. |  |
 | `common.profileErrorWithReason` | We could not load your profile: {{reason}} | Hindi namin ma-load ang iyong profile: {{reason}} |  |
@@ -90,7 +90,7 @@ Strings: 1141. Reviewed: 0.
 | `offline.staff` | Lists may be out of date and changes cannot be saved until the connection returns. | Maaaring luma na ang mga listahan at hindi mase-save ang mga pagbabago hangga't hindi bumabalik ang koneksyon. |  |
 | `offline.auth` | Connect to the internet to sign in or create an account. | Kumonekta sa internet para mag-sign in o gumawa ng account. |  |
 | `install.prompt` | Install CuencaConnect on your phone for quick access to reports and alerts. | I-install ang CuencaConnect sa iyong telepono para mabilis na makapag-ulat at makita ang mga alerto. |  |
-| `install.button` | Install app | I-install ang app |  |
+| `install.button` | Install App | I-install ang App |  |
 | `install.ios` | To install on iPhone or iPad, tap &lt;strong&gt;Share&lt;/strong&gt;, then &lt;strong&gt;Add to Home Screen&lt;/strong&gt;. | Para i-install sa iPhone o iPad, pindutin ang &lt;strong&gt;Share&lt;/strong&gt;, at piliin ang &lt;strong&gt;Add to Home Screen&lt;/strong&gt;. |  |
 | `serverErrors.verificationRequired` | ID verification is required first. | Kailangan munang maberipika ang iyong ID. |  |
 | `serverErrors.outsideCuenca` | The location is outside the Municipality of Cuenca. | Nasa labas ng Bayan ng Cuenca ang lokasyon. |  |
@@ -133,31 +133,31 @@ Strings: 1141. Reviewed: 0.
 | `serverErrors.pollNotOpenedYet` | This poll has not opened yet; change its dates instead. | Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito. |  |
 | `serverErrors.suggestionLimit` | You can send up to 5 suggestions a day. Please try again tomorrow. | Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
-| `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
-| `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
-| `auth.title.office` | Office staff sign in | Pag-sign in ng kawani ng opisina |  |
+| `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
+| `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
+| `auth.title.office` | Office Staff Sign In | Pag-sign In ng Kawani ng Opisina |  |
 | `auth.email` | Email | Email |  |
 | `auth.password` | Password | Password |  |
-| `auth.signIn` | Sign in | Mag-sign in |  |
-| `auth.signingIn` | Signing in… | Nagsa-sign in… |  |
+| `auth.signIn` | Sign In | Mag-sign In |  |
+| `auth.signingIn` | Signing in… | Nagsa-sign In… |  |
 | `auth.signInFailed` | Sign-in failed. | Hindi nakapag-sign in. |  |
 | `auth.newHere` | New to CuencaConnect? | Bago sa CuencaConnect? |  |
 | `auth.createAccountLink` | Create a resident account | Gumawa ng account bilang residente |  |
 | `auth.staffAccounts` | Staff accounts are created by the municipal administrator. | Ang mga account ng kawani ay ginagawa ng administrator ng munisipyo. |  |
-| `auth.register.title` | Create a resident account | Gumawa ng account bilang residente |  |
+| `auth.register.title` | Create a Resident Account | Gumawa ng Account bilang Residente |  |
 | `auth.register.displayName` | Display name | Pangalang ipapakita |  |
 | `auth.register.barangay` | Barangay | Barangay |  |
 | `auth.register.selectBarangay` | Select your barangay | Piliin ang iyong barangay |  |
 | `auth.register.passwordHint` | Password (at least {{min}} characters, letters and numbers) | Password (hindi bababa sa {{min}} karakter, may letra at numero) |  |
 | `auth.register.confirmPassword` | Confirm password | Kumpirmahin ang password |  |
 | `auth.register.consent` | I have read and agree to the privacy notice. | Nabasa ko at sumasang-ayon ako sa abiso sa privacy. |  |
-| `auth.register.submit` | Create account | Gumawa ng account |  |
-| `auth.register.submitting` | Creating account… | Ginagawa ang account… |  |
+| `auth.register.submit` | Create Account | Gumawa ng Account |  |
+| `auth.register.submitting` | Creating Account… | Ginagawa ang Account… |  |
 | `auth.register.failed` | Registration failed. | Hindi natapos ang pagpaparehistro. |  |
 | `auth.register.loadBarangaysFailed` | Could not load barangays. | Hindi ma-load ang mga barangay. |  |
 | `auth.register.alreadyRegistered` | Already registered? | Nakarehistro ka na? |  |
 | `auth.register.signInLink` | Sign in | Mag-sign in |  |
-| `auth.register.checkEmailTitle` | Check your email | Tingnan ang iyong email |  |
+| `auth.register.checkEmailTitle` | Check Your Email | Tingnan ang Iyong Email |  |
 | `auth.register.checkEmailBody` | We sent a confirmation link to {{email}}. Open it, then sign in. | Nagpadala kami ng link ng kumpirmasyon sa {{email}}. Buksan ito, saka mag-sign in. |  |
 | `auth.register.goToSignIn` | Go to sign in | Pumunta sa pag-sign in |  |
 | `auth.errors.displayName` | Enter a display name of 2 to 60 characters. | Maglagay ng pangalang ipapakita na 2 hanggang 60 karakter. |  |
@@ -169,7 +169,7 @@ Strings: 1141. Reviewed: 0.
 | `auth.errors.registrationRejected` | Registration was not accepted. Check that you selected a barangay and agreed to the privacy notice. | Hindi tinanggap ang pagpaparehistro. Tiyaking pumili ka ng barangay at sumang-ayon sa abiso sa privacy. |  |
 | `auth.errors.invalidCredentials` | Incorrect email or password. | Mali ang email o password. |  |
 | `auth.errors.emailNotConfirmed` | Please confirm your email address first, then sign in. | Kumpirmahin muna ang iyong email address, saka mag-sign in. |  |
-| `auth.privacy.title` | Privacy notice (version {{version}}) | Abiso sa privacy (bersyon {{version}}) |  |
+| `auth.privacy.title` | Privacy Notice (Version {{version}}) | Abiso sa Privacy (Bersyon {{version}}) |  |
 | `auth.privacy.intro` | CuencaConnect is a capstone prototype for the Municipality of Cuenca, Batangas. In line with the Data Privacy Act of 2012 (Republic Act No. 10173), we collect only what is needed: | Ang CuencaConnect ay isang capstone prototype para sa Bayan ng Cuenca, Batangas. Alinsunod sa Data Privacy Act of 2012 (Republic Act No. 10173), kinokolekta lamang namin ang kailangan: |  |
 | `auth.privacy.account` | &lt;strong&gt;Account data:&lt;/strong&gt; email address, display name, barangay, preferred language, and the barangays you follow, used to sign you in and to send alerts for your areas. | &lt;strong&gt;Datos ng account:&lt;/strong&gt; email address, display name, barangay, piniling wika, at mga barangay na sinusubaybayan mo, para makapag-sign in ka at makatanggap ng alerto para sa iyong mga lugar. |  |
 | `auth.privacy.reports` | &lt;strong&gt;Report data:&lt;/strong&gt; the description, photos, video, and location of incidents you report, shared only with municipal administrators and the offices handling the report. Offices do not see your name. | &lt;strong&gt;Datos ng ulat:&lt;/strong&gt; ang paglalarawan, mga larawan, video, at lokasyon ng mga insidenteng iniuulat mo, na ibinabahagi lamang sa mga administrador ng munisipyo at sa mga opisinang humahawak ng ulat. Hindi nakikita ng mga opisina ang iyong pangalan. |  |
@@ -181,10 +181,10 @@ Strings: 1141. Reviewed: 0.
 | `resident.nav.quickLinks` | Quick links | Mabibilis na link |  |
 | `resident.nav.home` | Home | Home |  |
 | `resident.nav.report` | Report | Mag-ulat |  |
-| `resident.nav.myReports` | My reports | Aking mga ulat |  |
+| `resident.nav.myReports` | My Reports | Aking mga Ulat |  |
 | `resident.nav.map` | Map | Mapa |  |
-| `resident.nav.alerts` | Alerts | Mga alerto |  |
-| `resident.nav.hotlines` | Hotlines and offices | Mga hotline at opisina |  |
+| `resident.nav.alerts` | Alerts | Mga Alerto |  |
+| `resident.nav.hotlines` | Hotlines and Offices | Mga Hotline at Opisina |  |
 | `resident.nav.profile` | Profile | Profile |  |
 | `resident.nav.unsent` | {{count}} unsent | {{count}} hindi pa naipapadala |  |
 | `resident.nav.urgent` | {{count}} urgent | {{count}} agaran |  |
@@ -192,25 +192,25 @@ Strings: 1141. Reviewed: 0.
 | `resident.home.seeAllAlerts` | See all {{count}} alerts | Tingnan ang lahat ng {{count}} alerto |  |
 | `resident.home.waitingToSend` | {{count}} report(s) waiting to send. | {{count}} ulat ang naghihintay na maipadala. |  |
 | `resident.home.review` | Review | Suriin |  |
-| `resident.home.reportIncident` | Report an incident | Mag-ulat ng insidente |  |
-| `resident.home.nearbyIncidents` | Nearby incidents | Mga kalapit na insidente |  |
-| `resident.home.myReports` | My reports | Aking mga ulat |  |
-| `resident.home.hotlines` | Hotlines | Mga hotline |  |
-| `resident.home.accountStatus` | Account status | Status ng account |  |
+| `resident.home.reportIncident` | Report an Incident | Mag-ulat ng Insidente |  |
+| `resident.home.nearbyIncidents` | Nearby Incidents | Mga Kalapit na Insidente |  |
+| `resident.home.myReports` | My Reports | Aking mga Ulat |  |
+| `resident.home.hotlines` | Hotlines | Mga Hotline |  |
+| `resident.home.accountStatus` | Account Status | Status ng Account |  |
 | `resident.home.verification.unverified` | Your account is not yet verified. ID verification is required before you can submit reports or vote. | Hindi pa beripikado ang iyong account. Kailangan ang beripikasyon ng ID bago ka makapag-ulat o makaboto. |  |
 | `resident.home.verification.pending` | Your ID is being reviewed by the municipality. | Sinusuri pa ng munisipyo ang iyong ID. |  |
 | `resident.home.verification.approved` | Your account is verified. You can report incidents and confirm or dispute nearby reports. | Beripikado na ang iyong account. Puwede ka nang mag-ulat ng insidente at kumpirmahin o kuwestiyunin ang mga kalapit na ulat. |  |
 | `resident.home.verification.rejected` | Your ID verification was not approved. You may submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Maaari kang magsumite ng bagong ID. |  |
 | `resident.home.community` | Community | Komunidad |  |
 | `resident.home.communityLinks` | Community features | Mga tampok para sa komunidad |  |
-| `resident.home.newsLink` | News and announcements | Mga balita at anunsiyo |  |
+| `resident.home.newsLink` | News and Announcements | Mga Balita at Anunsiyo |  |
 | `resident.home.servicesLink` | Citizen's Charter | Citizen's Charter |  |
-| `resident.home.latestNews` | Latest news | Pinakabagong balita |  |
+| `resident.home.latestNews` | Latest News | Pinakabagong Balita |  |
 | `resident.home.seeAllNews` | See all news | Tingnan ang lahat ng balita |  |
-| `resident.home.projectsLink` | Projects | Mga proyekto |  |
-| `resident.home.pollsLink` | Polls | Mga botohan |  |
+| `resident.home.projectsLink` | Projects | Mga Proyekto |  |
+| `resident.home.pollsLink` | Polls | Mga Botohan |  |
 | `resident.home.suggestionsLink` | Suggestion Box | Kahon ng Mungkahi |  |
-| `resident.home.participation.title` | My participation | Aking pakikilahok |  |
+| `resident.home.participation.title` | My Participation | Aking Pakikilahok |  |
 | `resident.home.participation.reports` | Reports sent | Naipadalang ulat |  |
 | `resident.home.participation.confirmations` | Confirmations given | Naibigay na kumpirmasyon |  |
 | `resident.home.participation.polls` | Polls answered | Nasagutang botohan |  |
@@ -221,7 +221,7 @@ Strings: 1141. Reviewed: 0.
 | `resident.profile.email` | Email | Email |  |
 | `resident.profile.verification` | Verification | Beripikasyon |  |
 | `resident.profile.language` | Language | Wika |  |
-| `resident.profile.followed.title` | Barangays you follow | Mga barangay na sinusubaybayan mo |  |
+| `resident.profile.followed.title` | Barangays You Follow | Mga Barangay na Sinusubaybayan Mo |  |
 | `resident.profile.followed.hint` | Get alerts for up to {{max}} barangays besides your own, for example where your family lives or where you work. | Makatanggap ng alerto para sa hanggang {{max}} barangay bukod sa iyo, halimbawa kung saan nakatira ang pamilya mo o kung saan ka nagtatrabaho. |  |
 | `resident.profile.followed.own` | Your barangay: {{name}} (always included) | Iyong barangay: {{name}} (laging kasama) |  |
 | `resident.profile.followed.listLabel` | Followed barangays | Mga sinusubaybayang barangay |  |
@@ -230,12 +230,12 @@ Strings: 1141. Reviewed: 0.
 | `resident.profile.followed.add` | Add a barangay | Magdagdag ng barangay |  |
 | `resident.profile.followed.choose` | Choose a barangay | Pumili ng barangay |  |
 | `resident.profile.followed.follow` | Follow | Subaybayan |  |
-| `resident.profile.push.title` | Alert notifications | Mga abiso ng alerto |  |
+| `resident.profile.push.title` | Alert Notifications | Mga Abiso ng Alerto |  |
 | `resident.profile.push.hint` | Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, even when the app is closed. Your location is never used. | Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon. |  |
 | `resident.profile.push.on` | Notifications are on for this device. | Naka-on ang mga abiso sa device na ito. |  |
 | `resident.profile.push.off` | Notifications are off for this device. | Naka-off ang mga abiso sa device na ito. |  |
-| `resident.profile.push.turnOn` | Turn on notifications | I-on ang mga abiso |  |
-| `resident.profile.push.turnOff` | Turn off notifications | I-off ang mga abiso |  |
+| `resident.profile.push.turnOn` | Turn On Notifications | I-on ang mga Abiso |  |
+| `resident.profile.push.turnOff` | Turn Off Notifications | I-off ang mga Abiso |  |
 | `resident.profile.push.denied` | Notifications are blocked for this site. Allow them in your browser settings, then try again. | Naka-block ang mga abiso para sa site na ito. Payagan ito sa settings ng browser, at subukang muli. |  |
 | `resident.profile.push.failed` | Notifications could not be changed. Check your connection and try again. | Hindi mabago ang mga abiso. Suriin ang iyong koneksyon at subukang muli. |  |
 | `resident.profile.push.ios` | On iPhone and iPad, notifications work only after you add CuencaConnect to your Home Screen: tap Share, then Add to Home Screen, and open it from there. | Sa iPhone at iPad, gumagana lamang ang mga abiso kapag idinagdag mo ang CuencaConnect sa Home Screen: pindutin ang Share, piliin ang Add to Home Screen, at buksan ito mula roon. |  |
@@ -245,15 +245,15 @@ Strings: 1141. Reviewed: 0.
 | `resident.verificationStatus.pending` | Under review | Sinusuri |  |
 | `resident.verificationStatus.approved` | Verified | Beripikado |  |
 | `resident.verificationStatus.rejected` | Not approved | Hindi naaprubahan |  |
-| `resident.gate.title.reporting` | Reporting requires a verified account | Kailangan ng beripikadong account para makapag-ulat |  |
-| `resident.gate.title.map` | Reports in your barangays require a verified account | Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay |  |
-| `resident.gate.title.polls` | Voting requires a verified account | Kailangan ng beripikadong account para makaboto |  |
-| `resident.gate.title.suggestions` | Sending suggestions requires a verified account | Kailangan ng beripikadong account para magpadala ng mungkahi |  |
+| `resident.gate.title.reporting` | Reporting Requires a Verified Account | Kailangan ng Beripikadong Account para Makapag-ulat |  |
+| `resident.gate.title.map` | Reports in Your Barangays Require a Verified Account | Kailangan ng Beripikadong Account para Makita ang mga Ulat sa Iyong mga Barangay |  |
+| `resident.gate.title.polls` | Voting Requires a Verified Account | Kailangan ng Beripikadong Account para Makaboto |  |
+| `resident.gate.title.suggestions` | Sending Suggestions Requires a Verified Account | Kailangan ng Beripikadong Account para Magpadala ng Mungkahi |  |
 | `resident.gate.unverified` | ID verification is required before you can report incidents, view the incident map, or vote. | Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto. |  |
 | `resident.gate.pending` | Your ID is being reviewed. You can report incidents once it is approved. | Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito. |  |
 | `resident.gate.rejected` | Your ID verification was not approved. Please submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID. |  |
 | `resident.gate.stillAvailable` | You can still read &lt;alertsLink&gt;alerts&lt;/alertsLink&gt; and the &lt;directoryLink&gt;hotline directory&lt;/directoryLink&gt;. | Mababasa mo pa rin ang mga &lt;alertsLink&gt;alerto&lt;/alertsLink&gt; at ang &lt;directoryLink&gt;direktoryo ng mga hotline&lt;/directoryLink&gt;. |  |
-| `resident.report.title` | Report an incident | Mag-ulat ng insidente |  |
+| `resident.report.title` | Report an Incident | Mag-ulat ng Insidente |  |
 | `resident.report.where` | Where is it? | Saan ito nangyari? |  |
 | `resident.report.mapLabel` | Incident location map. Drag the pin to adjust. | Mapa ng lokasyon ng insidente. I-drag ang pin para ayusin. |  |
 | `resident.report.pinTitle` | Incident location (drag to adjust) | Lokasyon ng insidente (i-drag para ayusin) |  |
@@ -263,12 +263,12 @@ Strings: 1141. Reviewed: 0.
 | `resident.report.manualPin` | Pin placed manually. | Manwal na inilagay ang pin. |  |
 | `resident.report.tapToPlace` | Tap the map to place the pin. | Pindutin ang mapa para ilagay ang pin. |  |
 | `resident.report.outsideCuenca` | This spot is outside Cuenca. | Nasa labas ng Cuenca ang lugar na ito. |  |
-| `resident.report.useMyLocation` | Use my current location | Gamitin ang kasalukuyan kong lokasyon |  |
+| `resident.report.useMyLocation` | Use My Current Location | Gamitin ang Kasalukuyan Kong Lokasyon |  |
 | `resident.report.barangay` | Barangay where it happened | Barangay kung saan ito nangyari |  |
 | `resident.report.barangayNotSure` | Not sure (use my barangay) | Hindi sigurado (gamitin ang aking barangay) |  |
 | `resident.report.photo` | Photo (optional, up to {{max}}) | Larawan (opsyonal, hanggang {{max}}) |  |
 | `resident.report.takePhotoLabel` | Take a photo | Kumuha ng larawan |  |
-| `resident.report.takePhoto` | Take photo | Kumuha ng larawan |  |
+| `resident.report.takePhoto` | Take Photo | Kumuha ng Larawan |  |
 | `resident.report.photoAlt` | Photo {{number}} | Larawan {{number}} |  |
 | `resident.report.removePhoto` | Remove photo {{number}} | Alisin ang larawan {{number}} |  |
 | `resident.report.whatHappened` | What happened? | Ano ang nangyari? |  |
@@ -277,12 +277,12 @@ Strings: 1141. Reviewed: 0.
 | `resident.report.description` | Description | Paglalarawan |  |
 | `resident.report.descriptionPlaceholder` | What is happening? Is anyone hurt? Any landmarks? | Ano ang nangyayari? May nasaktan ba? May palatandaan ba sa lugar? |  |
 | `resident.report.descriptionHint` | {{count}}/{{max}}. Do not include other people's names or personal details. | {{count}}/{{max}}. Huwag isama ang pangalan o personal na detalye ng ibang tao. |  |
-| `resident.report.send` | Send report | Ipadala ang ulat |  |
+| `resident.report.send` | Send Report | Ipadala ang Ulat |  |
 | `resident.report.sending` | Sending… | Ipinapadala… |  |
 | `resident.report.sendFailed` | The report could not be sent. | Hindi naipadala ang ulat. |  |
-| `resident.report.savedTitle` | Saved on this device | Naka-save sa device na ito |  |
+| `resident.report.savedTitle` | Saved on This Device | Naka-save sa Device na Ito |  |
 | `resident.report.savedBody` | {{message}} It will be sent automatically when you are back online, or you can retry from My reports. | {{message}} Awtomatiko itong ipapadala kapag online ka na, o puwede mo itong subukang ipadala muli mula sa Aking mga ulat. |  |
-| `resident.report.goToMyReports` | Go to My reports | Pumunta sa Aking mga ulat |  |
+| `resident.report.goToMyReports` | Go to My Reports | Pumunta sa Aking mga Ulat |  |
 | `resident.report.savedOffline` | You are offline. The report is saved on this device. | Offline ka. Naka-save ang ulat sa device na ito. |  |
 | `resident.report.savedNetwork` | The connection failed. The report is saved on this device. | Nabigo ang koneksyon. Naka-save ang ulat sa device na ito. |  |
 | `resident.report.errors.category` | Choose what kind of incident this is. | Piliin kung anong uri ng insidente ito. |  |
@@ -300,10 +300,10 @@ Strings: 1141. Reviewed: 0.
 | `resident.report.categoryLimit` | You can choose at most {{max}}. Remove one to choose another. | Hanggang {{max}} lamang ang puwedeng piliin. Mag-alis ng isa para pumili ng iba. |  |
 | `resident.report.video.legend` | Video (optional, up to {{seconds}} seconds) | Video (opsyonal, hanggang {{seconds}} segundo) |  |
 | `resident.report.video.hint` | MP4, MOV, or WebM, up to 50 MB. Avoid filming people's faces. | MP4, MOV, o WebM, hanggang 50 MB. Iwasang kunan ang mukha ng mga tao. |  |
-| `resident.report.video.choose` | Record or choose a video | Mag-record o pumili ng video |  |
+| `resident.report.video.choose` | Record or Choose a Video | Mag-record o Pumili ng Video |  |
 | `resident.report.video.checking` | Checking the video… | Sinusuri ang video… |  |
 | `resident.report.video.attached` | Video attached: {{seconds}} s, {{size}} MB | May kalakip na video: {{seconds}} segundo, {{size}} MB |  |
-| `resident.report.video.remove` | Remove video | Alisin ang video |  |
+| `resident.report.video.remove` | Remove Video | Alisin ang Video |  |
 | `resident.report.video.previewLabel` | Preview of the attached video | Silip ng kalakip na video |  |
 | `resident.report.video.uploading` | Uploading video: {{percent}}% | Ina-upload ang video: {{percent}}% |  |
 | `resident.report.video.errors.format` | This video format is not supported. Use MP4, MOV, or WebM. | Hindi suportado ang format ng video na ito. Gumamit ng MP4, MOV, o WebM. |  |
@@ -319,8 +319,8 @@ Strings: 1141. Reviewed: 0.
 | `resident.geo.unsupported` | This device does not support GPS location. | Hindi sinusuportahan ng device na ito ang lokasyon mula sa GPS. |  |
 | `resident.geo.accuracyMeters` | about {{count}} m | mga {{count}} m |  |
 | `resident.geo.accuracyKilometers` | about {{count}} km | mga {{count}} km |  |
-| `resident.myReports.title` | My reports | Aking mga ulat |  |
-| `resident.myReports.waitingTitle` | Waiting to send ({{count}}) | Naghihintay na maipadala ({{count}}) |  |
+| `resident.myReports.title` | My Reports | Aking mga Ulat |  |
+| `resident.myReports.waitingTitle` | Waiting to Send ({{count}}) | Naghihintay na Maipadala ({{count}}) |  |
 | `resident.myReports.waitingNote` | These reports are saved on this device only. | Sa device na ito lamang naka-save ang mga ulat na ito. |  |
 | `resident.myReports.savedAgo` | Saved {{time}} | Na-save {{time}} |  |
 | `resident.myReports.photoCount` | {{count}} photo(s) | {{count}} larawan |  |
@@ -338,34 +338,34 @@ Strings: 1141. Reviewed: 0.
 | `resident.detail.loading` | Loading report… | Nilo-load ang ulat… |  |
 | `resident.detail.reported` | Reported {{date}} | Iniulat noong {{date}} |  |
 | `resident.detail.status` | Status | Status |  |
-| `resident.detail.details` | Details | Mga detalye |  |
+| `resident.detail.details` | Details | Mga Detalye |  |
 | `resident.detail.location` | Location: {{lat}}, {{lng}} ({{source}}) | Lokasyon: {{lat}}, {{lng}} ({{source}}) |  |
 | `resident.detail.sourceGps` | GPS | GPS |  |
 | `resident.detail.sourceAdjusted` | adjusted on the map | inayos sa mapa |  |
 | `resident.detail.nearbyResidents` | Nearby residents: | Mga kalapit na residente: |  |
-| `resident.detail.photos` | Photos | Mga larawan |  |
+| `resident.detail.photos` | Photos | Mga Larawan |  |
 | `resident.detail.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
 | `resident.detail.video` | Video | Video |  |
 | `resident.detail.videoLabel` | Video of the incident | Video ng insidente |  |
-| `resident.detail.offices` | Offices working on it | Mga opisinang umaaksyon |  |
+| `resident.detail.offices` | Offices Working on It | Mga Opisinang Umaaksyon |  |
 | `resident.detail.reason` | Reason: {{reason}} | Dahilan: {{reason}} |  |
-| `resident.map.title` | Reports in my barangays | Mga ulat sa aking mga barangay |  |
+| `resident.map.title` | Reports in My Barangays | Mga Ulat sa Aking mga Barangay |  |
 | `resident.map.intro` | Open reports from the last 14 days in your barangay and the barangays you follow. Medical and crime reports show only the barangay and the date. | Mga bukas na ulat mula sa nakaraang 14 na araw sa iyong barangay at sa mga barangay na sinusubaybayan mo. Barangay at petsa lamang ang ipinapakita para sa mga ulat na medikal at krimen. |  |
 | `resident.map.followHint` | Follow more barangays in your &lt;profileLink&gt;Profile&lt;/profileLink&gt;. | Sumubaybay ng iba pang barangay sa iyong &lt;profileLink&gt;Profile&lt;/profileLink&gt;. |  |
 | `resident.map.label` | Map of reports in your barangays | Mapa ng mga ulat sa iyong mga barangay |  |
 | `resident.map.loading` | Loading reports… | Nilo-load ang mga ulat… |  |
 | `resident.map.none` | No open reports in your barangays. | Walang bukas na ulat sa iyong mga barangay. |  |
-| `resident.map.count` | {{count}} report(s) | {{count}} ulat |  |
+| `resident.map.count` | {{count}} Report(s) | {{count}} Ulat |  |
 | `resident.map.pinTitle` | {{category}}, {{barangay}} | {{category}}, {{barangay}} |  |
 | `resident.map.around` | {{day}}, around {{time}} | {{day}}, bandang {{time}} |  |
-| `resident.map.yourReport` | Your report | Iyong ulat |  |
+| `resident.map.yourReport` | Your Report | Iyong Ulat |  |
 | `resident.map.incident` | {{category}} report | Ulat: {{category}} |  |
 | `resident.map.closeDetails` | Close report details | Isara ang detalye ng ulat |  |
 | `resident.map.haveYouSeen` | Have you seen this? Your vote helps responders prioritize. | Nakita mo ba ito? Nakatutulong ang iyong boto para unahin ng mga tumutugon. |  |
 | `resident.map.sensitiveCount` | {{count}} medical or crime report(s) in {{barangay}}. Details are hidden to protect the people involved. | {{count}} ulat na medikal o krimen sa {{barangay}}. Nakatago ang mga detalye para protektahan ang mga sangkot. |  |
 | `resident.map.sensitiveLocation` | Exact location hidden (sensitive report). | Nakatago ang eksaktong lokasyon (sensitibong ulat). |  |
 | `resident.map.sensitiveListLabel` | Medical and crime reports (details hidden) | Mga ulat na medikal at krimen (nakatago ang detalye) |  |
-| `resident.alerts.title` | Alerts | Mga alerto |  |
+| `resident.alerts.title` | Alerts | Mga Alerto |  |
 | `resident.alerts.live` | Live | Live |  |
 | `resident.alerts.connecting` | Connecting… | Kumokonekta… |  |
 | `resident.alerts.offline` | Offline | Offline |  |
@@ -376,10 +376,10 @@ Strings: 1141. Reviewed: 0.
 | `resident.alerts.forCuenca` | For all of Cuenca | Para sa buong Cuenca |  |
 | `resident.alerts.until` | until {{date}} | hanggang {{date}} |  |
 | `resident.alerts.scopeLabel` | Show alerts for | Ipakita ang mga alerto para sa |  |
-| `resident.alerts.mine` | My barangays | Aking mga barangay |  |
+| `resident.alerts.mine` | My Barangays | Aking mga Barangay |  |
 | `resident.alerts.all` | All of Cuenca | Buong Cuenca |  |
 | `resident.alerts.forOther` | For other barangays | Para sa ibang barangay |  |
-| `resident.directory.title` | Hotlines and offices | Mga hotline at opisina |  |
+| `resident.directory.title` | Hotlines and Offices | Mga Hotline at Opisina |  |
 | `resident.directory.emergency` | National Emergency Hotline | Pambansang Emergency Hotline |  |
 | `resident.directory.emergencyServices` | police, fire, medical | pulis, bumbero, medikal |  |
 | `resident.directory.loading` | Loading offices… | Nilo-load ang mga opisina… |  |
@@ -390,14 +390,14 @@ Strings: 1141. Reviewed: 0.
 | `resident.directory.hours` | Hours: {{hours}} | Oras: {{hours}} |  |
 | `resident.directory.servicesLink` | Services | Mga serbisyo |  |
 | `resident.directory.servicesLinkLabel` | Services of {{name}} | Mga serbisyo ng {{name}} |  |
-| `resident.consentUpdate.title` | Updated privacy notice | Na-update na abiso sa privacy |  |
+| `resident.consentUpdate.title` | Updated Privacy Notice | Na-update na Abiso sa Privacy |  |
 | `resident.consentUpdate.intro` | We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app. | Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app. |  |
 | `resident.consentUpdate.changes` | What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications. | Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso. |  |
 | `resident.consentUpdate.agree` | I have read and agree to the updated privacy notice. | Nabasa ko at sumasang-ayon ako sa na-update na abiso sa privacy. |  |
-| `resident.consentUpdate.accept` | Accept and continue | Tanggapin at magpatuloy |  |
+| `resident.consentUpdate.accept` | Accept and Continue | Tanggapin at Magpatuloy |  |
 | `resident.consentUpdate.accepting` | Saving… | Sine-save… |  |
 | `resident.consentUpdate.failed` | Your acceptance could not be saved. Check your connection and try again. | Hindi na-save ang iyong pagtanggap. Suriin ang iyong koneksyon at subukang muli. |  |
-| `resident.news.title` | News and announcements | Mga balita at anunsiyo |  |
+| `resident.news.title` | News and Announcements | Mga Balita at Anunsiyo |  |
 | `resident.news.intro` | Announcements from the Municipality for all of Cuenca and for your barangay. | Mga anunsiyo ng Munisipyo para sa buong Cuenca at para sa inyong barangay. |  |
 | `resident.news.filterLabel` | Filter by category | Salain ayon sa kategorya |  |
 | `resident.news.all` | All | Lahat |  |
@@ -426,26 +426,26 @@ Strings: 1141. Reviewed: 0.
 | `resident.services.free` | Free | Libre |  |
 | `resident.services.processingTime` | Processing time | Tagal ng pagproseso |  |
 | `resident.services.whoMayAvail` | Who may apply | Sino ang maaaring mag-apply |  |
-| `resident.services.requirements` | Requirements | Mga kailangan |  |
+| `resident.services.requirements` | Requirements | Mga Kailangan |  |
 | `resident.services.requirementsLabel` | Requirements checklist | Listahan ng mga kailangan |  |
 | `resident.services.whereToSecure` | Where to get it: {{place}} | Saan kukunin: {{place}} |  |
 | `resident.services.noRequirements` | No requirements are listed. | Walang nakalistang kailangan. |  |
-| `resident.services.steps` | Steps | Mga hakbang |  |
+| `resident.services.steps` | Steps | Mga Hakbang |  |
 | `resident.services.noSteps` | No steps are listed. | Walang nakalistang hakbang. |  |
 | `resident.services.officeAction` | What the office does: {{action}} | Gagawin ng opisina: {{action}} |  |
 | `resident.services.stepFee` | Fee: {{fee}} | Bayad: {{fee}} |  |
 | `resident.services.duration` | Time: {{duration}} | Tagal: {{duration}} |  |
 | `resident.services.responsible` | In charge: {{unit}} | Namamahala: {{unit}} |  |
-| `resident.services.officeContact` | Office hours and contact | Oras ng opisina at contact |  |
-| `resident.services.hours` | Office hours | Oras ng opisina |  |
+| `resident.services.officeContact` | Office Hours and Contact | Oras ng Opisina at Contact |  |
+| `resident.services.hours` | Office Hours | Oras ng Opisina |  |
 | `resident.services.noHours` | Office hours are not listed yet. | Hindi pa nakalista ang oras ng opisina. |  |
-| `resident.services.contactNumbers` | Contact numbers | Mga numero ng telepono |  |
+| `resident.services.contactNumbers` | Contact Numbers | Mga Numero ng Telepono |  |
 | `resident.services.call` | Call {{number}} | Tawagan ang {{number}} |  |
 | `resident.services.feeDisplayOnly` | Fees are shown for information only. Pay at the office; the app does not take payments. | Para sa impormasyon lamang ang mga bayad. Magbayad sa opisina; hindi tumatanggap ng bayad ang app. |  |
 | `resident.services.sampleNote` | Prototype: the services, fees, hours, and numbers are sample data. | Prototype: sample na datos lamang ang mga serbisyo, bayad, oras, at numero. |  |
 | `resident.services.notFound` | This service is not available. | Hindi available ang serbisyong ito. |  |
 | `resident.services.back` | Back to the Citizen's Charter | Bumalik sa Citizen's Charter |  |
-| `resident.projects.title` | Projects | Mga proyekto |  |
+| `resident.projects.title` | Projects | Mga Proyekto |  |
 | `resident.projects.intro` | Municipal projects: what is being built, where, by which office, the budget, and the progress. | Mga proyekto ng munisipyo: ano ang ginagawa, saan, aling opisina, ang badyet, at ang progreso. |  |
 | `resident.projects.sampleNote` | Sample data for the prototype: these projects are simulated. | Halimbawang datos para sa prototype: simulated ang mga proyektong ito. |  |
 | `resident.projects.viewLabel` | View | Tingnan bilang |  |
@@ -473,7 +473,7 @@ Strings: 1141. Reviewed: 0.
 | `resident.projects.ratingSummary_one` | {{average}} out of 5 from {{count}} rating | {{average}} sa 5 mula sa {{count}} rating |  |
 | `resident.projects.ratingSummary_other` | {{average}} out of 5 from {{count}} ratings | {{average}} sa 5 mula sa {{count}} rating |  |
 | `resident.projects.noRatings` | No ratings yet | Wala pang rating |  |
-| `resident.projects.details` | Budget and schedule | Badyet at iskedyul |  |
+| `resident.projects.details` | Budget and Schedule | Badyet at Iskedyul |  |
 | `resident.projects.budget` | Budget | Badyet |  |
 | `resident.projects.notListed` | Not listed | Hindi nakalista |  |
 | `resident.projects.fundSource` | Fund source | Pinagmulan ng pondo |  |
@@ -484,28 +484,28 @@ Strings: 1141. Reviewed: 0.
 | `resident.projects.actualEndDate` | Completed on | Natapos noong |  |
 | `resident.projects.location` | Location | Lokasyon |  |
 | `resident.projects.locationMapLabel` | Map of the project location | Mapa ng lokasyon ng proyekto |  |
-| `resident.projects.photos` | Photos | Mga larawan |  |
+| `resident.projects.photos` | Photos | Mga Larawan |  |
 | `resident.projects.photoAlt` | Photo {{number}} of {{name}} | Larawan {{number}} ng {{name}} |  |
-| `resident.projects.updates` | Progress updates | Mga update sa progreso |  |
+| `resident.projects.updates` | Progress Updates | Mga Update sa Progreso |  |
 | `resident.projects.updatesLabel` | Progress updates, newest first | Mga update sa progreso, pinakabago muna |  |
 | `resident.projects.noUpdates` | No progress updates yet. | Wala pang update sa progreso. |  |
 | `resident.projects.updatePhotoAlt` | Photo of the update of {{date}} | Larawan ng update noong {{date}} |  |
 | `resident.projects.follow` | Follow | Subaybayan |  |
 | `resident.projects.following` | Following | Sinusubaybayan |  |
 | `resident.projects.followHint` | Projects you follow appear under Projects I follow. | Lalabas ang mga proyektong sinusubaybayan mo sa Mga proyektong sinusubaybayan ko. |  |
-| `resident.projects.rateTitle` | Rate this project | I-rate ang proyektong ito |  |
+| `resident.projects.rateTitle` | Rate This Project | I-rate ang Proyektong Ito |  |
 | `resident.projects.rateIntro` | One rating per resident, from 1 to 5 stars. You can change it later. Ratings have no comments, and your rating is not shown to others. | Isang rating bawat residente, mula 1 hanggang 5 bituin. Maaari mo itong baguhin mamaya. Walang komento ang mga rating, at hindi ipinapakita sa iba ang rating mo. |  |
 | `resident.projects.starsLegend` | Your rating (1 to 5 stars) | Ang rating mo (1 hanggang 5 bituin) |  |
 | `resident.projects.star_one` | {{count}} star | {{count}} bituin |  |
 | `resident.projects.star_other` | {{count}} stars | {{count}} bituin |  |
 | `resident.projects.yourRating` | Your rating: {{rating}} out of 5 | Ang rating mo: {{rating}} sa 5 |  |
 | `resident.projects.notRatedYet` | You have not rated this project yet. | Hindi mo pa nire-rate ang proyektong ito. |  |
-| `resident.projects.saveRating` | Save rating | I-save ang rating |  |
+| `resident.projects.saveRating` | Save Rating | I-save ang Rating |  |
 | `resident.projects.saving` | Saving… | Sine-save… |  |
 | `resident.projects.ratingSaved` | Your rating was saved. | Na-save ang rating mo. |  |
 | `resident.projects.ratingNotStarted` | Ratings open when work starts. | Mabubuksan ang pag-rate kapag nagsimula na ang trabaho. |  |
 | `resident.projects.ratingVerify` | Only ID-verified residents can rate projects. You can still read the project and follow it. | Mga residenteng beripikado ang ID lamang ang maaaring mag-rate ng proyekto. Maaari mo pa ring basahin at subaybayan ang proyekto. |  |
-| `resident.polls.title` | Polls | Mga botohan |  |
+| `resident.polls.title` | Polls | Mga Botohan |  |
 | `resident.polls.intro` | Short questions from the municipality. Your vote is secret: no one, not even the admins, can see how you voted. | Maiikling tanong mula sa munisipyo. Lihim ang iyong boto: walang makakakita kung paano ka bumoto, kahit ang mga admin. |  |
 | `resident.polls.loading` | Loading polls… | Nilo-load ang mga botohan… |  |
 | `resident.polls.loadingOne` | Loading the poll… | Nilo-load ang botohan… |  |
@@ -525,12 +525,12 @@ Strings: 1141. Reviewed: 0.
 | `resident.polls.chooseFirst` | Choose an answer first. | Pumili muna ng sagot. |  |
 | `resident.polls.secretNote` | Your vote is secret and cannot be changed after you submit it. | Lihim ang iyong boto at hindi na ito mababago pagkatapos mong ipasa. |  |
 | `resident.polls.confirmVote` | Submit your vote for "{{option}}"? You cannot change it later. | Ipasa ang iyong boto para sa "{{option}}"? Hindi mo na ito mababago. |  |
-| `resident.polls.submit` | Submit vote | Ipasa ang boto |  |
+| `resident.polls.submit` | Submit Vote | Ipasa ang Boto |  |
 | `resident.polls.submitting` | Submitting… | Ipinapasa… |  |
 | `resident.polls.voted` | Your vote was recorded. | Naitala ang iyong boto. |  |
 | `resident.polls.resultsHidden` | Results appear after you vote or when the poll closes. | Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan. |  |
-| `resident.polls.currentResults` | Results so far | Resulta sa ngayon |  |
-| `resident.polls.finalResults` | Final results | Huling resulta |  |
+| `resident.polls.currentResults` | Results So Far | Resulta sa Ngayon |  |
+| `resident.polls.finalResults` | Final Results | Huling Resulta |  |
 | `resident.polls.resultsLabel` | Results by answer | Resulta ayon sa sagot |  |
 | `resident.polls.optionVotes_one` | {{count}} vote ({{percent}}%) | {{count}} boto ({{percent}}%) |  |
 | `resident.polls.optionVotes_other` | {{count}} votes ({{percent}}%) | {{count}} boto ({{percent}}%) |  |
@@ -539,16 +539,16 @@ Strings: 1141. Reviewed: 0.
 | `resident.suggestions.title` | Suggestion Box | Kahon ng Mungkahi |  |
 | `resident.suggestions.intro` | Share an idea or a concern with the municipality. Only you and the municipal admins can read your suggestions. | Ibahagi ang iyong ideya o alalahanin sa munisipyo. Ikaw at ang mga admin ng munisipyo lamang ang makakabasa ng iyong mga mungkahi. |  |
 | `resident.suggestions.emergency` | For emergencies, call 911 or the &lt;directoryLink&gt;hotlines&lt;/directoryLink&gt;, or use &lt;reportLink&gt;Report&lt;/reportLink&gt;. Suggestions are not monitored around the clock. | Kung emergency, tumawag sa 911 o sa mga &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;, o gamitin ang &lt;reportLink&gt;Mag-ulat&lt;/reportLink&gt;. Hindi binabantayan ang mga mungkahi nang 24 oras. |  |
-| `resident.suggestions.formTitle` | Send a suggestion | Magpadala ng mungkahi |  |
+| `resident.suggestions.formTitle` | Send a Suggestion | Magpadala ng Mungkahi |  |
 | `resident.suggestions.category` | Topic | Paksa |  |
 | `resident.suggestions.chooseCategory` | Choose a topic | Pumili ng paksa |  |
 | `resident.suggestions.message` | Your suggestion | Ang iyong mungkahi |  |
 | `resident.suggestions.counter` | {{length}} of {{max}} characters | {{length}} sa {{max}} na character |  |
 | `resident.suggestions.privacy` | Do not include personal data such as phone numbers or other people's names. Admins see your barangay, not your name. | Huwag maglagay ng personal na datos gaya ng numero ng telepono o pangalan ng ibang tao. Barangay mo ang nakikita ng mga admin, hindi ang iyong pangalan. |  |
-| `resident.suggestions.send` | Send suggestion | Ipadala ang mungkahi |  |
+| `resident.suggestions.send` | Send Suggestion | Ipadala ang Mungkahi |  |
 | `resident.suggestions.sending` | Sending… | Ipinapadala… |  |
 | `resident.suggestions.sent` | Your suggestion was sent. You will see the reply here. | Naipadala ang iyong mungkahi. Makikita mo rito ang sagot. |  |
-| `resident.suggestions.mine` | My suggestions | Aking mga mungkahi |  |
+| `resident.suggestions.mine` | My Suggestions | Aking mga Mungkahi |  |
 | `resident.suggestions.loading` | Loading your suggestions… | Nilo-load ang iyong mga mungkahi… |  |
 | `resident.suggestions.none` | You have not sent any suggestions yet. | Wala ka pang naipadalang mungkahi. |  |
 | `resident.suggestions.sentOn` | Sent {{date}} | Ipinadala noong {{date}} |  |
@@ -559,7 +559,7 @@ Strings: 1141. Reviewed: 0.
 | `resident.weather.title` | Weather in Cuenca | Panahon sa Cuenca |  |
 | `resident.weather.loading` | Loading the weather… | Kinukuha ang lagay ng panahon… |  |
 | `resident.weather.unavailable` | The weather is not available right now. Check your connection and try again. | Hindi makuha ang lagay ng panahon ngayon. Tingnan ang iyong koneksiyon at subukang muli. |  |
-| `resident.weather.retry` | Load the weather again | Kunin muli ang lagay ng panahon |  |
+| `resident.weather.retry` | Load the Weather Again | Kunin Muli ang Lagay ng Panahon |  |
 | `resident.weather.currentTemperature` | Current temperature | Kasalukuyang temperatura |  |
 | `resident.weather.temperature` | {{value}}°C | {{value}}°C |  |
 | `resident.weather.feelsLike` | Feels like {{value}}°C | Pakiramdam ay {{value}}°C |  |
@@ -571,7 +571,7 @@ Strings: 1141. Reviewed: 0.
 | `resident.weather.highLow` | Today's high and low | Taas at baba ngayon |  |
 | `resident.weather.highLowValue` | {{max}}°C / {{min}}°C | {{max}}°C / {{min}}°C |  |
 | `resident.weather.noData` | Not available | Walang datos |  |
-| `resident.weather.nextDays` | Next 3 days | Susunod na 3 araw |  |
+| `resident.weather.nextDays` | Next 3 Days | Susunod na 3 Araw |  |
 | `resident.weather.forecastList` | 3-day forecast | Taya ng panahon sa 3 araw |  |
 | `resident.weather.dayHighLow` | {{max}}° / {{min}}° | {{max}}° / {{min}}° |  |
 | `resident.weather.dayHighLowLong` | High {{max}}°C, low {{min}}°C | Pinakamataas {{max}}°C, pinakamababa {{min}}°C |  |
@@ -597,17 +597,17 @@ Strings: 1141. Reviewed: 0.
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |
-| `admin.nav.alerts` | Alerts | Mga alerto |  |
-| `admin.nav.keywords` | Keywords | Mga keyword |  |
-| `admin.nav.audit` | Audit log | Talaan ng audit |  |
-| `admin.nav.groupEmergency` | Emergency response | Pagtugon sa emergency |  |
-| `admin.nav.groupCivic` | Civic engagement | Pakikilahok ng mamamayan |  |
-| `admin.nav.groupRecords` | Records | Mga rekord |  |
-| `admin.nav.announcements` | News | Mga balita |  |
+| `admin.nav.alerts` | Alerts | Mga Alerto |  |
+| `admin.nav.keywords` | Keywords | Mga Keyword |  |
+| `admin.nav.audit` | Audit Log | Talaan ng Audit |  |
+| `admin.nav.groupEmergency` | Emergency Response | Pagtugon sa Emergency |  |
+| `admin.nav.groupCivic` | Civic Engagement | Pakikilahok ng Mamamayan |  |
+| `admin.nav.groupRecords` | Records | Mga Rekord |  |
+| `admin.nav.announcements` | News | Mga Balita |  |
 | `admin.nav.services` | Citizen's Charter | Citizen's Charter |  |
-| `admin.nav.projects` | Projects | Mga proyekto |  |
-| `admin.nav.polls` | Polls | Mga botohan |  |
-| `admin.nav.suggestions` | Suggestions | Mga mungkahi |  |
+| `admin.nav.projects` | Projects | Mga Proyekto |  |
+| `admin.nav.polls` | Polls | Mga Botohan |  |
+| `admin.nav.suggestions` | Suggestions | Mga Mungkahi |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -623,7 +623,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.map.label` | Map of reports | Mapa ng mga ulat |  |
 | `admin.command.title` | Command Center | Command Center |  |
 | `admin.command.intro` | Triage incoming reports and route them to the responding office. | Suriin ang mga papasok na ulat at ipasa ang mga ito sa tumutugong opisina. |  |
-| `admin.command.criticalTitle` | Critical, open ({{count}}) | Kritikal, bukas ({{count}}) |  |
+| `admin.command.criticalTitle` | Critical, Open ({{count}}) | Kritikal, Bukas ({{count}}) |  |
 | `admin.command.criticalNote` | Always shown, whatever the filters. | Laging ipinapakita, anuman ang mga filter. |  |
 | `admin.command.barangayNotSet` | Barangay not set | Hindi nakatakda ang barangay |  |
 | `admin.command.routedTo` | Routed to {{office}} | Ipinasa sa {{office}} |  |
@@ -649,9 +649,9 @@ Strings: 1141. Reviewed: 0.
 | `admin.report.noKeywords` | None matched | Walang tumugma |  |
 | `admin.report.score` | Priority score | Iskor ng prayoridad |  |
 | `admin.report.mapLabel` | Report location | Lokasyon ng ulat |  |
-| `admin.report.photos` | Photos | Mga larawan |  |
+| `admin.report.photos` | Photos | Mga Larawan |  |
 | `admin.report.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
-| `admin.report.timeline` | Timeline | Takbo ng ulat |  |
+| `admin.report.timeline` | Timeline | Takbo ng Ulat |  |
 | `admin.report.sourceGps` | GPS | GPS |  |
 | `admin.report.sourceAdjusted` | adjusted | inayos |  |
 | `admin.report.sourceManual` | manual | manwal |  |
@@ -659,12 +659,12 @@ Strings: 1141. Reviewed: 0.
 | `admin.report.video` | Video | Video |  |
 | `admin.report.videoLabel` | Video attached to the report | Video na kalakip ng ulat |  |
 | `admin.report.duration` | {{seconds}} s | {{seconds}} segundo |  |
-| `admin.routing.title` | Offices | Mga opisina |  |
+| `admin.routing.title` | Offices | Mga Opisina |  |
 | `admin.routing.suggests` | Triage suggests {{offices}}. | Mungkahi ng triage: {{offices}}. |  |
 | `admin.routing.suggestedTag` |  (suggested) |  (mungkahi) |  |
 | `admin.routing.note` | Internal note (optional, not shown to the resident) | Panloob na tala (opsyonal, hindi makikita ng residente) |  |
 | `admin.routing.routing` | Routing… | Ipinapasa… |  |
-| `admin.routing.route` | Route to selected offices | Ipasa sa mga napiling opisina |  |
+| `admin.routing.route` | Route to Selected Offices | Ipasa sa mga Napiling Opisina |  |
 | `admin.routing.closed` | Rejected and duplicate reports cannot be routed. Reopen the report first. | Hindi maipapasa ang ulat na hindi tinanggap o doble. Buksan muna itong muli. |  |
 | `admin.routing.sentTo` | Sent to {{offices}}. | Naipasa sa {{offices}}. |  |
 | `admin.routing.failed` | Routing failed. | Hindi naipasa. |  |
@@ -674,15 +674,15 @@ Strings: 1141. Reviewed: 0.
 | `admin.routing.remove` | Remove | Alisin |  |
 | `admin.routing.removeLabel` | Remove {{office}} | Alisin ang {{office}} |  |
 | `admin.routing.removeReason` | Reason for removing {{office}} (required) | Dahilan ng pag-alis sa {{office}} (kailangan) |  |
-| `admin.routing.confirmRemove` | Remove office | Alisin ang opisina |  |
+| `admin.routing.confirmRemove` | Remove Office | Alisin ang Opisina |  |
 | `admin.routing.removed` | Removed: {{reason}} | Inalis: {{reason}} |  |
 | `admin.routing.returnedReason` | Returned: {{reason}} | Ibinalik: {{reason}} |  |
 | `admin.routing.add` | Send to offices | Ipadala sa mga opisina |  |
 | `admin.routing.alreadyOn` |  (already on the report) |  (nasa ulat na) |  |
 | `admin.routing.selectAtLeastOne` | Select at least one office. | Pumili ng kahit isang opisina. |  |
-| `admin.alerts.title` | Alerts | Mga alerto |  |
+| `admin.alerts.title` | Alerts | Mga Alerto |  |
 | `admin.alerts.intro` | Broadcast advisories, warnings, and emergencies to residents. Delivered live to the app. | Magpadala ng mga paalala, babala, at emergency sa mga residente. Agad itong lalabas sa app. |  |
-| `admin.alerts.recent` | Recent alerts | Mga kamakailang alerto |  |
+| `admin.alerts.recent` | Recent Alerts | Mga Kamakailang Alerto |  |
 | `admin.alerts.deactivated` | Deactivated | Hindi na aktibo |  |
 | `admin.alerts.expired` | Expired | Nag-expire na |  |
 | `admin.alerts.active` | Active | Aktibo |  |
@@ -690,7 +690,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.alerts.until` | until {{date}} | hanggang {{date}} |  |
 | `admin.alerts.deactivateConfirm` | Deactivate this alert? Residents will no longer see it. | Ihinto ang alertong ito? Hindi na ito makikita ng mga residente. |  |
 | `admin.alerts.deactivate` | Deactivate | Ihinto |  |
-| `admin.alerts.newAlert` | New alert | Bagong alerto |  |
+| `admin.alerts.newAlert` | New Alert | Bagong Alerto |  |
 | `admin.alerts.level` | Level | Antas |  |
 | `admin.alerts.sendTo` | Send to | Ipadala sa |  |
 | `admin.alerts.selectedBarangays` | Selected barangays | Mga piling barangay |  |
@@ -700,7 +700,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.alerts.days` | {{count}} days | {{count}} araw |  |
 | `admin.alerts.noExpiry` | No expiry (deactivate manually) | Walang expiry (manwal na ihinto) |  |
 | `admin.alerts.broadcastDone` | Alert broadcast. Residents will see it immediately. | Naipadala ang alerto. Agad itong makikita ng mga residente. |  |
-| `admin.alerts.broadcast` | Broadcast alert | Ipadala ang alerto |  |
+| `admin.alerts.broadcast` | Broadcast Alert | Ipadala ang Alerto |  |
 | `admin.alerts.audienceAll` | ALL residents of Cuenca | LAHAT ng residente ng Cuenca |  |
 | `admin.alerts.audienceBarangays` | {{count}} barangay(s) | {{count}} barangay |  |
 | `admin.alerts.broadcastConfirm` | Broadcast this {{level}} to {{audience}}? | Ipadala ang {{level}} na ito sa {{audience}}? |  |
@@ -724,7 +724,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.alerts.warnings.address` | a house address (block, lot, purok, or house number) | address ng bahay (block, lot, purok, o numero ng bahay) |  |
 | `admin.alerts.warnings.name` | a person's name | pangalan ng tao |  |
 | `admin.alerts.warnings.note` | This is only a warning; you can still broadcast the alert. | Babala lamang ito; maaari mo pa ring ipadala ang alerto. |  |
-| `admin.keywords.title` | Triage keywords | Mga keyword sa triage |  |
+| `admin.keywords.title` | Triage Keywords | Mga Keyword sa Triage |  |
 | `admin.keywords.intro` | A report that contains a keyword (whole word or phrase) is raised to at least that priority. Critical keywords mark the report critical. Changes apply to new reports immediately. | Ang ulat na may keyword (buong salita o parirala) ay itinataas sa hindi bababa sa prayoridad nito. Ang mga kritikal na keyword ay nagmamarka sa ulat bilang kritikal. Agad na nalalapat ang mga pagbabago sa mga bagong ulat. |  |
 | `admin.keywords.languageTabs` | Keyword language | Wika ng keyword |  |
 | `admin.keywords.lang.en` | English | English |  |
@@ -745,10 +745,10 @@ Strings: 1141. Reviewed: 0.
 | `admin.keywords.newTerm` | New {{language}} keyword or phrase | Bagong keyword o parirala sa {{language}} |  |
 | `admin.keywords.placeholderEn` | e.g. collapsed | hal. collapsed |  |
 | `admin.keywords.placeholderFil` | e.g. gumuho | hal. gumuho |  |
-| `admin.tester.title` | Test the lists | Subukan ang mga listahan |  |
+| `admin.tester.title` | Test the Lists | Subukan ang mga Listahan |  |
 | `admin.tester.sample` | Sample report text | Halimbawang teksto ng ulat |  |
 | `admin.tester.samplePlaceholder` | May sunog sa likod ng palengke… | May sunog sa likod ng palengke… |  |
-| `admin.tester.preview` | Preview triage | Silipin ang triage |  |
+| `admin.tester.preview` | Preview Triage | Silipin ang Triage |  |
 | `admin.tester.failed` | Preview failed. | Hindi nasilip ang triage. |  |
 | `admin.tester.resultLabel` | Triage result | Resulta ng triage |  |
 | `admin.tester.priority` | Priority | Prayoridad |  |
@@ -756,14 +756,14 @@ Strings: 1141. Reviewed: 0.
 | `admin.tester.noKeywords` | No keywords | Walang keyword |  |
 | `admin.tester.categories` | Categories chosen by the resident | Mga kategoryang pinili ng residente |  |
 | `admin.tester.suggestedOffices` | Suggested offices | Mga mungkahing opisina |  |
-| `admin.thresholds.title` | Community verification | Beripikasyon ng komunidad |  |
+| `admin.thresholds.title` | Community Verification | Beripikasyon ng Komunidad |  |
 | `admin.thresholds.explain` | A report is &lt;strong&gt;community-confirmed&lt;/strong&gt; when it has at least {{minConfirms}} confirmations and {{ratio}}× as many confirmations as disputes. It is &lt;strong&gt;disputed&lt;/strong&gt; when it has at least {{minDisputes}} disputes and {{ratio}}× as many disputes as confirmations. Disputed routine reports are hidden from the residents' map; &lt;strong&gt;critical reports are never hidden&lt;/strong&gt;. | Ang ulat ay &lt;strong&gt;kinumpirma ng komunidad&lt;/strong&gt; kapag mayroon itong hindi bababa sa {{minConfirms}} kumpirmasyon at {{ratio}}× na mas maraming kumpirmasyon kaysa pagkuwestiyon. Ito ay &lt;strong&gt;kinukuwestiyon&lt;/strong&gt; kapag mayroon itong hindi bababa sa {{minDisputes}} pagkuwestiyon at {{ratio}}× na mas maraming pagkuwestiyon kaysa kumpirmasyon. Itinatago sa mapa ng mga residente ang mga karaniwang ulat na kinukuwestiyon; &lt;strong&gt;hindi kailanman itinatago ang mga kritikal na ulat&lt;/strong&gt;. |  |
 | `admin.thresholds.confirms` | Confirmations needed | Kailangang kumpirmasyon |  |
 | `admin.thresholds.disputes` | Disputes needed | Kailangang pagkuwestiyon |  |
 | `admin.thresholds.ratio` | Ratio | Ratio |  |
 | `admin.thresholds.saved` | Saved. All reports were re-evaluated with the new thresholds. | Na-save. Muling sinuri ang lahat ng ulat gamit ang mga bagong threshold. |  |
-| `admin.thresholds.save` | Save thresholds | I-save ang mga threshold |  |
-| `admin.audit.title` | Audit log | Talaan ng audit |  |
+| `admin.thresholds.save` | Save Thresholds | I-save ang mga Threshold |  |
+| `admin.audit.title` | Audit Log | Talaan ng Audit |  |
 | `admin.audit.intro` | Every admin action, newest first. Entries cannot be edited or deleted. | Bawat aksyon ng admin, pinakabago muna. Hindi maaaring baguhin o burahin ang mga entry. |  |
 | `admin.audit.show` | Show | Ipakita |  |
 | `admin.audit.tableLabel` | Audit entries | Mga entry ng audit |  |
@@ -804,7 +804,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.review.reasonRequired` | Reason (required, shown to the resident) | Dahilan (kailangan, makikita ng residente) |  |
 | `admin.review.confirm` | Confirm: {{action}} | Kumpirmahin: {{action}} |  |
 | `admin.review.failed` | The review was not saved. | Hindi na-save ang pagsusuri. |  |
-| `admin.history.title` | Routing history | Kasaysayan ng pagpasa |  |
+| `admin.history.title` | Routing History | Kasaysayan ng Pagpasa |  |
 | `admin.history.empty` | No routing activity yet. | Wala pang naitalang pagpasa. |  |
 | `admin.history.by` | by {{name}} | ni {{name}} |  |
 | `admin.history.event.accepted` | Accepted | Tinanggap |  |
@@ -816,10 +816,10 @@ Strings: 1141. Reviewed: 0.
 | `admin.history.event.status_changed` | {{office}}: {{from}} to {{to}} | {{office}}: {{from}} papuntang {{to}} |  |
 | `admin.history.event.returned` | {{office}} returned the report | Ibinalik ng {{office}} ang ulat |  |
 | `admin.history.event.remark` | Remark from {{office}} | Tala mula sa {{office}} |  |
-| `admin.announcements.title` | News and announcements | Mga balita at anunsiyo |  |
+| `admin.announcements.title` | News and Announcements | Mga Balita at Anunsiyo |  |
 | `admin.announcements.intro` | Write posts for residents. Published posts appear on the resident Home screen, pinned posts first. Residents see posts for all barangays and for their own barangay. | Sumulat ng mga post para sa mga residente. Lumalabas sa Home ng residente ang mga nakalathalang post, nauuna ang mga naka-pin. Nakikita ng mga residente ang mga post para sa lahat ng barangay at para sa sarili nilang barangay. |  |
-| `admin.announcements.newPost` | New post | Bagong post |  |
-| `admin.announcements.editPost` | Edit post | I-edit ang post |  |
+| `admin.announcements.newPost` | New Post | Bagong Post |  |
+| `admin.announcements.editPost` | Edit Post | I-edit ang Post |  |
 | `admin.announcements.fieldTitle` | Title | Pamagat |  |
 | `admin.announcements.fieldBody` | Text | Teksto |  |
 | `admin.announcements.category` | Category | Kategorya |  |
@@ -835,9 +835,9 @@ Strings: 1141. Reviewed: 0.
 | `admin.announcements.selectedBarangays` | Selected barangays | Mga piling barangay |  |
 | `admin.announcements.barangays` | Barangays | Mga barangay |  |
 | `admin.announcements.pin` | Pin to the top of the feed | I-pin sa itaas ng feed |  |
-| `admin.announcements.saveDraft` | Save as draft | I-save bilang draft |  |
+| `admin.announcements.saveDraft` | Save as Draft | I-save bilang Draft |  |
 | `admin.announcements.publish` | Publish | Ilathala |  |
-| `admin.announcements.cancelEdit` | Cancel editing | Kanselahin ang pag-edit |  |
+| `admin.announcements.cancelEdit` | Cancel Editing | Kanselahin ang Pag-edit |  |
 | `admin.announcements.saved` | The post was saved. | Na-save ang post. |  |
 | `admin.announcements.notSaved` | The post was not saved. | Hindi na-save ang post. |  |
 | `admin.announcements.publishConfirm` | Publish this post for {{audience}}? | Ilathala ang post na ito para sa {{audience}}? |  |
@@ -846,17 +846,17 @@ Strings: 1141. Reviewed: 0.
 | `admin.announcements.audienceSome_other` | {{count}} barangays | {{count}} barangay |  |
 | `admin.announcements.warningTitle` | Possible personal data. Check the text before publishing: | Posibleng personal na datos. Suriin ang teksto bago ilathala: |  |
 | `admin.announcements.warningNote` | This is only a warning; you can still publish the post. | Babala lamang ito; maaari mo pa ring ilathala ang post. |  |
-| `admin.announcements.listTitle` | Posts | Mga post |  |
+| `admin.announcements.listTitle` | Posts | Mga Post |  |
 | `admin.announcements.statusFilter` | Filter by status | Salain ayon sa status |  |
 | `admin.announcements.all` | All | Lahat |  |
 | `admin.announcements.none` | No posts in this list. | Walang post sa listahang ito. |  |
 | `admin.announcements.edit` | Edit | I-edit |  |
 | `admin.announcements.editLabel` | Edit {{title}} | I-edit ang {{title}} |  |
 | `admin.announcements.pinAction` | Pin | I-pin |  |
-| `admin.announcements.unpin` | Unpin | Alisin ang pin |  |
+| `admin.announcements.unpin` | Unpin | Alisin ang Pin |  |
 | `admin.announcements.archive` | Archive | I-archive |  |
 | `admin.announcements.archiveConfirm` | Archive this post? Residents will no longer see it. | I-archive ang post na ito? Hindi na ito makikita ng mga residente. |  |
-| `admin.announcements.unpublish` | Move to drafts | Ibalik sa draft |  |
+| `admin.announcements.unpublish` | Move to Drafts | Ibalik sa Draft |  |
 | `admin.announcements.deleteConfirm` | Delete this post permanently? | Permanenteng burahin ang post na ito? |  |
 | `admin.announcements.updated` | Updated {{date}} | Na-update noong {{date}} |  |
 | `admin.announcements.eventOn` | Event: {{date}} | Kaganapan: {{date}} |  |
@@ -868,14 +868,14 @@ Strings: 1141. Reviewed: 0.
 | `admin.services.title` | Citizen's Charter | Citizen's Charter |  |
 | `admin.services.intro` | The services, requirements, steps, fees, and processing times of each office. Published services appear to residents under Services. Fees are for display only. | Ang mga serbisyo, kailangan, hakbang, bayad, at tagal ng pagproseso ng bawat opisina. Lumalabas sa mga residente ang mga nakalathalang serbisyo sa Services. Para sa impormasyon lamang ang mga bayad. |  |
 | `admin.services.office` | Office | Opisina |  |
-| `admin.services.contactTitle` | Office hours and contact numbers | Oras ng opisina at mga numero ng telepono |  |
+| `admin.services.contactTitle` | Office Hours and Contact Numbers | Oras ng Opisina at mga Numero ng Telepono |  |
 | `admin.services.hours` | Office hours | Oras ng opisina |  |
 | `admin.services.numbers` | Contact numbers (one per line, up to 5) | Mga numero ng telepono (isa bawat linya, hanggang 5) |  |
-| `admin.services.saveContact` | Save hours and numbers | I-save ang oras at mga numero |  |
+| `admin.services.saveContact` | Save Hours and Numbers | I-save ang Oras at mga Numero |  |
 | `admin.services.contactSaved` | The office hours and numbers were saved. | Na-save ang oras at mga numero ng opisina. |  |
-| `admin.services.servicesTitle` | Services | Mga serbisyo |  |
-| `admin.services.newService` | New service | Bagong serbisyo |  |
-| `admin.services.editService` | Edit service | I-edit ang serbisyo |  |
+| `admin.services.servicesTitle` | Services | Mga Serbisyo |  |
+| `admin.services.newService` | New Service | Bagong Serbisyo |  |
+| `admin.services.editService` | Edit Service | I-edit ang Serbisyo |  |
 | `admin.services.none` | This office has no services yet. | Wala pang serbisyo ang opisinang ito. |  |
 | `admin.services.draft` | Not published | Hindi nakalathala |  |
 | `admin.services.name` | Service name | Pangalan ng serbisyo |  |
@@ -889,7 +889,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.services.requirements` | Requirements | Mga kailangan |  |
 | `admin.services.requirement` | Requirement {{number}} | Kailangan {{number}} |  |
 | `admin.services.whereToSecure` | Where to get it (optional) | Saan kukunin (opsyonal) |  |
-| `admin.services.addRequirement` | Add a requirement | Magdagdag ng kailangan |  |
+| `admin.services.addRequirement` | Add a Requirement | Magdagdag ng Kailangan |  |
 | `admin.services.steps` | Steps | Mga hakbang |  |
 | `admin.services.step` | Step {{number}} | Hakbang {{number}} |  |
 | `admin.services.clientStep` | What the client does | Gagawin ng kliyente |  |
@@ -898,14 +898,14 @@ Strings: 1141. Reviewed: 0.
 | `admin.services.duration` | Time (optional) | Tagal (opsyonal) |  |
 | `admin.services.responsibleUnit` | Unit or position in charge (optional) | Yunit o posisyong namamahala (opsyonal) |  |
 | `admin.services.responsibleHint` | Write a unit or position, never a person's name. | Isulat ang yunit o posisyon, hindi kailanman ang pangalan ng tao. |  |
-| `admin.services.addStep` | Add a step | Magdagdag ng hakbang |  |
+| `admin.services.addStep` | Add a Step | Magdagdag ng Hakbang |  |
 | `admin.services.moveUp` | Move {{item}} up | Iakyat ang {{item}} |  |
 | `admin.services.moveDown` | Move {{item}} down | Ibaba ang {{item}} |  |
 | `admin.services.remove` | Remove {{item}} | Alisin ang {{item}} |  |
-| `admin.services.save` | Save service | I-save ang serbisyo |  |
+| `admin.services.save` | Save Service | I-save ang Serbisyo |  |
 | `admin.services.saved` | The service was saved. | Na-save ang serbisyo. |  |
 | `admin.services.notSaved` | The service was not saved. | Hindi na-save ang serbisyo. |  |
-| `admin.services.delete` | Delete service | Burahin ang serbisyo |  |
+| `admin.services.delete` | Delete Service | Burahin ang Serbisyo |  |
 | `admin.services.deleteConfirm` | Delete this service with its requirements and steps? | Burahin ang serbisyong ito kasama ang mga kailangan at hakbang nito? |  |
 | `admin.services.editLabel` | Edit {{name}} | I-edit ang {{name}} |  |
 | `admin.services.errors.hours` | Office hours need 3 to 200 characters. | Kailangan ng 3 hanggang 200 character ang oras ng opisina. |  |
@@ -918,10 +918,10 @@ Strings: 1141. Reviewed: 0.
 | `admin.services.errors.tooManyItems` | A service can have at most 30 requirements and 30 steps. | Hanggang 30 kailangan at 30 hakbang lamang ang isang serbisyo. |  |
 | `admin.services.errors.requirement` | Every requirement needs a description. | Kailangang may paglalarawan ang bawat kailangan. |  |
 | `admin.services.errors.step` | Every step needs to say what the client does. | Kailangang nakasaad sa bawat hakbang ang gagawin ng kliyente. |  |
-| `admin.projects.title` | Projects | Mga proyekto |  |
+| `admin.projects.title` | Projects | Mga Proyekto |  |
 | `admin.projects.intro` | The Project Transparency Board. Published projects appear to every signed-in resident; drafts are seen only by admins and the implementing office. | Ang Project Transparency Board. Makikita ng bawat naka-sign in na residente ang mga nailathalang proyekto; ang mga draft ay nakikita lamang ng mga admin at ng opisinang nagpapatupad. |  |
-| `admin.projects.newProject` | New project | Bagong proyekto |  |
-| `admin.projects.editProject` | Edit project | I-edit ang proyekto |  |
+| `admin.projects.newProject` | New Project | Bagong Proyekto |  |
+| `admin.projects.editProject` | Edit Project | I-edit ang Proyekto |  |
 | `admin.projects.back` | Back to projects | Bumalik sa mga proyekto |  |
 | `admin.projects.status` | Status | Katayuan |  |
 | `admin.projects.all` | All | Lahat |  |
@@ -935,7 +935,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.projects.edit` | Edit | I-edit |  |
 | `admin.projects.editLabel` | Edit {{name}} | I-edit ang {{name}} |  |
 | `admin.projects.updated` | Updated {{date}} | Na-update noong {{date}} |  |
-| `admin.projects.details` | Project details | Detalye ng proyekto |  |
+| `admin.projects.details` | Project Details | Detalye ng Proyekto |  |
 | `admin.projects.name` | Project name | Pangalan ng proyekto |  |
 | `admin.projects.description` | Description | Paglalarawan |  |
 | `admin.projects.office` | Implementing office | Opisinang nagpapatupad |  |
@@ -955,14 +955,14 @@ Strings: 1141. Reviewed: 0.
 | `admin.projects.targetEndDate` | Target completion (optional) | Target na pagtatapos (opsyonal) |  |
 | `admin.projects.actualEndDate` | Actual completion (optional) | Aktuwal na pagtatapos (opsyonal) |  |
 | `admin.projects.isPublished` | Published (visible to residents) | Nailathala (nakikita ng mga residente) |  |
-| `admin.projects.save` | Save project | I-save ang proyekto |  |
+| `admin.projects.save` | Save Project | I-save ang Proyekto |  |
 | `admin.projects.saving` | Saving… | Sine-save… |  |
 | `admin.projects.saved` | The project was saved. | Na-save ang proyekto. |  |
 | `admin.projects.notSaved` | The project was not saved. Try again. | Hindi na-save ang proyekto. Subukang muli. |  |
-| `admin.projects.delete` | Delete project | Burahin ang proyekto |  |
+| `admin.projects.delete` | Delete Project | Burahin ang Proyekto |  |
 | `admin.projects.deleteConfirm` | Delete this project with its photos, progress updates, follows, and ratings? This cannot be undone. | Burahin ang proyektong ito kasama ang mga larawan, update sa progreso, pagsubaybay, at rating nito? Hindi na ito maibabalik. |  |
 | `admin.projects.saveFirst` | Save the project first. Then you can add photos and progress updates. | I-save muna ang proyekto. Pagkatapos, maaari ka nang magdagdag ng mga larawan at update sa progreso. |  |
-| `admin.projects.photos` | Photos | Mga larawan |  |
+| `admin.projects.photos` | Photos | Mga Larawan |  |
 | `admin.projects.photoCount` | {{count}} of {{max}} photos | {{count}} sa {{max}} larawan |  |
 | `admin.projects.photoLimit` | This project has the maximum of {{max}} photos. Remove one to add another. | Nasa pinakamataas nang {{max}} larawan ang proyektong ito. Mag-alis ng isa para makapagdagdag. |  |
 | `admin.projects.photoNumber` | Photo {{number}} | Larawan {{number}} |  |
@@ -972,8 +972,8 @@ Strings: 1141. Reviewed: 0.
 | `admin.projects.removePhoto` | Remove | Alisin |  |
 | `admin.projects.removePhotoLabel` | Remove photo {{number}} | Alisin ang larawan {{number}} |  |
 | `admin.projects.removePhotoConfirm` | Remove this photo? | Alisin ang larawang ito? |  |
-| `admin.projects.updates` | Progress updates | Mga update sa progreso |  |
-| `admin.projects.addUpdate` | Add progress update | Magdagdag ng update sa progreso |  |
+| `admin.projects.updates` | Progress Updates | Mga Update sa Progreso |  |
+| `admin.projects.addUpdate` | Add Progress Update | Magdagdag ng Update sa Progreso |  |
 | `admin.projects.updatesLabel` | Progress updates | Mga update sa progreso |  |
 | `admin.projects.updateDate` | Date | Petsa |  |
 | `admin.projects.updatePercent` | Progress (0 to 100%) | Progreso (0 hanggang 100%) |  |
@@ -997,9 +997,9 @@ Strings: 1141. Reviewed: 0.
 | `admin.projects.errors.updateDate` | Choose the date of the update. | Piliin ang petsa ng update. |  |
 | `admin.projects.errors.updateNote` | Describe the update in 3 to 1,000 characters. | Ilarawan ang update sa 3 hanggang 1,000 character. |  |
 | `admin.projects.errors.percent` | Enter the progress as a whole number from 0 to 100. | Ilagay ang progreso bilang buong numero mula 0 hanggang 100. |  |
-| `admin.polls.title` | Polls | Mga botohan |  |
+| `admin.polls.title` | Polls | Mga Botohan |  |
 | `admin.polls.intro` | Short polls for residents (secret ballot). Admins see totals only, never who voted for what. A poll is locked after its first vote. | Maiikling botohan para sa mga residente (lihim na balota). Kabuuang bilang lamang ang nakikita ng mga admin, hindi kung sino ang bumoto ng ano. Naka-lock ang botohan pagkatapos ng unang boto. |  |
-| `admin.polls.newPoll` | New poll | Bagong botohan |  |
+| `admin.polls.newPoll` | New Poll | Bagong Botohan |  |
 | `admin.polls.editPoll` | Poll | Botohan |  |
 | `admin.polls.back` | Back to polls | Bumalik sa mga botohan |  |
 | `admin.polls.phase` | Phase | Yugto |  |
@@ -1015,25 +1015,25 @@ Strings: 1141. Reviewed: 0.
 | `admin.polls.notFound` | This poll was not found. | Hindi nakita ang botohang ito. |  |
 | `admin.polls.notSaved` | The poll was not saved. Try again. | Hindi na-save ang botohan. Subukang muli. |  |
 | `admin.polls.saveFirst` | Save the poll first. Its results will appear here. | I-save muna ang botohan. Lalabas dito ang resulta nito. |  |
-| `admin.polls.details` | Poll details | Detalye ng botohan |  |
+| `admin.polls.details` | Poll Details | Detalye ng Botohan |  |
 | `admin.polls.question` | Question | Tanong |  |
 | `admin.polls.description` | Description (optional) | Paglalarawan (opsyonal) |  |
 | `admin.polls.options` | Answers (2 to {{max}}) | Mga sagot (2 hanggang {{max}}) |  |
 | `admin.polls.optionLabel` | Answer {{number}} | Sagot {{number}} |  |
-| `admin.polls.addOption` | Add an answer | Magdagdag ng sagot |  |
+| `admin.polls.addOption` | Add an Answer | Magdagdag ng Sagot |  |
 | `admin.polls.audience` | Who can answer | Sino ang maaaring sumagot |  |
 | `admin.polls.opensAt` | Opens | Magbubukas |  |
 | `admin.polls.closesAt` | Closes | Magsasara |  |
 | `admin.polls.timeNote` | Times are in Philippine time. | Oras sa Pilipinas ang mga oras. |  |
 | `admin.polls.isPublished` | Published (visible to residents) | Nailathala (nakikita ng mga residente) |  |
 | `admin.polls.lockNote` | After the first vote, the question, answers, barangays, and dates can no longer be changed; you can only close the poll early. | Pagkatapos ng unang boto, hindi na mababago ang tanong, mga sagot, barangay, at petsa; maaari mo lamang isara nang mas maaga ang botohan. |  |
-| `admin.polls.save` | Save poll | I-save ang botohan |  |
+| `admin.polls.save` | Save Poll | I-save ang Botohan |  |
 | `admin.polls.saving` | Saving… | Sine-save… |  |
-| `admin.polls.delete` | Delete poll | Burahin ang botohan |  |
+| `admin.polls.delete` | Delete Poll | Burahin ang Botohan |  |
 | `admin.polls.deleteConfirm` | Delete this poll? This cannot be undone. | Burahin ang botohang ito? Hindi na ito maibabalik. |  |
-| `admin.polls.lockedTitle` | This poll has votes | May mga boto na ang botohang ito |  |
+| `admin.polls.lockedTitle` | This Poll Has Votes | May mga Boto na ang Botohang Ito |  |
 | `admin.polls.lockedNote` | To keep the vote fair, a poll with votes can no longer be edited or deleted. You can close it now. | Para manatiling patas ang botohan, hindi na mae-edit o mabubura ang botohang may boto na. Maaari mo itong isara ngayon. |  |
-| `admin.polls.closeNow` | Close the poll now | Isara na ang botohan |  |
+| `admin.polls.closeNow` | Close the Poll Now | Isara na ang Botohan |  |
 | `admin.polls.closeConfirm` | Close this poll now? Residents can no longer vote, and everyone can see the results. | Isara na ang botohang ito? Hindi na makakaboto ang mga residente, at makikita na ng lahat ang resulta. |  |
 | `admin.polls.results` | Results | Resulta |  |
 | `admin.polls.secretNote` | Totals only. Individual votes are never shown, not even to admins. | Kabuuang bilang lamang. Hindi kailanman ipinapakita ang bawat boto, kahit sa mga admin. |  |
@@ -1052,7 +1052,7 @@ Strings: 1141. Reviewed: 0.
 | `admin.polls.errors.barangays` | Choose at least one barangay. | Pumili ng kahit isang barangay. |  |
 | `admin.polls.errors.dates` | Set when the poll opens and closes. | Itakda kung kailan magbubukas at magsasara ang botohan. |  |
 | `admin.polls.errors.closesBeforeOpens` | The poll must close after it opens. | Dapat magsara ang botohan pagkatapos itong magbukas. |  |
-| `admin.suggestions.title` | Suggestions | Mga mungkahi |  |
+| `admin.suggestions.title` | Suggestions | Mga Mungkahi |  |
 | `admin.suggestions.intro` | Suggestions from verified residents. You see the sender's barangay, not their name. Your reply appears in the resident's history. | Mga mungkahi mula sa mga beripikadong residente. Barangay ng nagpadala ang nakikita mo, hindi ang pangalan. Lalabas ang iyong sagot sa kasaysayan ng residente. |  |
 | `admin.suggestions.status` | Status | Katayuan |  |
 | `admin.suggestions.category` | Topic | Paksa |  |
@@ -1071,7 +1071,7 @@ Strings: 1141. Reviewed: 0.
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
-| `office.home.title` | Office inbox | Inbox ng opisina |  |
+| `office.home.title` | Office Inbox | Inbox ng Opisina |  |
 | `office.home.intro` | Reports the municipality routed to your office. Critical reports are highlighted. | Mga ulat na ipinasa ng munisipyo sa iyong opisina. Naka-highlight ang mga kritikal na ulat. |  |
 | `office.counts.label` | Reports by your status | Mga ulat ayon sa iyong status |  |
 | `office.counts.all` | All | Lahat |  |
@@ -1093,17 +1093,17 @@ Strings: 1141. Reviewed: 0.
 | `office.report.back` | Inbox | Inbox |  |
 | `office.report.loading` | Loading report… | Nilo-load ang ulat… |  |
 | `office.report.critical` | Critical report: respond as soon as possible. | Kritikal na ulat: tumugon sa lalong madaling panahon. |  |
-| `office.report.details` | Details | Mga detalye |  |
+| `office.report.details` | Details | Mga Detalye |  |
 | `office.report.reported` | Reported | Iniulat noong |  |
 | `office.report.barangay` | Barangay | Barangay |  |
 | `office.report.location` | Location | Lokasyon |  |
 | `office.report.community` | Community | Komunidad |  |
 | `office.report.mapLabel` | Report location | Lokasyon ng ulat |  |
-| `office.report.photos` | Photos | Mga larawan |  |
+| `office.report.photos` | Photos | Mga Larawan |  |
 | `office.report.photoAlt` | Report photo {{number}} | Larawan ng ulat {{number}} |  |
 | `office.report.video` | Video | Video |  |
 | `office.report.videoLabel` | Video attached to the report | Video na kalakip ng ulat |  |
-| `office.report.yourWork` | Your office's work | Gawain ng iyong opisina |  |
+| `office.report.yourWork` | Your Office's Work | Gawain ng Iyong Opisina |  |
 | `office.report.yourStatus` | Your status: | Iyong status: |  |
 | `office.report.markAs.acknowledged` | Mark as received | Markahang natanggap |  |
 | `office.report.markAs.in_progress` | Mark as in progress | Markahang inaaksyunan |  |
@@ -1114,21 +1114,21 @@ Strings: 1141. Reviewed: 0.
 | `office.report.confirm` | Confirm: {{action}} | Kumpirmahin: {{action}} |  |
 | `office.report.addRemark` | Add a remark | Magdagdag ng tala |  |
 | `office.report.remark` | Remark (seen by the municipality, not by the resident) | Tala (makikita ng munisipyo, hindi ng residente) |  |
-| `office.report.saveRemark` | Save remark | I-save ang tala |  |
+| `office.report.saveRemark` | Save Remark | I-save ang Tala |  |
 | `office.report.remarkSaved` | Remark saved. | Na-save ang tala. |  |
-| `office.report.return` | Return to the municipality | Ibalik sa munisipyo |  |
+| `office.report.return` | Return to the Municipality | Ibalik sa Munisipyo |  |
 | `office.report.returnReason` | Reason for returning (required, seen by the municipality) | Dahilan ng pagbabalik (kailangan, makikita ng munisipyo) |  |
-| `office.report.confirmReturn` | Return report | Ibalik ang ulat |  |
+| `office.report.confirmReturn` | Return Report | Ibalik ang Ulat |  |
 | `office.report.returned` | Your office returned this report: {{reason}} | Ibinalik ng iyong opisina ang ulat na ito: {{reason}} |  |
 | `office.report.returnedReadOnly` | You can still read it, but only an administrator can send it to your office again. | Mababasa mo pa rin ito, pero administrator lamang ang makapagpapadala nito muli sa iyong opisina. |  |
 | `office.report.failed` | Not saved. | Hindi na-save. |  |
-| `office.report.otherOffices` | Offices on this report | Mga opisina sa ulat na ito |  |
-| `office.report.timeline` | Timeline (as the resident sees it) | Takbo ng ulat (gaya ng nakikita ng residente) |  |
+| `office.report.otherOffices` | Offices on This Report | Mga Opisina sa Ulat na Ito |  |
+| `office.report.timeline` | Timeline (as the Resident Sees It) | Takbo ng Ulat (Gaya ng Nakikita ng Residente) |  |
 | `office.report.history` | Your office's activity | Mga aksyon ng iyong opisina |  |
 | `office.report.historyEmpty` | No activity from your office yet. | Wala pang aksyon mula sa iyong opisina. |  |
 | `routeStatus.new` | Sent | Naipadala |  |
 | `routeStatus.acknowledged` | Received | Natanggap |  |
-| `routeStatus.in_progress` | In progress | Inaaksyunan |  |
+| `routeStatus.in_progress` | In Progress | Inaaksyunan |  |
 | `routeStatus.resolved` | Resolved | Naresolba |  |
 | `routeStatus.returned` | Returned | Ibinalik |  |
 | `announcementCategory.advisory` | Advisory | Paalala |  |

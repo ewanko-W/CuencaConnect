@@ -98,7 +98,7 @@ describe('WeatherCard', () => {
     render(<WeatherCard />)
     expect(await screen.findByText(/The weather is not available right now/)).toBeInTheDocument()
     serve()
-    await userEvent.click(screen.getByRole('button', { name: 'Load the weather again' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Load the Weather Again' }))
     expect(await screen.findByText('31°C')).toBeInTheDocument()
   })
 

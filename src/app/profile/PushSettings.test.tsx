@@ -18,10 +18,10 @@ describe('PushSettings', () => {
     const user = userEvent.setup()
     render(<PushSettings />)
     expect(await screen.findByText('Notifications are off for this device.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Turn on notifications' }))
+    await user.click(screen.getByRole('button', { name: 'Turn On Notifications' }))
     expect(push.enablePush).toHaveBeenCalled()
     expect(await screen.findByText('Notifications are on for this device.')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Turn off notifications' }))
+    await user.click(screen.getByRole('button', { name: 'Turn Off Notifications' }))
     expect(push.disablePush).toHaveBeenCalled()
   })
 
@@ -29,7 +29,7 @@ describe('PushSettings', () => {
     vi.mocked(push.enablePush).mockResolvedValueOnce('denied')
     const user = userEvent.setup()
     render(<PushSettings />)
-    await user.click(await screen.findByRole('button', { name: 'Turn on notifications' }))
+    await user.click(await screen.findByRole('button', { name: 'Turn On Notifications' }))
     expect(await screen.findByRole('alert')).toHaveTextContent(/blocked for this site/)
   })
 

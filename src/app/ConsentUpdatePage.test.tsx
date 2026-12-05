@@ -17,11 +17,11 @@ describe('Privacy notice v3 (re-consent)', () => {
     const user = userEvent.setup()
     renderWithAuth('/app/report', auth)
 
-    expect(await screen.findByRole('heading', { name: 'Updated privacy notice' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Privacy notice (version 2026-12-v3)' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Updated Privacy Notice' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Privacy Notice (Version 2026-12-v3)' })).toBeInTheDocument()
     expect(screen.queryByRole('navigation', { name: 'Resident navigation' })).not.toBeInTheDocument()
 
-    const accept = screen.getByRole('button', { name: 'Accept and continue' })
+    const accept = screen.getByRole('button', { name: 'Accept and Continue' })
     expect(accept).toBeDisabled()
     await user.click(screen.getByRole('checkbox', { name: /agree to the updated privacy notice/ }))
     await user.click(accept)
@@ -32,6 +32,6 @@ describe('Privacy notice v3 (re-consent)', () => {
   it('does not interrupt residents who already accepted the current notice', async () => {
     renderWithAuth('/app', authAs('resident'))
     expect(await screen.findByRole('navigation', { name: 'Resident navigation' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Updated privacy notice' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Updated Privacy Notice' })).not.toBeInTheDocument()
   })
 })

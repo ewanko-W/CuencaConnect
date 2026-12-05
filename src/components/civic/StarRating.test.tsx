@@ -12,9 +12,9 @@ describe('StarRating', () => {
     expect(group).toBeInTheDocument()
     expect(screen.getAllByRole('radio')).toHaveLength(5)
     expect(screen.getByRole('radio', { name: '1 star' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Save rating' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Save Rating' })).toBeDisabled()
     await userEvent.click(screen.getByRole('radio', { name: '4 stars' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save rating' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Rating' }))
     expect(onRate).toHaveBeenCalledWith(4)
   })
 
@@ -26,7 +26,7 @@ describe('StarRating', () => {
     await userEvent.keyboard('{ArrowRight}{ArrowRight}')
     expect(screen.getByRole('radio', { name: '4 stars' })).toBeChecked()
     expect(onRate).not.toHaveBeenCalled()
-    await userEvent.click(screen.getByRole('button', { name: 'Save rating' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Rating' }))
     expect(onRate).toHaveBeenCalledWith(4)
   })
 

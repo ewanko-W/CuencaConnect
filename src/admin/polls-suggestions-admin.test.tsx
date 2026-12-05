@@ -83,16 +83,16 @@ describe('admin polls', () => {
     await userEvent.type(await screen.findByLabelText('Question'), 'Which day for the clean-up?')
     await userEvent.type(screen.getByLabelText('Answer 1'), 'Saturday')
     await userEvent.click(screen.getByRole('button', { name: 'Remove Answer 2' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save poll' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Poll' }))
     expect(screen.getByRole('alert')).toHaveTextContent('A poll needs 2 to 6 answers.')
-    const add = screen.getByRole('button', { name: 'Add an answer' })
+    const add = screen.getByRole('button', { name: 'Add an Answer' })
     for (let i = 0; i < 5; i++) await userEvent.click(add)
     expect(add).toBeDisabled()
     expect(screen.getAllByLabelText(/^Answer \d$/)).toHaveLength(6)
     for (const n of [6, 5, 4, 3]) await userEvent.click(screen.getByRole('button', { name: `Remove Answer ${n}` }))
     await userEvent.type(screen.getByLabelText('Answer 2'), 'Sunday')
     await userEvent.click(screen.getByRole('button', { name: 'Move Answer 2 up' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save poll' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Poll' }))
     await waitFor(() =>
       expect(pollsApi.savePoll).toHaveBeenCalledWith(
         expect.objectContaining({ question: 'Which day for the clean-up?', options: ['Sunday', 'Saturday'], allBarangays: true }),
@@ -115,9 +115,9 @@ describe('admin polls', () => {
       { barangay_id: null, barangay_name: null, option_id: 'o1', votes: 1 },
     ])
     renderWithAuth('/admin/polls/p1', authAs('admin'))
-    expect(await screen.findByRole('heading', { name: 'This poll has votes' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Save poll' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Delete poll' })).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'This Poll Has Votes' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Save Poll' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete Poll' })).not.toBeInTheDocument()
 
     const table = await screen.findByRole('table', { name: 'Votes by barangay' })
     const dita = within(table).getByRole('row', { name: /Dita/ })
@@ -125,7 +125,7 @@ describe('admin polls', () => {
     expect(within(table).getByRole('rowheader', { name: 'Other barangays (fewer than 3 votes each)' })).toBeInTheDocument()
     expect(screen.getByText('4 votes (80%)')).toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Close the poll now' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Close the Poll Now' }))
     await waitFor(() => expect(pollsApi.closePollNow).toHaveBeenCalledWith('p1'))
   })
 })

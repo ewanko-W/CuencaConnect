@@ -41,13 +41,13 @@ const count: SensitiveCount = {
   sensitive_count: 2,
 }
 
-describe('Reports in my barangays', () => {
+describe('Reports in My Barangays', () => {
   it('lists reports with barangay and time, and sensitive reports only as a count', async () => {
     vi.mocked(reportsApi.fetchNearbyReports).mockResolvedValue([road, count])
     const user = userEvent.setup()
     renderWithAuth('/app/map', authAs('resident', { profile: makeProfile('resident', { verification_status: 'approved' }) }))
 
-    expect(await screen.findByRole('heading', { name: '3 report(s)' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: '3 Report(s)' })).toBeInTheDocument()
     expect(reportsApi.fetchNearbyReports).toHaveBeenCalledWith()
     const hidden = screen.getByRole('list', { name: 'Medical and crime reports (details hidden)' })
     expect(within(hidden).getByRole('listitem')).toHaveTextContent(

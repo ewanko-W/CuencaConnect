@@ -79,36 +79,36 @@ describe('resident polls', () => {
     renderWithAuth('/app/polls/open1', verified())
     expect(await screen.findByText('Results appear after you vote or when the poll closes.')).toBeInTheDocument()
     expect(pollsApi.fetchResults).not.toHaveBeenCalled()
-    await userEvent.click(screen.getByRole('button', { name: 'Submit vote' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Submit Vote' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Choose an answer first.')
     await userEvent.click(within(screen.getByRole('group', { name: 'Choose one answer' })).getByRole('radio', { name: 'Sunday' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Submit vote' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Submit Vote' }))
     expect(window.confirm).toHaveBeenCalledWith('Submit your vote for "Sunday"? You cannot change it later.')
     await waitFor(() => expect(pollsApi.vote).toHaveBeenCalledWith('open1', 'o2'))
     expect(await screen.findByText('Your vote was recorded.')).toBeInTheDocument()
     const shown = await screen.findByRole('list', { name: 'Results by answer' })
     expect(within(shown).getByText('Your choice')).toBeInTheDocument()
     expect(within(shown).getByText('1 vote (100%)')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Submit vote' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Submit Vote' })).not.toBeInTheDocument()
   })
 
   it('explains a refused vote in plain words', async () => {
     vi.mocked(pollsApi.vote).mockRejectedValue(new Error('duplicate key value violates unique constraint "poll_votes_pkey"'))
     renderWithAuth('/app/polls/open1', verified())
     await userEvent.click(await screen.findByRole('radio', { name: 'Saturday' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Submit vote' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Submit Vote' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('You already voted on this poll. A vote cannot be changed.')
   })
 
   it('shows the verification notice instead of the vote form to unverified residents', async () => {
     renderWithAuth('/app/polls/open1', authAs('resident'))
-    expect(await screen.findByRole('heading', { name: 'Voting requires a verified account' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Voting Requires a Verified Account' })).toBeInTheDocument()
     expect(screen.queryByRole('radio')).not.toBeInTheDocument()
   })
 
   it('shows the final results of a closed poll without a vote', async () => {
     renderWithAuth('/app/polls/closed1', authAs('resident'))
-    expect(await screen.findByRole('heading', { name: 'Final results' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Final Results' })).toBeInTheDocument()
     expect(await screen.findByText('3 votes (75%)')).toBeInTheDocument()
     expect(screen.getByText('4 votes in total')).toBeInTheDocument()
     expect(screen.queryByRole('radio')).not.toBeInTheDocument()
@@ -119,15 +119,15 @@ describe('Suggestion Box', () => {
   it('validates, sends a suggestion, and shows replies in the history', async () => {
     renderWithAuth('/app/suggestions', verified())
     expect(screen.getByText(/For emergencies, call 911/)).toBeInTheDocument()
-    const history = await screen.findByRole('list', { name: 'My suggestions' })
+    const history = await screen.findByRole('list', { name: 'My Suggestions' })
     expect(within(history).getByText('It is included in next year’s plan.')).toBeInTheDocument()
     expect(within(history).getByText('Answered')).toBeInTheDocument()
 
     await userEvent.type(screen.getByLabelText('Your suggestion'), 'Please add more streetlights near the school.')
-    await userEvent.click(screen.getByRole('button', { name: 'Send suggestion' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Send Suggestion' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Choose a topic.')
     await userEvent.selectOptions(screen.getByLabelText('Topic'), 'peace_order')
-    await userEvent.click(screen.getByRole('button', { name: 'Send suggestion' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Send Suggestion' }))
     await waitFor(() =>
       expect(suggestionsApi.sendSuggestion).toHaveBeenCalledWith('peace_order', 'Please add more streetlights near the school.'),
     )
@@ -138,7 +138,7 @@ describe('Suggestion Box', () => {
 
   it('asks unverified residents to verify before sending', async () => {
     renderWithAuth('/app/suggestions', authAs('resident'))
-    expect(await screen.findByRole('heading', { name: 'Sending suggestions requires a verified account' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Send suggestion' })).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Sending Suggestions Requires a Verified Account' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Send Suggestion' })).not.toBeInTheDocument()
   })
 })

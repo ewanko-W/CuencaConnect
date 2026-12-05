@@ -67,7 +67,7 @@ describe('RequireRole: role separation', () => {
 
   it('lets office staff into /office', async () => {
     renderWithAuth('/office', authAs('office_staff'))
-    expect(await screen.findByRole('heading', { name: 'Office inbox' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Office Inbox' })).toBeInTheDocument()
   })
 })
 
@@ -82,7 +82,7 @@ describe('RequireRole: loading and errors', () => {
     const auth = authAs('resident', { profile: null, profileError: 'network error' })
     renderWithAuth('/app', auth)
     expect(await screen.findByText(/could not load your profile: network error/i)).toBeInTheDocument()
-    screen.getByRole('button', { name: 'Sign out' }).click()
+    screen.getByRole('button', { name: 'Sign Out' }).click()
     expect(auth.signOut).toHaveBeenCalled()
   })
 })
@@ -90,7 +90,7 @@ describe('RequireRole: loading and errors', () => {
 describe('RedirectIfSignedIn: login and registration pages', () => {
   it('shows the login form to signed-out users', async () => {
     renderWithAuth('/app/login', authAs(null))
-    expect(await screen.findByRole('heading', { name: 'Resident sign in' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Resident Sign In' })).toBeInTheDocument()
   })
 
   it('sends a signed-in resident from /app/login to /app', async () => {
@@ -127,6 +127,6 @@ describe('other routes', () => {
 
   it('shows a not-found page for unknown routes', async () => {
     renderWithAuth('/does-not-exist', authAs(null))
-    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Page Not Found' })).toBeInTheDocument()
   })
 })

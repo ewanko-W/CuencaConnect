@@ -95,7 +95,7 @@ describe('resident Home: community links and news feed', () => {
   it('shows the community links and the news feed with pinned posts first', async () => {
     renderWithAuth('/app', authAs('resident'))
     const links = await screen.findByRole('navigation', { name: 'Community features' })
-    expect(within(links).getByRole('link', { name: 'News and announcements' })).toHaveAttribute('href', '/app/news')
+    expect(within(links).getByRole('link', { name: 'News and Announcements' })).toHaveAttribute('href', '/app/news')
     expect(within(links).getByRole('link', { name: "Citizen's Charter" })).toHaveAttribute('href', '/app/services')
     expect(within(links).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/app/projects')
     expect(within(links).getByRole('link', { name: 'Polls' })).toHaveAttribute('href', '/app/polls')
@@ -108,7 +108,7 @@ describe('resident Home: community links and news feed', () => {
 
   it('shows the resident their own participation counts', async () => {
     renderWithAuth('/app', authAs('resident'))
-    const card = await screen.findByRole('region', { name: 'My participation' })
+    const card = await screen.findByRole('region', { name: 'My Participation' })
     await within(card).findByText('3')
     const pairs = within(card)
       .getAllByRole('term')
@@ -144,7 +144,7 @@ describe('resident Home: community links and news feed', () => {
     )
     renderWithAuth('/app', authAs('resident'))
     expect(await screen.findByRole('alert')).toHaveTextContent('This feature is not available yet.')
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Try Again' }))
     expect(await screen.findByRole('list', { name: 'Announcements' })).toBeInTheDocument()
   })
 })
@@ -152,7 +152,7 @@ describe('resident Home: community links and news feed', () => {
 describe('news pages', () => {
   it('unverified residents can read the news (public information)', async () => {
     renderWithAuth('/app/news?category=event', authAs('resident'))
-    expect(await screen.findByRole('heading', { name: 'News and announcements', level: 1 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'News and Announcements', level: 1 })).toBeInTheDocument()
     const feed = await screen.findByRole('list', { name: 'Announcements' })
     expect(within(feed).getAllByRole('link')).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Event' })).toHaveAttribute('aria-pressed', 'true')

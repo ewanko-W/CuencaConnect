@@ -22,8 +22,8 @@ describe('resident bottom navigation highlights exactly one current page', () =>
   it.each([
     ['/app', 'Home'],
     ['/app/report', 'Report'],
-    ['/app/reports', 'My reports'],
-    ['/app/reports/some-report-id', 'My reports'],
+    ['/app/reports', 'My Reports'],
+    ['/app/reports/some-report-id', 'My Reports'],
     ['/app/map', 'Map'],
     ['/app/alerts', 'Alerts'],
     ['/app/news', 'Home'],
@@ -44,7 +44,7 @@ describe('resident bottom navigation highlights exactly one current page', () =>
   })
 
   it.each([
-    ['/app/directory', 'Hotlines and offices'],
+    ['/app/directory', 'Hotlines and Offices'],
     ['/app/profile', 'Profile'],
   ])('%s highlights the %s top-bar link and no bottom tab', async (path, label) => {
     renderWithAuth(path, resident())
@@ -67,7 +67,7 @@ describe('admin sidebar highlights the current page', () => {
     ['/admin/polls', 'Polls'],
     ['/admin/polls/new', 'Polls'],
     ['/admin/suggestions', 'Suggestions'],
-    ['/admin/audit', 'Audit log'],
+    ['/admin/audit', 'Audit Log'],
   ])('%s highlights %s', async (path, label) => {
     renderWithAuth(path, authAs('admin'))
     const nav = await screen.findByRole('navigation', { name: 'Admin navigation' })
@@ -89,11 +89,11 @@ describe('navigation in Filipino', () => {
     await i18n.changeLanguage('fil')
     const { unmount } = renderWithAuth('/app/reports', resident())
     const nav = await screen.findByRole('navigation', { name: 'Nabigasyon ng residente' })
-    expect(currentLinks(nav)).toEqual(['Aking mga ulat'])
+    expect(currentLinks(nav)).toEqual(['Aking mga Ulat'])
     unmount()
 
     renderWithAuth('/admin/alerts', authAs('admin'))
     const adminNav = await screen.findByRole('navigation', { name: 'Nabigasyon ng admin' })
-    expect(currentLinks(adminNav)).toEqual(['Mga alerto'])
+    expect(currentLinks(adminNav)).toEqual(['Mga Alerto'])
   })
 })

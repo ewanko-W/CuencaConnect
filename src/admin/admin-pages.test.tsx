@@ -198,7 +198,7 @@ describe('Admin report detail', () => {
     await waitFor(() => expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeChecked())
     expect(within(routing).getByRole('checkbox', { name: /Municipal Engineering Office/ })).toBeChecked()
     await user.type(within(routing).getByRole('textbox'), 'Nearest stations')
-    await user.click(within(routing).getByRole('button', { name: 'Route to selected offices' }))
+    await user.click(within(routing).getByRole('button', { name: 'Route to Selected Offices' }))
 
     expect(adminApi.routeReport).toHaveBeenCalledWith('r1', [2, 5], 'Nearest stations')
     expect(await screen.findByRole('status')).toHaveTextContent(
@@ -250,7 +250,7 @@ describe('Admin report detail', () => {
     // Only the office that has not started can be removed, and only with a reason.
     expect(within(table).queryByRole('button', { name: /Remove Bureau/ })).not.toBeInTheDocument()
     await user.click(within(table).getByRole('button', { name: 'Remove Municipal Engineering Office' }))
-    const confirm = within(table).getByRole('button', { name: 'Remove office' })
+    const confirm = within(table).getByRole('button', { name: 'Remove Office' })
     expect(confirm).toBeDisabled()
     await user.type(within(table).getByRole('textbox'), 'Added by mistake')
     await user.click(confirm)
@@ -325,10 +325,10 @@ describe('Admin report detail', () => {
       }),
     )
     renderWithAuth('/admin/command/r1', admin())
-    const history = await screen.findByRole('region', { name: 'Routing history' })
+    const history = await screen.findByRole('region', { name: 'Routing History' })
     expect(history).toHaveTextContent('Sent to Bureau of Fire Protection - Cuenca')
     expect(history).toHaveTextContent('Nearest station')
-    expect(history).toHaveTextContent('Bureau of Fire Protection - Cuenca: Sent to In progress')
+    expect(history).toHaveTextContent('Bureau of Fire Protection - Cuenca: Sent to In Progress')
     expect(history).toHaveTextContent('by Demo BFP Staff')
   })
 
@@ -341,7 +341,7 @@ describe('Admin report detail', () => {
     renderWithAuth('/admin/command/r1', admin())
     const routing = await screen.findByRole('form', { name: 'Send to offices' })
     await waitFor(() => expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeChecked())
-    await user.click(within(routing).getByRole('button', { name: 'Route to selected offices' }))
+    await user.click(within(routing).getByRole('button', { name: 'Route to Selected Offices' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Choose an active office')
   })
 })
@@ -350,22 +350,22 @@ describe('Alert broadcasting', () => {
   it('requires a barangay for targeted alerts and then broadcasts', async () => {
     const user = userEvent.setup()
     renderWithAuth('/admin/alerts', admin())
-    const form = await screen.findByRole('form', { name: 'New alert' })
+    const form = await screen.findByRole('form', { name: 'New Alert' })
 
     await user.click(within(form).getByRole('radio', { name: 'Emergency' }))
     await user.type(within(form).getByRole('textbox', { name: 'English title' }), 'Evacuate the creek area')
     await user.type(within(form).getByRole('textbox', { name: 'English message' }), 'Proceed to the barangay hall now.')
     await user.type(within(form).getByRole('textbox', { name: 'Filipino title' }), 'Lumikas mula sa tabi ng sapa')
     await user.click(within(form).getByRole('radio', { name: 'Selected barangays' }))
-    await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
+    await user.click(within(form).getByRole('button', { name: 'Broadcast Alert' }))
     expect(await within(form).findByRole('alert')).toHaveTextContent('both the Filipino title and message')
     await user.type(within(form).getByRole('textbox', { name: 'Filipino message' }), 'Pumunta na sa barangay hall.')
-    await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
+    await user.click(within(form).getByRole('button', { name: 'Broadcast Alert' }))
     expect(await within(form).findByRole('alert')).toHaveTextContent('Select at least one barangay')
     expect(adminApi.broadcastAlert).not.toHaveBeenCalled()
 
     await user.click(await within(form).findByRole('checkbox', { name: 'Dita' }))
-    await user.click(within(form).getByRole('button', { name: 'Broadcast alert' }))
+    await user.click(within(form).getByRole('button', { name: 'Broadcast Alert' }))
     expect(adminApi.broadcastAlert).toHaveBeenCalledWith({
       titleEn: 'Evacuate the creek area',
       bodyEn: 'Proceed to the barangay hall now.',
@@ -383,7 +383,7 @@ describe('Alert broadcasting', () => {
     vi.mocked(adminApi.checkAlertText).mockResolvedValue(['name', 'phone'])
     const user = userEvent.setup()
     renderWithAuth('/admin/alerts', admin())
-    const form = await screen.findByRole('form', { name: 'New alert' })
+    const form = await screen.findByRole('form', { name: 'New Alert' })
     await user.type(within(form).getByRole('textbox', { name: 'English title' }), 'Missing child')
     await user.type(within(form).getByRole('textbox', { name: 'English message' }), 'Call Kap. Santos at 0917 123 4567.')
 
@@ -397,7 +397,7 @@ describe('Alert broadcasting', () => {
       titleFil: '',
       bodyFil: '',
     })
-    expect(within(form).getByRole('button', { name: 'Broadcast alert' })).toBeEnabled()
+    expect(within(form).getByRole('button', { name: 'Broadcast Alert' })).toBeEnabled()
   })
 })
 
@@ -441,7 +441,7 @@ describe('Keyword lists', () => {
     const user = userEvent.setup()
     renderWithAuth('/admin/keywords', admin())
     await user.type(await screen.findByRole('textbox', { name: 'Sample report text' }), 'May sunog dito')
-    await user.click(screen.getByRole('button', { name: 'Preview triage' }))
+    await user.click(screen.getByRole('button', { name: 'Preview Triage' }))
     const result = await screen.findByLabelText('Triage result')
     expect(result).toHaveTextContent('Critical')
     expect(result).toHaveTextContent('Bureau of Fire Protection - Cuenca')
@@ -456,14 +456,14 @@ describe('Community verification thresholds', () => {
     const user = userEvent.setup()
     renderWithAuth('/admin/keywords', admin())
 
-    const form = await screen.findByRole('form', { name: 'Community verification' })
+    const form = await screen.findByRole('form', { name: 'Community Verification' })
     const disputes = within(form).getByRole('spinbutton', { name: 'Disputes needed' })
     expect(disputes).toHaveValue(3)
     expect(form).toHaveTextContent(/critical reports are never hidden/i)
 
     await user.clear(disputes)
     await user.type(disputes, '5')
-    await user.click(within(form).getByRole('button', { name: 'Save thresholds' }))
+    await user.click(within(form).getByRole('button', { name: 'Save Thresholds' }))
 
     expect(adminApi.updateThresholds).toHaveBeenCalledWith({ min_confirms: 3, min_disputes: 5, dominance_ratio: 2 })
     expect(await within(form).findByRole('status')).toHaveTextContent(/re-evaluated/i)

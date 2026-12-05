@@ -39,13 +39,13 @@ describe('NewReportPage', () => {
   it('asks unverified residents to verify first (no form)', async () => {
     renderWithAuth('/app/report', authAs('resident'))
     expect(await screen.findByRole('heading', { name: /reporting requires a verified account/i })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Send report' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Send Report' })).not.toBeInTheDocument()
   })
 
   it('shows validation messages before sending', async () => {
     const user = userEvent.setup()
     renderWithAuth('/app/report', verifiedResident())
-    await user.click(await screen.findByRole('button', { name: 'Send report' }))
+    await user.click(await screen.findByRole('button', { name: 'Send Report' }))
     expect(screen.getByText(/choose what kind of incident/i)).toBeInTheDocument()
     expect(screen.getByText(/set the location/i)).toBeInTheDocument()
   })
@@ -56,9 +56,9 @@ describe('NewReportPage', () => {
     renderWithAuth('/app/report', verifiedResident())
 
     await fillReport(user)
-    await user.click(screen.getByRole('button', { name: 'Send report' }))
+    await user.click(screen.getByRole('button', { name: 'Send Report' }))
 
-    expect(await screen.findByRole('heading', { name: 'Saved on this device' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Saved on This Device' })).toBeInTheDocument()
     const drafts = await listDrafts('user-resident')
     expect(drafts).toHaveLength(1)
     expect(drafts[0]).toMatchObject({
@@ -69,7 +69,7 @@ describe('NewReportPage', () => {
       locationSource: 'manual',
     })
 
-    await user.click(screen.getByRole('link', { name: 'Go to My reports' }))
+    await user.click(screen.getByRole('link', { name: 'Go to My Reports' }))
     const outbox = await screen.findByRole('region', { name: /waiting to send \(1\)/i })
     await user.click(within(outbox).getByRole('button', { name: 'Retry' }))
     // Still offline: the draft stays and the reason is shown.
@@ -102,12 +102,12 @@ describe('NewReportPage categories and video', () => {
     expect(screen.getByRole('checkbox', { name: /fire/i })).toBeEnabled()
 
     const clip = new File([new Uint8Array(2048)], 'clip.mp4', { type: 'video/mp4' })
-    await user.upload(screen.getByLabelText('Record or choose a video'), clip)
+    await user.upload(screen.getByLabelText('Record or Choose a Video'), clip)
     expect(await screen.findByText(/video attached: 30 s/i)).toBeInTheDocument()
 
     await user.type(screen.getByRole('textbox', { name: 'Description' }), 'Motorcycle accident, the rider is injured.')
-    await user.click(screen.getByRole('button', { name: 'Send report' }))
-    expect(await screen.findByRole('heading', { name: 'Saved on this device' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Send Report' }))
+    expect(await screen.findByRole('heading', { name: 'Saved on This Device' })).toBeInTheDocument()
 
     const [draft] = await listDrafts('user-resident')
     expect(draft.categories).toEqual(['medical', 'road'])
@@ -118,7 +118,7 @@ describe('NewReportPage categories and video', () => {
     const user = userEvent.setup({ applyAccept: false })
     renderWithAuth('/app/report', verifiedResident())
     const clip = new File([new Uint8Array(10)], 'clip.avi', { type: 'video/x-msvideo' })
-    await user.upload(await screen.findByLabelText('Record or choose a video'), clip)
+    await user.upload(await screen.findByLabelText('Record or Choose a Video'), clip)
     expect(await screen.findByRole('alert')).toHaveTextContent(/format is not supported/i)
     expect(screen.queryByText(/video attached/i)).not.toBeInTheDocument()
   })
@@ -152,7 +152,7 @@ describe('NewReportPage location accuracy', () => {
     expect(await screen.findByText(/only an approximate location \(about 50 km\)/)).toBeInTheDocument()
     expect(screen.queryByText(/GPS location/)).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Send report' }))
+    await user.click(screen.getByRole('button', { name: 'Send Report' }))
     expect(screen.getByText(/set the location of the incident/i)).toBeInTheDocument()
   })
 })

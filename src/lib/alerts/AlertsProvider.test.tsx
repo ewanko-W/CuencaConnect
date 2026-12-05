@@ -118,7 +118,7 @@ describe('AlertsProvider (Realtime)', () => {
     // Filipino where the admin wrote it, English as the fallback (marked lang="en").
     expect(await screen.findByRole('heading', { name: 'Paalala: malakas na ulan' })).toHaveAttribute('lang', 'fil')
     expect(screen.getByRole('heading', { name: 'Evacuate the creek area' })).toHaveAttribute('lang', 'en')
-    // "My barangays" (default) hides the Ibabao alert; "All of Cuenca" lists it after the user's own.
+    // "My Barangays" (default) hides the Ibabao alert; "All of Cuenca" lists it after the user's own.
     expect(screen.queryByRole('heading', { name: 'Road closed in Ibabao' })).not.toBeInTheDocument()
     await act(async () => screen.getByRole('button', { name: 'Buong Cuenca' }).click())
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)

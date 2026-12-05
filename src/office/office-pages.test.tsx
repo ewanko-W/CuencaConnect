@@ -72,7 +72,7 @@ beforeEach(() => {
 })
 afterEach(() => vi.clearAllMocks())
 
-describe('Office inbox', () => {
+describe('Office Inbox', () => {
   it('shows counts by status, highlights critical reports, and filters by status', async () => {
     vi.mocked(officeApi.fetchOfficeReports).mockResolvedValue([
       row(),
@@ -126,17 +126,17 @@ describe('Office report', () => {
     renderWithAuth('/office/reports/r1', staff())
 
     expect(await screen.findByText('Critical report: respond as soon as possible.')).toBeInTheDocument()
-    const offices = screen.getByRole('region', { name: 'Offices on this report' })
+    const offices = screen.getByRole('region', { name: 'Offices on This Report' })
     expect(offices).toHaveTextContent('Municipal Health Office')
-    expect(offices).toHaveTextContent('In progress')
+    expect(offices).toHaveTextContent('In Progress')
 
-    const work = screen.getByRole('region', { name: "Your office's work" })
+    const work = screen.getByRole('region', { name: "Your Office's Work" })
     expect(within(work).getAllByRole('button').map((b) => b.textContent)).toEqual([
       'Mark as received',
       'Mark as in progress',
       'Mark as resolved',
-      'Save remark',
-      'Return to the municipality',
+      'Save Remark',
+      'Return to the Municipality',
     ])
     await user.click(within(work).getByRole('button', { name: 'Mark as received' }))
     await user.click(within(work).getByRole('button', { name: 'Confirm: Mark as received' }))
@@ -147,10 +147,10 @@ describe('Office report', () => {
     vi.mocked(officeApi.fetchOfficeReport).mockResolvedValue(detail())
     const user = userEvent.setup()
     renderWithAuth('/office/reports/r1', staff())
-    const work = await screen.findByRole('region', { name: "Your office's work" })
-    await user.click(within(work).getByRole('button', { name: 'Return to the municipality' }))
-    const form = within(work).getByRole('form', { name: 'Return to the municipality' })
-    const confirm = within(form).getByRole('button', { name: 'Return report' })
+    const work = await screen.findByRole('region', { name: "Your Office's Work" })
+    await user.click(within(work).getByRole('button', { name: 'Return to the Municipality' }))
+    const form = within(work).getByRole('form', { name: 'Return to the Municipality' })
+    const confirm = within(form).getByRole('button', { name: 'Return Report' })
     expect(confirm).toBeDisabled()
     await user.type(within(form).getByRole('textbox'), 'Not a fire; handled by the barangay.')
     await user.click(confirm)
@@ -163,16 +163,16 @@ describe('Office report', () => {
     )
     const user = userEvent.setup()
     renderWithAuth('/office/reports/r1', staff())
-    const work = await screen.findByRole('region', { name: "Your office's work" })
+    const work = await screen.findByRole('region', { name: "Your Office's Work" })
 
     await user.type(within(work).getByRole('textbox', { name: /Remark \(seen by the municipality/ }), 'Site checked again')
-    await user.click(within(work).getByRole('button', { name: 'Save remark' }))
+    await user.click(within(work).getByRole('button', { name: 'Save Remark' }))
     expect(officeApi.addRemark).toHaveBeenCalledWith('r1', 'Site checked again')
     expect(await within(work).findByRole('status')).toHaveTextContent('Remark saved.')
 
     await user.click(within(work).getByRole('button', { name: 'Reopen (back to in progress)' }))
     expect(within(work).getByRole('button', { name: /Confirm: Reopen/ })).toBeDisabled()
-    expect(within(work).queryByRole('button', { name: 'Return to the municipality' })).not.toBeInTheDocument()
+    expect(within(work).queryByRole('button', { name: 'Return to the Municipality' })).not.toBeInTheDocument()
   })
 
   it('is read-only after the office returned the report', async () => {
@@ -180,7 +180,7 @@ describe('Office report', () => {
       detail({ myRoute: { office_id: 2, status: 'returned', return_reason: 'Wrong area', routed_at: '', updated_at: '' } }),
     )
     renderWithAuth('/office/reports/r1', staff())
-    const work = await screen.findByRole('region', { name: "Your office's work" })
+    const work = await screen.findByRole('region', { name: "Your Office's Work" })
     expect(work).toHaveTextContent('Your office returned this report: Wrong area')
     expect(within(work).queryAllByRole('button')).toEqual([])
   })
@@ -190,7 +190,7 @@ describe('Office report', () => {
     vi.mocked(officeApi.setRouteStatus).mockRejectedValueOnce(new Error('This report is not routed to your office'))
     const user = userEvent.setup()
     renderWithAuth('/office/reports/r1', staff())
-    const work = await screen.findByRole('region', { name: "Your office's work" })
+    const work = await screen.findByRole('region', { name: "Your Office's Work" })
     await user.click(within(work).getByRole('button', { name: 'Mark as resolved' }))
     await user.click(within(work).getByRole('button', { name: 'Confirm: Mark as resolved' }))
     expect(await within(work).findByRole('alert')).toHaveTextContent('This report is not routed to your office.')

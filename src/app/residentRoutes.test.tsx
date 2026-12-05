@@ -38,10 +38,10 @@ describe('resident area: verification gating (CLAUDE.md)', () => {
     expect(links).toEqual([
       ['Home', '/app'],
       ['Report', '/app/report'],
-      ['My reports', '/app/reports'],
+      ['My Reports', '/app/reports'],
       ['Map', '/app/map'],
       ['Alerts', '/app/alerts'],
     ])
-    expect(screen.getByRole('link', { name: 'Hotlines and offices' })).toHaveAttribute('href', '/app/directory')
+    expect(screen.getByRole('link', { name: 'Hotlines and Offices' })).toHaveAttribute('href', '/app/directory')
   })
 })

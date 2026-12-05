@@ -140,7 +140,7 @@ describe('starting the installed app offline', () => {
       const { signOut } = useAuth()
       return (
         <button type="button" onClick={() => void signOut()}>
-          Sign out
+          Sign Out
         </button>
       )
     }
@@ -154,7 +154,7 @@ describe('starting the installed app offline', () => {
     expect(Object.keys(JSON.parse(localStorage.getItem('cc.profile.v1') ?? '{}')).sort()).toEqual(
       ['barangay_id', 'consent_version', 'display_name', 'id', 'language', 'office_id', 'role', 'verification_status'],
     )
-    await act(async () => screen.getByRole('button', { name: 'Sign out' }).click())
+    await act(async () => screen.getByRole('button', { name: 'Sign Out' }).click())
     await waitFor(() => expect(loadCachedProfile('user-1')).toBeNull())
   })
 })

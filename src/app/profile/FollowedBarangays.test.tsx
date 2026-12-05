@@ -33,7 +33,7 @@ describe('Followed barangays (profile)', () => {
     // An unverified resident of Dita (barangay 6) can follow barangays too.
     renderWithAuth('/app/profile', authAs('resident', { profile: makeProfile('resident', { barangay_id: 6 }) }))
 
-    const section = await screen.findByRole('region', { name: 'Barangays you follow' })
+    const section = await screen.findByRole('region', { name: 'Barangays You Follow' })
     expect(await within(section).findByText('Your barangay: Dita (always included)')).toBeInTheDocument()
     const list = within(section).getByRole('list', { name: 'Followed barangays' })
     expect(list).toHaveTextContent('Balagbag')
@@ -51,7 +51,7 @@ describe('Followed barangays (profile)', () => {
   it('stops offering more barangays at the limit of 5', async () => {
     vi.mocked(follow.fetchFollowedBarangays).mockResolvedValueOnce([1, 2, 3, 4, 5])
     renderWithAuth('/app/profile', authAs('resident', { profile: makeProfile('resident', { barangay_id: 6 }) }))
-    const section = await screen.findByRole('region', { name: 'Barangays you follow' })
+    const section = await screen.findByRole('region', { name: 'Barangays You Follow' })
     expect(await within(section).findByText(/You follow 5 barangays, the maximum/)).toBeInTheDocument()
     expect(within(section).queryByRole('combobox')).not.toBeInTheDocument()
   })

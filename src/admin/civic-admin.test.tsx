@@ -137,7 +137,7 @@ describe("admin Citizen's Charter", () => {
     expect(screen.getByRole('button', { name: 'Move Requirement 2 down' })).toBeDisabled()
     await userEvent.click(screen.getByRole('button', { name: 'Move Requirement 2 up' }))
     await userEvent.click(screen.getByRole('checkbox', { name: 'Published (visible to residents)' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save service' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Service' }))
     await waitFor(() =>
       expect(services.saveService).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -156,12 +156,12 @@ describe("admin Citizen's Charter", () => {
     renderWithAuth('/admin/services', authAs('admin'))
     const numbers = await screen.findByLabelText('Contact numbers (one per line, up to 5)')
     await userEvent.type(numbers, 'call us')
-    await userEvent.click(screen.getByRole('button', { name: 'Save hours and numbers' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Hours and Numbers' }))
     expect(screen.getByRole('alert')).toHaveTextContent(/digits, spaces/)
     await userEvent.clear(numbers)
     await userEvent.type(numbers, '(043) 000-0002')
     await userEvent.type(screen.getByLabelText('Office hours'), 'Monday to Friday')
-    await userEvent.click(screen.getByRole('button', { name: 'Save hours and numbers' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Hours and Numbers' }))
     await waitFor(() => expect(services.updateOfficeContact).toHaveBeenCalledWith(2, 'Monday to Friday', ['(043) 000-0002']))
   })
 })

@@ -36,7 +36,7 @@ describe('RegisterPage', () => {
     const user = userEvent.setup()
     renderWithAuth('/app/register', authAs(null))
     await fillForm(user)
-    await user.click(screen.getByRole('button', { name: 'Create account' }))
+    await user.click(screen.getByRole('button', { name: 'Create Account' }))
     expect(await screen.findByText(/must agree to the privacy notice/i)).toBeInTheDocument()
     expect(api.signUpResident).not.toHaveBeenCalled()
   })
@@ -46,7 +46,7 @@ describe('RegisterPage', () => {
     renderWithAuth('/app/register', authAs(null))
     await fillForm(user)
     await user.click(screen.getByLabelText(/agree to the privacy notice/i))
-    await user.click(screen.getByRole('button', { name: 'Create account' }))
+    await user.click(screen.getByRole('button', { name: 'Create Account' }))
     await waitFor(() =>
       expect(api.signUpResident).toHaveBeenCalledWith({
         email: 'maria@example.test',
@@ -64,7 +64,7 @@ describe('RegisterPage', () => {
     renderWithAuth('/app/register', authAs(null))
     await fillForm(user)
     await user.click(screen.getByLabelText(/agree to the privacy notice/i))
-    await user.click(screen.getByRole('button', { name: 'Create account' }))
-    expect(await screen.findByRole('heading', { name: 'Check your email' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Create Account' }))
+    expect(await screen.findByRole('heading', { name: 'Check Your Email' })).toBeInTheDocument()
   })
 })

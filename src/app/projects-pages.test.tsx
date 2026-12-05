@@ -130,7 +130,7 @@ describe('Project Transparency Board', () => {
   it('lets a verified resident rate a started project', async () => {
     renderWithAuth('/app/projects/road', verified())
     await userEvent.click(await screen.findByRole('radio', { name: '4 stars' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Save rating' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Rating' }))
     await waitFor(() => expect(projectsApi.rateProject).toHaveBeenCalledWith('road', 4))
     expect(await screen.findByText('Your rating was saved.')).toBeInTheDocument()
     expect(screen.getByText('4.2 out of 5 from 6 ratings', { exact: false })).toBeInTheDocument()
