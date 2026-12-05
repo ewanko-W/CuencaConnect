@@ -7,7 +7,7 @@ import { useAuth } from '../lib/auth/AuthContext'
  * Shows children only to ID-verified residents. UX only: submit_report,
  * nearby_reports, and the report_votes RLS policies enforce the same rule.
  */
-export function VerificationGate({ feature, children }: { feature: 'reporting' | 'map'; children: ReactNode }) {
+export function VerificationGate({ feature, children }: { feature: 'reporting' | 'map' | 'polls' | 'suggestions'; children: ReactNode }) {
   const { t } = useTranslation()
   const { profile } = useAuth()
   const status = profile?.verification_status ?? 'unverified'

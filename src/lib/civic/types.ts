@@ -186,3 +186,103 @@ export interface ProjectUpdateInput {
   percent: string
   photoPath: string | null
 }
+
+// ---------------------------------------------------------------------------
+// Polls (Batch 7c)
+// ---------------------------------------------------------------------------
+export const POLL_PHASES = ['open', 'upcoming', 'closed'] as const
+export type PollPhase = (typeof POLL_PHASES)[number]
+
+/** A row of public.poll_list (RLS decides which polls are listed). */
+export interface PollSummary {
+  id: string
+  question: string
+  description: string | null
+  target_barangay_ids: number[]
+  opens_at: string
+  closes_at: string
+  is_published: boolean
+  created_at: string
+  updated_at: string
+  phase: PollPhase
+  option_count: number
+  /** The signed-in resident's own choice, or null. */
+  my_option_id: string | null
+  /** Admins only (null for everyone else). */
+  vote_count: number | null
+}
+
+export interface PollOption {
+  id: string
+  position: number
+  label: string
+}
+
+export interface PollDetail extends PollSummary {
+  options: PollOption[]
+}
+
+export interface PollResult {
+  option_id: string
+  position: number
+  label: string
+  votes: number
+  total: number
+}
+
+/** Admins only; barangays with fewer than 3 votes are grouped (id and name null). */
+export interface BarangayResult {
+  barangay_id: number | null
+  barangay_name: string | null
+  option_id: string
+  votes: number
+}
+
+export interface PollInput {
+  question: string
+  description: string
+  allBarangays: boolean
+  targetBarangayIds: number[]
+  /** datetime-local values in Philippine time ("2026-12-15T08:00"). */
+  opensAt: string
+  closesAt: string
+  isPublished: boolean
+  options: string[]
+}
+
+// ---------------------------------------------------------------------------
+// Suggestions and participation (Batch 7c)
+// ---------------------------------------------------------------------------
+export const SUGGESTION_CATEGORIES = [
+  'infrastructure',
+  'environment',
+  'health_sanitation',
+  'peace_order',
+  'permits_business',
+  'events_tourism',
+  'app_feedback',
+  'other',
+] as const
+export type SuggestionCategory = (typeof SUGGESTION_CATEGORIES)[number]
+
+export const SUGGESTION_STATUSES = ['received', 'under_review', 'answered'] as const
+export type SuggestionStatus = (typeof SUGGESTION_STATUSES)[number]
+
+export interface Suggestion {
+  id: string
+  category: SuggestionCategory
+  message: string
+  status: SuggestionStatus
+  reply: string | null
+  replied_at: string | null
+  created_at: string
+  /** Admin inbox only: the sender's barangay (never the name). */
+  barangay?: { name: string } | null
+}
+
+export interface Participation {
+  reports_sent: number
+  confirmations_given: number
+  polls_answered: number
+  suggestions_sent: number
+}

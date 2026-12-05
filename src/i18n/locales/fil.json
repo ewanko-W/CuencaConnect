@@ -129,7 +129,18 @@
     "notSetUp": "Hindi pa magagamit ang bahaging ito. Kailangan ng database ang pinakabagong update; pakisabi sa administrator.",
     "projectNotStarted": "Mabubuksan ang pag-rate kapag nagsimula na ang trabaho sa proyekto.",
     "projectNotOpen": "Hindi bukas sa pag-rate ang proyektong ito.",
-    "projectPhotoLimit": "Hanggang 10 larawan lamang ang maaari sa isang proyekto."
+    "projectPhotoLimit": "Hanggang 10 larawan lamang ang maaari sa isang proyekto.",
+    "alreadyVoted": "Nakaboto ka na sa botohang ito. Hindi na mababago ang boto.",
+    "pollLocked": "May mga boto na ang botohang ito, kaya hindi na ito mababago o mabubura.",
+    "pollNotOpenYet": "Hindi pa bukas ang botohang ito.",
+    "pollClosed": "Sarado na ang botohang ito.",
+    "pollNotOpen": "Hindi bukas sa pagboto ang botohang ito.",
+    "pollNotForBarangay": "Hindi para sa inyong barangay ang botohang ito.",
+    "pollOptionCount": "Kailangan ng 2 hanggang 6 na pagpipilian ang botohan.",
+    "pollOptionsDistinct": "Dapat magkakaiba ang bawat pagpipilian.",
+    "pollResultsHidden": "Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan.",
+    "pollNotOpenedYet": "Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito.",
+    "suggestionLimit": "Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -224,7 +235,17 @@
       "servicesLink": "Citizen's Charter",
       "latestNews": "Pinakabagong balita",
       "seeAllNews": "Tingnan ang lahat ng balita",
-      "projectsLink": "Mga proyekto"
+      "projectsLink": "Mga proyekto",
+      "pollsLink": "Mga botohan",
+      "suggestionsLink": "Kahon ng Mungkahi",
+      "participation": {
+        "title": "Aking pakikilahok",
+        "reports": "Naipadalang ulat",
+        "confirmations": "Naibigay na kumpirmasyon",
+        "polls": "Nasagutang botohan",
+        "suggestions": "Naipadalang mungkahi",
+        "note": "Ikaw lamang ang nakakakita ng mga bilang na ito."
+      }
     },
     "profile": {
       "title": "Profile",
@@ -266,7 +287,9 @@
     "gate": {
       "title": {
         "reporting": "Kailangan ng beripikadong account para makapag-ulat",
-        "map": "Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay"
+        "map": "Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay",
+        "polls": "Kailangan ng beripikadong account para makaboto",
+        "suggestions": "Kailangan ng beripikadong account para magpadala ng mungkahi"
       },
       "unverified": "Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto.",
       "pending": "Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito.",
@@ -552,6 +575,63 @@
       "ratingSaved": "Na-save ang rating mo.",
       "ratingNotStarted": "Mabubuksan ang pag-rate kapag nagsimula na ang trabaho.",
       "ratingVerify": "Mga residenteng beripikado ang ID lamang ang maaaring mag-rate ng proyekto. Maaari mo pa ring basahin at subaybayan ang proyekto."
+    },
+    "polls": {
+      "title": "Mga botohan",
+      "intro": "Maiikling tanong mula sa munisipyo. Lihim ang iyong boto: walang makakakita kung paano ka bumoto, kahit ang mga admin.",
+      "loading": "Nilo-load ang mga botohan…",
+      "loadingOne": "Nilo-load ang botohan…",
+      "loadingResults": "Nilo-load ang resulta…",
+      "none": "Walang botohan para sa inyong barangay sa ngayon.",
+      "listLabel": "Mga botohan",
+      "notFound": "Hindi nakita ang botohang ito.",
+      "back": "Bumalik sa mga botohan",
+      "youVoted": "Nakaboto ka na",
+      "yourChoice": "Iyong pinili",
+      "sampleNote": "Halimbawang datos para sa prototype: simulated ang mga botohang ito.",
+      "opens": "Magbubukas sa {{date}}",
+      "closes": "Magsasara sa {{date}}",
+      "closed": "Nagsara noong {{date}}",
+      "notOpenYet": "Hindi pa nagsisimula ang pagboto. Bumalik kapag bukas na ang botohan.",
+      "chooseOne": "Pumili ng isang sagot",
+      "chooseFirst": "Pumili muna ng sagot.",
+      "secretNote": "Lihim ang iyong boto at hindi na ito mababago pagkatapos mong ipasa.",
+      "confirmVote": "Ipasa ang iyong boto para sa \"{{option}}\"? Hindi mo na ito mababago.",
+      "submit": "Ipasa ang boto",
+      "submitting": "Ipinapasa…",
+      "voted": "Naitala ang iyong boto.",
+      "resultsHidden": "Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan.",
+      "currentResults": "Resulta sa ngayon",
+      "finalResults": "Huling resulta",
+      "resultsLabel": "Resulta ayon sa sagot",
+      "optionVotes_one": "{{count}} boto ({{percent}}%)",
+      "optionVotes_other": "{{count}} boto ({{percent}}%)",
+      "totalVotes_one": "{{count}} boto sa kabuuan",
+      "totalVotes_other": "{{count}} boto sa kabuuan"
+    },
+    "suggestions": {
+      "title": "Kahon ng Mungkahi",
+      "intro": "Ibahagi ang iyong ideya o alalahanin sa munisipyo. Ikaw at ang mga admin ng munisipyo lamang ang makakabasa ng iyong mga mungkahi.",
+      "emergency": "Kung emergency, tumawag sa 911 o sa mga <directoryLink>hotline</directoryLink>, o gamitin ang <reportLink>Mag-ulat</reportLink>. Hindi binabantayan ang mga mungkahi nang 24 oras.",
+      "formTitle": "Magpadala ng mungkahi",
+      "category": "Paksa",
+      "chooseCategory": "Pumili ng paksa",
+      "message": "Ang iyong mungkahi",
+      "counter": "{{length}} sa {{max}} na character",
+      "privacy": "Huwag maglagay ng personal na datos gaya ng numero ng telepono o pangalan ng ibang tao. Barangay mo ang nakikita ng mga admin, hindi ang iyong pangalan.",
+      "send": "Ipadala ang mungkahi",
+      "sending": "Ipinapadala…",
+      "sent": "Naipadala ang iyong mungkahi. Makikita mo rito ang sagot.",
+      "mine": "Aking mga mungkahi",
+      "loading": "Nilo-load ang iyong mga mungkahi…",
+      "none": "Wala ka pang naipadalang mungkahi.",
+      "sentOn": "Ipinadala noong {{date}}",
+      "reply": "Sagot ng munisipyo",
+      "repliedOn": "Sinagot noong {{date}}",
+      "errors": {
+        "category": "Pumili ng paksa.",
+        "message": "Isulat ang iyong mungkahi sa {{min}} hanggang {{max}} na character."
+      }
     }
   },
   "admin": {
@@ -567,7 +647,9 @@
       "groupRecords": "Mga rekord",
       "announcements": "Mga balita",
       "services": "Citizen's Charter",
-      "projects": "Mga proyekto"
+      "projects": "Mga proyekto",
+      "polls": "Mga botohan",
+      "suggestions": "Mga mungkahi"
     },
     "filters": {
       "label": "Mga filter ng ulat",
@@ -1009,6 +1091,85 @@
         "updateNote": "Ilarawan ang update sa 3 hanggang 1,000 character.",
         "percent": "Ilagay ang progreso bilang buong numero mula 0 hanggang 100."
       }
+    },
+    "polls": {
+      "title": "Mga botohan",
+      "intro": "Maiikling botohan para sa mga residente (lihim na balota). Kabuuang bilang lamang ang nakikita ng mga admin, hindi kung sino ang bumoto ng ano. Naka-lock ang botohan pagkatapos ng unang boto.",
+      "newPoll": "Bagong botohan",
+      "editPoll": "Botohan",
+      "back": "Bumalik sa mga botohan",
+      "phase": "Yugto",
+      "all": "Lahat",
+      "publicationFilter": "I-filter ayon sa paglalathala",
+      "none": "Walang botohang tumutugma sa mga filter na ito.",
+      "listLabel": "Mga botohan",
+      "voteCount_one": "{{count}} boto",
+      "voteCount_other": "{{count}} boto",
+      "open": "Buksan",
+      "editLabel": "Buksan ang botohan: {{question}}",
+      "saved": "Na-save ang botohan.",
+      "notFound": "Hindi nakita ang botohang ito.",
+      "notSaved": "Hindi na-save ang botohan. Subukang muli.",
+      "saveFirst": "I-save muna ang botohan. Lalabas dito ang resulta nito.",
+      "details": "Detalye ng botohan",
+      "question": "Tanong",
+      "description": "Paglalarawan (opsyonal)",
+      "options": "Mga sagot (2 hanggang {{max}})",
+      "optionLabel": "Sagot {{number}}",
+      "addOption": "Magdagdag ng sagot",
+      "audience": "Sino ang maaaring sumagot",
+      "opensAt": "Magbubukas",
+      "closesAt": "Magsasara",
+      "timeNote": "Oras sa Pilipinas ang mga oras.",
+      "isPublished": "Nailathala (nakikita ng mga residente)",
+      "lockNote": "Pagkatapos ng unang boto, hindi na mababago ang tanong, mga sagot, barangay, at petsa; maaari mo lamang isara nang mas maaga ang botohan.",
+      "save": "I-save ang botohan",
+      "saving": "Sine-save…",
+      "delete": "Burahin ang botohan",
+      "deleteConfirm": "Burahin ang botohang ito? Hindi na ito maibabalik.",
+      "lockedTitle": "May mga boto na ang botohang ito",
+      "lockedNote": "Para manatiling patas ang botohan, hindi na mae-edit o mabubura ang botohang may boto na. Maaari mo itong isara ngayon.",
+      "closeNow": "Isara na ang botohan",
+      "closeConfirm": "Isara na ang botohang ito? Hindi na makakaboto ang mga residente, at makikita na ng lahat ang resulta.",
+      "results": "Resulta",
+      "secretNote": "Kabuuang bilang lamang. Hindi kailanman ipinapakita ang bawat boto, kahit sa mga admin.",
+      "noVotesYet": "Wala pang boto.",
+      "byBarangay": "Mga boto ayon sa barangay",
+      "barangay": "Barangay",
+      "total": "Kabuuan",
+      "groupedBarangays": "Iba pang barangay (kulang sa 3 boto bawat isa)",
+      "groupedNote": "Pinagsasama ang mga barangay na may kulang sa 3 boto para hindi matukoy ang isang boto.",
+      "errors": {
+        "question": "Kailangan ng 5 hanggang 300 character ang tanong.",
+        "description": "Hanggang 1,000 character lamang ang paglalarawan.",
+        "optionCount": "Kailangan ng {{min}} hanggang {{max}} na sagot ang botohan.",
+        "optionEmpty": "Punan ang bawat sagot o alisin ang mga blangko.",
+        "optionLength": "Hanggang 150 character lamang ang bawat sagot.",
+        "optionDuplicate": "Dapat magkakaiba ang bawat sagot.",
+        "barangays": "Pumili ng kahit isang barangay.",
+        "dates": "Itakda kung kailan magbubukas at magsasara ang botohan.",
+        "closesBeforeOpens": "Dapat magsara ang botohan pagkatapos itong magbukas."
+      }
+    },
+    "suggestions": {
+      "title": "Mga mungkahi",
+      "intro": "Mga mungkahi mula sa mga beripikadong residente. Barangay ng nagpadala ang nakikita mo, hindi ang pangalan. Lalabas ang iyong sagot sa kasaysayan ng residente.",
+      "status": "Katayuan",
+      "category": "Paksa",
+      "all": "Lahat",
+      "none": "Walang mungkahing tumutugma sa mga filter na ito.",
+      "listLabel": "Mga mungkahi",
+      "from": "Mula sa {{barangay}}",
+      "noBarangay": "walang barangay",
+      "replyFormLabel": "Sagot at katayuan",
+      "reply": "Sagot sa residente",
+      "save": "I-save",
+      "saving": "Sine-save…",
+      "notSaved": "Hindi na-save ang sagot. Subukang muli.",
+      "errors": {
+        "replyRequired": "Sumulat ng sagot bago markahang nasagot ang mungkahi.",
+        "replyLength": "Hanggang 2,000 character lamang ang sagot."
+      }
     }
   },
   "office": {
@@ -1108,5 +1269,25 @@
     "ongoing": "Isinasagawa",
     "delayed": "Naantala",
     "completed": "Natapos"
+  },
+  "pollPhase": {
+    "open": "Bukas",
+    "upcoming": "Paparating",
+    "closed": "Sarado"
+  },
+  "suggestionCategory": {
+    "infrastructure": "Kalsada at imprastraktura",
+    "environment": "Kapaligiran at basura",
+    "health_sanitation": "Serbisyong pangkalusugan at sanitasyon",
+    "peace_order": "Kapayapaan at kaayusan",
+    "permits_business": "Permit at negosyo",
+    "events_tourism": "Mga kaganapan at turismo",
+    "app_feedback": "Puna sa app na ito",
+    "other": "Iba pa"
+  },
+  "suggestionStatus": {
+    "received": "Natanggap",
+    "under_review": "Sinusuri",
+    "answered": "Nasagot"
   }
 }

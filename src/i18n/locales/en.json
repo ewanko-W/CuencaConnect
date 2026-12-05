@@ -129,7 +129,18 @@
     "notSetUp": "This feature is not available yet. The database needs the latest update; please tell the administrator.",
     "projectNotStarted": "Ratings open when work on the project starts.",
     "projectNotOpen": "This project is not open for ratings.",
-    "projectPhotoLimit": "A project can have at most 10 photos."
+    "projectPhotoLimit": "A project can have at most 10 photos.",
+    "alreadyVoted": "You already voted on this poll. A vote cannot be changed.",
+    "pollLocked": "This poll already has votes, so it can no longer be changed or deleted.",
+    "pollNotOpenYet": "This poll is not open yet.",
+    "pollClosed": "This poll is closed.",
+    "pollNotOpen": "This poll is not open for voting.",
+    "pollNotForBarangay": "This poll is not for your barangay.",
+    "pollOptionCount": "A poll needs 2 to 6 options.",
+    "pollOptionsDistinct": "Each option must be different.",
+    "pollResultsHidden": "Results appear after you vote or when the poll closes.",
+    "pollNotOpenedYet": "This poll has not opened yet; change its dates instead.",
+    "suggestionLimit": "You can send up to 5 suggestions a day. Please try again tomorrow."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -224,7 +235,17 @@
       "servicesLink": "Citizen's Charter",
       "latestNews": "Latest news",
       "seeAllNews": "See all news",
-      "projectsLink": "Projects"
+      "projectsLink": "Projects",
+      "pollsLink": "Polls",
+      "suggestionsLink": "Suggestion Box",
+      "participation": {
+        "title": "My participation",
+        "reports": "Reports sent",
+        "confirmations": "Confirmations given",
+        "polls": "Polls answered",
+        "suggestions": "Suggestions sent",
+        "note": "Only you can see these counts."
+      }
     },
     "profile": {
       "title": "Profile",
@@ -266,7 +287,9 @@
     "gate": {
       "title": {
         "reporting": "Reporting requires a verified account",
-        "map": "Reports in your barangays require a verified account"
+        "map": "Reports in your barangays require a verified account",
+        "polls": "Voting requires a verified account",
+        "suggestions": "Sending suggestions requires a verified account"
       },
       "unverified": "ID verification is required before you can report incidents, view the incident map, or vote.",
       "pending": "Your ID is being reviewed. You can report incidents once it is approved.",
@@ -552,6 +575,63 @@
       "ratingSaved": "Your rating was saved.",
       "ratingNotStarted": "Ratings open when work starts.",
       "ratingVerify": "Only ID-verified residents can rate projects. You can still read the project and follow it."
+    },
+    "polls": {
+      "title": "Polls",
+      "intro": "Short questions from the municipality. Your vote is secret: no one, not even the admins, can see how you voted.",
+      "loading": "Loading polls…",
+      "loadingOne": "Loading the poll…",
+      "loadingResults": "Loading the results…",
+      "none": "There are no polls for your barangay right now.",
+      "listLabel": "Polls",
+      "notFound": "This poll was not found.",
+      "back": "Back to polls",
+      "youVoted": "You voted",
+      "yourChoice": "Your choice",
+      "sampleNote": "Sample data for the prototype: these polls are simulated.",
+      "opens": "Opens {{date}}",
+      "closes": "Closes {{date}}",
+      "closed": "Closed {{date}}",
+      "notOpenYet": "Voting has not started yet. Come back when the poll opens.",
+      "chooseOne": "Choose one answer",
+      "chooseFirst": "Choose an answer first.",
+      "secretNote": "Your vote is secret and cannot be changed after you submit it.",
+      "confirmVote": "Submit your vote for \"{{option}}\"? You cannot change it later.",
+      "submit": "Submit vote",
+      "submitting": "Submitting…",
+      "voted": "Your vote was recorded.",
+      "resultsHidden": "Results appear after you vote or when the poll closes.",
+      "currentResults": "Results so far",
+      "finalResults": "Final results",
+      "resultsLabel": "Results by answer",
+      "optionVotes_one": "{{count}} vote ({{percent}}%)",
+      "optionVotes_other": "{{count}} votes ({{percent}}%)",
+      "totalVotes_one": "{{count}} vote in total",
+      "totalVotes_other": "{{count}} votes in total"
+    },
+    "suggestions": {
+      "title": "Suggestion Box",
+      "intro": "Share an idea or a concern with the municipality. Only you and the municipal admins can read your suggestions.",
+      "emergency": "For emergencies, call 911 or the <directoryLink>hotlines</directoryLink>, or use <reportLink>Report</reportLink>. Suggestions are not monitored around the clock.",
+      "formTitle": "Send a suggestion",
+      "category": "Topic",
+      "chooseCategory": "Choose a topic",
+      "message": "Your suggestion",
+      "counter": "{{length}} of {{max}} characters",
+      "privacy": "Do not include personal data such as phone numbers or other people's names. Admins see your barangay, not your name.",
+      "send": "Send suggestion",
+      "sending": "Sending…",
+      "sent": "Your suggestion was sent. You will see the reply here.",
+      "mine": "My suggestions",
+      "loading": "Loading your suggestions…",
+      "none": "You have not sent any suggestions yet.",
+      "sentOn": "Sent {{date}}",
+      "reply": "Reply from the municipality",
+      "repliedOn": "Replied {{date}}",
+      "errors": {
+        "category": "Choose a topic.",
+        "message": "Write your suggestion in {{min}} to {{max}} characters."
+      }
     }
   },
   "admin": {
@@ -567,7 +647,9 @@
       "groupRecords": "Records",
       "announcements": "News",
       "services": "Citizen's Charter",
-      "projects": "Projects"
+      "projects": "Projects",
+      "polls": "Polls",
+      "suggestions": "Suggestions"
     },
     "filters": {
       "label": "Report filters",
@@ -1009,6 +1091,85 @@
         "updateNote": "Describe the update in 3 to 1,000 characters.",
         "percent": "Enter the progress as a whole number from 0 to 100."
       }
+    },
+    "polls": {
+      "title": "Polls",
+      "intro": "Short polls for residents (secret ballot). Admins see totals only, never who voted for what. A poll is locked after its first vote.",
+      "newPoll": "New poll",
+      "editPoll": "Poll",
+      "back": "Back to polls",
+      "phase": "Phase",
+      "all": "All",
+      "publicationFilter": "Filter by publication",
+      "none": "No polls match these filters.",
+      "listLabel": "Polls",
+      "voteCount_one": "{{count}} vote",
+      "voteCount_other": "{{count}} votes",
+      "open": "Open",
+      "editLabel": "Open the poll: {{question}}",
+      "saved": "The poll was saved.",
+      "notFound": "This poll was not found.",
+      "notSaved": "The poll was not saved. Try again.",
+      "saveFirst": "Save the poll first. Its results will appear here.",
+      "details": "Poll details",
+      "question": "Question",
+      "description": "Description (optional)",
+      "options": "Answers (2 to {{max}})",
+      "optionLabel": "Answer {{number}}",
+      "addOption": "Add an answer",
+      "audience": "Who can answer",
+      "opensAt": "Opens",
+      "closesAt": "Closes",
+      "timeNote": "Times are in Philippine time.",
+      "isPublished": "Published (visible to residents)",
+      "lockNote": "After the first vote, the question, answers, barangays, and dates can no longer be changed; you can only close the poll early.",
+      "save": "Save poll",
+      "saving": "Saving…",
+      "delete": "Delete poll",
+      "deleteConfirm": "Delete this poll? This cannot be undone.",
+      "lockedTitle": "This poll has votes",
+      "lockedNote": "To keep the vote fair, a poll with votes can no longer be edited or deleted. You can close it now.",
+      "closeNow": "Close the poll now",
+      "closeConfirm": "Close this poll now? Residents can no longer vote, and everyone can see the results.",
+      "results": "Results",
+      "secretNote": "Totals only. Individual votes are never shown, not even to admins.",
+      "noVotesYet": "No votes yet.",
+      "byBarangay": "Votes by barangay",
+      "barangay": "Barangay",
+      "total": "Total",
+      "groupedBarangays": "Other barangays (fewer than 3 votes each)",
+      "groupedNote": "Barangays with fewer than 3 votes are grouped so that a single vote cannot be singled out.",
+      "errors": {
+        "question": "The question needs 5 to 300 characters.",
+        "description": "The description can have up to 1,000 characters.",
+        "optionCount": "A poll needs {{min}} to {{max}} answers.",
+        "optionEmpty": "Fill in every answer or remove the empty ones.",
+        "optionLength": "Each answer can have up to 150 characters.",
+        "optionDuplicate": "Each answer must be different.",
+        "barangays": "Choose at least one barangay.",
+        "dates": "Set when the poll opens and closes.",
+        "closesBeforeOpens": "The poll must close after it opens."
+      }
+    },
+    "suggestions": {
+      "title": "Suggestions",
+      "intro": "Suggestions from verified residents. You see the sender's barangay, not their name. Your reply appears in the resident's history.",
+      "status": "Status",
+      "category": "Topic",
+      "all": "All",
+      "none": "No suggestions match these filters.",
+      "listLabel": "Suggestions",
+      "from": "From {{barangay}}",
+      "noBarangay": "no barangay",
+      "replyFormLabel": "Reply and status",
+      "reply": "Reply to the resident",
+      "save": "Save",
+      "saving": "Saving…",
+      "notSaved": "The reply was not saved. Try again.",
+      "errors": {
+        "replyRequired": "Write a reply before marking the suggestion as answered.",
+        "replyLength": "The reply can have up to 2,000 characters."
+      }
     }
   },
   "office": {
@@ -1108,5 +1269,25 @@
     "ongoing": "Ongoing",
     "delayed": "Delayed",
     "completed": "Completed"
+  },
+  "pollPhase": {
+    "open": "Open",
+    "upcoming": "Upcoming",
+    "closed": "Closed"
+  },
+  "suggestionCategory": {
+    "infrastructure": "Roads and infrastructure",
+    "environment": "Environment and waste",
+    "health_sanitation": "Health and sanitation services",
+    "peace_order": "Peace and order",
+    "permits_business": "Permits and business",
+    "events_tourism": "Events and tourism",
+    "app_feedback": "Feedback on this app",
+    "other": "Other"
+  },
+  "suggestionStatus": {
+    "received": "Received",
+    "under_review": "Under review",
+    "answered": "Answered"
   }
 }

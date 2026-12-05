@@ -2421,3 +2421,191 @@ ul.button-row {
   display: grid;
   gap: 0.15rem;
 }
+
+/* ------------------------------------------------------------------------
+   Batch 7c: polls, Suggestion Box, and "My participation"
+   ------------------------------------------------------------------------ */
+.badge--poll-open {
+  background: #e4f6ea;
+  color: #1d6b38;
+}
+
+.badge--poll-upcoming {
+  background: #e6f0fb;
+  color: #0b4f94;
+}
+
+.badge--poll-closed {
+  background: #eceff3;
+  color: #3a4250;
+}
+
+.poll-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.poll-card__question,
+.suggestion__message,
+.poll-result__label strong {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.poll-options {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.poll-options legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Answers are full-width rows with a 44 px touch target. */
+.radio-option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.radio-option input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.radio-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: #e6f0fb;
+}
+
+.radio-option:has(input:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.poll-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.poll-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.poll-result__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.poll-result__bar {
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #e3e7ec;
+  overflow: hidden;
+}
+
+.poll-result__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.poll-option-list {
+  margin: 0;
+  padding-left: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+/* My participation: 2 columns on phones, 4 from tablets up. */
+.participation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.participation > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #f1f4f8;
+  min-width: 0;
+}
+
+.participation dt {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  overflow-wrap: break-word;
+}
+
+.participation dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .participation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.badge--suggestion-received {
+  background: #eceff3;
+  color: #3a4250;
+}
+
+.badge--suggestion-under_review {
+  background: #fff1d6;
+  color: #7a4a00;
+}
+
+.badge--suggestion-answered {
+  background: #e4f6ea;
+  color: #1d6b38;
+}
+
+.suggestion__message {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.suggestion__reply {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0.25rem;
+  background: #f1f6fc;
+  overflow-wrap: break-word;
+}
+
+.suggestion__reply p {
+  margin: 0;
+  white-space: pre-line;
+}

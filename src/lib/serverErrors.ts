@@ -36,6 +36,17 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/when work on the project starts/i, 'projectNotStarted'],
   [/not open for ratings/i, 'projectNotOpen'],
   [/at most 10 photos/i, 'projectPhotoLimit'],
+  [/poll_votes_pkey/i, 'alreadyVoted'],
+  [/already has votes/i, 'pollLocked'],
+  [/poll is not open yet/i, 'pollNotOpenYet'],
+  [/This poll is closed/i, 'pollClosed'],
+  [/not open for voting/i, 'pollNotOpen'],
+  [/not for your barangay/i, 'pollNotForBarangay'],
+  [/2 to 6 options/i, 'pollOptionCount'],
+  [/option must be different/i, 'pollOptionsDistinct'],
+  [/Results appear after you vote/i, 'pollResultsHidden'],
+  [/has not opened yet/i, 'pollNotOpenedYet'],
+  [/up to 5 suggestions a day/i, 'suggestionLimit'],
   [/permission denied|row-level security|Only admins/i, 'notAllowed'],
   // PostgREST cannot find a table (PGRST205) or function (PGRST202): the
   // database is missing a migration.

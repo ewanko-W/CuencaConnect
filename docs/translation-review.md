@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 944. Reviewed: 0.
+Strings: 1103. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -121,6 +121,17 @@ Strings: 944. Reviewed: 0.
 | `serverErrors.projectNotStarted` | Ratings open when work on the project starts. | Mabubuksan ang pag-rate kapag nagsimula na ang trabaho sa proyekto. |  |
 | `serverErrors.projectNotOpen` | This project is not open for ratings. | Hindi bukas sa pag-rate ang proyektong ito. |  |
 | `serverErrors.projectPhotoLimit` | A project can have at most 10 photos. | Hanggang 10 larawan lamang ang maaari sa isang proyekto. |  |
+| `serverErrors.alreadyVoted` | You already voted on this poll. A vote cannot be changed. | Nakaboto ka na sa botohang ito. Hindi na mababago ang boto. |  |
+| `serverErrors.pollLocked` | This poll already has votes, so it can no longer be changed or deleted. | May mga boto na ang botohang ito, kaya hindi na ito mababago o mabubura. |  |
+| `serverErrors.pollNotOpenYet` | This poll is not open yet. | Hindi pa bukas ang botohang ito. |  |
+| `serverErrors.pollClosed` | This poll is closed. | Sarado na ang botohang ito. |  |
+| `serverErrors.pollNotOpen` | This poll is not open for voting. | Hindi bukas sa pagboto ang botohang ito. |  |
+| `serverErrors.pollNotForBarangay` | This poll is not for your barangay. | Hindi para sa inyong barangay ang botohang ito. |  |
+| `serverErrors.pollOptionCount` | A poll needs 2 to 6 options. | Kailangan ng 2 hanggang 6 na pagpipilian ang botohan. |  |
+| `serverErrors.pollOptionsDistinct` | Each option must be different. | Dapat magkakaiba ang bawat pagpipilian. |  |
+| `serverErrors.pollResultsHidden` | Results appear after you vote or when the poll closes. | Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan. |  |
+| `serverErrors.pollNotOpenedYet` | This poll has not opened yet; change its dates instead. | Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito. |  |
+| `serverErrors.suggestionLimit` | You can send up to 5 suggestions a day. Please try again tomorrow. | Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -197,6 +208,14 @@ Strings: 944. Reviewed: 0.
 | `resident.home.latestNews` | Latest news | Pinakabagong balita |  |
 | `resident.home.seeAllNews` | See all news | Tingnan ang lahat ng balita |  |
 | `resident.home.projectsLink` | Projects | Mga proyekto |  |
+| `resident.home.pollsLink` | Polls | Mga botohan |  |
+| `resident.home.suggestionsLink` | Suggestion Box | Kahon ng Mungkahi |  |
+| `resident.home.participation.title` | My participation | Aking pakikilahok |  |
+| `resident.home.participation.reports` | Reports sent | Naipadalang ulat |  |
+| `resident.home.participation.confirmations` | Confirmations given | Naibigay na kumpirmasyon |  |
+| `resident.home.participation.polls` | Polls answered | Nasagutang botohan |  |
+| `resident.home.participation.suggestions` | Suggestions sent | Naipadalang mungkahi |  |
+| `resident.home.participation.note` | Only you can see these counts. | Ikaw lamang ang nakakakita ng mga bilang na ito. |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -228,6 +247,8 @@ Strings: 944. Reviewed: 0.
 | `resident.verificationStatus.rejected` | Not approved | Hindi naaprubahan |  |
 | `resident.gate.title.reporting` | Reporting requires a verified account | Kailangan ng beripikadong account para makapag-ulat |  |
 | `resident.gate.title.map` | Reports in your barangays require a verified account | Kailangan ng beripikadong account para makita ang mga ulat sa iyong mga barangay |  |
+| `resident.gate.title.polls` | Voting requires a verified account | Kailangan ng beripikadong account para makaboto |  |
+| `resident.gate.title.suggestions` | Sending suggestions requires a verified account | Kailangan ng beripikadong account para magpadala ng mungkahi |  |
 | `resident.gate.unverified` | ID verification is required before you can report incidents, view the incident map, or vote. | Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto. |  |
 | `resident.gate.pending` | Your ID is being reviewed. You can report incidents once it is approved. | Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito. |  |
 | `resident.gate.rejected` | Your ID verification was not approved. Please submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID. |  |
@@ -484,6 +505,57 @@ Strings: 944. Reviewed: 0.
 | `resident.projects.ratingSaved` | Your rating was saved. | Na-save ang rating mo. |  |
 | `resident.projects.ratingNotStarted` | Ratings open when work starts. | Mabubuksan ang pag-rate kapag nagsimula na ang trabaho. |  |
 | `resident.projects.ratingVerify` | Only ID-verified residents can rate projects. You can still read the project and follow it. | Mga residenteng beripikado ang ID lamang ang maaaring mag-rate ng proyekto. Maaari mo pa ring basahin at subaybayan ang proyekto. |  |
+| `resident.polls.title` | Polls | Mga botohan |  |
+| `resident.polls.intro` | Short questions from the municipality. Your vote is secret: no one, not even the admins, can see how you voted. | Maiikling tanong mula sa munisipyo. Lihim ang iyong boto: walang makakakita kung paano ka bumoto, kahit ang mga admin. |  |
+| `resident.polls.loading` | Loading polls… | Nilo-load ang mga botohan… |  |
+| `resident.polls.loadingOne` | Loading the poll… | Nilo-load ang botohan… |  |
+| `resident.polls.loadingResults` | Loading the results… | Nilo-load ang resulta… |  |
+| `resident.polls.none` | There are no polls for your barangay right now. | Walang botohan para sa inyong barangay sa ngayon. |  |
+| `resident.polls.listLabel` | Polls | Mga botohan |  |
+| `resident.polls.notFound` | This poll was not found. | Hindi nakita ang botohang ito. |  |
+| `resident.polls.back` | Back to polls | Bumalik sa mga botohan |  |
+| `resident.polls.youVoted` | You voted | Nakaboto ka na |  |
+| `resident.polls.yourChoice` | Your choice | Iyong pinili |  |
+| `resident.polls.sampleNote` | Sample data for the prototype: these polls are simulated. | Halimbawang datos para sa prototype: simulated ang mga botohang ito. |  |
+| `resident.polls.opens` | Opens {{date}} | Magbubukas sa {{date}} |  |
+| `resident.polls.closes` | Closes {{date}} | Magsasara sa {{date}} |  |
+| `resident.polls.closed` | Closed {{date}} | Nagsara noong {{date}} |  |
+| `resident.polls.notOpenYet` | Voting has not started yet. Come back when the poll opens. | Hindi pa nagsisimula ang pagboto. Bumalik kapag bukas na ang botohan. |  |
+| `resident.polls.chooseOne` | Choose one answer | Pumili ng isang sagot |  |
+| `resident.polls.chooseFirst` | Choose an answer first. | Pumili muna ng sagot. |  |
+| `resident.polls.secretNote` | Your vote is secret and cannot be changed after you submit it. | Lihim ang iyong boto at hindi na ito mababago pagkatapos mong ipasa. |  |
+| `resident.polls.confirmVote` | Submit your vote for "{{option}}"? You cannot change it later. | Ipasa ang iyong boto para sa "{{option}}"? Hindi mo na ito mababago. |  |
+| `resident.polls.submit` | Submit vote | Ipasa ang boto |  |
+| `resident.polls.submitting` | Submitting… | Ipinapasa… |  |
+| `resident.polls.voted` | Your vote was recorded. | Naitala ang iyong boto. |  |
+| `resident.polls.resultsHidden` | Results appear after you vote or when the poll closes. | Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan. |  |
+| `resident.polls.currentResults` | Results so far | Resulta sa ngayon |  |
+| `resident.polls.finalResults` | Final results | Huling resulta |  |
+| `resident.polls.resultsLabel` | Results by answer | Resulta ayon sa sagot |  |
+| `resident.polls.optionVotes_one` | {{count}} vote ({{percent}}%) | {{count}} boto ({{percent}}%) |  |
+| `resident.polls.optionVotes_other` | {{count}} votes ({{percent}}%) | {{count}} boto ({{percent}}%) |  |
+| `resident.polls.totalVotes_one` | {{count}} vote in total | {{count}} boto sa kabuuan |  |
+| `resident.polls.totalVotes_other` | {{count}} votes in total | {{count}} boto sa kabuuan |  |
+| `resident.suggestions.title` | Suggestion Box | Kahon ng Mungkahi |  |
+| `resident.suggestions.intro` | Share an idea or a concern with the municipality. Only you and the municipal admins can read your suggestions. | Ibahagi ang iyong ideya o alalahanin sa munisipyo. Ikaw at ang mga admin ng munisipyo lamang ang makakabasa ng iyong mga mungkahi. |  |
+| `resident.suggestions.emergency` | For emergencies, call 911 or the &lt;directoryLink&gt;hotlines&lt;/directoryLink&gt;, or use &lt;reportLink&gt;Report&lt;/reportLink&gt;. Suggestions are not monitored around the clock. | Kung emergency, tumawag sa 911 o sa mga &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;, o gamitin ang &lt;reportLink&gt;Mag-ulat&lt;/reportLink&gt;. Hindi binabantayan ang mga mungkahi nang 24 oras. |  |
+| `resident.suggestions.formTitle` | Send a suggestion | Magpadala ng mungkahi |  |
+| `resident.suggestions.category` | Topic | Paksa |  |
+| `resident.suggestions.chooseCategory` | Choose a topic | Pumili ng paksa |  |
+| `resident.suggestions.message` | Your suggestion | Ang iyong mungkahi |  |
+| `resident.suggestions.counter` | {{length}} of {{max}} characters | {{length}} sa {{max}} na character |  |
+| `resident.suggestions.privacy` | Do not include personal data such as phone numbers or other people's names. Admins see your barangay, not your name. | Huwag maglagay ng personal na datos gaya ng numero ng telepono o pangalan ng ibang tao. Barangay mo ang nakikita ng mga admin, hindi ang iyong pangalan. |  |
+| `resident.suggestions.send` | Send suggestion | Ipadala ang mungkahi |  |
+| `resident.suggestions.sending` | Sending… | Ipinapadala… |  |
+| `resident.suggestions.sent` | Your suggestion was sent. You will see the reply here. | Naipadala ang iyong mungkahi. Makikita mo rito ang sagot. |  |
+| `resident.suggestions.mine` | My suggestions | Aking mga mungkahi |  |
+| `resident.suggestions.loading` | Loading your suggestions… | Nilo-load ang iyong mga mungkahi… |  |
+| `resident.suggestions.none` | You have not sent any suggestions yet. | Wala ka pang naipadalang mungkahi. |  |
+| `resident.suggestions.sentOn` | Sent {{date}} | Ipinadala noong {{date}} |  |
+| `resident.suggestions.reply` | Reply from the municipality | Sagot ng munisipyo |  |
+| `resident.suggestions.repliedOn` | Replied {{date}} | Sinagot noong {{date}} |  |
+| `resident.suggestions.errors.category` | Choose a topic. | Pumili ng paksa. |  |
+| `resident.suggestions.errors.message` | Write your suggestion in {{min}} to {{max}} characters. | Isulat ang iyong mungkahi sa {{min}} hanggang {{max}} na character. |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |
@@ -496,6 +568,8 @@ Strings: 944. Reviewed: 0.
 | `admin.nav.announcements` | News | Mga balita |  |
 | `admin.nav.services` | Citizen's Charter | Citizen's Charter |  |
 | `admin.nav.projects` | Projects | Mga proyekto |  |
+| `admin.nav.polls` | Polls | Mga botohan |  |
+| `admin.nav.suggestions` | Suggestions | Mga mungkahi |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -885,6 +959,77 @@ Strings: 944. Reviewed: 0.
 | `admin.projects.errors.updateDate` | Choose the date of the update. | Piliin ang petsa ng update. |  |
 | `admin.projects.errors.updateNote` | Describe the update in 3 to 1,000 characters. | Ilarawan ang update sa 3 hanggang 1,000 character. |  |
 | `admin.projects.errors.percent` | Enter the progress as a whole number from 0 to 100. | Ilagay ang progreso bilang buong numero mula 0 hanggang 100. |  |
+| `admin.polls.title` | Polls | Mga botohan |  |
+| `admin.polls.intro` | Short polls for residents (secret ballot). Admins see totals only, never who voted for what. A poll is locked after its first vote. | Maiikling botohan para sa mga residente (lihim na balota). Kabuuang bilang lamang ang nakikita ng mga admin, hindi kung sino ang bumoto ng ano. Naka-lock ang botohan pagkatapos ng unang boto. |  |
+| `admin.polls.newPoll` | New poll | Bagong botohan |  |
+| `admin.polls.editPoll` | Poll | Botohan |  |
+| `admin.polls.back` | Back to polls | Bumalik sa mga botohan |  |
+| `admin.polls.phase` | Phase | Yugto |  |
+| `admin.polls.all` | All | Lahat |  |
+| `admin.polls.publicationFilter` | Filter by publication | I-filter ayon sa paglalathala |  |
+| `admin.polls.none` | No polls match these filters. | Walang botohang tumutugma sa mga filter na ito. |  |
+| `admin.polls.listLabel` | Polls | Mga botohan |  |
+| `admin.polls.voteCount_one` | {{count}} vote | {{count}} boto |  |
+| `admin.polls.voteCount_other` | {{count}} votes | {{count}} boto |  |
+| `admin.polls.open` | Open | Buksan |  |
+| `admin.polls.editLabel` | Open the poll: {{question}} | Buksan ang botohan: {{question}} |  |
+| `admin.polls.saved` | The poll was saved. | Na-save ang botohan. |  |
+| `admin.polls.notFound` | This poll was not found. | Hindi nakita ang botohang ito. |  |
+| `admin.polls.notSaved` | The poll was not saved. Try again. | Hindi na-save ang botohan. Subukang muli. |  |
+| `admin.polls.saveFirst` | Save the poll first. Its results will appear here. | I-save muna ang botohan. Lalabas dito ang resulta nito. |  |
+| `admin.polls.details` | Poll details | Detalye ng botohan |  |
+| `admin.polls.question` | Question | Tanong |  |
+| `admin.polls.description` | Description (optional) | Paglalarawan (opsyonal) |  |
+| `admin.polls.options` | Answers (2 to {{max}}) | Mga sagot (2 hanggang {{max}}) |  |
+| `admin.polls.optionLabel` | Answer {{number}} | Sagot {{number}} |  |
+| `admin.polls.addOption` | Add an answer | Magdagdag ng sagot |  |
+| `admin.polls.audience` | Who can answer | Sino ang maaaring sumagot |  |
+| `admin.polls.opensAt` | Opens | Magbubukas |  |
+| `admin.polls.closesAt` | Closes | Magsasara |  |
+| `admin.polls.timeNote` | Times are in Philippine time. | Oras sa Pilipinas ang mga oras. |  |
+| `admin.polls.isPublished` | Published (visible to residents) | Nailathala (nakikita ng mga residente) |  |
+| `admin.polls.lockNote` | After the first vote, the question, answers, barangays, and dates can no longer be changed; you can only close the poll early. | Pagkatapos ng unang boto, hindi na mababago ang tanong, mga sagot, barangay, at petsa; maaari mo lamang isara nang mas maaga ang botohan. |  |
+| `admin.polls.save` | Save poll | I-save ang botohan |  |
+| `admin.polls.saving` | Saving… | Sine-save… |  |
+| `admin.polls.delete` | Delete poll | Burahin ang botohan |  |
+| `admin.polls.deleteConfirm` | Delete this poll? This cannot be undone. | Burahin ang botohang ito? Hindi na ito maibabalik. |  |
+| `admin.polls.lockedTitle` | This poll has votes | May mga boto na ang botohang ito |  |
+| `admin.polls.lockedNote` | To keep the vote fair, a poll with votes can no longer be edited or deleted. You can close it now. | Para manatiling patas ang botohan, hindi na mae-edit o mabubura ang botohang may boto na. Maaari mo itong isara ngayon. |  |
+| `admin.polls.closeNow` | Close the poll now | Isara na ang botohan |  |
+| `admin.polls.closeConfirm` | Close this poll now? Residents can no longer vote, and everyone can see the results. | Isara na ang botohang ito? Hindi na makakaboto ang mga residente, at makikita na ng lahat ang resulta. |  |
+| `admin.polls.results` | Results | Resulta |  |
+| `admin.polls.secretNote` | Totals only. Individual votes are never shown, not even to admins. | Kabuuang bilang lamang. Hindi kailanman ipinapakita ang bawat boto, kahit sa mga admin. |  |
+| `admin.polls.noVotesYet` | No votes yet. | Wala pang boto. |  |
+| `admin.polls.byBarangay` | Votes by barangay | Mga boto ayon sa barangay |  |
+| `admin.polls.barangay` | Barangay | Barangay |  |
+| `admin.polls.total` | Total | Kabuuan |  |
+| `admin.polls.groupedBarangays` | Other barangays (fewer than 3 votes each) | Iba pang barangay (kulang sa 3 boto bawat isa) |  |
+| `admin.polls.groupedNote` | Barangays with fewer than 3 votes are grouped so that a single vote cannot be singled out. | Pinagsasama ang mga barangay na may kulang sa 3 boto para hindi matukoy ang isang boto. |  |
+| `admin.polls.errors.question` | The question needs 5 to 300 characters. | Kailangan ng 5 hanggang 300 character ang tanong. |  |
+| `admin.polls.errors.description` | The description can have up to 1,000 characters. | Hanggang 1,000 character lamang ang paglalarawan. |  |
+| `admin.polls.errors.optionCount` | A poll needs {{min}} to {{max}} answers. | Kailangan ng {{min}} hanggang {{max}} na sagot ang botohan. |  |
+| `admin.polls.errors.optionEmpty` | Fill in every answer or remove the empty ones. | Punan ang bawat sagot o alisin ang mga blangko. |  |
+| `admin.polls.errors.optionLength` | Each answer can have up to 150 characters. | Hanggang 150 character lamang ang bawat sagot. |  |
+| `admin.polls.errors.optionDuplicate` | Each answer must be different. | Dapat magkakaiba ang bawat sagot. |  |
+| `admin.polls.errors.barangays` | Choose at least one barangay. | Pumili ng kahit isang barangay. |  |
+| `admin.polls.errors.dates` | Set when the poll opens and closes. | Itakda kung kailan magbubukas at magsasara ang botohan. |  |
+| `admin.polls.errors.closesBeforeOpens` | The poll must close after it opens. | Dapat magsara ang botohan pagkatapos itong magbukas. |  |
+| `admin.suggestions.title` | Suggestions | Mga mungkahi |  |
+| `admin.suggestions.intro` | Suggestions from verified residents. You see the sender's barangay, not their name. Your reply appears in the resident's history. | Mga mungkahi mula sa mga beripikadong residente. Barangay ng nagpadala ang nakikita mo, hindi ang pangalan. Lalabas ang iyong sagot sa kasaysayan ng residente. |  |
+| `admin.suggestions.status` | Status | Katayuan |  |
+| `admin.suggestions.category` | Topic | Paksa |  |
+| `admin.suggestions.all` | All | Lahat |  |
+| `admin.suggestions.none` | No suggestions match these filters. | Walang mungkahing tumutugma sa mga filter na ito. |  |
+| `admin.suggestions.listLabel` | Suggestions | Mga mungkahi |  |
+| `admin.suggestions.from` | From {{barangay}} | Mula sa {{barangay}} |  |
+| `admin.suggestions.noBarangay` | no barangay | walang barangay |  |
+| `admin.suggestions.replyFormLabel` | Reply and status | Sagot at katayuan |  |
+| `admin.suggestions.reply` | Reply to the resident | Sagot sa residente |  |
+| `admin.suggestions.save` | Save | I-save |  |
+| `admin.suggestions.saving` | Saving… | Sine-save… |  |
+| `admin.suggestions.notSaved` | The reply was not saved. Try again. | Hindi na-save ang sagot. Subukang muli. |  |
+| `admin.suggestions.errors.replyRequired` | Write a reply before marking the suggestion as answered. | Sumulat ng sagot bago markahang nasagot ang mungkahi. |  |
+| `admin.suggestions.errors.replyLength` | The reply can have up to 2,000 characters. | Hanggang 2,000 character lamang ang sagot. |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
@@ -959,3 +1104,17 @@ Strings: 944. Reviewed: 0.
 | `projectStatus.ongoing` | Ongoing | Isinasagawa |  |
 | `projectStatus.delayed` | Delayed | Naantala |  |
 | `projectStatus.completed` | Completed | Natapos |  |
+| `pollPhase.open` | Open | Bukas |  |
+| `pollPhase.upcoming` | Upcoming | Paparating |  |
+| `pollPhase.closed` | Closed | Sarado |  |
+| `suggestionCategory.infrastructure` | Roads and infrastructure | Kalsada at imprastraktura |  |
+| `suggestionCategory.environment` | Environment and waste | Kapaligiran at basura |  |
+| `suggestionCategory.health_sanitation` | Health and sanitation services | Serbisyong pangkalusugan at sanitasyon |  |
+| `suggestionCategory.peace_order` | Peace and order | Kapayapaan at kaayusan |  |
+| `suggestionCategory.permits_business` | Permits and business | Permit at negosyo |  |
+| `suggestionCategory.events_tourism` | Events and tourism | Mga kaganapan at turismo |  |
+| `suggestionCategory.app_feedback` | Feedback on this app | Puna sa app na ito |  |
+| `suggestionCategory.other` | Other | Iba pa |  |
+| `suggestionStatus.received` | Received | Natanggap |  |
+| `suggestionStatus.under_review` | Under review | Sinusuri |  |
+| `suggestionStatus.answered` | Answered | Nasagot |  |
