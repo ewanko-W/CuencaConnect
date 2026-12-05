@@ -32,6 +32,9 @@ describe('resident bottom navigation highlights exactly one current page', () =>
     ['/app/services/some-service-id', 'Home'],
     ['/app/projects', 'Home'],
     ['/app/projects/some-project-id', 'Home'],
+    ['/app/polls', 'Home'],
+    ['/app/polls/some-poll-id', 'Home'],
+    ['/app/suggestions', 'Home'],
   ])('%s highlights %s', async (path, label) => {
     renderWithAuth(path, resident())
     const nav = await screen.findByRole('navigation', { name: 'Resident navigation' })
@@ -61,6 +64,9 @@ describe('admin sidebar highlights the current page', () => {
     ['/admin/services', "Citizen's Charter"],
     ['/admin/projects', 'Projects'],
     ['/admin/projects/new', 'Projects'],
+    ['/admin/polls', 'Polls'],
+    ['/admin/polls/new', 'Polls'],
+    ['/admin/suggestions', 'Suggestions'],
     ['/admin/audit', 'Audit log'],
   ])('%s highlights %s', async (path, label) => {
     renderWithAuth(path, authAs('admin'))

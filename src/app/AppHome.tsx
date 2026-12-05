@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, CirclePlus, ClipboardList, HardHat, Map as MapIcon, Newspaper, Phone } from 'lucide-react'
+import { BookOpenText, CirclePlus, ClipboardList, HardHat, Map as MapIcon, MessageSquareText, Newspaper, Phone, Vote } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
@@ -8,6 +8,7 @@ import { useOutbox } from '../lib/reports/OutboxContext'
 import { InstallPrompt } from '../pwa/InstallPrompt'
 import { AlertCard } from './alerts/AlertsPage'
 import { NewsFeed, type CategoryFilter } from './news/NewsFeed'
+import { ParticipationCard } from './ParticipationCard'
 
 export function AppHome() {
   const { t } = useTranslation()
@@ -65,6 +66,14 @@ export function AppHome() {
             <HardHat size={24} aria-hidden="true" />
             <span>{t('resident.home.projectsLink')}</span>
           </Link>
+          <Link to="/app/polls" className="community-link">
+            <Vote size={24} aria-hidden="true" />
+            <span>{t('resident.home.pollsLink')}</span>
+          </Link>
+          <Link to="/app/suggestions" className="community-link">
+            <MessageSquareText size={24} aria-hidden="true" />
+            <span>{t('resident.home.suggestionsLink')}</span>
+          </Link>
         </nav>
       </section>
 
@@ -73,6 +82,8 @@ export function AppHome() {
         <NewsFeed category={newsCategory} onCategoryChange={setNewsCategory} limit={5} />
         <Link to={newsCategory === 'all' ? '/app/news' : `/app/news?category=${newsCategory}`}>{t('resident.home.seeAllNews')}</Link>
       </section>
+
+      {profile?.role === 'resident' && <ParticipationCard />}
 
       {profile && (
         <div className={`card status-card status-card--${profile.verification_status}`}>

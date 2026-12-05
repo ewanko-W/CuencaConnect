@@ -87,6 +87,9 @@ vi.mock('../lib/directory/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../lib/directory/api')>()
   return { ...actual, fetchOffices: vi.fn(async () => [OFFICE]) }
 })
+vi.mock('../lib/civic/participation', () => ({
+  fetchMyParticipation: vi.fn(async () => ({ reports_sent: 3, confirmations_given: 5, polls_answered: 2, suggestions_sent: 1 })),
+}))
 
 describe('resident Home: community links and news feed', () => {
   it('shows the community links and the news feed with pinned posts first', async () => {
@@ -95,10 +98,22 @@ describe('resident Home: community links and news feed', () => {
     expect(within(links).getByRole('link', { name: 'News and announcements' })).toHaveAttribute('href', '/app/news')
     expect(within(links).getByRole('link', { name: "Citizen's Charter" })).toHaveAttribute('href', '/app/services')
     expect(within(links).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/app/projects')
+    expect(within(links).getByRole('link', { name: 'Polls' })).toHaveAttribute('href', '/app/polls')
+    expect(within(links).getByRole('link', { name: 'Suggestion Box' })).toHaveAttribute('href', '/app/suggestions')
     const feed = await screen.findByRole('list', { name: 'Announcements' })
     const titles = within(feed).getAllByRole('link').map((l) => l.querySelector('strong')?.textContent)
     expect(titles).toEqual(['Water interruption', 'Clean-up day', 'Waste ordinance'])
     expect(within(feed).getAllByText('Pinned')).toHaveLength(1)
+  })
+
+  it('shows the resident their own participation counts', async () => {
+    renderWithAuth('/app', authAs('resident'))
+    const card = await screen.findByRole('region', { name: 'My participation' })
+    await within(card).findByText('3')
+    const pairs = within(card)
+      .getAllByRole('term')
+      .map((term) => `${term.textContent}: ${term.nextElementSibling?.textContent}`)
+    expect(pairs).toEqual(['Reports sent: 3', 'Confirmations given: 5', 'Polls answered: 2', 'Suggestions sent: 1'])
   })
 
   it('filters the feed by category', async () => {

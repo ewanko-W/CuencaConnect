@@ -368,7 +368,7 @@ export function ServiceEditor({ initial, onSaved }: { initial: ServiceInput; onS
   )
 }
 
-function ItemButtons({
+export function ItemButtons({
   item,
   index,
   count,

@@ -4,6 +4,9 @@ import { AdminAnnouncementsPage } from './admin/announcements/AdminAnnouncements
 import { AdminServicesPage } from './admin/services/AdminServicesPage'
 import { AdminProjectEditorPage } from './admin/projects/AdminProjectEditorPage'
 import { AdminProjectsPage } from './admin/projects/AdminProjectsPage'
+import { AdminPollEditorPage } from './admin/polls/AdminPollEditorPage'
+import { AdminPollsPage } from './admin/polls/AdminPollsPage'
+import { AdminSuggestionsPage } from './admin/suggestions/AdminSuggestionsPage'
 import { AuditPage } from './admin/audit/AuditPage'
 import { AdminReportPage } from './admin/command/AdminReportPage'
 import { CommandPage } from './admin/command/CommandPage'
@@ -25,6 +28,9 @@ import { ServiceDetailPage } from './app/services/ServiceDetailPage'
 import { ServicesPage } from './app/services/ServicesPage'
 import { ProjectDetailPage } from './app/projects/ProjectDetailPage'
 import { ProjectsPage } from './app/projects/ProjectsPage'
+import { PollDetailPage } from './app/polls/PollDetailPage'
+import { PollsPage } from './app/polls/PollsPage'
+import { SuggestionsPage } from './app/suggestions/SuggestionsPage'
 import { LoginPage } from './components/auth/LoginPage'
 import { NotFound } from './components/NotFound'
 import { RedirectIfSignedIn } from './guards/RedirectIfSignedIn'
@@ -67,6 +73,9 @@ export const routes: RouteObject[] = [
           { path: 'services/:id', element: <ServiceDetailPage /> },
           { path: 'projects', element: <ProjectsPage /> },
           { path: 'projects/:id', element: <ProjectDetailPage /> },
+          { path: 'polls', element: <PollsPage /> },
+          { path: 'polls/:id', element: <PollDetailPage /> },
+          { path: 'suggestions', element: <SuggestionsPage /> },
           { path: 'profile', element: <AppProfile /> },
         ],
       },
@@ -90,6 +99,9 @@ export const routes: RouteObject[] = [
           { path: 'services', element: <AdminServicesPage /> },
           { path: 'projects', element: <AdminProjectsPage /> },
           { path: 'projects/:id', element: <AdminProjectEditorPage /> },
+          { path: 'polls', element: <AdminPollsPage /> },
+          { path: 'polls/:id', element: <AdminPollEditorPage /> },
+          { path: 'suggestions', element: <AdminSuggestionsPage /> },
           { path: 'audit', element: <AuditPage /> },
         ],
       },
