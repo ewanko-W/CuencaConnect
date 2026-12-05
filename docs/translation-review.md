@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 624. Reviewed: 0.
+Strings: 795. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -186,6 +186,12 @@ Strings: 624. Reviewed: 0.
 | `resident.home.verification.pending` | Your ID is being reviewed by the municipality. | Sinusuri pa ng munisipyo ang iyong ID. |  |
 | `resident.home.verification.approved` | Your account is verified. You can report incidents and confirm or dispute nearby reports. | Beripikado na ang iyong account. Puwede ka nang mag-ulat ng insidente at kumpirmahin o kuwestiyunin ang mga kalapit na ulat. |  |
 | `resident.home.verification.rejected` | Your ID verification was not approved. You may submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Maaari kang magsumite ng bagong ID. |  |
+| `resident.home.community` | Community | Komunidad |  |
+| `resident.home.communityLinks` | Community features | Mga tampok para sa komunidad |  |
+| `resident.home.newsLink` | News and announcements | Mga balita at anunsiyo |  |
+| `resident.home.servicesLink` | Citizen's Charter | Citizen's Charter |  |
+| `resident.home.latestNews` | Latest news | Pinakabagong balita |  |
+| `resident.home.seeAllNews` | See all news | Tingnan ang lahat ng balita |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -355,6 +361,9 @@ Strings: 624. Reviewed: 0.
 | `resident.directory.call` | Call {{name}} | Tawagan ang {{name}} |  |
 | `resident.directory.noHotline` | No hotline listed | Walang nakalistang hotline |  |
 | `resident.directory.sampleNote` | Prototype: the office numbers are sample data, not real hotlines. | Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline. |  |
+| `resident.directory.hours` | Hours: {{hours}} | Oras: {{hours}} |  |
+| `resident.directory.servicesLink` | Services | Mga serbisyo |  |
+| `resident.directory.servicesLinkLabel` | Services of {{name}} | Mga serbisyo ng {{name}} |  |
 | `resident.consentUpdate.title` | Updated privacy notice | Na-update na abiso sa privacy |  |
 | `resident.consentUpdate.intro` | We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app. | Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app. |  |
 | `resident.consentUpdate.changes` | What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications. | Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso. |  |
@@ -362,12 +371,65 @@ Strings: 624. Reviewed: 0.
 | `resident.consentUpdate.accept` | Accept and continue | Tanggapin at magpatuloy |  |
 | `resident.consentUpdate.accepting` | Saving… | Sine-save… |  |
 | `resident.consentUpdate.failed` | Your acceptance could not be saved. Check your connection and try again. | Hindi na-save ang iyong pagtanggap. Suriin ang iyong koneksyon at subukang muli. |  |
+| `resident.news.title` | News and announcements | Mga balita at anunsiyo |  |
+| `resident.news.intro` | Announcements from the Municipality for all of Cuenca and for your barangay. | Mga anunsiyo ng Munisipyo para sa buong Cuenca at para sa inyong barangay. |  |
+| `resident.news.filterLabel` | Filter by category | Salain ayon sa kategorya |  |
+| `resident.news.all` | All | Lahat |  |
+| `resident.news.loading` | Loading news… | Kinukuha ang mga balita… |  |
+| `resident.news.none` | No announcements yet. | Wala pang anunsiyo. |  |
+| `resident.news.noneInCategory` | No announcements in this category. | Walang anunsiyo sa kategoryang ito. |  |
+| `resident.news.listLabel` | Announcements | Mga anunsiyo |  |
+| `resident.news.pinned` | Pinned | Naka-pin |  |
+| `resident.news.eventOn` | Event: {{date}} | Kaganapan: {{date}} |  |
+| `resident.news.posted` | Posted {{date}} | Inilathala noong {{date}} |  |
+| `resident.news.forAll` | For all barangays | Para sa lahat ng barangay |  |
+| `resident.news.forYourBarangay` | For your barangay | Para sa inyong barangay |  |
+| `resident.news.imageAlt` | Photo for the announcement: {{title}} | Larawan para sa anunsiyo: {{title}} |  |
+| `resident.news.notFound` | This announcement is not available. | Hindi available ang anunsiyong ito. |  |
+| `resident.news.back` | Back to news | Bumalik sa mga balita |  |
+| `resident.services.title` | Citizen's Charter | Citizen's Charter |  |
+| `resident.services.intro` | The services of each municipal office: requirements, steps, fees, and processing time. | Ang mga serbisyo ng bawat opisina ng munisipyo: mga kailangan, hakbang, bayad, at tagal ng pagproseso. |  |
+| `resident.services.searchLabel` | Search services | Maghanap ng serbisyo |  |
+| `resident.services.searchPlaceholder` | For example: clearance, permit | Halimbawa: clearance, permit |  |
+| `resident.services.officeLabel` | Office | Opisina |  |
+| `resident.services.allOffices` | All offices | Lahat ng opisina |  |
+| `resident.services.loading` | Loading services… | Kinukuha ang mga serbisyo… |  |
+| `resident.services.none` | No services match your search. | Walang serbisyong tugma sa hinanap mo. |  |
+| `resident.services.resultsLabel` | Services | Mga serbisyo |  |
+| `resident.services.fee` | Fee | Bayad |  |
+| `resident.services.free` | Free | Libre |  |
+| `resident.services.processingTime` | Processing time | Tagal ng pagproseso |  |
+| `resident.services.whoMayAvail` | Who may apply | Sino ang maaaring mag-apply |  |
+| `resident.services.requirements` | Requirements | Mga kailangan |  |
+| `resident.services.requirementsLabel` | Requirements checklist | Listahan ng mga kailangan |  |
+| `resident.services.whereToSecure` | Where to get it: {{place}} | Saan kukunin: {{place}} |  |
+| `resident.services.noRequirements` | No requirements are listed. | Walang nakalistang kailangan. |  |
+| `resident.services.steps` | Steps | Mga hakbang |  |
+| `resident.services.noSteps` | No steps are listed. | Walang nakalistang hakbang. |  |
+| `resident.services.officeAction` | What the office does: {{action}} | Gagawin ng opisina: {{action}} |  |
+| `resident.services.stepFee` | Fee: {{fee}} | Bayad: {{fee}} |  |
+| `resident.services.duration` | Time: {{duration}} | Tagal: {{duration}} |  |
+| `resident.services.responsible` | In charge: {{unit}} | Namamahala: {{unit}} |  |
+| `resident.services.officeContact` | Office hours and contact | Oras ng opisina at contact |  |
+| `resident.services.hours` | Office hours | Oras ng opisina |  |
+| `resident.services.noHours` | Office hours are not listed yet. | Hindi pa nakalista ang oras ng opisina. |  |
+| `resident.services.contactNumbers` | Contact numbers | Mga numero ng telepono |  |
+| `resident.services.call` | Call {{number}} | Tawagan ang {{number}} |  |
+| `resident.services.feeDisplayOnly` | Fees are shown for information only. Pay at the office; the app does not take payments. | Para sa impormasyon lamang ang mga bayad. Magbayad sa opisina; hindi tumatanggap ng bayad ang app. |  |
+| `resident.services.sampleNote` | Prototype: the services, fees, hours, and numbers are sample data. | Prototype: sample na datos lamang ang mga serbisyo, bayad, oras, at numero. |  |
+| `resident.services.notFound` | This service is not available. | Hindi available ang serbisyong ito. |  |
+| `resident.services.back` | Back to the Citizen's Charter | Bumalik sa Citizen's Charter |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |
 | `admin.nav.alerts` | Alerts | Mga alerto |  |
 | `admin.nav.keywords` | Keywords | Mga keyword |  |
 | `admin.nav.audit` | Audit log | Talaan ng audit |  |
+| `admin.nav.groupEmergency` | Emergency response | Pagtugon sa emergency |  |
+| `admin.nav.groupCivic` | Civic engagement | Pakikilahok ng mamamayan |  |
+| `admin.nav.groupRecords` | Records | Mga rekord |  |
+| `admin.nav.announcements` | News | Mga balita |  |
+| `admin.nav.services` | Citizen's Charter | Citizen's Charter |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -576,6 +638,108 @@ Strings: 624. Reviewed: 0.
 | `admin.history.event.status_changed` | {{office}}: {{from}} to {{to}} | {{office}}: {{from}} papuntang {{to}} |  |
 | `admin.history.event.returned` | {{office}} returned the report | Ibinalik ng {{office}} ang ulat |  |
 | `admin.history.event.remark` | Remark from {{office}} | Tala mula sa {{office}} |  |
+| `admin.announcements.title` | News and announcements | Mga balita at anunsiyo |  |
+| `admin.announcements.intro` | Write posts for residents. Published posts appear on the resident Home screen, pinned posts first. Residents see posts for all barangays and for their own barangay. | Sumulat ng mga post para sa mga residente. Lumalabas sa Home ng residente ang mga nakalathalang post, nauuna ang mga naka-pin. Nakikita ng mga residente ang mga post para sa lahat ng barangay at para sa sarili nilang barangay. |  |
+| `admin.announcements.newPost` | New post | Bagong post |  |
+| `admin.announcements.editPost` | Edit post | I-edit ang post |  |
+| `admin.announcements.fieldTitle` | Title | Pamagat |  |
+| `admin.announcements.fieldBody` | Text | Teksto |  |
+| `admin.announcements.category` | Category | Kategorya |  |
+| `admin.announcements.eventDate` | Event date and time (optional, Philippine time) | Petsa at oras ng kaganapan (opsyonal, oras sa Pilipinas) |  |
+| `admin.announcements.image` | Photo (optional) | Larawan (opsyonal) |  |
+| `admin.announcements.chooseImage` | Choose a photo | Pumili ng larawan |  |
+| `admin.announcements.removeImage` | Remove the photo | Alisin ang larawan |  |
+| `admin.announcements.uploading` | Uploading the photo… | Ina-upload ang larawan… |  |
+| `admin.announcements.imageGuidance` | Use photos without faces, plate numbers, or other personal data. Photos are public. | Gumamit ng larawang walang mukha, plate number, o iba pang personal na datos. Pampubliko ang mga larawan. |  |
+| `admin.announcements.imagePreview` | Photo preview | Silip ng larawan |  |
+| `admin.announcements.audience` | Show to | Ipakita sa |  |
+| `admin.announcements.allBarangays` | All barangays | Lahat ng barangay |  |
+| `admin.announcements.selectedBarangays` | Selected barangays | Mga piling barangay |  |
+| `admin.announcements.barangays` | Barangays | Mga barangay |  |
+| `admin.announcements.pin` | Pin to the top of the feed | I-pin sa itaas ng feed |  |
+| `admin.announcements.saveDraft` | Save as draft | I-save bilang draft |  |
+| `admin.announcements.publish` | Publish | Ilathala |  |
+| `admin.announcements.cancelEdit` | Cancel editing | Kanselahin ang pag-edit |  |
+| `admin.announcements.saved` | The post was saved. | Na-save ang post. |  |
+| `admin.announcements.notSaved` | The post was not saved. | Hindi na-save ang post. |  |
+| `admin.announcements.publishConfirm` | Publish this post for {{audience}}? | Ilathala ang post na ito para sa {{audience}}? |  |
+| `admin.announcements.audienceAll` | all barangays | lahat ng barangay |  |
+| `admin.announcements.audienceSome_one` | {{count}} barangay | {{count}} barangay |  |
+| `admin.announcements.audienceSome_other` | {{count}} barangays | {{count}} barangay |  |
+| `admin.announcements.warningTitle` | Possible personal data. Check the text before publishing: | Posibleng personal na datos. Suriin ang teksto bago ilathala: |  |
+| `admin.announcements.warningNote` | This is only a warning; you can still publish the post. | Babala lamang ito; maaari mo pa ring ilathala ang post. |  |
+| `admin.announcements.listTitle` | Posts | Mga post |  |
+| `admin.announcements.statusFilter` | Filter by status | Salain ayon sa status |  |
+| `admin.announcements.all` | All | Lahat |  |
+| `admin.announcements.none` | No posts in this list. | Walang post sa listahang ito. |  |
+| `admin.announcements.edit` | Edit | I-edit |  |
+| `admin.announcements.editLabel` | Edit {{title}} | I-edit ang {{title}} |  |
+| `admin.announcements.pinAction` | Pin | I-pin |  |
+| `admin.announcements.unpin` | Unpin | Alisin ang pin |  |
+| `admin.announcements.archive` | Archive | I-archive |  |
+| `admin.announcements.archiveConfirm` | Archive this post? Residents will no longer see it. | I-archive ang post na ito? Hindi na ito makikita ng mga residente. |  |
+| `admin.announcements.unpublish` | Move to drafts | Ibalik sa draft |  |
+| `admin.announcements.deleteConfirm` | Delete this post permanently? | Permanenteng burahin ang post na ito? |  |
+| `admin.announcements.updated` | Updated {{date}} | Na-update noong {{date}} |  |
+| `admin.announcements.eventOn` | Event: {{date}} | Kaganapan: {{date}} |  |
+| `admin.announcements.errors.title` | The title needs 3 to 150 characters. | Kailangan ng 3 hanggang 150 character ang pamagat. |  |
+| `admin.announcements.errors.body` | Write the text of the post (up to 5,000 characters). | Isulat ang teksto ng post (hanggang 5,000 character). |  |
+| `admin.announcements.errors.barangays` | Choose at least one barangay, or show the post to all barangays. | Pumili ng kahit isang barangay, o ipakita ang post sa lahat ng barangay. |  |
+| `admin.announcements.errors.eventDate` | Enter a valid event date and time. | Maglagay ng tamang petsa at oras ng kaganapan. |  |
+| `admin.announcements.errors.pinDraft` | Only published posts can be pinned. | Ang mga nakalathalang post lamang ang maaaring i-pin. |  |
+| `admin.services.title` | Citizen's Charter | Citizen's Charter |  |
+| `admin.services.intro` | The services, requirements, steps, fees, and processing times of each office. Published services appear to residents under Services. Fees are for display only. | Ang mga serbisyo, kailangan, hakbang, bayad, at tagal ng pagproseso ng bawat opisina. Lumalabas sa mga residente ang mga nakalathalang serbisyo sa Services. Para sa impormasyon lamang ang mga bayad. |  |
+| `admin.services.office` | Office | Opisina |  |
+| `admin.services.contactTitle` | Office hours and contact numbers | Oras ng opisina at mga numero ng telepono |  |
+| `admin.services.hours` | Office hours | Oras ng opisina |  |
+| `admin.services.numbers` | Contact numbers (one per line, up to 5) | Mga numero ng telepono (isa bawat linya, hanggang 5) |  |
+| `admin.services.saveContact` | Save hours and numbers | I-save ang oras at mga numero |  |
+| `admin.services.contactSaved` | The office hours and numbers were saved. | Na-save ang oras at mga numero ng opisina. |  |
+| `admin.services.servicesTitle` | Services | Mga serbisyo |  |
+| `admin.services.newService` | New service | Bagong serbisyo |  |
+| `admin.services.editService` | Edit service | I-edit ang serbisyo |  |
+| `admin.services.none` | This office has no services yet. | Wala pang serbisyo ang opisinang ito. |  |
+| `admin.services.draft` | Not published | Hindi nakalathala |  |
+| `admin.services.name` | Service name | Pangalan ng serbisyo |  |
+| `admin.services.description` | Description | Paglalarawan |  |
+| `admin.services.whoMayAvail` | Who may apply (optional) | Sino ang maaaring mag-apply (opsyonal) |  |
+| `admin.services.feeAmount` | Fee in pesos (optional; 0 means free) | Bayad sa piso (opsyonal; 0 ay libre) |  |
+| `admin.services.feeNote` | Fee note (optional) | Tala tungkol sa bayad (opsyonal) |  |
+| `admin.services.processingTime` | Processing time (optional) | Tagal ng pagproseso (opsyonal) |  |
+| `admin.services.sortOrder` | Order in the list | Pagkakasunod sa listahan |  |
+| `admin.services.isPublished` | Published (visible to residents) | Nakalathala (nakikita ng mga residente) |  |
+| `admin.services.requirements` | Requirements | Mga kailangan |  |
+| `admin.services.requirement` | Requirement {{number}} | Kailangan {{number}} |  |
+| `admin.services.whereToSecure` | Where to get it (optional) | Saan kukunin (opsyonal) |  |
+| `admin.services.addRequirement` | Add a requirement | Magdagdag ng kailangan |  |
+| `admin.services.steps` | Steps | Mga hakbang |  |
+| `admin.services.step` | Step {{number}} | Hakbang {{number}} |  |
+| `admin.services.clientStep` | What the client does | Gagawin ng kliyente |  |
+| `admin.services.officeAction` | What the office does (optional) | Gagawin ng opisina (opsyonal) |  |
+| `admin.services.stepFee` | Fee for this step in pesos (optional) | Bayad sa hakbang na ito sa piso (opsyonal) |  |
+| `admin.services.duration` | Time (optional) | Tagal (opsyonal) |  |
+| `admin.services.responsibleUnit` | Unit or position in charge (optional) | Yunit o posisyong namamahala (opsyonal) |  |
+| `admin.services.responsibleHint` | Write a unit or position, never a person's name. | Isulat ang yunit o posisyon, hindi kailanman ang pangalan ng tao. |  |
+| `admin.services.addStep` | Add a step | Magdagdag ng hakbang |  |
+| `admin.services.moveUp` | Move {{item}} up | Iakyat ang {{item}} |  |
+| `admin.services.moveDown` | Move {{item}} down | Ibaba ang {{item}} |  |
+| `admin.services.remove` | Remove {{item}} | Alisin ang {{item}} |  |
+| `admin.services.save` | Save service | I-save ang serbisyo |  |
+| `admin.services.saved` | The service was saved. | Na-save ang serbisyo. |  |
+| `admin.services.notSaved` | The service was not saved. | Hindi na-save ang serbisyo. |  |
+| `admin.services.delete` | Delete service | Burahin ang serbisyo |  |
+| `admin.services.deleteConfirm` | Delete this service with its requirements and steps? | Burahin ang serbisyong ito kasama ang mga kailangan at hakbang nito? |  |
+| `admin.services.editLabel` | Edit {{name}} | I-edit ang {{name}} |  |
+| `admin.services.errors.hours` | Office hours need 3 to 200 characters. | Kailangan ng 3 hanggang 200 character ang oras ng opisina. |  |
+| `admin.services.errors.tooManyNumbers` | Enter at most 5 contact numbers. | Hanggang 5 numero ng telepono lamang. |  |
+| `admin.services.errors.number` | Contact numbers may contain digits, spaces, and ( ) + - only. | Mga numero, espasyo, at ( ) + - lamang ang maaaring nasa numero ng telepono. |  |
+| `admin.services.errors.name` | The service name needs 3 to 150 characters. | Kailangan ng 3 hanggang 150 character ang pangalan ng serbisyo. |  |
+| `admin.services.errors.description` | The description needs 10 to 2,000 characters. | Kailangan ng 10 hanggang 2,000 character ang paglalarawan. |  |
+| `admin.services.errors.fee` | Enter fees as amounts in pesos, for example 150 or 150.50. | Isulat ang bayad bilang halaga sa piso, halimbawa 150 o 150.50. |  |
+| `admin.services.errors.sortOrder` | The order must be a whole number. | Dapat buong numero ang pagkakasunod. |  |
+| `admin.services.errors.tooManyItems` | A service can have at most 30 requirements and 30 steps. | Hanggang 30 kailangan at 30 hakbang lamang ang isang serbisyo. |  |
+| `admin.services.errors.requirement` | Every requirement needs a description. | Kailangang may paglalarawan ang bawat kailangan. |  |
+| `admin.services.errors.step` | Every step needs to say what the client does. | Kailangang nakasaad sa bawat hakbang ang gagawin ng kliyente. |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
@@ -639,3 +803,10 @@ Strings: 624. Reviewed: 0.
 | `routeStatus.in_progress` | In progress | Inaaksyunan |  |
 | `routeStatus.resolved` | Resolved | Naresolba |  |
 | `routeStatus.returned` | Returned | Ibinalik |  |
+| `announcementCategory.advisory` | Advisory | Paalala |  |
+| `announcementCategory.news` | News | Balita |  |
+| `announcementCategory.event` | Event | Kaganapan |  |
+| `announcementCategory.ordinance` | Ordinance | Ordinansa |  |
+| `announcementStatus.draft` | Draft | Draft |  |
+| `announcementStatus.published` | Published | Nakalathala |  |
+| `announcementStatus.archived` | Archived | Naka-archive |  |

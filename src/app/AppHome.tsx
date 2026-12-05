@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import { CirclePlus, ClipboardList, Map as MapIcon, Phone } from 'lucide-react'
+import { BookOpenText, CirclePlus, ClipboardList, Map as MapIcon, Newspaper, Phone } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
 import { useAuth } from '../lib/auth/AuthContext'
 import { useOutbox } from '../lib/reports/OutboxContext'
 import { InstallPrompt } from '../pwa/InstallPrompt'
 import { AlertCard } from './alerts/AlertsPage'
+import { NewsFeed, type CategoryFilter } from './news/NewsFeed'
 
 export function AppHome() {
   const { t } = useTranslation()
@@ -13,6 +15,7 @@ export function AppHome() {
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
   const topAlert = alerts[0]
+  const [newsCategory, setNewsCategory] = useState<CategoryFilter>('all')
 
   return (
     <section className="stack">
@@ -46,6 +49,26 @@ export function AppHome() {
           <Phone size={28} aria-hidden="true" /> {t('resident.home.hotlines')}
         </Link>
       </div>
+
+      <section className="stack" aria-labelledby="community-title">
+        <h2 id="community-title">{t('resident.home.community')}</h2>
+        <nav className="community-links" aria-label={t('resident.home.communityLinks')}>
+          <Link to="/app/news" className="community-link">
+            <Newspaper size={24} aria-hidden="true" />
+            <span>{t('resident.home.newsLink')}</span>
+          </Link>
+          <Link to="/app/services" className="community-link">
+            <BookOpenText size={24} aria-hidden="true" />
+            <span>{t('resident.home.servicesLink')}</span>
+          </Link>
+        </nav>
+      </section>
+
+      <section className="stack" aria-labelledby="latest-news-title">
+        <h2 id="latest-news-title">{t('resident.home.latestNews')}</h2>
+        <NewsFeed category={newsCategory} onCategoryChange={setNewsCategory} limit={5} />
+        <Link to={newsCategory === 'all' ? '/app/news' : `/app/news?category=${newsCategory}`}>{t('resident.home.seeAllNews')}</Link>
+      </section>
 
       {profile && (
         <div className={`card status-card status-card--${profile.verification_status}`}>

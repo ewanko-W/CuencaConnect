@@ -1,4 +1,5 @@
-import { Phone } from 'lucide-react'
+import { BookOpenText, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { fetchOffices, telHref } from '../../lib/directory/api'
 import { useAsyncData } from '../../lib/useAsyncData'
@@ -40,6 +41,15 @@ export function DirectoryPage() {
                 <strong>{office.name}</strong>
                 <span className="muted small"> ({office.code})</span>
                 {office.contact_info && <p className="muted small">{office.contact_info}</p>}
+                {office.office_hours && <p className="small">{t('resident.directory.hours', { hours: office.office_hours })}</p>}
+                <Link
+                  to={`/app/services?office=${office.id}`}
+                  className="with-icon small"
+                  aria-label={t('resident.directory.servicesLinkLabel', { name: office.name })}
+                >
+                  <BookOpenText size={16} aria-hidden="true" />
+                  {t('resident.directory.servicesLink')}
+                </Link>
               </div>
               {office.hotline ? (
                 <a className="button button--primary" href={telHref(office.hotline)} aria-label={t('resident.directory.call', { name: office.name })}>

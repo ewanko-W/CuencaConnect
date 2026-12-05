@@ -1,5 +1,7 @@
 import { Navigate, type RouteObject } from 'react-router-dom'
 import { AdminAlertsPage } from './admin/alerts/AdminAlertsPage'
+import { AdminAnnouncementsPage } from './admin/announcements/AdminAnnouncementsPage'
+import { AdminServicesPage } from './admin/services/AdminServicesPage'
 import { AuditPage } from './admin/audit/AuditPage'
 import { AdminReportPage } from './admin/command/AdminReportPage'
 import { CommandPage } from './admin/command/CommandPage'
@@ -12,9 +14,13 @@ import { AlertsPage } from './app/alerts/AlertsPage'
 import { RegisterPage } from './app/auth/RegisterPage'
 import { DirectoryPage } from './app/directory/DirectoryPage'
 import { NearbyMapPage } from './app/map/NearbyMapPage'
+import { NewsDetailPage } from './app/news/NewsDetailPage'
+import { NewsPage } from './app/news/NewsPage'
 import { NewReportPage } from './app/report/NewReportPage'
 import { MyReportsPage } from './app/reports/MyReportsPage'
 import { ReportDetailPage } from './app/reports/ReportDetailPage'
+import { ServiceDetailPage } from './app/services/ServiceDetailPage'
+import { ServicesPage } from './app/services/ServicesPage'
 import { LoginPage } from './components/auth/LoginPage'
 import { NotFound } from './components/NotFound'
 import { RedirectIfSignedIn } from './guards/RedirectIfSignedIn'
@@ -51,6 +57,10 @@ export const routes: RouteObject[] = [
           { path: 'map', element: <NearbyMapPage /> },
           { path: 'alerts', element: <AlertsPage /> },
           { path: 'directory', element: <DirectoryPage /> },
+          { path: 'news', element: <NewsPage /> },
+          { path: 'news/:id', element: <NewsDetailPage /> },
+          { path: 'services', element: <ServicesPage /> },
+          { path: 'services/:id', element: <ServiceDetailPage /> },
           { path: 'profile', element: <AppProfile /> },
         ],
       },
@@ -70,6 +80,8 @@ export const routes: RouteObject[] = [
           { path: 'command/:id', element: <AdminReportPage /> },
           { path: 'alerts', element: <AdminAlertsPage /> },
           { path: 'keywords', element: <KeywordsPage /> },
+          { path: 'announcements', element: <AdminAnnouncementsPage /> },
+          { path: 'services', element: <AdminServicesPage /> },
           { path: 'audit', element: <AuditPage /> },
         ],
       },

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Bell, ClipboardList, House, Map as MapIcon, Phone, CirclePlus, User } from 'lucide-react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
 import { AlertsProvider } from '../lib/alerts/AlertsProvider'
 import { CONSENT_VERSION } from '../lib/auth/api'
@@ -9,6 +9,18 @@ import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { ConsentUpdatePage } from './ConsentUpdatePage'
+import { isHomeSection } from './homeSection'
+
+function HomeTab({ label }: { label: string }) {
+  const { pathname } = useLocation()
+  const active = isHomeSection(pathname)
+  return (
+    <Link to="/app" className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>
+      <House size={22} aria-hidden="true" />
+      <span className="bottom-nav__label">{label}</span>
+    </Link>
+  )
+}
 
 /** Mobile-first resident shell: top bar plus bottom navigation. */
 export function AppLayout() {
@@ -55,10 +67,7 @@ function AppShell() {
       <main className="content">{needsConsent ? <ConsentUpdatePage /> : <Outlet />}</main>
       {!needsConsent && (
         <nav className="bottom-nav" aria-label={t('resident.nav.label')}>
-          <NavLink to="/app" end>
-            <House size={22} aria-hidden="true" />
-            <span className="bottom-nav__label">{t('resident.nav.home')}</span>
-          </NavLink>
+          <HomeTab label={t('resident.nav.home')} />
           <NavLink to="/app/report">
             <CirclePlus size={22} aria-hidden="true" />
             <span className="bottom-nav__label">{t('resident.nav.report')}</span>

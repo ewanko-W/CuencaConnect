@@ -6,13 +6,14 @@ export interface Office {
   name: string
   hotline: string | null
   contact_info: string | null
+  office_hours: string | null
 }
 
 export async function fetchOffices(): Promise<Office[]> {
   if (!supabase) throw new Error('Supabase is not configured.')
   const { data, error } = await supabase
     .from('offices')
-    .select('id, code, name, hotline, contact_info')
+    .select('id, code, name, hotline, contact_info, office_hours')
     .eq('is_active', true)
     .order('name')
   if (error) throw new Error(error.message)
