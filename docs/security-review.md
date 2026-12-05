@@ -33,6 +33,10 @@
 | Civic content | News and Citizen's Charter tables: only admins write; residents read only published rows (news limited to their barangay); drafts hidden from residents; office staff read only their own office's draft services | Pass | `021_announcements`, `022_citizens_charter` |
 | | `civic-media` bucket: public read, but only admins upload, replace or delete, only in the allowed folders; JPEG, PNG or WebP up to 5 MB; images re-encoded on the device (EXIF removed) | Pass | `021_announcements` |
 | | Every admin create, update and delete on news and Charter tables is written to the audit log | Pass | `021_announcements`, `022_citizens_charter` |
+| Projects | Only admins write projects, photos and progress updates; residents read only published projects; office staff also read their own office's drafts, not another office's; every admin change is audited | Pass | `023_projects` |
+| | One rating per resident per project (primary key; `rate_project` updates it); only ID-verified residents with the current privacy notice; only published projects whose work has started; ratings of 0 or 6 refused; no delete | Pass | `023_projects` |
+| | Individual ratings and follows are readable only by their owner (not by other residents or admins); the public sees only the average and count from `project_rating_summary`; anonymous visitors cannot read projects or call the RPCs | Pass | `023_projects` |
+| | Project data rules: location inside Cuenca, target date not before the start, at most 10 photos, photo paths only in `projects/` and `project-updates/` | Pass | `023_projects` |
 | Consent | Privacy notice v3 must be accepted (server time, audited) before reporting, voting, or viewing the map | Pass | `020_consent_v3` |
 | Auth | Password of at least 8 characters with letters and digits; re-authentication to change a password | Pass (local config) | `supabase/config.jsonc`; must also be set on the hosted project (README §2.A.4) |
 | Transport and headers | HTTPS; HSTS; CSP; `X-Frame-Options: DENY`; `nosniff`; Permissions-Policy limiting GPS and camera to the site | Pass | `netlify.toml`; Chromium check showed no CSP violations |

@@ -280,5 +280,5 @@ The approved plan is in [`batch-7-plan.md`](batch-7-plan.md). It adds news, a Pr
 | Batch | Status |
 |---|---|
 | 7a. News (`announcements`, public `civic-media` bucket) and the Citizen's Charter (`office_services`, `service_requirements`, `service_steps`, `search_services`, `save_office_service`; office hours and contact numbers) | Done |
-| 7b. Project Transparency Board: projects, photos, progress updates, follows, one 1–5 rating per resident (no comments) | Planned |
+| 7b. Project Transparency Board (`projects`, `project_photos`, `project_updates`, `project_follows`, `project_ratings`, `project_list`, `rate_project`, `project_rating_summary`): list and map, follows, one 1–5 rating per resident (no comments) | Done |
 | 7c. Polls (secret ballot, one vote per poll), Suggestion Box, and "My participation" | Planned |

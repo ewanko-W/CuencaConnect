@@ -124,6 +124,16 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - civic-media is a public-read bucket that only admins write to
   (announcements/, projects/, project-updates/). Photos must not show
   faces or personal data; the forms warn about this.
+- Projects (Project Transparency Board): admins write projects,
+  project_photos (max 10), and project_updates (the latest update sets
+  percent_complete); residents read published projects through
+  project_list; office staff also read their own office's drafts.
+  Projects have no comments. One 1-5 rating per resident per project
+  (rate_project; changeable, not removable), only for ID-verified
+  residents with the current consent and only once work has started.
+  Individual ratings and follows are readable only by their owner, not
+  by admins; others see only project_rating_summary. Any signed-in user
+  may follow a project.
 - Admin create, update, and delete actions on civic tables are written to
   audit_log (audit_row_change on admin-only tables, audit_admin_change on
   tables residents also write to).

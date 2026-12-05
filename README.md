@@ -70,7 +70,7 @@ New features often add migrations. If a page shows "This feature is not availabl
   ```bash
   npx supabase db push --remote
   ```
-  Supabase CLI 3 targets the **local** database unless you pass `--remote`; without it, `db push` only reports "Local database is up to date" and leaves Supabase Cloud unchanged. Run `npx supabase migration list --remote` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7a tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
+  Supabase CLI 3 targets the **local** database unless you pass `--remote`; without it, `db push` only reports "Local database is up to date" and leaves Supabase Cloud unchanged. Run `npx supabase migration list --remote` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7 tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
 
   Do not paste migration files into the SQL Editor: that skips the migration history, so the next `db push` would try to apply them again and fail.
 
@@ -96,7 +96,7 @@ All demo accounts use the password `CuencaDemo2026!`. They are created by `supab
 | `supabase/seed/reference_data.sql` | Offices (placeholder hotlines) and the starter English and Filipino keywords | Yes |
 | `supabase/seed.sql` | Demo accounts with a known password, demo reports and alerts | **No, local only** |
 | `supabase/seed/simulated_reports.sql` | 12 simulated residents who cannot sign in, plus 60 simulated reports in English, Filipino and Taglish, with statuses, timelines and votes | Yes |
-| `supabase/seed/simulated_civic.sql` | Simulated civic content: 8 news posts (one pinned, one archived, two for single barangays), office hours and sample contact numbers, and 13 Citizen's Charter services with their requirements and steps | Yes |
+| `supabase/seed/simulated_civic.sql` | Simulated civic content: 8 news posts (one pinned, one archived, two for single barangays), office hours and sample contact numbers, 13 Citizen's Charter services with their requirements and steps, and 6 projects (one unpublished draft) with progress updates and, if the `sim-01`…`sim-12` residents exist, their ratings | Yes |
 
 Simulated reports can also be added to, or removed from, any database. Both commands use `DATABASE_URL`, or the local database if it is unset:
 ```bash
@@ -231,6 +231,8 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
 | News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |
 | Citizen's Charter (service guide): search by keyword or office; requirements checklist, numbered steps, fees (for information only), processing time, office hours and numbers | `/app/services`, `/app/services/:id` | All residents |
+| Project Transparency Board: municipal projects as a list or on a map, filtered by status, barangay, or "Projects I follow"; budget, fund source, contractor, schedule, progress bar, photos, and progress updates; Follow | `/app/projects`, `/app/projects/:id` | All residents |
+| Project rating: one 1–5 star rating per resident per project, changeable but not removable, with no comments; only for projects whose work has started; the public sees only the average and the count | `/app/projects/:id` | ID-verified residents with the current privacy notice |
 
 ### Command Center (`/admin`)
 | Feature | Route |
@@ -241,6 +243,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
 | News: drafts, publishing to all of Cuenca or selected barangays, pinning, archiving, a photo (public, without faces or personal data), and the personal-data warning | `/admin/announcements` |
 | Citizen's Charter: each office's hours and contact numbers, and its services with reorderable requirements and steps, published or kept as drafts | `/admin/services` |
+| Projects: create, edit, publish, or delete a project with its location on the map; up to 10 photos; progress updates (the latest one sets the progress percentage) | `/admin/projects`, `/admin/projects/new`, `/admin/projects/:id` |
 | Append-only audit log of admin actions | `/admin/audit` |
 
 ### Office dashboard (`/office`)
@@ -256,6 +259,7 @@ Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection se
 - **Secrets.** Secrets stay out of Git: `.env.local` is ignored, and `npm run check:secrets` scans tracked files. The anon key is public by design, and RLS protects the data.
 - **Uploads.** Photos go to a private bucket: JPEG, PNG or WebP only, 5 MB each, at most 3 per report, and only for the uploader's own open report. Photos are re-encoded on the phone, which removes the hidden GPS data in the image file. One video per report goes to a second private bucket (`report-videos`): MP4, MOV or WebM, 50 MB, 60 seconds, uploaded with resumable (TUS) upload. The duration is read from the video's metadata on the phone; the free tier has no server-side media processing, so videos are not re-encoded and may keep the phone's location metadata. Only the reporter and administrators can view them.
 - **Civic content.** News and Citizen's Charter content is written only by administrators, and residents see only published content (news only for all of Cuenca or their own barangay). News photos go to the public `civic-media` bucket, which only administrators can write to. Every administrator change is recorded in the audit log.
+- **Projects.** Only administrators write projects, photos, and progress updates; residents see only published projects, and office staff also see their own office's drafts. A project has no comments. Ratings are limited to one per resident per project (primary key), only for ID-verified residents with the current privacy notice and only once work has started. Individual ratings are visible only to the resident who gave them, not even to administrators; everyone else sees only the average and the count (`project_rating_summary`).
 - **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.
