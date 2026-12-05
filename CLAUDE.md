@@ -161,6 +161,11 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Text wraps inside its container at 360 px, 768 px, and 1280 px widths.
 - Data Privacy Act: collect only what is needed. No real personal data
   in seed data.
+- Weather card (resident Home, informational only, never creates alerts):
+  Open-Meteo, no key, cached 30 minutes in localStorage (cc.weather.v1).
+  The default place is the Cuenca town centre; a device location is used
+  only with permission, rounded to 2 decimals, kept in memory, and never
+  stored. Credit "Weather data by Open-Meteo.com" and a PAGASA link.
 
 ### Languages
 - The UI is in English and Filipino. All UI text uses translation keys in

@@ -237,6 +237,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Voting: one secret vote per poll, which cannot be changed or withdrawn, while the poll is open; results (bars with counts and percentages) after voting or once the poll closes | `/app/polls/:id` | ID-verified residents with the current privacy notice |
 | Suggestion Box: a topic and a message (at most 5 a day), with an emergency reminder; the history of the resident's own suggestions with their status and the admin's reply | `/app/suggestions` | Sending: ID-verified residents with the current privacy notice; history: the author |
 | My participation (Home): the resident's own counts of reports sent, confirmations given, polls answered, and suggestions sent | `/app` | All residents (own activity only) |
+| Weather (Home): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre or (if allowed) the resident's location; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
 
 ### Command Center (`/admin`)
 | Feature | Route |
@@ -251,6 +252,22 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
 | Append-only audit log of admin actions | `/admin/audit` |
+
+### Weather card (Open-Meteo)
+The card is informational only: it never creates alerts or reports. The same rules apply to the Flutter app later.
+
+| Item | Rule |
+|---|---|
+| Request | `GET https://api.open-meteo.com/v1/forecast` (no API key, no cookies, no referrer) with `latitude`, `longitude` (2 decimals), `current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`, `daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`, `wind_speed_unit=kmh`, `timezone=Asia/Manila`, `forecast_days=5` |
+| Place | The Cuenca town centre (13.9094, 121.0503) by default. The device location is used only when the resident taps **Use my location** or the browser already allows location; it is rounded to about 1 km and kept in memory only. The resident's choice (town centre or device), not the location, is remembered. |
+| Condition | The WMO `weather_code` is mapped to 12 short labels (English and Filipino) and icons in `src/lib/weather/weather.ts` (`weatherCondition`). |
+| Chance of rain | Today's `precipitation_probability_max` |
+| Cache | One entry in `localStorage` (`cc.weather.v1`), reused for 30 minutes; it holds the forecast and the place type, never coordinates. "Last updated" shows when it was fetched. |
+| Offline | If the request fails, saved weather up to 24 hours old is shown with an offline note; otherwise a friendly message with a retry button. |
+| Travel notice | "Weather may affect travel. Check official advisories." when today's chance of rain is 70% or more or the wind is 40 km/h or more. |
+| Credit | "Weather data by Open-Meteo.com" (CC BY 4.0) and a link to PAGASA advisories under the card. |
+
+The Netlify Content Security Policy allows `https://api.open-meteo.com` in `connect-src`.
 
 ### Office dashboard (`/office`)
 Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection sees. The demo data routes reports to BFP in every status.
@@ -268,6 +285,7 @@ Sign in as `bfp.staff@example.test` to see what the Bureau of Fire Protection se
 - **Projects.** Only administrators write projects, photos, and progress updates; residents see only published projects, and office staff also see their own office's drafts. A project has no comments. Ratings are limited to one per resident per project (primary key), only for ID-verified residents with the current privacy notice and only once work has started. Individual ratings are visible only to the resident who gave them, not even to administrators; everyone else sees only the average and the count (`project_rating_summary`).
 - **Polls (secret ballot).** One vote per resident per poll (primary key), only from ID-verified residents with the current privacy notice, while the poll is open and only for their barangay; a vote cannot be changed or withdrawn. Residents read only their own vote; administrators cannot read individual votes at all, and votes are never written to the audit log. Results are totals only (`poll_results`), shown to residents after they vote or once the poll closes. Per-barangay totals are for administrators only and group barangays with fewer than 3 votes, so a single vote cannot be singled out. A poll is locked after its first vote.
 - **Suggestions.** Visible only to their author and to administrators (office staff see none). The inbox shows the sender's barangay, not the name. Residents cannot change or delete a suggestion; administrators can change only the status and the reply, and those changes are audited.
+- **Weather.** The weather card calls Open-Meteo from the browser without credentials or a referrer. A device location is used only with the resident's permission, rounded to about 1 km, and never stored (not in the browser cache, not in Supabase); the card explains this while it is in use. The card never triggers alerts.
 - **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.
