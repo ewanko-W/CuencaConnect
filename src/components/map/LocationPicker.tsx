@@ -28,6 +28,7 @@ export function LocationPicker({
   recenterOn,
   fallbackCenter,
   onChange,
+  label,
 }: {
   value: LatLng | null
   accuracy: number | null
@@ -35,6 +36,8 @@ export function LocationPicker({
   recenterOn: LatLng | null
   fallbackCenter: LatLng
   onChange: (position: LatLng) => void
+  /** Accessible name of the map (defaults to the report form's). */
+  label?: string
 }) {
   const { t } = useTranslation()
   const icon = useMemo(() => pinIcon('location', 'draft'), [])
@@ -49,7 +52,7 @@ export function LocationPicker({
   )
 
   return (
-    <BaseMap center={value ?? fallbackCenter} label={t('resident.report.mapLabel')} className="map map--picker">
+    <BaseMap center={value ?? fallbackCenter} label={label ?? t('resident.report.mapLabel')} className="map map--picker">
       <Recenter target={recenterOn} />
       <TapToMove onMove={onChange} />
       {value && accuracy !== null && accuracy > 0 && (

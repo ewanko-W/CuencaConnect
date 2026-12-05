@@ -33,6 +33,9 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/can be removed only before/i, 'removeOnlyNew'],
   [/not routed to your office/i, 'notYourOffice'],
   [/Cannot change the review/i, 'reviewTransition'],
+  [/when work on the project starts/i, 'projectNotStarted'],
+  [/not open for ratings/i, 'projectNotOpen'],
+  [/at most 10 photos/i, 'projectPhotoLimit'],
   [/permission denied|row-level security|Only admins/i, 'notAllowed'],
   // PostgREST cannot find a table (PGRST205) or function (PGRST202): the
   // database is missing a migration.

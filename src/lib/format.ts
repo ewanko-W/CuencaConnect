@@ -43,3 +43,18 @@ export function formatReportedDay(date: string, hour: number | null): string {
   )
   return i18n.t('resident.map.around', { day, time })
 }
+
+/** Pesos, e.g. "₱1,500.00"; '' when there is no amount. */
+export function formatPeso(amount: number | string | null): string {
+  if (amount === null || amount === '') return ''
+  const value = Number(amount)
+  if (!Number.isFinite(value)) return ''
+  return new Intl.NumberFormat(localeFor(currentLanguage()), { style: 'currency', currency: 'PHP' }).format(value)
+}
+
+/** A calendar date ("2026-12-05") in the user's language, e.g. "Dec 5, 2026". */
+export function formatDate(date: string): string {
+  return new Intl.DateTimeFormat(localeFor(currentLanguage()), { dateStyle: 'medium', timeZone: 'Asia/Manila' }).format(
+    new Date(`${date}T12:00:00+08:00`),
+  )
+}

@@ -2,11 +2,13 @@ import L from 'leaflet'
 import * as ambulance from 'lucide-react/icons/ambulance'
 import * as construction from 'lucide-react/icons/construction'
 import * as flame from 'lucide-react/icons/flame'
+import * as hardHat from 'lucide-react/icons/hard-hat'
 import * as lightbulb from 'lucide-react/icons/lightbulb'
 import * as mapPin from 'lucide-react/icons/map-pin'
 import * as siren from 'lucide-react/icons/siren'
 import * as trash from 'lucide-react/icons/trash'
 import * as wavesHorizontal from 'lucide-react/icons/waves-horizontal'
+import type { ProjectStatus } from '../../lib/civic/types'
 import type { ReportCategory } from '../../lib/reports/types'
 
 /**
@@ -73,6 +75,25 @@ export function pinIcon(category: ReportCategory | 'location', variant: PinVaria
   const icon = L.divIcon({
     className: `map-pin map-pin--${variant}`,
     html: `<span class="map-pin__body"><span class="map-pin__symbol">${iconSvg(PIN_ICON_DATA[category])}</span></span>`,
+    iconSize: [40, 48],
+    iconAnchor: [20, 46],
+    popupAnchor: [0, -44],
+  })
+  cache.set(key, icon)
+  return icon
+}
+
+/** Icon data of the project pins (the same lucide icon as the Projects link). */
+export const PROJECT_PIN_ICON_DATA: IconData = data(hardHat)
+
+/** A hard-hat pin whose border colour shows the project's status. */
+export function projectPinIcon(status: ProjectStatus): L.DivIcon {
+  const key = `project:${status}`
+  const cached = cache.get(key)
+  if (cached) return cached
+  const icon = L.divIcon({
+    className: `map-pin map-pin--project-${status}`,
+    html: `<span class="map-pin__body"><span class="map-pin__symbol">${iconSvg(PROJECT_PIN_ICON_DATA)}</span></span>`,
     iconSize: [40, 48],
     iconAnchor: [20, 46],
     popupAnchor: [0, -44],

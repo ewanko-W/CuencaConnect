@@ -2210,3 +2210,214 @@ ul.button-row {
 .card.stack > :first-child {
   margin-top: 0;
 }
+
+/* ------------------------------------------------------------------------ */
+/* Batch 7b: Project Transparency Board                                      */
+/* ------------------------------------------------------------------------ */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.project-card__title {
+  overflow-wrap: break-word;
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.progress__track {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4e8ee;
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.progress__text {
+  color: var(--color-muted);
+}
+
+/* Status: text and icon always; colour only reinforces. */
+.badge--project-planned {
+  background: #eceff3;
+  color: #3a4250;
+}
+
+.badge--project-ongoing {
+  background: #e6f0fb;
+  color: #0b4f94;
+}
+
+.badge--project-delayed {
+  background: #fff1d6;
+  color: #7a4a00;
+}
+
+.badge--project-completed {
+  background: #e4f6ea;
+  color: #1d6b38;
+}
+
+.badge--following {
+  background: #e6f0fb;
+  color: #0b4f94;
+}
+
+.map-pin--project-planned .map-pin__body {
+  border-color: #7b8794;
+}
+
+.map-pin--project-ongoing .map-pin__body {
+  border-color: var(--color-primary);
+}
+
+.map-pin--project-delayed .map-pin__body {
+  border-color: #d08700;
+  background: #fff4d6;
+}
+
+.map-pin--project-completed .map-pin__body {
+  border-color: #1d8a4a;
+}
+
+.map--small {
+  height: 220px;
+}
+
+.project-budget {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rating-summary svg {
+  color: #b7791f;
+  fill: #f6c445;
+}
+
+.follow-button {
+  align-self: flex-start;
+}
+
+.follow-button.is-following {
+  border-color: var(--color-primary);
+  background: #e6f0fb;
+  color: #0b4f94;
+}
+
+/* Star rating: radios styled as stars, with a visible keyboard focus. */
+.star-rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.star-rating legend {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.star-rating__stars {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.star-rating__star {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: #8a94a3;
+  cursor: pointer;
+}
+
+.star-rating__star.is-on {
+  color: #b7791f;
+}
+
+.star-rating__star.is-on svg {
+  fill: #f6c445;
+}
+
+.star-rating__star:has(input:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.star-rating:disabled .star-rating__star {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.photo-grid figure {
+  margin: 0;
+}
+
+.photo-grid img,
+.update-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: #e4e8ee;
+}
+
+.update-photo {
+  max-width: 320px;
+  margin-top: 0.35rem;
+}
+
+.photo-grid figcaption {
+  margin-top: 0.25rem;
+  overflow-wrap: break-word;
+}
+
+.date-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.service-facts > div {
+  display: grid;
+  gap: 0.15rem;
+}

@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 796. Reviewed: 0.
+Strings: 944. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -118,6 +118,9 @@ Strings: 796. Reviewed: 0.
 | `serverErrors.followLimit` | You can follow at most 5 barangays. | Hanggang 5 barangay lamang ang maaari mong subaybayan. |  |
 | `serverErrors.consentRequired` | Accept the updated privacy notice first (Profile). | Tanggapin muna ang na-update na abiso sa privacy (Profile). |  |
 | `serverErrors.notSetUp` | This feature is not available yet. The database needs the latest update; please tell the administrator. | Hindi pa magagamit ang bahaging ito. Kailangan ng database ang pinakabagong update; pakisabi sa administrator. |  |
+| `serverErrors.projectNotStarted` | Ratings open when work on the project starts. | Mabubuksan ang pag-rate kapag nagsimula na ang trabaho sa proyekto. |  |
+| `serverErrors.projectNotOpen` | This project is not open for ratings. | Hindi bukas sa pag-rate ang proyektong ito. |  |
+| `serverErrors.projectPhotoLimit` | A project can have at most 10 photos. | Hanggang 10 larawan lamang ang maaari sa isang proyekto. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident sign in | Pag-sign in ng residente |  |
 | `auth.title.admin` | Admin sign in | Pag-sign in ng admin |  |
@@ -193,6 +196,7 @@ Strings: 796. Reviewed: 0.
 | `resident.home.servicesLink` | Citizen's Charter | Citizen's Charter |  |
 | `resident.home.latestNews` | Latest news | Pinakabagong balita |  |
 | `resident.home.seeAllNews` | See all news | Tingnan ang lahat ng balita |  |
+| `resident.home.projectsLink` | Projects | Mga proyekto |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -420,6 +424,66 @@ Strings: 796. Reviewed: 0.
 | `resident.services.sampleNote` | Prototype: the services, fees, hours, and numbers are sample data. | Prototype: sample na datos lamang ang mga serbisyo, bayad, oras, at numero. |  |
 | `resident.services.notFound` | This service is not available. | Hindi available ang serbisyong ito. |  |
 | `resident.services.back` | Back to the Citizen's Charter | Bumalik sa Citizen's Charter |  |
+| `resident.projects.title` | Projects | Mga proyekto |  |
+| `resident.projects.intro` | Municipal projects: what is being built, where, by which office, the budget, and the progress. | Mga proyekto ng munisipyo: ano ang ginagawa, saan, aling opisina, ang badyet, at ang progreso. |  |
+| `resident.projects.sampleNote` | Sample data for the prototype: these projects are simulated. | Halimbawang datos para sa prototype: simulated ang mga proyektong ito. |  |
+| `resident.projects.viewLabel` | View | Tingnan bilang |  |
+| `resident.projects.list` | List | Listahan |  |
+| `resident.projects.map` | Map | Mapa |  |
+| `resident.projects.mapLabel` | Map of projects | Mapa ng mga proyekto |  |
+| `resident.projects.mapHint` | Tap a pin to see the project. The list shows the same projects. | I-tap ang pin para makita ang proyekto. Pareho ang mga proyekto sa listahan. |  |
+| `resident.projects.pinTitle` | {{name}} ({{status}}) | {{name}} ({{status}}) |  |
+| `resident.projects.selectedLabel` | Selected project | Napiling proyekto |  |
+| `resident.projects.statusLabel` | Status | Katayuan |  |
+| `resident.projects.allStatuses` | All statuses | Lahat ng katayuan |  |
+| `resident.projects.barangayLabel` | Barangay | Barangay |  |
+| `resident.projects.allBarangays` | All barangays | Lahat ng barangay |  |
+| `resident.projects.municipalWide` | Municipality-wide | Buong munisipyo |  |
+| `resident.projects.followingOnly` | Projects I follow | Mga proyektong sinusubaybayan ko |  |
+| `resident.projects.listLabel` | Projects | Mga proyekto |  |
+| `resident.projects.none` | No projects match these filters. | Walang proyektong tugma sa mga filter na ito. |  |
+| `resident.projects.loading` | Loading projects… | Nilo-load ang mga proyekto… |  |
+| `resident.projects.loadingOne` | Loading the project… | Nilo-load ang proyekto… |  |
+| `resident.projects.notFound` | This project was not found. | Hindi nakita ang proyektong ito. |  |
+| `resident.projects.back` | Back to projects | Bumalik sa mga proyekto |  |
+| `resident.projects.progress` | {{percent}}% complete | {{percent}}% tapos |  |
+| `resident.projects.progressLabel` | Progress | Progreso |  |
+| `resident.projects.budgetShort` | Budget: {{amount}} | Badyet: {{amount}} |  |
+| `resident.projects.ratingSummary_one` | {{average}} out of 5 from {{count}} rating | {{average}} sa 5 mula sa {{count}} rating |  |
+| `resident.projects.ratingSummary_other` | {{average}} out of 5 from {{count}} ratings | {{average}} sa 5 mula sa {{count}} rating |  |
+| `resident.projects.noRatings` | No ratings yet | Wala pang rating |  |
+| `resident.projects.details` | Budget and schedule | Badyet at iskedyul |  |
+| `resident.projects.budget` | Budget | Badyet |  |
+| `resident.projects.notListed` | Not listed | Hindi nakalista |  |
+| `resident.projects.fundSource` | Fund source | Pinagmulan ng pondo |  |
+| `resident.projects.contractor` | Contractor | Kontratista |  |
+| `resident.projects.office` | Implementing office | Opisinang nagpapatupad |  |
+| `resident.projects.startDate` | Start | Simula |  |
+| `resident.projects.targetEndDate` | Target completion | Target na pagtatapos |  |
+| `resident.projects.actualEndDate` | Completed on | Natapos noong |  |
+| `resident.projects.location` | Location | Lokasyon |  |
+| `resident.projects.locationMapLabel` | Map of the project location | Mapa ng lokasyon ng proyekto |  |
+| `resident.projects.photos` | Photos | Mga larawan |  |
+| `resident.projects.photoAlt` | Photo {{number}} of {{name}} | Larawan {{number}} ng {{name}} |  |
+| `resident.projects.updates` | Progress updates | Mga update sa progreso |  |
+| `resident.projects.updatesLabel` | Progress updates, newest first | Mga update sa progreso, pinakabago muna |  |
+| `resident.projects.noUpdates` | No progress updates yet. | Wala pang update sa progreso. |  |
+| `resident.projects.updatePhotoAlt` | Photo of the update of {{date}} | Larawan ng update noong {{date}} |  |
+| `resident.projects.follow` | Follow | Subaybayan |  |
+| `resident.projects.following` | Following | Sinusubaybayan |  |
+| `resident.projects.followHint` | Projects you follow appear under Projects I follow. | Lalabas ang mga proyektong sinusubaybayan mo sa Mga proyektong sinusubaybayan ko. |  |
+| `resident.projects.rateTitle` | Rate this project | I-rate ang proyektong ito |  |
+| `resident.projects.rateIntro` | One rating per resident, from 1 to 5 stars. You can change it later. Ratings have no comments, and your rating is not shown to others. | Isang rating bawat residente, mula 1 hanggang 5 bituin. Maaari mo itong baguhin mamaya. Walang komento ang mga rating, at hindi ipinapakita sa iba ang rating mo. |  |
+| `resident.projects.starsLegend` | Your rating (1 to 5 stars) | Ang rating mo (1 hanggang 5 bituin) |  |
+| `resident.projects.star_one` | {{count}} star | {{count}} bituin |  |
+| `resident.projects.star_other` | {{count}} stars | {{count}} bituin |  |
+| `resident.projects.yourRating` | Your rating: {{rating}} out of 5 | Ang rating mo: {{rating}} sa 5 |  |
+| `resident.projects.notRatedYet` | You have not rated this project yet. | Hindi mo pa nire-rate ang proyektong ito. |  |
+| `resident.projects.saveRating` | Save rating | I-save ang rating |  |
+| `resident.projects.saving` | Saving… | Sine-save… |  |
+| `resident.projects.ratingSaved` | Your rating was saved. | Na-save ang rating mo. |  |
+| `resident.projects.ratingNotStarted` | Ratings open when work starts. | Mabubuksan ang pag-rate kapag nagsimula na ang trabaho. |  |
+| `resident.projects.ratingVerify` | Only ID-verified residents can rate projects. You can still read the project and follow it. | Mga residenteng beripikado ang ID lamang ang maaaring mag-rate ng proyekto. Maaari mo pa ring basahin at subaybayan ang proyekto. |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |
@@ -431,6 +495,7 @@ Strings: 796. Reviewed: 0.
 | `admin.nav.groupRecords` | Records | Mga rekord |  |
 | `admin.nav.announcements` | News | Mga balita |  |
 | `admin.nav.services` | Citizen's Charter | Citizen's Charter |  |
+| `admin.nav.projects` | Projects | Mga proyekto |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -741,6 +806,85 @@ Strings: 796. Reviewed: 0.
 | `admin.services.errors.tooManyItems` | A service can have at most 30 requirements and 30 steps. | Hanggang 30 kailangan at 30 hakbang lamang ang isang serbisyo. |  |
 | `admin.services.errors.requirement` | Every requirement needs a description. | Kailangang may paglalarawan ang bawat kailangan. |  |
 | `admin.services.errors.step` | Every step needs to say what the client does. | Kailangang nakasaad sa bawat hakbang ang gagawin ng kliyente. |  |
+| `admin.projects.title` | Projects | Mga proyekto |  |
+| `admin.projects.intro` | The Project Transparency Board. Published projects appear to every signed-in resident; drafts are seen only by admins and the implementing office. | Ang Project Transparency Board. Makikita ng bawat naka-sign in na residente ang mga nailathalang proyekto; ang mga draft ay nakikita lamang ng mga admin at ng opisinang nagpapatupad. |  |
+| `admin.projects.newProject` | New project | Bagong proyekto |  |
+| `admin.projects.editProject` | Edit project | I-edit ang proyekto |  |
+| `admin.projects.back` | Back to projects | Bumalik sa mga proyekto |  |
+| `admin.projects.status` | Status | Katayuan |  |
+| `admin.projects.all` | All | Lahat |  |
+| `admin.projects.publicationFilter` | Filter by publication | I-filter ayon sa paglalathala |  |
+| `admin.projects.publication.all` | All | Lahat |  |
+| `admin.projects.publication.published` | Published | Nailathala |  |
+| `admin.projects.publication.draft` | Draft | Draft |  |
+| `admin.projects.listLabel` | Projects | Mga proyekto |  |
+| `admin.projects.none` | No projects yet. | Wala pang proyekto. |  |
+| `admin.projects.notFound` | This project was not found. | Hindi nakita ang proyektong ito. |  |
+| `admin.projects.edit` | Edit | I-edit |  |
+| `admin.projects.editLabel` | Edit {{name}} | I-edit ang {{name}} |  |
+| `admin.projects.updated` | Updated {{date}} | Na-update noong {{date}} |  |
+| `admin.projects.details` | Project details | Detalye ng proyekto |  |
+| `admin.projects.name` | Project name | Pangalan ng proyekto |  |
+| `admin.projects.description` | Description | Paglalarawan |  |
+| `admin.projects.office` | Implementing office | Opisinang nagpapatupad |  |
+| `admin.projects.chooseOffice` | Choose an office | Pumili ng opisina |  |
+| `admin.projects.barangay` | Barangay | Barangay |  |
+| `admin.projects.municipalWide` | Municipality-wide (all barangays) | Buong munisipyo (lahat ng barangay) |  |
+| `admin.projects.location` | Location | Lokasyon |  |
+| `admin.projects.locationHint` | Tap the map or drag the pin to the project site. The site must be inside Cuenca. | I-tap ang mapa o i-drag ang pin sa lugar ng proyekto. Dapat nasa loob ng Cuenca ang lugar. |  |
+| `admin.projects.mapLabel` | Project location picker | Pagpili ng lokasyon ng proyekto |  |
+| `admin.projects.locationSet` | Pin at {{lat}}, {{lng}} | Pin sa {{lat}}, {{lng}} |  |
+| `admin.projects.noLocation` | No location yet. Tap the map to place the pin. | Wala pang lokasyon. I-tap ang mapa para ilagay ang pin. |  |
+| `admin.projects.progressFromUpdates` | Progress (set by the latest progress update) | Progreso (itinatakda ng pinakabagong update sa progreso) |  |
+| `admin.projects.budget` | Budget in pesos (optional) | Badyet sa piso (opsyonal) |  |
+| `admin.projects.fundSource` | Fund source (optional) | Pinagmulan ng pondo (opsyonal) |  |
+| `admin.projects.contractor` | Contractor (optional; a company name, never a person's name) | Kontratista (opsyonal; pangalan ng kompanya, hindi ng tao) |  |
+| `admin.projects.startDate` | Start date (optional) | Petsa ng simula (opsyonal) |  |
+| `admin.projects.targetEndDate` | Target completion (optional) | Target na pagtatapos (opsyonal) |  |
+| `admin.projects.actualEndDate` | Actual completion (optional) | Aktuwal na pagtatapos (opsyonal) |  |
+| `admin.projects.isPublished` | Published (visible to residents) | Nailathala (nakikita ng mga residente) |  |
+| `admin.projects.save` | Save project | I-save ang proyekto |  |
+| `admin.projects.saving` | Saving… | Sine-save… |  |
+| `admin.projects.saved` | The project was saved. | Na-save ang proyekto. |  |
+| `admin.projects.notSaved` | The project was not saved. Try again. | Hindi na-save ang proyekto. Subukang muli. |  |
+| `admin.projects.delete` | Delete project | Burahin ang proyekto |  |
+| `admin.projects.deleteConfirm` | Delete this project with its photos, progress updates, follows, and ratings? This cannot be undone. | Burahin ang proyektong ito kasama ang mga larawan, update sa progreso, pagsubaybay, at rating nito? Hindi na ito maibabalik. |  |
+| `admin.projects.saveFirst` | Save the project first. Then you can add photos and progress updates. | I-save muna ang proyekto. Pagkatapos, maaari ka nang magdagdag ng mga larawan at update sa progreso. |  |
+| `admin.projects.photos` | Photos | Mga larawan |  |
+| `admin.projects.photoCount` | {{count}} of {{max}} photos | {{count}} sa {{max}} larawan |  |
+| `admin.projects.photoLimit` | This project has the maximum of {{max}} photos. Remove one to add another. | Nasa pinakamataas nang {{max}} larawan ang proyektong ito. Mag-alis ng isa para makapagdagdag. |  |
+| `admin.projects.photoNumber` | Photo {{number}} | Larawan {{number}} |  |
+| `admin.projects.caption` | Caption for the next photo (optional) | Caption para sa susunod na larawan (opsyonal) |  |
+| `admin.projects.addPhoto` | Add a photo | Magdagdag ng larawan |  |
+| `admin.projects.uploading` | Uploading… | Ina-upload… |  |
+| `admin.projects.removePhoto` | Remove | Alisin |  |
+| `admin.projects.removePhotoLabel` | Remove photo {{number}} | Alisin ang larawan {{number}} |  |
+| `admin.projects.removePhotoConfirm` | Remove this photo? | Alisin ang larawang ito? |  |
+| `admin.projects.updates` | Progress updates | Mga update sa progreso |  |
+| `admin.projects.addUpdate` | Add progress update | Magdagdag ng update sa progreso |  |
+| `admin.projects.updatesLabel` | Progress updates | Mga update sa progreso |  |
+| `admin.projects.updateDate` | Date | Petsa |  |
+| `admin.projects.updatePercent` | Progress (0 to 100%) | Progreso (0 hanggang 100%) |  |
+| `admin.projects.updateNote` | What was done | Ano ang nagawa |  |
+| `admin.projects.updatePhoto` | Add a photo (optional) | Magdagdag ng larawan (opsyonal) |  |
+| `admin.projects.replaceUpdatePhoto` | Replace the photo | Palitan ang larawan |  |
+| `admin.projects.updatePhotoReady` | Photo ready. | Handa na ang larawan. |  |
+| `admin.projects.updateAdded` | The progress update was added. | Naidagdag ang update sa progreso. |  |
+| `admin.projects.noUpdates` | No progress updates yet. | Wala pang update sa progreso. |  |
+| `admin.projects.deleteUpdateLabel` | Delete the update of {{date}} | Burahin ang update noong {{date}} |  |
+| `admin.projects.deleteUpdateConfirm` | Delete this progress update? | Burahin ang update na ito sa progreso? |  |
+| `admin.projects.errors.name` | The project name needs 3 to 150 characters. | Kailangan ng 3 hanggang 150 character ang pangalan ng proyekto. |  |
+| `admin.projects.errors.description` | The description needs 10 to 3,000 characters. | Kailangan ng 10 hanggang 3,000 character ang paglalarawan. |  |
+| `admin.projects.errors.office` | Choose the implementing office. | Piliin ang opisinang nagpapatupad. |  |
+| `admin.projects.errors.location` | Set the project location on the map. | Itakda sa mapa ang lokasyon ng proyekto. |  |
+| `admin.projects.errors.outsideCuenca` | The location must be inside the Municipality of Cuenca. | Dapat nasa loob ng Munisipyo ng Cuenca ang lokasyon. |  |
+| `admin.projects.errors.budget` | Enter the budget in pesos, for example 1500000 or 1500000.50. | Ilagay ang badyet sa piso, halimbawa 1500000 o 1500000.50. |  |
+| `admin.projects.errors.shortText` | The fund source and the contractor need 2 to 150 characters each, or leave them empty. | Kailangan ng 2 hanggang 150 character ang pinagmulan ng pondo at ang kontratista, o iwanang blangko. |  |
+| `admin.projects.errors.targetBeforeStart` | The target completion cannot be before the start date. | Hindi maaaring mas maaga sa petsa ng simula ang target na pagtatapos. |  |
+| `admin.projects.errors.endBeforeStart` | The completion date cannot be before the start date. | Hindi maaaring mas maaga sa petsa ng simula ang petsa ng pagtatapos. |  |
+| `admin.projects.errors.updateDate` | Choose the date of the update. | Piliin ang petsa ng update. |  |
+| `admin.projects.errors.updateNote` | Describe the update in 3 to 1,000 characters. | Ilarawan ang update sa 3 hanggang 1,000 character. |  |
+| `admin.projects.errors.percent` | Enter the progress as a whole number from 0 to 100. | Ilagay ang progreso bilang buong numero mula 0 hanggang 100. |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
@@ -811,3 +955,7 @@ Strings: 796. Reviewed: 0.
 | `announcementStatus.draft` | Draft | Draft |  |
 | `announcementStatus.published` | Published | Nakalathala |  |
 | `announcementStatus.archived` | Archived | Naka-archive |  |
+| `projectStatus.planned` | Planned | Nakaplano |  |
+| `projectStatus.ongoing` | Ongoing | Isinasagawa |  |
+| `projectStatus.delayed` | Delayed | Naantala |  |
+| `projectStatus.completed` | Completed | Natapos |  |

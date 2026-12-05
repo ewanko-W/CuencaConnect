@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import i18n, { currentLanguage, localeFor } from '../../i18n'
+import i18n from '../../i18n'
+import { formatPeso } from '../format'
 import { supabase } from '../supabaseClient'
 import type { CharterOffice, ServiceDetail, ServiceInput, ServiceSummary } from './types'
 
@@ -21,11 +22,8 @@ function check<T>(result: { data: T | null; error: { message: string } | null })
 
 /** "Free" for 0, "PHP 1,500.00" style currency otherwise, '' when no fee is listed. */
 export function formatFee(amount: number | string | null): string {
-  if (amount === null || amount === '') return ''
-  const value = Number(amount)
-  if (!Number.isFinite(value)) return ''
-  if (value === 0) return i18n.t('resident.services.free')
-  return new Intl.NumberFormat(localeFor(currentLanguage()), { style: 'currency', currency: 'PHP' }).format(value)
+  if (amount !== null && amount !== '' && Number(amount) === 0) return i18n.t('resident.services.free')
+  return formatPeso(amount)
 }
 
 /** Splits contact numbers typed one per line or separated by commas. */

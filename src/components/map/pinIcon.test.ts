@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { REPORT_CATEGORIES } from '../../lib/reports/types'
 import { CATEGORY_ICONS } from '../icons/categoryIcons'
-import { PIN_ICON_DATA, iconSvg, pinIcon } from './pinIcon'
+import { PIN_ICON_DATA, PROJECT_PIN_ICON_DATA, iconSvg, pinIcon, projectPinIcon } from './pinIcon'
 
 const toKebab = (name: string) => name.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()
 
@@ -23,5 +23,12 @@ describe('map pin icons', () => {
     expect(pinIcon('fire', 'critical')).toBe(pinIcon('fire', 'critical'))
     expect(pinIcon('fire', 'critical')).not.toBe(pinIcon('fire', 'low'))
     expect(pinIcon('location', 'draft').options.className).toBe('map-pin map-pin--draft')
+  })
+
+  it('give each project status its own pin class, with the hard-hat icon', () => {
+    expect(PROJECT_PIN_ICON_DATA.name).toBe('hard-hat')
+    expect(projectPinIcon('delayed').options.className).toBe('map-pin map-pin--project-delayed')
+    expect(projectPinIcon('ongoing')).toBe(projectPinIcon('ongoing'))
+    expect(projectPinIcon('ongoing')).not.toBe(projectPinIcon('completed'))
   })
 })

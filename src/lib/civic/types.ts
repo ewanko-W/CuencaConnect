@@ -104,3 +104,85 @@ export interface ServiceInput {
   requirements: { requirement: string; whereToSecure: string }[]
   steps: { clientStep: string; officeAction: string; stepFee: string; duration: string; responsibleUnit: string }[]
 }
+
+// ---------------------------------------------------------------------------
+// Batch 7b: Project Transparency Board
+// ---------------------------------------------------------------------------
+
+export const PROJECT_STATUSES = ['planned', 'ongoing', 'delayed', 'completed'] as const
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number]
+
+/** A row of the project_list view (RLS decides which projects appear). */
+export interface ProjectSummary {
+  id: string
+  name: string
+  description: string
+  office_id: number
+  office_name: string
+  office_code: string
+  barangay_id: number | null
+  barangay_name: string | null
+  lat: number
+  lng: number
+  budget: number | null
+  fund_source: string | null
+  contractor: string | null
+  start_date: string | null
+  target_end_date: string | null
+  actual_end_date: string | null
+  status: ProjectStatus
+  percent_complete: number
+  is_published: boolean
+  updated_at: string
+  rating_average: number | null
+  rating_count: number
+  photo_count: number
+  cover_path: string | null
+  is_following: boolean
+}
+
+export interface ProjectPhoto {
+  id: string
+  storage_path: string
+  caption: string | null
+  sort_order: number
+}
+
+export interface ProjectUpdate {
+  id: string
+  update_date: string
+  note: string
+  percent_complete: number
+  photo_path: string | null
+}
+
+export interface ProjectDetail extends ProjectSummary {
+  photos: ProjectPhoto[]
+  updates: ProjectUpdate[]
+}
+
+/** The admin project form (text inputs keep strings). */
+export interface ProjectInput {
+  name: string
+  description: string
+  officeId: number | null
+  /** null: municipality-wide. */
+  barangayId: number | null
+  lat: number | null
+  lng: number | null
+  budget: string
+  fundSource: string
+  contractor: string
+  startDate: string
+  targetEndDate: string
+  actualEndDate: string
+  status: ProjectStatus
+  isPublished: boolean
+}
+
+export interface ProjectUpdateInput {
+  updateDate: string
+  note: string
+  percent: string
+  photoPath: string | null
+}
