@@ -65,12 +65,12 @@ New features often add migrations. If a page shows "This feature is not availabl
   npx supabase link --project-ref YOUR_PROJECT_REF
   ```
   ```bash
-  npx supabase migration list
+  npx supabase migration list --remote
   ```
   ```bash
-  npx supabase db push
+  npx supabase db push --remote
   ```
-  Run `npx supabase migration list` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7a tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
+  Supabase CLI 3 targets the **local** database unless you pass `--remote`; without it, `db push` only reports "Local database is up to date" and leaves Supabase Cloud unchanged. Run `npx supabase migration list --remote` again: every migration should now show both a Local and a Remote version. Only then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3). A seed file run too early stops with "The Batch 7a tables are missing…" or `relation … does not exist` and writes nothing; apply the migrations and run it again.
 
   Do not paste migration files into the SQL Editor: that skips the migration history, so the next `db push` would try to apply them again and fail.
 
@@ -169,15 +169,16 @@ The repository already contains `netlify.toml`, which provides the build setting
    npx supabase link --project-ref YOUR_PROJECT_REF
    ```
    ```bash
-   npx supabase db push
+   npx supabase db push --remote
    ```
+   Keep `--remote`: Supabase CLI 3 otherwise targets the local database.
 3. Load the safe seed data **after** step 2 has applied the migrations. In the dashboard, open **SQL Editor** and run the contents of `supabase/seed/reference_data.sql`, then `supabase/seed/simulated_reports.sql`, then `supabase/seed/simulated_civic.sql`. **Do not run `supabase/seed.sql`** on the hosted project, because it creates accounts with a published password.
 4. Configure Auth (dashboard → **Authentication**):
    - **URL Configuration:** set the Site URL to `https://YOUR-SITE.netlify.app` and add `https://YOUR-SITE.netlify.app/**` to Redirect URLs. You will know the Netlify address after part B; come back to this step then.
    - **Sign In / Providers → Email:** keep **Confirm email** turned on.
    - **Password security:** set the minimum length to 8 and require letters and digits. This matches the app and `supabase/config.jsonc`, which only applies to the local stack.
 5. Create your administrator account by following [`docs/provisioning-staff.md`](docs/provisioning-staff.md), using a strong password of your own.
-6. After every later `git pull` that adds migrations, run `npx supabase db push` again, then any new `supabase/seed/simulated_*.sql` file in the SQL Editor (they are safe to run twice).
+6. After every later `git pull` that adds migrations, run `npx supabase db push --remote` again, then any new `supabase/seed/simulated_*.sql` file in the SQL Editor (they are safe to run twice).
 7. Copy the **Project URL** and the **anon (public) key** from **Project Settings → API**. Never put the `service_role` key in the app or in Netlify.
 
 ### B. Netlify
