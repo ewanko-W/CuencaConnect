@@ -17,6 +17,8 @@
     "db:types": "supabase gen types typescript --local > src/types/database.types.ts",
     "db:simulate": "psql \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -v ON_ERROR_STOP=1 -f supabase/seed/simulated_reports.sql",
     "db:simulate:remove": "psql \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -v ON_ERROR_STOP=1 -f supabase/seed/remove_simulated_reports.sql",
+    "db:simulate:civic": "psql \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -v ON_ERROR_STOP=1 -f supabase/seed/simulated_civic.sql",
+    "db:simulate:civic:remove": "psql \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -v ON_ERROR_STOP=1 -f supabase/seed/remove_simulated_civic.sql",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "i18n:review": "node scripts/i18n-review.mjs"
