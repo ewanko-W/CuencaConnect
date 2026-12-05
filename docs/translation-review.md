@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 1103. Reviewed: 0.
+Strings: 1148. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -556,6 +556,51 @@ Strings: 1103. Reviewed: 0.
 | `resident.suggestions.repliedOn` | Replied {{date}} | Sinagot noong {{date}} |  |
 | `resident.suggestions.errors.category` | Choose a topic. | Pumili ng paksa. |  |
 | `resident.suggestions.errors.message` | Write your suggestion in {{min}} to {{max}} characters. | Isulat ang iyong mungkahi sa {{min}} hanggang {{max}} na character. |  |
+| `resident.weather.title` | Weather | Panahon |  |
+| `resident.weather.place.default` | Cuenca town centre | Sentro ng bayan ng Cuenca |  |
+| `resident.weather.place.device` | Your current location | Kasalukuyan mong lokasyon |  |
+| `resident.weather.loading` | Loading the weather… | Kinukuha ang lagay ng panahon… |  |
+| `resident.weather.unavailable` | The weather is not available right now. Check your connection and try again. | Hindi makuha ang lagay ng panahon ngayon. Tingnan ang iyong koneksiyon at subukang muli. |  |
+| `resident.weather.retry` | Load the weather again | Kunin muli ang lagay ng panahon |  |
+| `resident.weather.currentTemperature` | Current temperature | Kasalukuyang temperatura |  |
+| `resident.weather.temperature` | {{value}}°C | {{value}}°C |  |
+| `resident.weather.feelsLike` | Feels like {{value}}°C | Pakiramdam ay {{value}}°C |  |
+| `resident.weather.humidity` | Humidity | Halumigmig |  |
+| `resident.weather.wind` | Wind | Hangin |  |
+| `resident.weather.windValue` | {{value}} km/h | {{value}} km/h |  |
+| `resident.weather.rainChance` | Chance of rain (today) | Tsansa ng ulan (ngayong araw) |  |
+| `resident.weather.percent` | {{value}}% | {{value}}% |  |
+| `resident.weather.highLow` | Today's high and low | Taas at baba ngayon |  |
+| `resident.weather.highLowValue` | {{max}}°C / {{min}}°C | {{max}}°C / {{min}}°C |  |
+| `resident.weather.noData` | Not available | Walang datos |  |
+| `resident.weather.nextDays` | Next 3 days | Susunod na 3 araw |  |
+| `resident.weather.forecastList` | 3-day forecast | Taya ng panahon sa 3 araw |  |
+| `resident.weather.dayHighLow` | {{max}}° / {{min}}° | {{max}}° / {{min}}° |  |
+| `resident.weather.dayHighLowLong` | High {{max}}°C, low {{min}}°C | Pinakamataas {{max}}°C, pinakamababa {{min}}°C |  |
+| `resident.weather.dayRain` | Rain {{value}}% | Ulan {{value}}% |  |
+| `resident.weather.travelNotice` | Weather may affect travel. Check official advisories. | Maaaring makaapekto ang panahon sa pagbiyahe. Tingnan ang mga opisyal na abiso. |  |
+| `resident.weather.lastUpdated` | Last updated: {{time}} | Huling update: {{time}} |  |
+| `resident.weather.offline` | Offline: showing the last saved weather. | Offline: ipinapakita ang huling na-save na lagay ng panahon. |  |
+| `resident.weather.useMyLocation` | Use my location | Gamitin ang aking lokasyon |  |
+| `resident.weather.useTownCentre` | Use Cuenca town centre | Gamitin ang sentro ng bayan ng Cuenca |  |
+| `resident.weather.locating` | Finding your location… | Hinahanap ang iyong lokasyon… |  |
+| `resident.weather.locationFailed` | Your location could not be used. Showing the weather for Cuenca town centre. | Hindi nagamit ang iyong lokasyon. Ipinapakita ang panahon sa sentro ng bayan ng Cuenca. |  |
+| `resident.weather.deviceNote` | Your location is used only to get the weather. It is rounded to about 1 km, sent to Open-Meteo, and not saved. | Ginagamit lamang ang iyong lokasyon para makuha ang lagay ng panahon. Ito ay pinapalapit sa humigit-kumulang 1 km, ipinapadala sa Open-Meteo, at hindi sine-save. |  |
+| `resident.weather.pagasa` | View PAGASA advisories | Tingnan ang mga abiso ng PAGASA |  |
+| `resident.weather.opensInNewTab` | (opens in a new tab) | (magbubukas sa bagong tab) |  |
+| `resident.weather.credit` | Weather data by &lt;siteLink&gt;Open-Meteo.com&lt;/siteLink&gt; | Datos ng panahon mula sa &lt;siteLink&gt;Open-Meteo.com&lt;/siteLink&gt; |  |
+| `resident.weather.condition.clear` | Clear | Maaliwalas |  |
+| `resident.weather.condition.mainlyClear` | Mostly clear | Halos maaliwalas |  |
+| `resident.weather.condition.partlyCloudy` | Partly cloudy | Bahagyang maulap |  |
+| `resident.weather.condition.overcast` | Cloudy | Maulap |  |
+| `resident.weather.condition.fog` | Fog | Hamog |  |
+| `resident.weather.condition.drizzle` | Drizzle | Ambon |  |
+| `resident.weather.condition.rain` | Rain | Ulan |  |
+| `resident.weather.condition.heavyRain` | Heavy rain | Malakas na ulan |  |
+| `resident.weather.condition.showers` | Rain showers | Pabugsu-bugsong ulan |  |
+| `resident.weather.condition.snow` | Snow | Niyebe |  |
+| `resident.weather.condition.thunderstorm` | Thunderstorm | Kulog at kidlat |  |
+| `resident.weather.condition.unknown` | Unknown | Hindi tiyak |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |

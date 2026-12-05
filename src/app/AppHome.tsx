@@ -9,6 +9,7 @@ import { InstallPrompt } from '../pwa/InstallPrompt'
 import { AlertCard } from './alerts/AlertsPage'
 import { NewsFeed, type CategoryFilter } from './news/NewsFeed'
 import { ParticipationCard } from './ParticipationCard'
+import { WeatherCard } from './WeatherCard'
 
 export function AppHome() {
   const { t } = useTranslation()
@@ -50,6 +51,8 @@ export function AppHome() {
           <Phone size={28} aria-hidden="true" /> {t('resident.home.hotlines')}
         </Link>
       </div>
+
+      <WeatherCard />
 
       <section className="stack" aria-labelledby="community-title">
         <h2 id="community-title">{t('resident.home.community')}</h2>

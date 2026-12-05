@@ -632,6 +632,57 @@
         "category": "Choose a topic.",
         "message": "Write your suggestion in {{min}} to {{max}} characters."
       }
+    },
+    "weather": {
+      "title": "Weather",
+      "place": {
+        "default": "Cuenca town centre",
+        "device": "Your current location"
+      },
+      "loading": "Loading the weather…",
+      "unavailable": "The weather is not available right now. Check your connection and try again.",
+      "retry": "Load the weather again",
+      "currentTemperature": "Current temperature",
+      "temperature": "{{value}}°C",
+      "feelsLike": "Feels like {{value}}°C",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "windValue": "{{value}} km/h",
+      "rainChance": "Chance of rain (today)",
+      "percent": "{{value}}%",
+      "highLow": "Today's high and low",
+      "highLowValue": "{{max}}°C / {{min}}°C",
+      "noData": "Not available",
+      "nextDays": "Next 3 days",
+      "forecastList": "3-day forecast",
+      "dayHighLow": "{{max}}° / {{min}}°",
+      "dayHighLowLong": "High {{max}}°C, low {{min}}°C",
+      "dayRain": "Rain {{value}}%",
+      "travelNotice": "Weather may affect travel. Check official advisories.",
+      "lastUpdated": "Last updated: {{time}}",
+      "offline": "Offline: showing the last saved weather.",
+      "useMyLocation": "Use my location",
+      "useTownCentre": "Use Cuenca town centre",
+      "locating": "Finding your location…",
+      "locationFailed": "Your location could not be used. Showing the weather for Cuenca town centre.",
+      "deviceNote": "Your location is used only to get the weather. It is rounded to about 1 km, sent to Open-Meteo, and not saved.",
+      "pagasa": "View PAGASA advisories",
+      "opensInNewTab": "(opens in a new tab)",
+      "credit": "Weather data by <siteLink>Open-Meteo.com</siteLink>",
+      "condition": {
+        "clear": "Clear",
+        "mainlyClear": "Mostly clear",
+        "partlyCloudy": "Partly cloudy",
+        "overcast": "Cloudy",
+        "fog": "Fog",
+        "drizzle": "Drizzle",
+        "rain": "Rain",
+        "heavyRain": "Heavy rain",
+        "showers": "Rain showers",
+        "snow": "Snow",
+        "thunderstorm": "Thunderstorm",
+        "unknown": "Unknown"
+      }
     }
   },
   "admin": {

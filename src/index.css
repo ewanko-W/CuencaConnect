@@ -2609,3 +2609,142 @@ ul.button-row {
   margin: 0;
   white-space: pre-line;
 }
+
+/* ==========================================================================
+   Weather card (resident Home; Open-Meteo)
+   ========================================================================== */
+.weather {
+  overflow-wrap: break-word;
+}
+
+.weather__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.weather__header h2,
+.weather__header p,
+.weather p {
+  margin: 0;
+}
+
+.weather__now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.weather__icon {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.weather__now-text {
+  min-width: 0;
+}
+
+.weather__temp {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather__condition {
+  font-weight: 600;
+}
+
+/* Facts: 2 columns on phones, 4 from tablets up. */
+.weather__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.weather__facts > div {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #f1f4f8;
+}
+
+.weather__facts dt {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.weather__facts dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .weather__facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.weather__notice {
+  margin-top: 0.5rem;
+  border-left: 4px solid #b26a00;
+}
+
+.weather__subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+}
+
+.weather__days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weather__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.weather__day svg {
+  color: var(--color-primary);
+}
+
+/* Phones: smaller text so condition names fit three columns. */
+@media (max-width: 479px) {
+  .weather__day {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .weather__days {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.weather-credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0 0.25rem;
+  overflow-wrap: break-word;
+}
