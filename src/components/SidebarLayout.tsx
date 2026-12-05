@@ -11,8 +11,35 @@ export interface SidebarLink {
   end?: boolean
 }
 
-/** Desktop-first shell with a left sidebar, used by /admin and /office. */
-export function SidebarLayout({ title, label, links }: { title: string; label: string; links: SidebarLink[] }) {
+export interface SidebarGroup {
+  heading: string
+  links: SidebarLink[]
+}
+
+function SidebarLinks({ links }: { links: SidebarLink[] }) {
+  return links.map((link) => (
+    <NavLink key={link.to} to={link.to} end={link.end}>
+      <link.icon size={20} aria-hidden="true" />
+      <span>{link.label}</span>
+    </NavLink>
+  ))
+}
+
+/**
+ * Desktop-first shell with a left sidebar, used by /admin and /office.
+ * Pass `links` for a flat list, or `groups` for links under headings.
+ */
+export function SidebarLayout({
+  title,
+  label,
+  links = [],
+  groups = [],
+}: {
+  title: string
+  label: string
+  links?: SidebarLink[]
+  groups?: SidebarGroup[]
+}) {
   const { t } = useTranslation()
   const { profile, signOut } = useAuth()
 
@@ -21,11 +48,14 @@ export function SidebarLayout({ title, label, links }: { title: string; label: s
       <aside className="sidebar">
         <span className="brand">{title}</span>
         <nav aria-label={label} className="sidebar-nav">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.end}>
-              <link.icon size={20} aria-hidden="true" />
-              <span>{link.label}</span>
-            </NavLink>
+          <SidebarLinks links={links} />
+          {groups.map((group, index) => (
+            <div key={group.heading} className="sidebar-nav__group" role="group" aria-labelledby={`sidebar-group-${index}`}>
+              <span id={`sidebar-group-${index}`} className="sidebar-nav__heading">
+                {group.heading}
+              </span>
+              <SidebarLinks links={group.links} />
+            </div>
           ))}
         </nav>
         <div className="sidebar-footer">

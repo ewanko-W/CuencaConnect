@@ -223,7 +223,15 @@ export function AlertComposer({ barangays, onSent }: { barangays: Barangay[]; on
  * data: phone numbers, emails, house addresses, or names. The check runs in
  * the database (alert_text_warnings) shortly after the admin stops typing.
  */
-export function PersonalDataWarning({ input }: { input: AlertInput }) {
+export function PersonalDataWarning({
+  input,
+  titleKey = 'admin.alerts.warnings.title',
+  noteKey = 'admin.alerts.warnings.note',
+}: {
+  input: Pick<AlertInput, 'titleEn' | 'bodyEn' | 'titleFil' | 'bodyFil'>
+  titleKey?: 'admin.alerts.warnings.title' | 'admin.announcements.warningTitle'
+  noteKey?: 'admin.alerts.warnings.note' | 'admin.announcements.warningNote'
+}) {
   const { t } = useTranslation()
   const [kinds, setKinds] = useState<PersonalDataKind[]>([])
   const { titleEn, bodyEn, titleFil, bodyFil } = input
@@ -252,13 +260,13 @@ export function PersonalDataWarning({ input }: { input: AlertInput }) {
   if (kinds.length === 0) return null
   return (
     <div className="alert alert--warning small" role="status">
-      <p>{t('admin.alerts.warnings.title')}</p>
+      <p>{t(titleKey)}</p>
       <ul>
         {kinds.map((kind) => (
           <li key={kind}>{t(`admin.alerts.warnings.${kind}`)}</li>
         ))}
       </ul>
-      <p>{t('admin.alerts.warnings.note')}</p>
+      <p>{t(noteKey)}</p>
     </div>
   )
 }
