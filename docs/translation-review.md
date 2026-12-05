@@ -11,7 +11,7 @@ Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
 adviser should review its Filipino version.
 
-Strings: 1148. Reviewed: 0.
+Strings: 1141. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -556,9 +556,7 @@ Strings: 1148. Reviewed: 0.
 | `resident.suggestions.repliedOn` | Replied {{date}} | Sinagot noong {{date}} |  |
 | `resident.suggestions.errors.category` | Choose a topic. | Pumili ng paksa. |  |
 | `resident.suggestions.errors.message` | Write your suggestion in {{min}} to {{max}} characters. | Isulat ang iyong mungkahi sa {{min}} hanggang {{max}} na character. |  |
-| `resident.weather.title` | Weather | Panahon |  |
-| `resident.weather.place.default` | Cuenca town centre | Sentro ng bayan ng Cuenca |  |
-| `resident.weather.place.device` | Your current location | Kasalukuyan mong lokasyon |  |
+| `resident.weather.title` | Weather in Cuenca | Panahon sa Cuenca |  |
 | `resident.weather.loading` | Loading the weather… | Kinukuha ang lagay ng panahon… |  |
 | `resident.weather.unavailable` | The weather is not available right now. Check your connection and try again. | Hindi makuha ang lagay ng panahon ngayon. Tingnan ang iyong koneksiyon at subukang muli. |  |
 | `resident.weather.retry` | Load the weather again | Kunin muli ang lagay ng panahon |  |
@@ -581,11 +579,6 @@ Strings: 1148. Reviewed: 0.
 | `resident.weather.travelNotice` | Weather may affect travel. Check official advisories. | Maaaring makaapekto ang panahon sa pagbiyahe. Tingnan ang mga opisyal na abiso. |  |
 | `resident.weather.lastUpdated` | Last updated: {{time}} | Huling update: {{time}} |  |
 | `resident.weather.offline` | Offline: showing the last saved weather. | Offline: ipinapakita ang huling na-save na lagay ng panahon. |  |
-| `resident.weather.useMyLocation` | Use my location | Gamitin ang aking lokasyon |  |
-| `resident.weather.useTownCentre` | Use Cuenca town centre | Gamitin ang sentro ng bayan ng Cuenca |  |
-| `resident.weather.locating` | Finding your location… | Hinahanap ang iyong lokasyon… |  |
-| `resident.weather.locationFailed` | Your location could not be used. Showing the weather for Cuenca town centre. | Hindi nagamit ang iyong lokasyon. Ipinapakita ang panahon sa sentro ng bayan ng Cuenca. |  |
-| `resident.weather.deviceNote` | Your location is used only to get the weather. It is rounded to about 1 km, sent to Open-Meteo, and not saved. | Ginagamit lamang ang iyong lokasyon para makuha ang lagay ng panahon. Ito ay pinapalapit sa humigit-kumulang 1 km, ipinapadala sa Open-Meteo, at hindi sine-save. |  |
 | `resident.weather.pagasa` | View PAGASA advisories | Tingnan ang mga abiso ng PAGASA |  |
 | `resident.weather.opensInNewTab` | (opens in a new tab) | (magbubukas sa bagong tab) |  |
 | `resident.weather.credit` | Weather data by &lt;siteLink&gt;Open-Meteo.com&lt;/siteLink&gt; | Datos ng panahon mula sa &lt;siteLink&gt;Open-Meteo.com&lt;/siteLink&gt; |  |

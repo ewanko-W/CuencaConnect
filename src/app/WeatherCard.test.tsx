@@ -1,8 +1,8 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import i18n from '../i18n'
-import { CACHE_KEY, CACHE_VERSION, PLACE_KEY, parseForecast } from '../lib/weather/weather'
+import { CACHE_KEY, CACHE_VERSION, parseForecast } from '../lib/weather/weather'
 import { sampleResponse } from '../test/weatherFixture'
 import { WeatherCard } from './WeatherCard'
 
@@ -16,18 +16,15 @@ function serve(body: unknown = sampleResponse()) {
   return fetchFn
 }
 
-function mockGeolocation(granted = false) {
-  Object.defineProperty(navigator, 'geolocation', {
-    configurable: true,
-    value: {
-      getCurrentPosition: (success: PositionCallback) =>
-        success({ coords: { latitude: 13.876543, longitude: 121.012345, accuracy: 900 } } as GeolocationPosition),
-    },
-  })
-  Object.defineProperty(navigator, 'permissions', {
-    configurable: true,
-    value: { query: async () => ({ state: granted ? 'granted' : 'prompt' }) },
-  })
+function savedWeather(minutesOld: number) {
+  localStorage.setItem(
+    CACHE_KEY,
+    JSON.stringify({
+      version: CACHE_VERSION,
+      fetchedAt: new Date(NOW.getTime() - minutesOld * 60_000).toISOString(),
+      forecast: parseForecast(sampleResponse()),
+    }),
+  )
 }
 
 beforeEach(() => {
@@ -38,16 +35,14 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   Reflect.deleteProperty(navigator, 'geolocation')
-  Reflect.deleteProperty(navigator, 'permissions')
 })
 
 describe('WeatherCard', () => {
   it('shows the current weather, today, the next 3 days, and the credits', async () => {
     const fetchFn = serve()
     render(<WeatherCard />)
-    const card = await screen.findByRole('region', { name: 'Weather' })
+    const card = await screen.findByRole('region', { name: 'Weather in Cuenca' })
     expect(await within(card).findByText('31°C')).toBeInTheDocument()
-    expect(within(card).getByText('Cuenca town centre')).toBeInTheDocument()
     expect(within(card).getByText('Partly cloudy')).toBeInTheDocument()
     expect(within(card).getByText('Feels like 35°C')).toBeInTheDocument()
     const facts = within(card)
@@ -85,15 +80,7 @@ describe('WeatherCard', () => {
   })
 
   it('reuses weather saved less than 30 minutes ago without a request', async () => {
-    localStorage.setItem(
-      CACHE_KEY,
-      JSON.stringify({
-        version: CACHE_VERSION,
-        source: 'default',
-        fetchedAt: new Date(NOW.getTime() - 10 * 60_000).toISOString(),
-        forecast: parseForecast(sampleResponse()),
-      }),
-    )
+    savedWeather(10)
     const fetchFn = serve()
     render(<WeatherCard />)
     expect(await screen.findByText('31°C')).toBeInTheDocument()
@@ -101,15 +88,7 @@ describe('WeatherCard', () => {
   })
 
   it('shows saved weather with an offline note when the request fails', async () => {
-    localStorage.setItem(
-      CACHE_KEY,
-      JSON.stringify({
-        version: CACHE_VERSION,
-        source: 'default',
-        fetchedAt: new Date(NOW.getTime() - 3 * 60 * 60_000).toISOString(),
-        forecast: parseForecast(sampleResponse()),
-      }),
-    )
+    savedWeather(3 * 60)
     render(<WeatherCard />) // fetch fails (src/test/setup.ts)
     expect(await screen.findByText('Offline: showing the last saved weather.')).toBeInTheDocument()
     expect(screen.getByText('31°C')).toBeInTheDocument()
@@ -123,47 +102,26 @@ describe('WeatherCard', () => {
     expect(await screen.findByText('31°C')).toBeInTheDocument()
   })
 
-  it('uses the resident location when asked, rounded and never saved', async () => {
-    mockGeolocation(false)
-    const fetchFn = serve()
-    render(<WeatherCard />)
-    await screen.findByText('31°C')
-    await userEvent.click(screen.getByRole('button', { name: 'Use my location' }))
-    expect(await screen.findByText('Your current location')).toBeInTheDocument()
-    await waitFor(() => expect(fetchFn).toHaveBeenCalledTimes(2))
-    expect(String(fetchFn.mock.calls[1][0])).toContain('latitude=13.88&longitude=121.01')
-    expect(screen.getByText(/rounded to about 1 km/)).toBeInTheDocument()
-    expect(localStorage.getItem(PLACE_KEY)).toBe('device')
-    expect(localStorage.getItem(CACHE_KEY)).not.toMatch(/13\.87|13\.88|121\.01|latitude|longitude/)
-
-    await userEvent.click(screen.getByRole('button', { name: 'Use Cuenca town centre' }))
-    expect(await screen.findByText('Cuenca town centre')).toBeInTheDocument()
-    expect(localStorage.getItem(PLACE_KEY)).toBe('default')
-  })
-
-  it('uses the device location automatically only when the browser already allows it', async () => {
-    mockGeolocation(true)
-    const fetchFn = serve()
-    render(<WeatherCard />)
-    expect(await screen.findByText('Your current location')).toBeInTheDocument()
-    await waitFor(() => expect(fetchFn).toHaveBeenCalledTimes(1))
-    expect(String(fetchFn.mock.calls[0][0])).toContain('latitude=13.88&longitude=121.01')
-  })
-
-  it('respects a resident who chose the town centre', async () => {
-    mockGeolocation(true)
-    localStorage.setItem(PLACE_KEY, 'default')
+  it('always uses the Cuenca town centre and never asks for the device location', async () => {
+    const getCurrentPosition = vi.fn()
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition } })
+    localStorage.setItem('cc.weather.place', 'device')
+    localStorage.setItem('cc.weather.v1', '{}')
     const fetchFn = serve()
     render(<WeatherCard />)
     expect(await screen.findByText('31°C')).toBeInTheDocument()
     expect(String(fetchFn.mock.calls[0][0])).toContain('latitude=13.91&longitude=121.05')
+    expect(getCurrentPosition).not.toHaveBeenCalled()
+    expect(screen.queryByRole('button', { name: /location/i })).not.toBeInTheDocument()
+    expect(localStorage.getItem('cc.weather.place')).toBeNull()
+    expect(localStorage.getItem('cc.weather.v1')).toBeNull()
   })
 
   it('shows Filipino labels', async () => {
     await i18n.changeLanguage('fil')
     serve(sampleResponse({ code: 95, rain: 90 }))
     render(<WeatherCard />)
-    expect(await screen.findByRole('region', { name: 'Panahon' })).toBeInTheDocument()
+    expect(await screen.findByRole('region', { name: 'Panahon sa Cuenca' })).toBeInTheDocument()
     expect(await screen.findByText('Kulog at kidlat')).toBeInTheDocument()
     expect(screen.getByRole('note')).toHaveTextContent('Maaaring makaapekto ang panahon sa pagbiyahe.')
     expect(screen.getByText(/Datos ng panahon mula sa/)).toBeInTheDocument()

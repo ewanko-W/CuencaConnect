@@ -634,11 +634,7 @@
       }
     },
     "weather": {
-      "title": "Panahon",
-      "place": {
-        "default": "Sentro ng bayan ng Cuenca",
-        "device": "Kasalukuyan mong lokasyon"
-      },
+      "title": "Panahon sa Cuenca",
       "loading": "Kinukuha ang lagay ng panahon…",
       "unavailable": "Hindi makuha ang lagay ng panahon ngayon. Tingnan ang iyong koneksiyon at subukang muli.",
       "retry": "Kunin muli ang lagay ng panahon",
@@ -661,11 +657,6 @@
       "travelNotice": "Maaaring makaapekto ang panahon sa pagbiyahe. Tingnan ang mga opisyal na abiso.",
       "lastUpdated": "Huling update: {{time}}",
       "offline": "Offline: ipinapakita ang huling na-save na lagay ng panahon.",
-      "useMyLocation": "Gamitin ang aking lokasyon",
-      "useTownCentre": "Gamitin ang sentro ng bayan ng Cuenca",
-      "locating": "Hinahanap ang iyong lokasyon…",
-      "locationFailed": "Hindi nagamit ang iyong lokasyon. Ipinapakita ang panahon sa sentro ng bayan ng Cuenca.",
-      "deviceNote": "Ginagamit lamang ang iyong lokasyon para makuha ang lagay ng panahon. Ito ay pinapalapit sa humigit-kumulang 1 km, ipinapadala sa Open-Meteo, at hindi sine-save.",
       "pagasa": "Tingnan ang mga abiso ng PAGASA",
       "opensInNewTab": "(magbubukas sa bagong tab)",
       "credit": "Datos ng panahon mula sa <siteLink>Open-Meteo.com</siteLink>",

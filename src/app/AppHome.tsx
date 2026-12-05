@@ -23,6 +23,8 @@ export function AppHome() {
     <section className="stack">
       <h1>{t('resident.home.greeting', { name: profile?.display_name ?? '' })}</h1>
 
+      <WeatherCard />
+
       {topAlert && (
         <>
           <AlertCard alert={topAlert} />
@@ -51,8 +53,6 @@ export function AppHome() {
           <Phone size={28} aria-hidden="true" /> {t('resident.home.hotlines')}
         </Link>
       </div>
-
-      <WeatherCard />
 
       <section className="stack" aria-labelledby="community-title">
         <h2 id="community-title">{t('resident.home.community')}</h2>

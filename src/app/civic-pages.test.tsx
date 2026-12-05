@@ -116,10 +116,15 @@ describe('resident Home: community links and news feed', () => {
     expect(pairs).toEqual(['Reports sent: 3', 'Confirmations given: 5', 'Polls answered: 2', 'Suggestions sent: 1'])
   })
 
-  it('shows the weather card, with a friendly message when the weather cannot load', async () => {
+  it('shows the weather card first, with a friendly message when the weather cannot load', async () => {
     renderWithAuth('/app', authAs('resident'))
-    const card = await screen.findByRole('region', { name: 'Weather' })
+    const card = await screen.findByRole('region', { name: 'Weather in Cuenca' })
     expect(await within(card).findByText(/The weather is not available right now/)).toBeInTheDocument()
+    // Directly below the greeting, before the quick actions and the community links.
+    const greeting = screen.getByRole('heading', { level: 1 })
+    expect(greeting.nextElementSibling).toContainElement(card)
+    const links = screen.getByRole('navigation', { name: 'Community features' })
+    expect(card.compareDocumentPosition(links) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('link', { name: /View PAGASA advisories/ })).toBeInTheDocument()
   })
 

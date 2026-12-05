@@ -2617,16 +2617,7 @@ ul.button-row {
   overflow-wrap: break-word;
 }
 
-.weather__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-}
-
-.weather__header h2,
-.weather__header p,
+.weather h2,
 .weather p {
   margin: 0;
 }

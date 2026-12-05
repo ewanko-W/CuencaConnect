@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
 import { sampleResponse } from '../../test/weatherFixture'
-import { CUENCA_CENTER } from '../geo/cuenca'
 import {
   CACHE_KEY,
   CACHE_TTL_MS,
@@ -15,12 +14,11 @@ import {
   manilaToday,
   parseForecast,
   readCache,
-  readPlace,
   splitDays,
   travelNotice,
   weatherCondition,
   writeCache,
-  writePlace,
+  removeLegacyWeatherKeys,
 } from './weather'
 
 function memoryStorage(): Storage {
@@ -41,12 +39,14 @@ const NOW = new Date('2026-12-05T06:00:00Z') // 2 PM in Manila
 const FORECAST: Forecast = parseForecast(sampleResponse())
 
 function entry(overrides: Partial<CachedWeather> = {}): CachedWeather {
-  return { version: CACHE_VERSION, source: 'default', fetchedAt: NOW.toISOString(), forecast: FORECAST, ...overrides }
+  return { version: CACHE_VERSION, fetchedAt: NOW.toISOString(), forecast: FORECAST, ...overrides }
 }
 
 const minutesAgo = (m: number) => new Date(NOW.getTime() - m * 60_000).toISOString()
 const okFetch = (body: unknown = sampleResponse()) =>
-  vi.fn(async () => new Response(JSON.stringify(body), { status: 200 }))
+  vi.fn<(input: string, init?: RequestInit) => Promise<Response>>(
+    async () => new Response(JSON.stringify(body), { status: 200 }),
+  )
 const failingFetch = () => vi.fn(async () => Promise.reject(new TypeError('Failed to fetch')))
 
 describe('weatherCondition (WMO weather_code)', () => {
@@ -156,12 +156,11 @@ describe('cache', () => {
     expect(() => writeCache(entry(), broken)).not.toThrow()
   })
 
-  it('is fresh for 30 minutes, for the same place only', () => {
-    expect(isFresh(entry({ fetchedAt: minutesAgo(29) }), 'default', NOW)).toBe(true)
-    expect(isFresh(entry({ fetchedAt: minutesAgo(30) }), 'default', NOW)).toBe(false)
-    expect(isFresh(entry({ fetchedAt: minutesAgo(31) }), 'default', NOW)).toBe(false)
-    expect(isFresh(entry({ fetchedAt: minutesAgo(5) }), 'device', NOW)).toBe(false)
-    expect(isFresh(entry({ fetchedAt: minutesAgo(-5) }), 'default', NOW)).toBe(false)
+  it('is fresh for 30 minutes', () => {
+    expect(isFresh(entry({ fetchedAt: minutesAgo(29) }), NOW)).toBe(true)
+    expect(isFresh(entry({ fetchedAt: minutesAgo(30) }), NOW)).toBe(false)
+    expect(isFresh(entry({ fetchedAt: minutesAgo(31) }), NOW)).toBe(false)
+    expect(isFresh(entry({ fetchedAt: minutesAgo(-5) }), NOW)).toBe(false)
     expect(CACHE_TTL_MS).toBe(30 * 60 * 1000)
   })
 
@@ -170,13 +169,16 @@ describe('cache', () => {
     expect(isUsableOffline(entry({ fetchedAt: minutesAgo(24 * 60) }), NOW)).toBe(false)
   })
 
-  it('remembers only the choice of place', () => {
+  it('ignores and removes entries from the earlier version', () => {
     const storage = memoryStorage()
-    expect(readPlace(storage)).toBeNull()
-    writePlace('device', storage)
-    expect(readPlace(storage)).toBe('device')
-    storage.setItem('cc.weather.place', '13.9,121.0')
-    expect(readPlace(storage)).toBeNull()
+    storage.setItem('cc.weather.v1', JSON.stringify({ ...entry(), version: 1, source: 'device' }))
+    storage.setItem('cc.weather.place', 'device')
+    storage.setItem('cc.lang', 'fil')
+    expect(readCache(storage)).toBeNull()
+    removeLegacyWeatherKeys(storage)
+    expect(storage.getItem('cc.weather.v1')).toBeNull()
+    expect(storage.getItem('cc.weather.place')).toBeNull()
+    expect(storage.getItem('cc.lang')).toBe('fil')
   })
 })
 
@@ -185,16 +187,16 @@ describe('loadWeather', () => {
     const storage = memoryStorage()
     writeCache(entry({ fetchedAt: minutesAgo(10) }), storage)
     const fetchFn = okFetch()
-    const result = await loadWeather({ source: 'default', coords: CUENCA_CENTER, now: NOW, storage, fetchFn })
+    const result = await loadWeather({ now: NOW, storage, fetchFn })
     expect(fetchFn).not.toHaveBeenCalled()
-    expect(result).toMatchObject({ offline: false, source: 'default', fetchedAt: minutesAgo(10) })
+    expect(result).toMatchObject({ offline: false, fetchedAt: minutesAgo(10) })
   })
 
   it('fetches and saves when the cache is older than 30 minutes', async () => {
     const storage = memoryStorage()
     writeCache(entry({ fetchedAt: minutesAgo(45) }), storage)
     const fetchFn = okFetch(sampleResponse({ wind: 20 }))
-    const result = await loadWeather({ source: 'default', coords: CUENCA_CENTER, now: NOW, storage, fetchFn })
+    const result = await loadWeather({ now: NOW, storage, fetchFn })
     expect(fetchFn).toHaveBeenCalledTimes(1)
     expect(fetchFn).toHaveBeenCalledWith(
       expect.stringContaining('latitude=13.91&longitude=121.05'),
@@ -204,53 +206,39 @@ describe('loadWeather', () => {
     expect(readCache(storage)?.fetchedAt).toBe(NOW.toISOString())
   })
 
-  it('fetches when forced or when the cache is for the other place', async () => {
+  it('fetches when forced', async () => {
     const storage = memoryStorage()
     writeCache(entry({ fetchedAt: minutesAgo(1) }), storage)
     const fetchFn = okFetch()
-    await loadWeather({ source: 'default', coords: CUENCA_CENTER, now: NOW, storage, fetchFn, force: true })
-    await loadWeather({ source: 'device', coords: { lat: 13.92, lng: 121.06 }, now: NOW, storage, fetchFn })
-    expect(fetchFn).toHaveBeenCalledTimes(2)
+    await loadWeather({ now: NOW, storage, fetchFn, force: true })
+    expect(fetchFn).toHaveBeenCalledTimes(1)
   })
 
-  it('never saves the device coordinates', async () => {
+  it('always asks for the Cuenca town centre and saves no coordinates', async () => {
     const storage = memoryStorage()
-    await loadWeather({
-      source: 'device',
-      coords: { lat: 13.876543, lng: 121.012345 },
-      now: NOW,
-      storage,
-      fetchFn: okFetch(),
-    })
+    const fetchFn = okFetch()
+    await loadWeather({ now: NOW, storage, fetchFn })
+    expect(String(fetchFn.mock.calls[0][0])).toContain('latitude=13.91&longitude=121.05')
     const saved = storage.getItem(CACHE_KEY) ?? ''
-    expect(JSON.parse(saved).source).toBe('device')
-    expect(saved).not.toMatch(/13\.87|121\.01|latitude|longitude|"lat"|"lng"/)
+    expect(saved).not.toMatch(/latitude|longitude|"lat"|"lng"|"source"/)
   })
 
   it('shows saved weather with the offline flag when the request fails', async () => {
     const storage = memoryStorage()
     writeCache(entry({ fetchedAt: minutesAgo(120) }), storage)
-    const result = await loadWeather({
-      source: 'default',
-      coords: CUENCA_CENTER,
-      now: NOW,
-      storage,
-      fetchFn: failingFetch(),
-    })
+    const result = await loadWeather({ now: NOW, storage, fetchFn: failingFetch() })
     expect(result).toMatchObject({ offline: true, fetchedAt: minutesAgo(120) })
   })
 
   it('treats an error status as a failed request', async () => {
     const storage = memoryStorage()
     const fetchFn = vi.fn(async () => new Response('busy', { status: 429 }))
-    await expect(loadWeather({ source: 'default', coords: CUENCA_CENTER, now: NOW, storage, fetchFn })).rejects.toBeInstanceOf(
-      WeatherUnavailableError,
-    )
+    await expect(loadWeather({ now: NOW, storage, fetchFn })).rejects.toBeInstanceOf(WeatherUnavailableError)
   })
 
   it('throws when there is no saved weather, or it is older than 24 hours', async () => {
     const storage = memoryStorage()
-    const args = { source: 'default' as const, coords: CUENCA_CENTER, now: NOW, storage, fetchFn: failingFetch() }
+    const args = { now: NOW, storage, fetchFn: failingFetch() }
     await expect(loadWeather(args)).rejects.toBeInstanceOf(WeatherUnavailableError)
     writeCache(entry({ fetchedAt: minutesAgo(25 * 60) }), storage)
     await expect(loadWeather(args)).rejects.toBeInstanceOf(WeatherUnavailableError)

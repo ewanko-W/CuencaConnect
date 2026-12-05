@@ -1,26 +1,23 @@
 /**
  * Weather card (resident Home): Open-Meteo forecast, no API key.
  *
- * Privacy (CLAUDE.md: device location is never stored or tracked):
- *   - The default place is the Cuenca town centre (CUENCA_CENTER).
- *   - A device location is used only when the resident allows it. It is
- *     rounded to 2 decimals (about 1 km) before it is sent to Open-Meteo,
- *     kept in memory only, and never written to localStorage or Supabase.
- *   - The cache holds the cleaned-up forecast and which place it is for
- *     ('default' or 'device'), never coordinates.
+ * The place is fixed: the Cuenca town centre (CUENCA_CENTER). The device
+ * location is never used, so nothing about the resident's whereabouts is
+ * sent to Open-Meteo or stored.
  *
  * The same request and rules are documented in the README ("Weather card")
  * so the Flutter app can reuse them.
  */
-import type { LatLng } from '../geo/cuenca'
+import { CUENCA_CENTER, type LatLng } from '../geo/cuenca'
 
 export const OPEN_METEO_URL = 'https://api.open-meteo.com/v1/forecast'
 export const OPEN_METEO_CREDIT_URL = 'https://open-meteo.com/'
 export const PAGASA_URL = 'https://www.pagasa.dost.gov.ph'
 
-export const CACHE_KEY = 'cc.weather.v1'
-export const PLACE_KEY = 'cc.weather.place'
-export const CACHE_VERSION = 1
+export const CACHE_KEY = 'cc.weather.v2'
+/** Keys from the earlier version (device location option); removed on load. */
+export const LEGACY_KEYS = ['cc.weather.v1', 'cc.weather.place'] as const
+export const CACHE_VERSION = 2
 /** Reuse a response for 30 minutes (far below the free limit). */
 export const CACHE_TTL_MS = 30 * 60 * 1000
 /** When a request fails, saved weather is shown for at most 24 hours. */
@@ -30,8 +27,6 @@ export const FORECAST_DAYS = 5
 export const RAIN_NOTICE_PERCENT = 70
 export const WIND_NOTICE_KMH = 40
 export const TIME_ZONE = 'Asia/Manila'
-
-export type WeatherSource = 'default' | 'device'
 
 export const CONDITION_KEYS = [
   'clear',
@@ -93,7 +88,6 @@ export interface Forecast {
 
 export interface CachedWeather {
   version: typeof CACHE_VERSION
-  source: WeatherSource
   fetchedAt: string
   forecast: Forecast
 }
@@ -101,7 +95,6 @@ export interface CachedWeather {
 export interface WeatherResult {
   forecast: Forecast
   fetchedAt: string
-  source: WeatherSource
   /** True when the request failed and saved weather is shown instead. */
   offline: boolean
 }
@@ -113,7 +106,7 @@ export class WeatherUnavailableError extends Error {
   }
 }
 
-/** About 1 km: enough for a forecast, too coarse to pinpoint a home. */
+/** Two decimals (about 1 km), the precision of the request. */
 export function roundCoord(value: number): number {
   return Math.round(value * 100) / 100
 }
@@ -177,7 +170,7 @@ export function parseForecast(json: unknown): Forecast {
 
 export type FetchFn = (input: string, init?: RequestInit) => Promise<Response>
 
-export async function fetchForecast(coords: LatLng, fetchFn: FetchFn = (...args) => fetch(...args)): Promise<Forecast> {
+export async function fetchForecast(coords: LatLng = CUENCA_CENTER, fetchFn: FetchFn = (...args) => fetch(...args)): Promise<Forecast> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
   try {
@@ -209,7 +202,6 @@ export function readCache(storage: Storage | null = defaultStorage()): CachedWea
     const entry = JSON.parse(raw) as CachedWeather
     if (
       entry?.version !== CACHE_VERSION ||
-      (entry.source !== 'default' && entry.source !== 'device') ||
       Number.isNaN(Date.parse(entry.fetchedAt)) ||
       !entry.forecast?.current ||
       !Array.isArray(entry.forecast.days)
@@ -234,10 +226,10 @@ function ageMs(entry: CachedWeather, now: Date): number {
   return now.getTime() - Date.parse(entry.fetchedAt)
 }
 
-/** Less than 30 minutes old and for the same place. */
-export function isFresh(entry: CachedWeather, source: WeatherSource, now: Date): boolean {
+/** Less than 30 minutes old. */
+export function isFresh(entry: CachedWeather, now: Date): boolean {
   const age = ageMs(entry, now)
-  return entry.source === source && age >= 0 && age < CACHE_TTL_MS
+  return age >= 0 && age < CACHE_TTL_MS
 }
 
 /** Saved weather may stand in for a failed request for up to 24 hours. */
@@ -247,35 +239,32 @@ export function isUsableOffline(entry: CachedWeather, now: Date): boolean {
 }
 
 export interface LoadOptions {
-  source: WeatherSource
-  coords: LatLng
   now?: Date
   storage?: Storage | null
   fetchFn?: FetchFn
-  /** Skip a fresh cache (e.g., the resident just chose a place). */
+  /** Skip a fresh cache. */
   force?: boolean
 }
 
+/** Weather for the Cuenca town centre: from the cache if fresh, else Open-Meteo. */
 export async function loadWeather({
-  source,
-  coords,
   now = new Date(),
   storage = defaultStorage(),
   fetchFn,
   force = false,
-}: LoadOptions): Promise<WeatherResult> {
+}: LoadOptions = {}): Promise<WeatherResult> {
   const cached = readCache(storage)
-  if (!force && cached && isFresh(cached, source, now)) {
-    return { forecast: cached.forecast, fetchedAt: cached.fetchedAt, source: cached.source, offline: false }
+  if (!force && cached && isFresh(cached, now)) {
+    return { forecast: cached.forecast, fetchedAt: cached.fetchedAt, offline: false }
   }
   try {
-    const forecast = await fetchForecast(coords, fetchFn)
-    const entry: CachedWeather = { version: CACHE_VERSION, source, fetchedAt: now.toISOString(), forecast }
+    const forecast = await fetchForecast(CUENCA_CENTER, fetchFn)
+    const entry: CachedWeather = { version: CACHE_VERSION, fetchedAt: now.toISOString(), forecast }
     writeCache(entry, storage)
-    return { forecast, fetchedAt: entry.fetchedAt, source, offline: false }
+    return { forecast, fetchedAt: entry.fetchedAt, offline: false }
   } catch {
     if (cached && isUsableOffline(cached, now)) {
-      return { forecast: cached.forecast, fetchedAt: cached.fetchedAt, source: cached.source, offline: true }
+      return { forecast: cached.forecast, fetchedAt: cached.fetchedAt, offline: true }
     }
     throw new WeatherUnavailableError()
   }
@@ -302,47 +291,11 @@ export function travelNotice(forecast: Forecast, today: DayForecast | null): boo
   return rainy || windy
 }
 
-export function readPlace(storage: Storage | null = defaultStorage()): WeatherSource | null {
+/** Removes entries left by the earlier version of the card. */
+export function removeLegacyWeatherKeys(storage: Storage | null = defaultStorage()): void {
   try {
-    const value = storage?.getItem(PLACE_KEY)
-    return value === 'default' || value === 'device' ? value : null
+    for (const key of LEGACY_KEYS) storage?.removeItem(key)
   } catch {
-    return null
+    // Storage blocked: nothing to clean up.
   }
-}
-
-/** Saves only the choice of place, never coordinates. */
-export function writePlace(source: WeatherSource, storage: Storage | null = defaultStorage()): void {
-  try {
-    storage?.setItem(PLACE_KEY, source)
-  } catch {
-    // Ignore: the choice is simply not remembered.
-  }
-}
-
-export function geolocationSupported(): boolean {
-  return typeof navigator !== 'undefined' && Boolean(navigator.geolocation)
-}
-
-/** True only when the browser already allows location (no prompt is shown). */
-export async function locationPermissionGranted(): Promise<boolean> {
-  try {
-    if (!geolocationSupported() || !navigator.permissions?.query) return false
-    const status = await navigator.permissions.query({ name: 'geolocation' as PermissionName })
-    return status.state === 'granted'
-  } catch {
-    return false
-  }
-}
-
-/** A coarse position (network-based is fine for weather); null on failure. */
-export function getCoarsePosition(): Promise<LatLng | null> {
-  if (!geolocationSupported()) return Promise.resolve(null)
-  return new Promise((resolve) => {
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => resolve(null),
-      { enableHighAccuracy: false, timeout: REQUEST_TIMEOUT_MS, maximumAge: 10 * 60 * 1000 },
-    )
-  })
 }
