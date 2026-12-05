@@ -54,6 +54,19 @@ A capstone prototype for location-based civic engagement and emergency reporting
    npm run dev
    ```
 
+### After pulling new changes
+New features often add migrations. If a page shows "This feature is not available yet. The database needs the latest update" (or the technical message `Could not find the table … in the schema cache`), the database the app uses is missing them. Check `VITE_SUPABASE_URL` in `.env.local`:
+- **Local** (`http://127.0.0.1:54321`): run `npm run db:reset`. It applies every migration and reloads all seed data; it also clears local test data and the Vault secrets, so repeat the Web Push step below if you use push.
+  ```bash
+  npm run db:reset
+  ```
+- **Supabase Cloud** (`https://<ref>.supabase.co`): apply the new migrations, then run any new `supabase/seed/simulated_*.sql` file in the dashboard **SQL Editor** (see §2.A step 3).
+  ```bash
+  npx supabase db push
+  ```
+
+If the message stays for more than a minute, reload the API schema by running `notify pgrst, 'reload schema';` in the SQL Editor.
+
 ### Demo accounts (local only)
 All demo accounts use the password `CuencaDemo2026!`. They are created by `supabase/seed.sql` and must **never** be created on a hosted project.
 
@@ -155,7 +168,8 @@ The repository already contains `netlify.toml`, which provides the build setting
    - **Sign In / Providers → Email:** keep **Confirm email** turned on.
    - **Password security:** set the minimum length to 8 and require letters and digits. This matches the app and `supabase/config.jsonc`, which only applies to the local stack.
 5. Create your administrator account by following [`docs/provisioning-staff.md`](docs/provisioning-staff.md), using a strong password of your own.
-6. Copy the **Project URL** and the **anon (public) key** from **Project Settings → API**. Never put the `service_role` key in the app or in Netlify.
+6. After every later `git pull` that adds migrations, run `npx supabase db push` again, then any new `supabase/seed/simulated_*.sql` file in the SQL Editor (they are safe to run twice).
+7. Copy the **Project URL** and the **anon (public) key** from **Project Settings → API**. Never put the `service_role` key in the app or in Netlify.
 
 ### B. Netlify
 1. Sign in at <https://app.netlify.com> with GitHub, choose **Add new site → Import an existing project**, and pick the `CuencaConnect` repository and branch. Netlify reads the build settings from `netlify.toml`.
