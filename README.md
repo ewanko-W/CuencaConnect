@@ -235,13 +235,16 @@ The repository already contains `netlify.toml`, which provides the build setting
 ### Resident app (`/app`)
 | Feature | Route | Who |
 |---|---|---|
-| Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
-| Similar report warning: while the form is filled in, the app looks for active reports with a shared category nearby (within 150 m and 24 hours by default; medical and crime reports by barangay only) and shows **A Similar Report May Already Exist** with **Confirm This Report Instead** or **Send My Report Anyway**; it never blocks or delays sending and is skipped offline | `/app/report` | Verified residents |
+| Two report cards at the top of Home: **Report an Emergency** and **Report a Community Issue** (see [Report types](#report-types)); the **Report** tab opens the Emergency form | `/app` | All residents |
+| Emergency Report: a **Call a Hotline** section (911 and the MDRRMO, BFP, and PNP hotlines), GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three Emergency categories, a description, and the barangay; saved on the phone when offline; a link to **Report a Community Issue Instead** | `/app/report/emergency` | Verified residents |
+| Community Issue Report: the same form with the Community Issue categories, a note to use the Emergency form or call a hotline in an emergency, and a hint not to name people or describe anyone's illness under Health and Sanitation | `/app/report/issue` | Verified residents |
+| Similar report warning: while the form is filled in, the app looks for active reports of the same type with a shared category nearby (within 150 m and 24 hours by default; medical and crime reports by barangay only) and shows **A Similar Report May Already Exist** with **Confirm This Report Instead** or **Send My Report Anyway**; it never blocks or delays sending and is skipped offline | `/app/report/emergency`, `/app/report/issue` | Verified residents |
+| Report type badges on My Reports and the report page; if a community issue is marked as urgent (critical), the report page advises calling a hotline | `/app/reports`, `/app/reports/:id` | The reporter |
 | My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status; statuses update live, reports with a new update are marked **New Update**, and the **My Reports** tab shows the number of unread updates (opening a report marks them as read) | `/app/reports` | Verified residents |
 | Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report, only in the resident's own and followed barangays; a vote can always be withdrawn); no device location used | `/app/map` | Verified residents |
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
 | Profile: language, up to 5 followed barangays, and **Notifications**: Web Push on or off for this device, and the **Report Updates** switch (on by default) for status updates on the resident's own reports | `/app/profile` | All residents |
-| Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, or reopened, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
+| Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, reopened, or moved to the other report type, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
 | Hotlines and offices, with office hours and a link to each office's services | `/app/directory` | All residents |
 | Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
 | News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |
@@ -252,15 +255,15 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Voting: one secret vote per poll, which cannot be changed or withdrawn, while the poll is open; results (bars with counts and percentages) after voting or once the poll closes | `/app/polls/:id` | ID-verified residents with the current privacy notice |
 | Suggestion Box: a topic and a message (at most 5 a day), with an emergency reminder; the history of the resident's own suggestions with their status and the admin's reply | `/app/suggestions` | Sending: ID-verified residents with the current privacy notice; history: the author |
 | My participation (Home): the resident's own counts of reports sent, confirmations given, polls answered, and suggestions sent | `/app` | All residents (own activity only) |
-| Weather in Cuenca (first card on Home): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
+| Weather in Cuenca (on Home, below the two report cards): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
 
 ### Command Center (`/admin`)
 | Feature | Route |
 |---|---|
-| Map and priority table with filters; open critical reports are always shown | `/admin/command` |
+| Map and priority table with filters and the **All Reports / Emergencies / Community Issues** tabs (`?type=` in the address); round pins for emergencies and rounded squares for community issues, with a legend; the Critical panel always lists every open critical report of both types | `/admin/command` |
 | Critical report alerts on every admin page: a banner with the category, barangay, and time (**Open Report**, **Mark as Seen**), a repeating tone (**Enable Sound**, **Mute Sound**), and the count in the tab title, e.g. "(2) Critical Report - CuencaConnect". Marking as seen affects only that admin; the Critical panel keeps every open critical report | every `/admin` page |
 | **Turn On Notifications** in the admin header: a notification on the computer ("Critical Report: Fire, Barangay Dita") that stays until it is clicked, even when the dashboard is closed | every `/admin` page |
-| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history; **Possible Duplicates** (reports with a shared category nearby and close in time, with descriptions and links) | `/admin/command/:id` |
+| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices of the report's type with each office's status and return reason, removing an office that has not started, **Reclassify Report** (move it to the other type with new categories and a required reason, once no office is working on it; **Reclassify as Emergency** comes first for a critical community issue), timeline, and routing history; **Possible Duplicates** (reports with a shared category nearby and close in time, with descriptions and links) | `/admin/command/:id` |
 | Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds, and the similar-report radius (50 to 1000 m) and time window (1 to 72 hours) | `/admin/keywords` |
 | News: drafts, publishing to all of Cuenca or selected barangays, pinning, archiving, a photo (public, without faces or personal data), and the personal-data warning | `/admin/announcements` |
@@ -269,7 +272,28 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
 | Append-only audit log of admin actions | `/admin/audit` |
-| Test Timing Log (testing only, off by default): turn the log on or off, Clear Log, Test Settings for this computer, the Summary of Times, Data Transmission, Report Times, and Alert Times tables, and CSV export, including the GPS test reports | `/admin/timing` |
+| Test Timing Log (testing only, off by default): turn the log on or off, Clear Log, Test Settings for this computer, the Summary of Times, Data Transmission, Report Times, and Alert Times tables, a **Report Type** filter, and CSV export (with `report_type`), including the GPS test reports | `/admin/timing` |
+
+### Report types
+Following the SMILE SAFE model of Taytay, Rizal, reporting is split into two types. Each category belongs to exactly one type, and an office receives only reports of its own type (`offices.handles_type`; enforced by `route_report`). A report has one type and one to three categories of that type.
+
+| Type | Category (English / Filipino) | Suggested office(s) |
+|---|---|---|
+| Emergency | Fire / Sunog | BFP |
+| Emergency | Flood or Landslide / Baha o Pagguho ng Lupa | MDRRMO |
+| Emergency | Medical Emergency / Medikal na Emergency (sensitive) | MDRRMO |
+| Emergency | Road Accident / Aksidente sa Daan | MDRRMO, PNP |
+| Emergency | Crime or Peace and Order / Krimen o Kapayapaan at Kaayusan (sensitive) | PNP |
+| Emergency | Other Emergency / Iba pang Emergency | MDRRMO |
+| Community Issue | Road, Bridge, or Drainage / Daan, Tulay, o Kanal | MEO |
+| Community Issue | Streetlights and Public Utilities / Ilaw sa Kalye at Pampublikong Serbisyo | MEO |
+| Community Issue | Garbage and Environment / Basura at Kapaligiran | MENRO |
+| Community Issue | Health and Sanitation / Kalusugan at Kalinisan | MHO |
+| Community Issue | Other Community Issue / Iba pang Isyu sa Komunidad | none (the admin decides) |
+
+- **Triage** works the same for both types (keywords, severity, escalate-only). A community issue whose text signals danger to life (for example "live wire" or "nakuryente") is marked critical and appears in the Critical panel, the banner, and the critical push like any emergency.
+- **Reclassification.** Only an admin can move a report to the other type (`reclassify_report`), with a reason and categories of the new type, after the offices working on it have returned it or been removed. It is written to the routing history and the audit log, triage runs again (a critical report stays critical), and the reporter is told "Your report was moved to Emergency Reports." or "... to Community Issues."
+- **Existing data.** The migration gave every existing report a type: a report with a Fire, Flood, Medical, or Crime category, or a critical "Other" report, became an Emergency; the rest became Community Issues. "Other" became Other Emergency or Other Community Issue, categories of the other type were removed (one `report.type_migrated` audit row per changed report keeps the old list), and existing routes were not changed.
 
 ### Evaluating the similar report warning
 Each report records whether the warning was shown before it was sent (`reports.similar_warning_shown`). For the evaluation, run this in the SQL editor:

@@ -68,9 +68,35 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   view. ID images are purged 7 days after the decision.
 
 ### Reports, routing, and triage
-- Routing is centralized. Triage sets only suggested_office_ids (one per
-  category) and never routes. Only admins route reports, at /admin/command,
-  through route_report (one or more offices), which writes
+- Two report types (SMILE SAFE model; reports.report_type, not null):
+  emergency (fire, flood, medical, accident, crime, other_emergency;
+  offices MDRRMO, BFP, PNP) and community_issue (road, utilities, waste,
+  health_sanitation, other_issue; offices MHO, MEO, MENRO). Each category
+  has exactly one type (categories.report_type) and each office one
+  offices.handles_type; triggers refuse a category of the other type and
+  any direct change of report_type. health_sanitation is not sensitive
+  (the form hints not to name people or illnesses). submit_report takes
+  p_report_type. Residents choose a Home card: /app/report/emergency
+  (hotline section) or /app/report/issue (note pointing to emergencies);
+  /app/report redirects to Home; the Report tab opens the Emergency form.
+- Only admins change a report's type, with reclassify_report (reason
+  required, categories of the new type, open report, no active route:
+  return or remove the offices first). It writes report_route_history
+  (event reclassified, from/to = types), audit_log, the timeline, and a
+  moved_emergency or moved_community_issue notification. Triage reruns
+  and stays escalate-only, so a critical report stays critical. A
+  critical community issue is alerted like an emergency; the admin page
+  shows "Reclassify as Emergency" first and the resident page advises
+  calling a hotline.
+- Existing data was migrated with "Emergency wins": any fire, flood,
+  medical, or crime category, or a critical "other", made the report an
+  emergency; other categories became other_emergency or other_issue;
+  categories of the other type were dropped with a report.type_migrated
+  audit row; routes were not changed.
+- Routing is centralized. Triage sets only suggested_office_ids (every
+  active office of the report's type that handles the category) and never
+  routes. Only admins route reports, at /admin/command, through
+  route_report (one or more offices of the report's type), which writes
   report_route_history (append-only) and audit_log. Routing a pending
   report accepts it; review_report accepts, rejects, marks as duplicate, or
   reopens (a reason is required except to accept).
@@ -87,7 +113,12 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   WebM, 50 MB, 60 seconds) per report, in private buckets, uploaded only
   for the reporter's own open report. Videos use resumable (TUS) upload.
 - Critical reports must always be visible to all admins, whether routed or
-  unrouted and regardless of votes.
+  unrouted and regardless of votes, and of either report type.
+- /admin/command has All / Emergencies / Community Issues tabs (?type=);
+  the Critical panel ignores the tab. Map pins: round for emergencies,
+  rounded squares for community issues, with a visible legend. The office
+  picker lists only offices of the report's type. The office portal is
+  unchanged.
 - Keyword triage uses editable English and Filipino keyword lists
   stored in the database.
 - Confirm and Dispute (report_votes, cast_vote) are allowed only for
@@ -102,7 +133,7 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   hidden or delayed): the New Report page calls similar_reports(lat, lng,
   categories, barangay) in the background (debounced, skipped offline or
   on error). Verified residents with the current consent only; at most 3
-  active reports with a shared category within
+  active reports of the same type with a shared category within
   community_thresholds.similar_radius_m (50 to 1000, default 150) and
   similar_window_hours (1 to 72, default 24), excluding the caller's own;
   distance rounded to 10 m; never the description, reporter, media, or
@@ -166,7 +197,8 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Report status notifications
 - report_notifications: one row for the reporter per real change of the
   overall reports.status or of the review outcome (accepted, routed,
-  acknowledged, in_progress, resolved, rejected, duplicate, reopened).
+  acknowledged, in_progress, resolved, rejected, duplicate, reopened,
+  moved_emergency, moved_community_issue).
   Only the deferred trigger reports_notify_status inserts, at commit
   (report_notify_state holds the last notified state): nothing when the
   status is unchanged, nothing for route-only changes, and "routed" lists
@@ -250,7 +282,8 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   (corrected), server_at (clock_timestamp), round_trip_ms, device_label
   (40 characters, chosen by the tester, never a name), network (wifi,
   cellular, unknown), queued_offline, user_role (set by the server), and
-  details limited to {"error_type": offline|network|rule|unknown}. Never
+  details limited to {"error_type": offline|network|rule|unknown}, and
+  report_type (report events; set by report_stored and the client). Never
   report text, coordinates, or names.
 - log_timing_event: signed-in users only; a no-op while off; ignores
   server-only events, admin-only events (report_shown_on_dashboard,
@@ -271,7 +304,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   critical_banner_shown, alert_shown_in_app, status_update_shown.
 - Test Settings (device label cc.timing.device, network cc.timing.network)
   appear only while the log is on: Profile for residents, /admin/timing
-  for admins. Statistics use the sample SD (n - 1) and exclude queued
+  for admins. /admin/timing filters by report type (old rows: "Not
+  Recorded"); the CSV files have a report_type column. Statistics use the
+  sample SD (n - 1) and exclude queued
   reports. CSV files are UTF-8 with BOM and guard against formula
   injection.
 
@@ -285,7 +320,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Text wraps inside its container at 360 px, 768 px, and 1280 px widths.
 - Data Privacy Act: collect only what is needed. No real personal data
   in seed data.
-- Weather card (first card on the resident Home, informational only,
+- Resident Home order: the two report cards (Report an Emergency, Report
+  a Community Issue), then the weather card.
+- Weather card (below the report cards on the resident Home, informational only,
   never creates alerts): Open-Meteo, no key, always for the Cuenca town
   centre (the device location is never used), cached 30 minutes in
   localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"

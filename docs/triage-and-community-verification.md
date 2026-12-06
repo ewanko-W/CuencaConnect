@@ -29,13 +29,18 @@ A report whose text matches an active keyword of severity `critical` is marked c
 
    Punctuation, hyphens and emoji count as word boundaries, so *nag-fire*, *SUNOG!!!* and *🔥sunog🔥* all match.
 3. **Severity.** A report has one to three categories. Its severity is the highest of two values: the baseline of its most severe category (for example, fire is `high` and road is `low`, so a fire-and-road report starts at `high`) and the most severe matched keyword. Baselines are stored in the `categories` table.
-4. **Office suggestion.** Triage sets only `suggested_office_ids`: one active office per category, in the order the resident chose them, without repeats. For the category *other*, the category hint of the strongest matched keyword is used. Triage never routes a report; routing remains an administrator decision, made through `route_report`.
+4. **Office suggestion.** Triage sets only `suggested_office_ids`: every active office **of the report's type** whose `handles_categories` contains the category, in the order the resident chose the categories, without repeats (Road Accident therefore suggests both the MDRRMO and the PNP). For *Other Emergency* and *Other Community Issue*, the category hint of the strongest matched keyword is used only when that category belongs to the same type; otherwise *Other Emergency* suggests the MDRRMO and *Other Community Issue* suggests no office, leaving the choice to the administrator. Triage never routes a report; routing remains an administrator decision, made through `route_report`, which accepts only offices of the report's type.
 
-### 1.4 Re-triage rules
+### 1.4 Two report types
+Every report is either an **Emergency** (Fire, Flood or Landslide, Medical Emergency, Road Accident, Crime or Peace and Order, Other Emergency; offices MDRRMO, BFP, PNP) or a **Community Issue** (Road, Bridge, or Drainage; Streetlights and Public Utilities; Garbage and Environment; Health and Sanitation; Other Community Issue; offices MHO, MEO, MENRO). Each category belongs to exactly one type (`categories.report_type`), and triggers refuse a category of the other type, so a report never mixes types.
+
+Triage applies the same keyword lists, severity rules, and escalate-only behaviour to **both types**. The type of report does not cap its priority: a community issue whose text matches a critical keyword (for example *live wire*, *nakuryente*, or *electrocuted* under Streetlights) is marked critical and reaches administrators through the Critical panel, the banner, and the critical push exactly like an emergency. The resident who sent it is advised on the report page to call a hotline. An administrator who judges it to be an emergency uses **Reclassify as Emergency** (`reclassify_report`): it needs a reason and categories of the new type, is refused while an office is still working on the report, and is written to the routing history and the audit log. Triage then runs again with the new categories; because triage is escalate-only, the report stays critical.
+
+### 1.5 Re-triage rules
 - **Escalate only.** Re-triage can raise a report's severity but never lowers it, and it never clears `is_critical`. Neither votes nor edits to the keyword lists can downgrade an incident that has already been classified critical.
 - **List edits apply to open reports.** When an administrator adds, edits or deactivates a keyword, open reports that the new lists would escalate are re-triaged at once. The change is recorded in `audit_log` as `reports.retriaged`. Closed reports are not changed.
 
-### 1.5 Design decision: negation is not interpreted
+### 1.6 Design decision: negation is not interpreted
 A report such as *"Walang sunog, usok lang"* ("No fire, just smoke") is still flagged critical. The system deliberately favours recall over precision. A false alarm costs an administrator a few seconds to reject, whereas a missed emergency may cost lives. Negation handling was rejected for a second reason: several critical phrases contain negators themselves, such as *hindi makahinga* ("cannot breathe") and *not breathing*.
 
 ## 2. Community verification thresholds
@@ -86,7 +91,7 @@ Each administrator acknowledges a report separately (`acknowledge_critical_repor
 The abstract states that crowdsourced verification limits duplicate reports. Two features support this without ever delaying a report.
 
 ### 3.1 Similar report warning (residents)
-While a resident fills in the New Report form, the app calls `similar_reports(lat, lng, categories, barangay)` once a location in Cuenca and at least one category are set (debounced by about 0.6 seconds, and again when they change). The function returns at most three active reports that share a category with the draft, were created within the time window, and are not the resident's own:
+While a resident fills in the New Report form, the app calls `similar_reports(lat, lng, categories, barangay)` once a location in Cuenca and at least one category are set (debounced by about 0.6 seconds, and again when they change). The function returns at most three active reports **of the same report type** that share a category with the draft, were created within the time window, and are not the resident's own:
 
 | Setting (`community_thresholds`) | Default | Range | Meaning |
 |---|---|---|---|
@@ -102,7 +107,7 @@ The resident then chooses:
 The check never blocks or delays sending. It runs in the background, sending never waits for it, and it is skipped silently when the device is offline (drafts are saved to the outbox as before) or when the request fails. Critical reports are therefore sent, triaged, and alerted exactly as before.
 
 ### 3.2 Possible duplicates (administrators)
-The administrator report page (`/admin/command/:id`) lists up to ten **Possible Duplicates** from `possible_duplicate_reports(report_id)`: reports with a shared category, within the same radius, and created within the time window before or after the report, of any status. Administrators see the descriptions so they can compare reports before choosing Mark as Duplicate. The function is limited to administrators.
+The administrator report page (`/admin/command/:id`) lists up to ten **Possible Duplicates** from `possible_duplicate_reports(report_id)`: reports of the same type with a shared category, within the same radius, and created within the time window before or after the report, of any status. Administrators see the descriptions so they can compare reports before choosing Mark as Duplicate. The function is limited to administrators.
 
 ### 3.3 Evaluation measure
 The share of reports sent after a warning can be computed for the evaluation chapter:
@@ -126,7 +131,9 @@ The rules are verified with pgTAP:
 | `supabase/tests/006_keywords_triage.test.sql` | List editing, normalization of terms, and access control |
 | `supabase/tests/028_critical_alerts.test.sql` | Administrator alerts: acknowledgements per administrator and append-only, the Critical panel unchanged after acknowledging, recipients limited to active administrators, and the push request on a critical insert and on a false-to-true change only (45 assertions) |
 | `supabase/tests/029_vote_barangay_rule.test.sql` | Votes allowed in the own and followed barangays and refused elsewhere (also by direct insert), reports without a barangay, unfollowing, withdrawing, and the existing own-report and closed-report messages (22 assertions) |
-| `supabase/tests/030_similar_reports.test.sql` | Radius, time window, shared category, own and closed reports excluded, at most three, rounding, sensitive reports by barangay with no distance or time, `can_confirm`, access by role and consent, possible duplicates for administrators, threshold limits, and the `similar_warning_shown` flag (38 assertions) |
+| `supabase/tests/030_similar_reports.test.sql` | Radius, time window, shared category, own and closed reports excluded, at most three, rounding, sensitive reports by barangay with no distance or time, `can_confirm`, access by role and consent, possible duplicates for administrators, threshold limits, the `similar_warning_shown` flag, and same-type matching only (42 assertions) |
+| `supabase/tests/032_report_types.test.sql` | One type per category, office types, the legacy mapping ("Emergency wins"), every report typed and consistent, `submit_report` refusing mixed or wrong-type categories, direct type changes refused, triage suggestions for both types, and a critical community issue reaching the administrator alerts (48 assertions) |
+| `supabase/tests/033_report_type_routing.test.sql` | `route_report` limited to offices of the report's type, existing routes kept, and `reclassify_report`: administrators only, a reason, the other type, categories of that type, no active route, closed reports refused, history, audit, timeline, and the reporter's notification; a critical report stays critical (31 assertions) |
 
 All corpus texts are fictitious.
 
@@ -134,5 +141,6 @@ All corpus texts are fictitious.
 - **Inflected forms.** Filipino affixes and infixes produce many forms of a word (for example, *nasunugan*). Each variant must be added to the list as a separate keyword; the system does not stem words.
 - **Misspellings.** Elongated spellings (*sunoggg*) and misspellings are not matched.
 - **Small vote counts.** Community thresholds assume enough verified residents near an incident. In sparsely populated barangays, most reports will remain *pending*. Limiting votes to own and followed barangays reduces the pool of voters further.
-- **Similar report matching.** Matching uses only categories, distance, and time, not the text. Two different incidents close together may be shown as similar, and the same incident reported under different categories is not detected.
+- **Similar report matching.** Matching uses only the report type, categories, distance, and time, not the text. Two different incidents close together may be shown as similar, and the same incident reported under different categories is not detected.
+- **Report type chosen by the resident.** A resident may choose the wrong form. Critical keywords still flag a community issue for administrators, but a routine emergency sent as a community issue waits in the ordinary queue until an administrator reclassifies it.
 - **Starter lists.** The keyword lists in the seed data are drafts. They should be validated with the MDRRMO and native speakers before deployment.
