@@ -1,11 +1,11 @@
 -- Similar report warning and possible duplicates (migration
--- 20261208000200): radius, time window, shared category, own and closed
+-- 20261208000200, and same type only from 20261210000400): radius, time window, shared category, own and closed
 -- reports excluded, sensitive reports by barangay without distance, access
 -- by role, threshold limits, and the submit_report flag.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(38);
+select plan(42);
 
 -------------------------------------------------------------------------------
 -- Fixtures. P = (13.8600, 121.0000), away from the seed data; 0.000904
@@ -195,6 +195,23 @@ reset role;
 select is((select array_agg(similar_warning_shown order by client_uuid) from public.reports
            where client_uuid in ('e3000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000002')),
           array[true, false], 'submit_report stores the warning flag (default false)');
+
+-------------------------------------------------------------------------------
+-- Same report type only (20261210000400)
+-------------------------------------------------------------------------------
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng, barangay_id, created_at) values
+  (pg_temp.rid('41'), gen_random_uuid(), 'e1000000-0000-4000-8000-00000000000b',
+   'Clogged canal beside the flooded road (test).', 13.8600 + 30 * 0.00000904, 121.0000, 6, now() - interval '1 hour');
+insert into public.report_categories (report_id, category, position) values (pg_temp.rid('41'), 'road', 1);
+select pg_temp.login('e1000000-0000-4000-8000-00000000000a');
+select is(pg_temp.similar('{road}'), array[pg_temp.rid('41')], 'a community issue matches community issues nearby');
+select ok(not (pg_temp.similar('{flood}') && array[pg_temp.rid('41')]),
+  'an emergency never matches a community issue at the same place');
+select is(pg_temp.similar('{flood,road}'), '{}'::uuid[], 'a list that mixes both types matches nothing');
+select pg_temp.login('e1000000-0000-4000-8000-0000000000ad');
+select ok(not exists (select 1 from public.possible_duplicate_reports(pg_temp.rid('1')) d where d.id = pg_temp.rid('41')),
+  'possible duplicates of an emergency never include a community issue');
+reset role;
 
 select * from finish();
 rollback;

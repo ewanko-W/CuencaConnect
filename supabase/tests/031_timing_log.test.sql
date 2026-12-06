@@ -7,7 +7,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(50);
+select plan(52);
 
 -------------------------------------------------------------------------------
 -- Fixtures: resident R (reporter), resident S, admin A, office staff F.
@@ -31,9 +31,9 @@ create function pg_temp.n(p_event text default null) returns int language sql se
   select count(*)::int from public.timing_events where p_event is null or event = p_event
 $$;
 create function pg_temp.new_report(p_id text, p_reporter text) returns void language sql as $$
-  insert into public.reports (id, client_uuid, reporter_id, description, lat, lng, barangay_id, gps_accuracy_m)
+  insert into public.reports (id, client_uuid, reporter_id, report_type, description, lat, lng, barangay_id, gps_accuracy_m)
   values (('e2000000-0000-4000-8000-00000000000' || p_id)::uuid, ('e3000000-0000-4000-8000-00000000000' || p_id)::uuid,
-          ('e1000000-0000-4000-8000-' || p_reporter)::uuid, 'Timing test report text.', 13.91, 121.05, 6, 8);
+          ('e1000000-0000-4000-8000-' || p_reporter)::uuid, 'community_issue', 'Timing test report text.', 13.91, 121.05, 6, 8);
   insert into public.report_categories (report_id, category, position)
   values (('e2000000-0000-4000-8000-00000000000' || p_id)::uuid, 'road', 1);
 $$;
@@ -50,7 +50,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 -------------------------------------------------------------------------------
 select columns_are('public', 'timing_events',
   array['id', 'subject_type', 'subject_id', 'client_ref', 'event', 'client_at', 'server_at', 'round_trip_ms',
-        'device_label', 'network', 'queued_offline', 'user_role', 'details'],
+        'device_label', 'network', 'queued_offline', 'user_role', 'details', 'report_type'],
   'timing_events has only timing columns (no description, name, reporter, or coordinates)');
 select is(
   array(select column_name::text from information_schema.columns
@@ -99,7 +99,7 @@ select is((select count(*)::int from public.audit_log where action = 'app_settin
 -- Who may log, and what is ignored
 -------------------------------------------------------------------------------
 select ok(not has_function_privilege('anon',
-  'public.log_timing_event(text, text, uuid, uuid, timestamptz, integer, text, text, boolean, jsonb)', 'execute'),
+  'public.log_timing_event(text, text, uuid, uuid, timestamptz, integer, text, text, boolean, jsonb, text)', 'execute'),
   'anonymous visitors cannot log');
 select ok(not has_function_privilege('anon', 'public.server_now()', 'execute'), 'anonymous visitors cannot read server_now');
 select ok(has_function_privilege('authenticated', 'public.server_now()', 'execute'), 'signed-in users can read server_now');
@@ -108,20 +108,23 @@ select ok(not has_function_privilege('authenticated', 'public.timing_log_on()', 
 select pg_temp.login('000000000001');
 select ok(abs(extract(epoch from public.server_now() - clock_timestamp())) < 1, 'server_now returns the server clock');
 select public.log_timing_event('report', 'report_send_tapped', null, pg_temp.ref('2'), now() - interval '2 seconds', 85,
-                               '  Phone A  ', 'wifi', false, null);
+                               '  Phone A  ', 'wifi', false, null, 'community_issue');
 reset role;
 select results_eq(
-  $$select event, client_ref, round_trip_ms, device_label, network, user_role::text, details
+  $$select event, client_ref, round_trip_ms, device_label, network, user_role::text, details, report_type::text
     from public.timing_events where event = 'report_send_tapped'$$,
-  $$values ('report_send_tapped', pg_temp.ref('2'), 85, 'Phone A', 'wifi', 'resident', null::jsonb)$$,
-  'a resident logs a tap with the corrected time, round trip, trimmed label, network, and role from the server');
+  $$values ('report_send_tapped', pg_temp.ref('2'), 85, 'Phone A', 'wifi', 'resident', null::jsonb, 'community_issue')$$,
+  'a resident logs a tap with the corrected time, round trip, trimmed label, network, report type, and role from the server');
 
 select pg_temp.login('000000000001');
-select public.log_timing_event('report', 'report_sent', pg_temp.rid('1'), pg_temp.ref('1'), now(), 85, 'Phone A', 'wifi');
+select public.log_timing_event('report', 'report_sent', pg_temp.rid('1'), pg_temp.ref('1'), now(), 85, 'Phone A', 'wifi',
+                               false, null, 'not_a_type');
 select public.log_timing_event('report', 'report_send_failed', null, pg_temp.ref('3'), now(), 85, 'Phone A', 'cellular',
                                true, '{"error_type": "network"}');
 reset role;
 select is(pg_temp.n('report_sent'), 1, 'a resident logs report_sent for their own report');
+select is((select report_type from public.timing_events where event = 'report_sent'), null::public.report_type,
+  'an unknown report type is stored as no type');
 select is((select queued_offline from public.timing_events where event = 'report_send_failed'), true,
   'a failed send keeps queued_offline and the error type');
 
@@ -171,18 +174,22 @@ select is((select array_agg(user_role::text order by event) from public.timing_e
   'admins log dashboard and critical banner events');
 
 select pg_temp.login('000000000002');
-select public.log_timing_event('alert', 'alert_shown_in_app', pg_temp.aid('1'), null, now(), 120, 'Phone B', 'cellular');
+select public.log_timing_event('alert', 'alert_shown_in_app', pg_temp.aid('1'), null, now(), 120, 'Phone B', 'cellular',
+                               false, null, 'emergency');
 reset role;
 select is(pg_temp.n('alert_shown_in_app'), 1, 'any signed-in user logs that an alert was shown');
+select is((select report_type from public.timing_events where event = 'alert_shown_in_app'), null::public.report_type,
+  'alerts never have a report type');
 
 -------------------------------------------------------------------------------
 -- Server events while on
 -------------------------------------------------------------------------------
 select pg_temp.new_report('2', '000000000001');
 select results_eq(
-  $$select subject_type, subject_id, client_ref, client_at, user_role::text from public.timing_events where event = 'report_stored'$$,
-  $$values ('report', pg_temp.rid('2'), pg_temp.ref('2'), null::timestamptz, null::text)$$,
-  'a new report writes report_stored with its client_ref (server time only)');
+  $$select subject_type, subject_id, client_ref, client_at, user_role::text, report_type::text
+    from public.timing_events where event = 'report_stored'$$,
+  $$values ('report', pg_temp.rid('2'), pg_temp.ref('2'), null::timestamptz, null::text, 'community_issue')$$,
+  'a new report writes report_stored with its client_ref and type (server time only)');
 select pg_temp.new_alert('2');
 select is((select subject_id from public.timing_events where event = 'alert_created'), pg_temp.aid('2'),
   'a new alert writes alert_created');
@@ -217,9 +224,9 @@ select pg_temp.login('0000000000a1');
 select is((select count(*)::int from public.timing_events), pg_temp.n(), 'admins read every row');
 select throws_ok($$delete from public.timing_events$$, '42501', null, 'even admins delete only through Clear Log');
 select results_eq(
-  $$select report_id, device_label, network, lat, lng, gps_accuracy_m from public.timing_gps_reports()$$,
-  $$values (pg_temp.rid('2'), 'Phone A', 'wifi', 13.91::float8, 121.05::float8, 8::real)$$,
-  'the GPS export lists test reports with coordinates, accuracy, and the device that sent them');
+  $$select report_id, report_type::text, device_label, network, lat, lng, gps_accuracy_m from public.timing_gps_reports()$$,
+  $$values (pg_temp.rid('2'), 'community_issue', 'Phone A', 'wifi', 13.91::float8, 121.05::float8, 8::real)$$,
+  'the GPS export lists test reports with their type, coordinates, accuracy, and the device that sent them');
 select is(public.clear_timing_log(), 10, 'Clear Log removes every row and returns the count');
 reset role;
 select is(pg_temp.n(), 0, 'the log is empty after Clear Log');

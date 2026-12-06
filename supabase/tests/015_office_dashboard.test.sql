@@ -20,20 +20,20 @@ insert into auth.users (id, email, raw_app_meta_data) values
   ('a7000000-0000-4000-8000-00000000000b', 'dash.staff.y@example.test', '{"cc_role":"office_staff","cc_office_id":"961"}'),
   ('a7000000-0000-4000-8000-000000000009', 'dash.admin@example.test', '{"cc_role":"admin"}');
 
--- R1 critical fire (today), R2 flood (10 days ago), R3 road (removed from X), R4 only for Y.
+-- R1 critical fire (today), R2 flood (10 days ago), R3 other emergency (removed from X), R4 only for Y.
 insert into public.reports (id, client_uuid, reporter_id, description, lat, lng, created_at, barangay_id) values
   ('a8000000-0000-4000-8000-000000000001', gen_random_uuid(), 'a7000000-0000-4000-8000-000000000001',
    'May sunog sa likod ng paaralan.', 13.88, 121.03, now(), 6),
   ('a8000000-0000-4000-8000-000000000002', gen_random_uuid(), 'a7000000-0000-4000-8000-000000000001',
    'Flooded street near the creek.', 13.88, 121.03, now() - interval '10 days', 6),
   ('a8000000-0000-4000-8000-000000000003', gen_random_uuid(), 'a7000000-0000-4000-8000-000000000001',
-   'Pothole that was routed by mistake.', 13.88, 121.03, now() - interval '1 day', 6),
+   'Fallen tree that was routed by mistake.', 13.88, 121.03, now() - interval '1 day', 6),
   ('a8000000-0000-4000-8000-000000000004', gen_random_uuid(), 'a7000000-0000-4000-8000-000000000001',
    'Fire report for office Y only.', 13.88, 121.03, now() - interval '2 days', 6);
 insert into public.report_categories (report_id, category, position) values
   ('a8000000-0000-4000-8000-000000000001', 'fire', 1),
   ('a8000000-0000-4000-8000-000000000002', 'flood', 1),
-  ('a8000000-0000-4000-8000-000000000003', 'road', 1),
+  ('a8000000-0000-4000-8000-000000000003', 'other_emergency', 1),
   ('a8000000-0000-4000-8000-000000000004', 'fire', 1);
 
 create function pg_temp.login(p_user text) returns void language sql as $$
