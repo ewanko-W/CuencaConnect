@@ -236,8 +236,9 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Feature | Route | Who |
 |---|---|---|
 | Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
+| Similar report warning: while the form is filled in, the app looks for active reports with a shared category nearby (within 150 m and 24 hours by default; medical and crime reports by barangay only) and shows **A Similar Report May Already Exist** with **Confirm This Report Instead** or **Send My Report Anyway**; it never blocks or delays sending and is skipped offline | `/app/report` | Verified residents |
 | My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status; statuses update live, reports with a new update are marked **New Update**, and the **My Reports** tab shows the number of unread updates (opening a report marks them as read) | `/app/reports` | Verified residents |
-| Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report); no device location used | `/app/map` | Verified residents |
+| Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report, only in the resident's own and followed barangays; a vote can always be withdrawn); no device location used | `/app/map` | Verified residents |
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
 | Profile: language, up to 5 followed barangays, and **Notifications**: Web Push on or off for this device, and the **Report Updates** switch (on by default) for status updates on the resident's own reports | `/app/profile` | All residents |
 | Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, or reopened, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
@@ -259,15 +260,26 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Map and priority table with filters; open critical reports are always shown | `/admin/command` |
 | Critical report alerts on every admin page: a banner with the category, barangay, and time (**Open Report**, **Mark as Seen**), a repeating tone (**Enable Sound**, **Mute Sound**), and the count in the tab title, e.g. "(2) Critical Report - CuencaConnect". Marking as seen affects only that admin; the Critical panel keeps every open critical report | every `/admin` page |
 | **Turn On Notifications** in the admin header: a notification on the computer ("Critical Report: Fire, Barangay Dita") that stays until it is clicked, even when the dashboard is closed | every `/admin` page |
-| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
+| Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history; **Possible Duplicates** (reports with a shared category nearby and close in time, with descriptions and links) | `/admin/command/:id` |
 | Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
-| English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |
+| English and Filipino keyword lists, triage preview, community thresholds, and the similar-report radius (50 to 1000 m) and time window (1 to 72 hours) | `/admin/keywords` |
 | News: drafts, publishing to all of Cuenca or selected barangays, pinning, archiving, a photo (public, without faces or personal data), and the personal-data warning | `/admin/announcements` |
 | Citizen's Charter: each office's hours and contact numbers, and its services with reorderable requirements and steps, published or kept as drafts | `/admin/services` |
 | Projects: create, edit, publish, or delete a project with its location on the map; up to 10 photos; progress updates (the latest one sets the progress percentage) | `/admin/projects`, `/admin/projects/new`, `/admin/projects/:id` |
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
 | Append-only audit log of admin actions | `/admin/audit` |
+
+### Evaluating the similar report warning
+Each report records whether the warning was shown before it was sent (`reports.similar_warning_shown`). For the evaluation, run this in the SQL editor:
+
+```sql
+select count(*) filter (where similar_warning_shown) as sent_after_warning,
+       count(*) as all_reports
+from public.reports;
+```
+
+Confirmations given instead of a new report are counted as ordinary votes (`report_votes`). See `docs/triage-and-community-verification.md`, Section 3.
 
 ### Weather in Cuenca (Open-Meteo)
 The card is informational only: it never creates alerts or reports. The same rules apply to the Flutter app later.

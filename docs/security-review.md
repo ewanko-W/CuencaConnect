@@ -37,6 +37,11 @@
 | | Acknowledgements are per admin and append-only (no update, delete, or truncate); an admin cannot acknowledge for another admin; each first acknowledgement is audited; acknowledging never hides a report from the Critical panel | Pass | `028_critical_alerts` |
 | | Critical push recipients and the delivery log are service-role only; recipients are active admins only (no residents, office staff, or banned admins); the request sent by the database carries only the kind and report id | Pass | `028_critical_alerts` |
 | | Critical push text names only the main category and barangay; never the description, media, or reporter | Pass | Vitest: `pushPayload.test.ts` |
+| Community votes | Confirm and Dispute only for reports in the voter's own or followed barangays, enforced by trigger (also for direct inserts); reports without a barangay refused; withdrawing always allowed; `user_barangay_ids` not callable by clients, so no one can look up another person's barangays; no device location used | Pass | `029_vote_barangay_rule` |
+| Similar reports | `similar_reports` only for verified residents with the current notice (office staff, admins, unverified users, and old consent refused); at most 3 rows; never the description, reporter, media, or coordinates; distance rounded to 10 m; the caller's own reports excluded | Pass | `030_similar_reports` |
+| | Medical and crime reports matched by barangay, not by radius, and returned without distance, status, or time, so moving the pin cannot locate them | Pass | `030_similar_reports` |
+| | `possible_duplicate_reports` (with descriptions) only for admins; radius and window limited by CHECK constraints (50 to 1000 m, 1 to 72 h) and editable only by admins, audited | Pass | `030_similar_reports` |
+| | The check never blocks sending: it runs in the background, is skipped offline or on error, and sending never waits for it | Pass | Vitest: `similar-reports.test.tsx` |
 | Civic content | News and Citizen's Charter tables: only admins write; residents read only published rows (news limited to their barangay); drafts hidden from residents; office staff read only their own office's draft services | Pass | `021_announcements`, `022_citizens_charter` |
 | | `civic-media` bucket: public read, but only admins upload, replace or delete, only in the allowed folders; JPEG, PNG or WebP up to 5 MB; images re-encoded on the device (EXIF removed) | Pass | `021_announcements` |
 | | Every admin create, update and delete on news and Charter tables is written to the audit log | Pass | `021_announcements`, `022_citizens_charter` |
@@ -84,6 +89,9 @@
 | Notifications are kept indefinitely | Each row holds only the report, the event, office ids, and times. For production, add a retention period (for example, delete read notifications after 12 months). |
 | Critical report alerts depend on the browser | Web Push may be delayed or blocked (browser closed, notifications blocked, push service outage), and browsers play the tone only after a click. The banner and the Critical panel do not depend on either; the command center should stay open on a staffed computer. |
 | Admins with push turned on also receive municipality-wide alerts | The same browser subscription serves alerts and critical reports. This is acceptable: admins write those alerts. |
+| Distances to non-sensitive reports | A verified resident can learn that a non-sensitive report (for example, a flood or a pothole) exists near any point in Cuenca, with its distance rounded to 10 m, by moving the pin. This reveals only incidents that are usually visible in public, never the reporter or description; results are limited to 3 per check and to the time window. Keep the radius small and rely on rate limits if abuse appears. |
+| The flag records only that the warning was shown | `similar_warning_shown` does not record when a resident chose **Confirm This Report Instead**; that choice is counted as an ordinary vote. The evaluation should describe it as "reports sent after a warning", not as "duplicates prevented". |
+| Voting limited to familiar barangays | Residents near a barangay boundary cannot vote on an incident across the boundary unless they follow that barangay. This is intended (the device location is never used); they can follow up to five barangays in Profile. |
 
 ## 4. How to re-run the checks
 ```bash

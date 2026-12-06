@@ -42,6 +42,8 @@ A report such as *"Walang sunog, usok lang"* ("No fire, just smoke") is still fl
 
 Verified residents may **Confirm** or **Dispute** a nearby report, with one vote per user per report. The votes are compared with three thresholds stored in the single-row table `public.community_thresholds`, which administrators edit at `/admin/keywords`.
 
+**Who may vote.** Verified residents with the current privacy consent may vote only on reports in their own barangay or in a barangay they follow (at most five). This matches what they can see on the map, "Reports in My Barangays", which also uses only the barangays and never the device location. The rule is enforced in the database by the trigger `check_report_vote`, which calls the internal function `user_barangay_ids`; a vote elsewhere is refused with the message "You can confirm or dispute only reports in your barangay or the barangays you follow." A report without a barangay cannot be voted on. Withdrawing a vote is always allowed. Unfollowing a barangay keeps a vote already cast, but the vote can no longer be changed. Restricting votes to familiar barangays makes the community status a better reflection of local knowledge and limits voting on incidents a resident cannot have seen.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `min_confirms` | 3 | Minimum confirmations for a report to be *confirmed* |
@@ -80,7 +82,41 @@ The abstract states that administrators are alerted immediately when a report co
 
 Each administrator acknowledges a report separately (`acknowledge_critical_report`, written to the audit log). Acknowledging stops only that administrator's banner and tone. It never removes the report from the Critical panel, so rule 5 above still holds.
 
-## 3. Verification
+## 3. Limiting duplicate reports
+The abstract states that crowdsourced verification limits duplicate reports. Two features support this without ever delaying a report.
+
+### 3.1 Similar report warning (residents)
+While a resident fills in the New Report form, the app calls `similar_reports(lat, lng, categories, barangay)` once a location in Cuenca and at least one category are set (debounced by about 0.6 seconds, and again when they change). The function returns at most three active reports that share a category with the draft, were created within the time window, and are not the resident's own:
+
+| Setting (`community_thresholds`) | Default | Range | Meaning |
+|---|---|---|---|
+| `similar_radius_m` | 150 | 50 to 1000 | Search radius around the pin, in metres (`st_dwithin`) |
+| `similar_window_hours` | 24 | 1 to 72 | How far back to look, in hours |
+
+For each match the card shows the main category, the distance rounded to 10 m, the time, the status, and the community status. Medical and crime reports are matched by **barangay** instead of by radius and show only the category and the barangay, because a radius search would let a person locate a sensitive report by moving the pin. The description, the reporter, media, and coordinates are never returned.
+
+The resident then chooses:
+- **Confirm This Report Instead.** Casts a Confirm vote on the existing report and sends nothing. It is offered only when the voting rule in Section 2 allows it (`can_confirm`).
+- **Send My Report Anyway.** Sends the report as usual and records `reports.similar_warning_shown = true`.
+
+The check never blocks or delays sending. It runs in the background, sending never waits for it, and it is skipped silently when the device is offline (drafts are saved to the outbox as before) or when the request fails. Critical reports are therefore sent, triaged, and alerted exactly as before.
+
+### 3.2 Possible duplicates (administrators)
+The administrator report page (`/admin/command/:id`) lists up to ten **Possible Duplicates** from `possible_duplicate_reports(report_id)`: reports with a shared category, within the same radius, and created within the time window before or after the report, of any status. Administrators see the descriptions so they can compare reports before choosing Mark as Duplicate. The function is limited to administrators.
+
+### 3.3 Evaluation measure
+The share of reports sent after a warning can be computed for the evaluation chapter:
+
+```sql
+select count(*) filter (where similar_warning_shown) as sent_after_warning,
+       count(*) as all_reports,
+       round(100.0 * count(*) filter (where similar_warning_shown) / nullif(count(*), 0), 1) as percent
+from public.reports;
+```
+
+A confirmation given instead of a report is counted as an ordinary vote; the flag does not record it.
+
+## 4. Verification
 The rules are verified with pgTAP:
 
 | Test file | Coverage |
@@ -89,11 +125,14 @@ The rules are verified with pgTAP:
 | `supabase/tests/009_community_thresholds.test.sql` | Threshold boundaries, map visibility, disputed critical reports, threshold editing and auditing (26 assertions) |
 | `supabase/tests/006_keywords_triage.test.sql` | List editing, normalization of terms, and access control |
 | `supabase/tests/028_critical_alerts.test.sql` | Administrator alerts: acknowledgements per administrator and append-only, the Critical panel unchanged after acknowledging, recipients limited to active administrators, and the push request on a critical insert and on a false-to-true change only (45 assertions) |
+| `supabase/tests/029_vote_barangay_rule.test.sql` | Votes allowed in the own and followed barangays and refused elsewhere (also by direct insert), reports without a barangay, unfollowing, withdrawing, and the existing own-report and closed-report messages (22 assertions) |
+| `supabase/tests/030_similar_reports.test.sql` | Radius, time window, shared category, own and closed reports excluded, at most three, rounding, sensitive reports by barangay with no distance or time, `can_confirm`, access by role and consent, possible duplicates for administrators, threshold limits, and the `similar_warning_shown` flag (38 assertions) |
 
 All corpus texts are fictitious.
 
-## 4. Limitations
+## 5. Limitations
 - **Inflected forms.** Filipino affixes and infixes produce many forms of a word (for example, *nasunugan*). Each variant must be added to the list as a separate keyword; the system does not stem words.
 - **Misspellings.** Elongated spellings (*sunoggg*) and misspellings are not matched.
-- **Small vote counts.** Community thresholds assume enough verified residents near an incident. In sparsely populated barangays, most reports will remain *pending*.
+- **Small vote counts.** Community thresholds assume enough verified residents near an incident. In sparsely populated barangays, most reports will remain *pending*. Limiting votes to own and followed barangays reduces the pool of voters further.
+- **Similar report matching.** Matching uses only categories, distance, and time, not the text. Two different incidents close together may be shown as similar, and the same incident reported under different categories is not detected.
 - **Starter lists.** The keyword lists in the seed data are drafts. They should be validated with the MDRRMO and native speakers before deployment.

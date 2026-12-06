@@ -90,6 +90,29 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   unrouted and regardless of votes.
 - Keyword triage uses editable English and Filipino keyword lists
   stored in the database.
+- Confirm and Dispute (report_votes, cast_vote) are allowed only for
+  reports in the voter's own barangay or a followed barangay
+  (user_barangay_ids, internal; check_report_vote raises "You can confirm
+  or dispute only reports in your barangay or the barangays you follow.").
+  A report without a barangay cannot be voted on. Withdrawing is always
+  allowed; unfollowing keeps an existing vote counted but it can no longer
+  be changed. The device location is never used. Seeds add follows rather
+  than relaxing the rule.
+- Similar report warning (never blocks sending; critical reports are never
+  hidden or delayed): the New Report page calls similar_reports(lat, lng,
+  categories, barangay) in the background (debounced, skipped offline or
+  on error). Verified residents with the current consent only; at most 3
+  active reports with a shared category within
+  community_thresholds.similar_radius_m (50 to 1000, default 150) and
+  similar_window_hours (1 to 72, default 24), excluding the caller's own;
+  distance rounded to 10 m; never the description, reporter, media, or
+  coordinates. Medical and crime matches are found by barangay, not by
+  radius, and show only the category and barangay. "Confirm This Report
+  Instead" (only when can_confirm) casts a confirm vote and sends nothing;
+  "Send My Report Anyway" sends with reports.similar_warning_shown = true
+  (submit_report p_similar_warning_shown). Admins see Possible Duplicates
+  on /admin/command/:id (possible_duplicate_reports, admins only, with
+  descriptions). Both settings are edited on /admin/keywords.
 
 ### Alerts
 - Alerts use realtime in-app updates and Web Push, targeted by barangay.
