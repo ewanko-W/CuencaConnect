@@ -10,7 +10,7 @@ vi.mock('../../components/map/BaseMap', () => ({
 }))
 vi.mock('../../lib/reports/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../lib/reports/api')>()
-  return { ...actual, fetchNearbyReports: vi.fn() }
+  return { ...actual, fetchNearbyReports: vi.fn(), castVote: vi.fn() }
 })
 
 const road: MapReport = {
@@ -58,5 +58,19 @@ describe('Reports in My Barangays', () => {
     expect(screen.getByRole('article', { name: 'Road report' })).toHaveTextContent('Have you seen this?')
     const hint = screen.getByText(/Follow more barangays in your/)
     expect(within(hint).getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/app/profile')
+  })
+
+  it('shows the barangay rule when a vote is refused', async () => {
+    vi.mocked(reportsApi.fetchNearbyReports).mockResolvedValue([road])
+    vi.mocked(reportsApi.castVote).mockRejectedValue(
+      new Error('You can confirm or dispute only reports in your barangay or the barangays you follow.'),
+    )
+    const user = userEvent.setup()
+    renderWithAuth('/app/map', authAs('resident', { profile: makeProfile('resident', { verification_status: 'approved' }) }))
+    await user.click(await screen.findByRole('button', { name: /Road.*Dita/ }))
+    await user.click(screen.getByRole('button', { name: /Confirm/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'You can confirm or dispute only reports in your barangay or the barangays you follow.',
+    )
   })
 })

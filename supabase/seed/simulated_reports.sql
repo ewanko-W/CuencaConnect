@@ -53,6 +53,8 @@ declare
   v_target text;
   v_offices smallint[];
   v_created timestamptz;
+  v_barangay smallint;
+  v_voter uuid;
   i integer;
   j integer;
 begin
@@ -88,6 +90,18 @@ begin
   update public.profiles set verification_status = 'approved'
   where id::text like '5100____-0000-4000-8000-000000000000';
 
+  -- Each simulated resident follows 3 other barangays (residents confirm or
+  -- dispute only reports in their own or followed barangays).
+  insert into public.followed_barangays (user_id, barangay_id)
+  select p.id, f.id
+  from public.profiles p
+  cross join lateral (
+    select b.id from public.barangays b
+    where b.id is distinct from p.barangay_id
+    order by random() limit 3
+  ) f
+  where p.id::text like '5100____-0000-4000-8000-000000000000';
+
   -- Reports.
   for i in 1..60 loop
     j := 1 + floor(random() * array_length(v_templates, 1))::int;
@@ -109,7 +123,7 @@ begin
       (1 + floor(random() * 21))::smallint,
       v_created
     )
-    returning id into v_report;
+    returning id, barangay_id into v_report, v_barangay;
 
     -- Categories: the template's category; accidents are also medical.
     insert into public.report_categories (report_id, category, position)
@@ -174,14 +188,16 @@ begin
                                    * interval '2 hours'
     where h.report_id = v_report;
 
-    -- Votes from other simulated residents on open reports (75% confirm).
+    -- Votes on open reports (75% confirm) from other simulated residents
+    -- whose own or followed barangays include the report's barangay.
     if v_target not in ('resolved', 'rejected') then
       for j in 1..12 loop
-        continue when ('5100' || lpad(j::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid = v_user;
-        continue when random() > 0.35;
+        v_voter := ('5100' || lpad(j::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid;
+        continue when v_voter = v_user;
+        continue when not (v_barangay = any (public.user_barangay_ids(v_voter)));
+        continue when random() > 0.8;
         insert into public.report_votes (report_id, voter_id, vote)
-        values (v_report, ('5100' || lpad(j::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid,
-                case when random() < 0.75 then 'confirm' else 'dispute' end::public.vote_type)
+        values (v_report, v_voter, case when random() < 0.75 then 'confirm' else 'dispute' end::public.vote_type)
         on conflict do nothing;
       end loop;
     end if;

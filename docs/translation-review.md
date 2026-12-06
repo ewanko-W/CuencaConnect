@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1189. Reviewed: 0.
+Strings: 1190. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -100,6 +100,7 @@ Strings: 1189. Reviewed: 0.
 | `serverErrors.rateLimited` | Too many reports in the last hour. For emergencies, call 911 or a hotline in the directory. | Masyadong maraming ulat sa nakaraang oras. Kung emergency, tumawag sa 911 o sa hotline sa direktoryo. |  |
 | `serverErrors.ownReportVote` | You cannot vote on your own report. | Hindi ka puwedeng bumoto sa sarili mong ulat. |  |
 | `serverErrors.votingClosed` | Voting is closed for this report. | Sarado na ang botohan para sa ulat na ito. |  |
+| `serverErrors.voteBarangay` | You can confirm or dispute only reports in your barangay or the barangays you follow. | Puwede ka lang kumpirmahin o kuwestiyunin ang mga ulat sa iyong barangay o sa mga barangay na sinusundan mo. |  |
 | `serverErrors.signInRequired` | Please sign in again. | Mag-sign in muli. |  |
 | `serverErrors.tooManyPhotos` | A report can have at most 3 photos. | Hanggang 3 larawan lamang ang puwede sa isang ulat. |  |
 | `serverErrors.routeFirst` | Route the report to an office first. | Ipasa muna ang ulat sa isang opisina. |  |

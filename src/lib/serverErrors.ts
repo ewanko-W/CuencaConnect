@@ -14,6 +14,7 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/Too many reports in the last hour/i, 'rateLimited'],
   [/cannot vote on your own report/i, 'ownReportVote'],
   [/Voting is closed/i, 'votingClosed'],
+  [/only reports in your barangay or the barangays you follow/i, 'voteBarangay'],
   [/Sign in to submit a report|JWT expired/i, 'signInRequired'],
   [/at most 3 photos/i, 'tooManyPhotos'],
   [/at least one category|needs at least one category/i, 'chooseCategory'],

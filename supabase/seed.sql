@@ -228,7 +228,16 @@ from public.reports r,
      (select report_id, min(id) as min_id from public.report_status_history group by report_id) first
 where h.report_id = r.id and first.report_id = r.id and r.id::text like 'a0000000-%';
 
--- Votes (one per user per report; never on one's own report).
+-- Followed barangays: residents confirm or dispute only reports in their own
+-- or followed barangays. Maria (Dita, 6) follows Ibabao (9); Pedro (Ibabao)
+-- follows Dita.
+insert into public.followed_barangays (user_id, barangay_id) values
+  ('00000000-0000-4000-8000-000000000004', 9),
+  ('00000000-0000-4000-8000-000000000005', 6)
+on conflict do nothing;
+
+-- Votes (one per user per report; never on one's own report; only in the
+-- voter's own or followed barangays).
 insert into public.report_votes (report_id, voter_id, vote) values
   ('a0000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000004', 'confirm'),
   ('a0000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000005', 'confirm')
@@ -274,6 +283,17 @@ $$;
 update public.profiles set verification_status = 'approved'
 where id in ('00000000-0000-4000-8000-000000000006', '00000000-0000-4000-8000-000000000007',
              '00000000-0000-4000-8000-000000000008');
+
+-- Ana (Dita) follows Ibabao and Barangay 14; Jose (Ibabao) follows Dita and
+-- Barangay 14; Liza (Barangay 14) follows Dita and Ibabao.
+insert into public.followed_barangays (user_id, barangay_id) values
+  ('00000000-0000-4000-8000-000000000006', 9),
+  ('00000000-0000-4000-8000-000000000006', 14),
+  ('00000000-0000-4000-8000-000000000007', 6),
+  ('00000000-0000-4000-8000-000000000007', 14),
+  ('00000000-0000-4000-8000-000000000008', 6),
+  ('00000000-0000-4000-8000-000000000008', 9)
+on conflict do nothing;
 
 -- Flood report (a1): confirmed by the community (4 confirmations).
 -- Streetlight report (a3): disputed (3 disputes) -> hidden from the residents' map.

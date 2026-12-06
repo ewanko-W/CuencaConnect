@@ -19,9 +19,11 @@ update public.profiles set consent_version = '2026-11-v2', consented_at = now() 
 where id = 'ae000000-0000-4000-8000-000000000001';
 
 -- A report by the other resident, open for votes.
-insert into public.reports (id, client_uuid, reporter_id, description, lat, lng) values
+-- In the voters' barangay (6): votes are allowed only in one's own or
+-- followed barangays.
+insert into public.reports (id, client_uuid, reporter_id, description, lat, lng, barangay_id) values
   ('af000000-0000-4000-8000-000000000001', gen_random_uuid(), 'ae000000-0000-4000-8000-000000000002',
-   'Open report for consent tests.', 13.88, 121.03);
+   'Open report for consent tests.', 13.88, 121.03, 6);
 insert into public.report_categories (report_id, category, position)
 values ('af000000-0000-4000-8000-000000000001', 'road', 1);
 

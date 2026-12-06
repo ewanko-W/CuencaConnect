@@ -14,6 +14,17 @@ describe('translateServerError', () => {
     expect(translateServerError(table)).toMatch(/^Hindi pa magagamit/)
   })
 
+  it('explains the barangay rule for Confirm and Dispute in both languages', async () => {
+    const message = 'You can confirm or dispute only reports in your barangay or the barangays you follow.'
+    await i18n.changeLanguage('en')
+    expect(translateServerError(message)).toBe(message)
+    await i18n.changeLanguage('fil')
+    expect(translateServerError(message)).toBe(
+      'Puwede ka lang kumpirmahin o kuwestiyunin ang mga ulat sa iyong barangay o sa mga barangay na sinusundan mo.',
+    )
+    await i18n.changeLanguage('en')
+  })
+
   it('keeps unknown messages as received', () => {
     expect(translateServerError('Something unexpected')).toBe('Something unexpected')
   })

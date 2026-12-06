@@ -106,6 +106,7 @@
     "rateLimited": "Too many reports in the last hour. For emergencies, call 911 or a hotline in the directory.",
     "ownReportVote": "You cannot vote on your own report.",
     "votingClosed": "Voting is closed for this report.",
+    "voteBarangay": "You can confirm or dispute only reports in your barangay or the barangays you follow.",
     "signInRequired": "Please sign in again.",
     "tooManyPhotos": "A report can have at most 3 photos.",
     "routeFirst": "Route the report to an office first.",
