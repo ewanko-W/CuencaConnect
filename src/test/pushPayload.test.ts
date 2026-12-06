@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
+  barangayLabel,
+  buildCriticalPushPayload,
+  CRITICAL_PUSH_OPTIONS,
+  criticalPushTitle,
+  REPORT_CATEGORIES,
+  type CriticalPushRecipient,
   buildPushPayload,
   buildReportPushPayload,
   joinNames,
@@ -155,5 +161,74 @@ describe('send-report-push payload', () => {
     expect(parseReportPushRequest({ kind: 'other', notification_id: id })).toBeNull()
     expect(parseReportPushRequest({ kind: 'status_update', notification_id: "x' or 1=1" })).toBeNull()
     expect(parseReportPushRequest(null)).toBeNull()
+  })
+})
+
+describe('send-report-push critical report payload', () => {
+  const admin: CriticalPushRecipient = {
+    subscription_id: 21,
+    endpoint: 'https://push.example.test/admin',
+    p256dh: 'key',
+    auth_key: 'auth',
+    language: 'en',
+    report_id: '0c6f2a52-6c1e-4d8a-9f0b-1b2c3d4e5f60',
+    main_category: 'fire',
+    barangay_name: 'Dita',
+  }
+
+  it('names only the category and barangay, and opens the Command Center', () => {
+    expect(buildCriticalPushPayload(admin)).toEqual({
+      kind: 'critical_report',
+      title: 'Critical Report: Fire, Barangay Dita',
+      body: 'Open the Command Center to review it.',
+      lang: 'en',
+      tag: `critical-${admin.report_id}`,
+      url: `/admin/command/${admin.report_id}`,
+      requireInteraction: true,
+    })
+    expect(CRITICAL_PUSH_OPTIONS).toEqual({ TTL: 3600, urgency: 'high' })
+  })
+
+  it('uses Filipino text and category names for Filipino admins', () => {
+    const payload = buildCriticalPushPayload({ ...admin, language: 'fil', main_category: 'utilities' })
+    expect(payload.title).toBe('Kritikal na Ulat: Kuryente/Tubig, Barangay Dita')
+    expect(payload.body).toBe('Buksan ang Command Center para suriin ito.')
+    expect(payload.lang).toBe('fil')
+  })
+
+  it('has an English and a Filipino name for every category', () => {
+    for (const category of REPORT_CATEGORIES) {
+      expect(REPORT_PUSH_TEXT.en.critical.categories[category]).toBeTruthy()
+      expect(REPORT_PUSH_TEXT.fil.critical.categories[category]).toBeTruthy()
+    }
+  })
+
+  it('does not repeat "Barangay" and handles a missing barangay', () => {
+    expect(barangayLabel('Barangay 1 (Poblacion)', 'en')).toBe('Barangay 1 (Poblacion)')
+    expect(barangayLabel('  ', 'en')).toBe('')
+    expect(criticalPushTitle('flood', null, 'en')).toBe('Critical Report: Flood')
+    expect(criticalPushTitle(null, 'Dita', 'fil')).toBe('Kritikal na Ulat: Iba pa, Barangay Dita')
+  })
+
+  it('never includes the description, media, or the reporter', () => {
+    const leaky = {
+      ...admin,
+      description: 'Smoke from the house of Juan near the chapel',
+      reporter_id: 'c1000000-0000-4000-8000-000000000001',
+      display_name: 'Maria Santos',
+      photo_paths: ['reports/x/photo.jpg'],
+    } as CriticalPushRecipient
+    const text = JSON.stringify(buildCriticalPushPayload(leaky))
+    expect(text).not.toMatch(/Smoke|Juan|chapel|Maria|c1000000|photo/)
+  })
+
+  it('accepts a critical report request with a report id only', () => {
+    const id = admin.report_id
+    expect(parseReportPushRequest({ kind: 'critical_report', report_id: id })).toEqual({
+      kind: 'critical_report',
+      report_id: id,
+    })
+    expect(parseReportPushRequest({ kind: 'critical_report', notification_id: id })).toBeNull()
+    expect(parseReportPushRequest({ kind: 'critical_report', report_id: 'not-a-uuid-but-thirty-six-chars-long' })).toBeNull()
   })
 })

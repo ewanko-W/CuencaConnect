@@ -20,7 +20,7 @@ export interface PushRecipient {
 
 /** What the service worker receives (src/sw/pushNotification.ts). */
 export interface PushPayload {
-  kind: 'alert' | 'report_update'
+  kind: 'alert' | 'report_update' | 'critical_report'
   title: string
   body: string
   lang: 'en' | 'fil'
@@ -29,6 +29,8 @@ export interface PushPayload {
   url: string
   /** Alerts only. */
   level?: AlertLevel
+  /** Critical reports only: the notification stays until the admin acts on it. */
+  requireInteraction?: boolean
 }
 
 /** Push services limit payloads to about 4 KB; alerts are kept short. */
@@ -111,6 +113,17 @@ interface ReportPushText {
   /** Used when a "routed" update has no office names. */
   routedNoOffice: string
   and: string
+  critical: CriticalPushText
+}
+
+interface CriticalPushText {
+  /** "{category}" and "{barangay}" are replaced. */
+  title: string
+  titleNoBarangay: string
+  /** "{name}" is replaced with the barangay name (not translated). */
+  barangay: string
+  body: string
+  categories: Record<ReportCategory, string>
 }
 
 /**
@@ -153,14 +166,82 @@ export function buildReportPushPayload(recipient: ReportPushRecipient): PushPayl
 /** Report updates are useful for a day and never need to wake the phone. */
 export const REPORT_PUSH_OPTIONS = { TTL: 24 * 3600, urgency: 'normal' as const }
 
+// ---------- Critical reports for admins (send-report-push) ----------
+
+/** public.report_category */
+export const REPORT_CATEGORIES = ['fire', 'flood', 'medical', 'crime', 'road', 'utilities', 'waste', 'other'] as const
+export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
+
+/** One row of public.critical_push_recipients(report_id): active admins only. */
+export interface CriticalPushRecipient {
+  subscription_id: number
+  endpoint: string
+  p256dh: string
+  auth_key: string
+  language: 'en' | 'fil'
+  report_id: string
+  main_category: ReportCategory | null
+  barangay_name: string | null
+}
+
+/** "Barangay Dita"; names that already start with "Barangay" are kept as written. */
+export function barangayLabel(name: string | null | undefined, language: 'en' | 'fil'): string {
+  const trimmed = (name ?? '').trim()
+  if (!trimmed) return ''
+  if (/^(barangay|brgy\.?)\s/i.test(trimmed)) return trimmed
+  return (REPORT_PUSH_TEXT[language] ?? REPORT_PUSH_TEXT.en).critical.barangay.replace('{name}', trimmed)
+}
+
+/** "Critical Report: Fire, Barangay Dita" (category and barangay only). */
+export function criticalPushTitle(
+  category: ReportCategory | null | undefined,
+  barangayName: string | null | undefined,
+  language: 'en' | 'fil',
+): string {
+  const text = (REPORT_PUSH_TEXT[language] ?? REPORT_PUSH_TEXT.en).critical
+  const categoryText = text.categories[category ?? 'other'] ?? text.categories.other
+  const barangay = barangayLabel(barangayName, language)
+  const title = barangay
+    ? text.title.replace('{category}', categoryText).replace('{barangay}', barangay)
+    : text.titleNoBarangay.replace('{category}', categoryText)
+  return shorten(title, 120)
+}
+
+/**
+ * Built only from the main category, the barangay name, the language, and
+ * the report id: never the description, media, or the reporter.
+ */
+export function buildCriticalPushPayload(recipient: CriticalPushRecipient): PushPayload {
+  const language = recipient.language === 'fil' ? 'fil' : 'en'
+  return {
+    kind: 'critical_report',
+    title: criticalPushTitle(recipient.main_category, recipient.barangay_name, language),
+    body: REPORT_PUSH_TEXT[language].critical.body,
+    lang: language,
+    tag: `critical-${recipient.report_id}`,
+    url: `/admin/command/${recipient.report_id}`,
+    requireInteraction: true,
+  }
+}
+
+/** Critical reports must reach admins now; after an hour the banner has taken over. */
+export const CRITICAL_PUSH_OPTIONS = { TTL: 3600, urgency: 'high' as const }
+
 /** Request kinds accepted by send-report-push; more can be added later. */
-export type ReportPushRequest = { kind: 'status_update'; notification_id: string }
+export type ReportPushRequest =
+  | { kind: 'status_update'; notification_id: string }
+  | { kind: 'critical_report'; report_id: string }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export function parseReportPushRequest(body: unknown): ReportPushRequest | null {
   if (typeof body !== 'object' || body === null) return null
-  const { kind, notification_id: id } = body as Record<string, unknown>
-  if (kind === 'status_update' && typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id)) {
-    return { kind, notification_id: id }
+  const { kind, notification_id: notificationId, report_id: reportId } = body as Record<string, unknown>
+  if (kind === 'status_update' && typeof notificationId === 'string' && UUID.test(notificationId)) {
+    return { kind, notification_id: notificationId }
+  }
+  if (kind === 'critical_report' && typeof reportId === 'string' && UUID.test(reportId)) {
+    return { kind, report_id: reportId }
   }
   return null
 }

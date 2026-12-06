@@ -12,7 +12,23 @@
       "reopened": "Your report was reopened for review."
     },
     "routedNoOffice": "Your report was sent to the responsible office.",
-    "and": "and"
+    "and": "and",
+    "critical": {
+      "title": "Critical Report: {category}, {barangay}",
+      "titleNoBarangay": "Critical Report: {category}",
+      "barangay": "Barangay {name}",
+      "body": "Open the Command Center to review it.",
+      "categories": {
+        "fire": "Fire",
+        "flood": "Flood",
+        "medical": "Medical",
+        "crime": "Crime",
+        "road": "Road",
+        "utilities": "Utilities",
+        "waste": "Waste",
+        "other": "Other"
+      }
+    }
   },
   "fil": {
     "title": "Update sa Ulat",
@@ -27,6 +43,22 @@
       "reopened": "Muling binuksan ang iyong ulat para suriin."
     },
     "routedNoOffice": "Ipinadala ang iyong ulat sa kinauukulang tanggapan.",
-    "and": "at"
+    "and": "at",
+    "critical": {
+      "title": "Kritikal na Ulat: {category}, {barangay}",
+      "titleNoBarangay": "Kritikal na Ulat: {category}",
+      "barangay": "Barangay {name}",
+      "body": "Buksan ang Command Center para suriin ito.",
+      "categories": {
+        "fire": "Sunog",
+        "flood": "Baha",
+        "medical": "Medikal",
+        "crime": "Krimen",
+        "road": "Daan",
+        "utilities": "Kuryente/Tubig",
+        "waste": "Basura",
+        "other": "Iba pa"
+      }
+    }
   }
 }

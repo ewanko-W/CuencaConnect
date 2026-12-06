@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1158. Reviewed: 0.
+Strings: 1170. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1176,3 +1176,15 @@ Strings: 1158. Reviewed: 0.
 | `push.report.events.reopened` | Your report was reopened for review. | Muling binuksan ang iyong ulat para suriin. |  |
 | `push.report.routedNoOffice` | Your report was sent to the responsible office. | Ipinadala ang iyong ulat sa kinauukulang tanggapan. |  |
 | `push.report.and` | and | at |  |
+| `push.report.critical.title` | Critical Report: {category}, {barangay} | Kritikal na Ulat: {category}, {barangay} |  |
+| `push.report.critical.titleNoBarangay` | Critical Report: {category} | Kritikal na Ulat: {category} |  |
+| `push.report.critical.barangay` | Barangay {name} | Barangay {name} |  |
+| `push.report.critical.body` | Open the Command Center to review it. | Buksan ang Command Center para suriin ito. |  |
+| `push.report.critical.categories.fire` | Fire | Sunog |  |
+| `push.report.critical.categories.flood` | Flood | Baha |  |
+| `push.report.critical.categories.medical` | Medical | Medikal |  |
+| `push.report.critical.categories.crime` | Crime | Krimen |  |
+| `push.report.critical.categories.road` | Road | Daan |  |
+| `push.report.critical.categories.utilities` | Utilities | Kuryente/Tubig |  |
+| `push.report.critical.categories.waste` | Waste | Basura |  |
+| `push.report.critical.categories.other` | Other | Iba pa |  |

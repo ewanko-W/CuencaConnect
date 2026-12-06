@@ -32,6 +32,27 @@ describe('notificationFromPush', () => {
     expect(spec?.options).toMatchObject({ tag: 'report-r1', renotify: true, data: { url: '/app/reports/r1' } })
   })
 
+  it('keeps critical report notifications on screen and opens the Command Center', () => {
+    const spec = notificationFromPush({
+      kind: 'critical_report',
+      title: 'Critical Report: Fire, Barangay Dita',
+      body: 'Open the Command Center to review it.',
+      lang: 'en',
+      tag: 'critical-r1',
+      url: '/admin/command/r1',
+    })
+    expect(spec?.options).toMatchObject({
+      tag: 'critical-r1',
+      renotify: true,
+      requireInteraction: true,
+      data: { url: '/admin/command/r1' },
+    })
+    expect(notificationFromPush({ kind: 'critical_report', title: 'x', url: 'https://evil.example' })?.options.data.url).toBe(
+      '/admin/command',
+    )
+    expect(notificationFromPush({ kind: 'alert', title: 'x' })?.options.requireInteraction).toBeUndefined()
+  })
+
   it('never opens another site and ignores payloads without a title', () => {
     expect(notificationFromPush({ kind: 'report_update', title: 'x', url: 'https://evil.example' })?.options.data.url).toBe(
       '/app/reports',
