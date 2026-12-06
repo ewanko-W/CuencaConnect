@@ -133,7 +133,7 @@ npm run test && npm run lint && npm run test:db && npm run check:secrets
 ```
 
 ### Web Push (optional)
-Alerts and report status updates always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, two Edge Functions (`send-alert-push` for alerts and `send-report-push` for report status updates), and three Vault secrets. Without them, alerts and report updates are saved and shown in the app as usual.
+Alerts and report status updates always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, two Edge Functions (`send-alert-push` for alerts and `send-report-push` for report status updates and critical reports for admins), and three Vault secrets. Without them, alerts and report updates are saved and shown in the app as usual.
 
 1. Generate VAPID keys (once): `npx -y web-push generate-vapid-keys`.
 2. Put the **public** key in `.env.local` as `VITE_VAPID_PUBLIC_KEY`, then restart `npm run dev`.
@@ -157,6 +157,8 @@ On Supabase Cloud:
    select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/send-report-push', 'report_push_function_url');
    ```
 4. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+
+To test critical report alerts: sign in as an admin on a computer and choose **Turn On Notifications** in the admin header (and **Enable Sound**). As a verified resident, send a report whose description contains a critical keyword such as "sunog". Every admin page shows the banner, plays the tone, and counts the report in the tab title; when the dashboard is closed, the computer shows "Critical Report: Fire, Barangay ...", which opens the report in the Command Center. Critical alerts use the same function, secrets, and Vault entries as report updates: after pulling this change, run `npx supabase db push` and redeploy `send-report-push`.
 
 To test report updates: sign in as a verified resident on a phone with notifications on, send a report, then accept or route it from `/admin/command` on a computer. My Reports changes at once, and the phone shows "Report Update". Turning **Report Updates** off in Profile stops the notifications but not the in-app updates.
 
@@ -255,6 +257,8 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Feature | Route |
 |---|---|
 | Map and priority table with filters; open critical reports are always shown | `/admin/command` |
+| Critical report alerts on every admin page: a banner with the category, barangay, and time (**Open Report**, **Mark as Seen**), a repeating tone (**Enable Sound**, **Mute Sound**), and the count in the tab title, e.g. "(2) Critical Report - CuencaConnect". Marking as seen affects only that admin; the Critical panel keeps every open critical report | every `/admin` page |
+| **Turn On Notifications** in the admin header: a notification on the computer ("Critical Report: Fire, Barangay Dita") that stays until it is clicked, even when the dashboard is closed | every `/admin` page |
 | Report detail: triage result, review (accept, reject, duplicate, reopen), routing to one or more offices with each office's status and return reason, removing an office that has not started, timeline, and routing history | `/admin/command/:id` |
 | Broadcast alerts in English (required) and Filipino (optional) to all of Cuenca or to selected barangays, with a warning when the text seems to contain personal data; sent as notifications to subscribed devices | `/admin/alerts` |
 | English and Filipino keyword lists, triage preview, community thresholds | `/admin/keywords` |

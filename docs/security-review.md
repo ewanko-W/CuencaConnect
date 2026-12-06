@@ -33,6 +33,10 @@
 | Report status notifications | One notification per real change of the overall status, inserted only by trigger; residents read only their own and may only mark them as read; office staff and admins read none | Pass | `027_report_notifications` |
 | | Report push recipients and the report delivery log are service-role only; the recipients respect the resident's "Report Updates" choice and never include the description, remarks, reasons, or names | Pass | `027_report_notifications` |
 | | Report push text is a fixed template (lock screens are visible to others): no description, remarks, return or review reasons, or names; the notification opens only a page of the app | Pass | `src/test/pushPayload.test.ts`, `src/test/pushNotification.test.ts` |
+| Critical report alerts | Only admins list unseen critical reports and acknowledge them; the list returns the id, main category, barangay, and time, never the description or the reporter | Pass | `028_critical_alerts` |
+| | Acknowledgements are per admin and append-only (no update, delete, or truncate); an admin cannot acknowledge for another admin; each first acknowledgement is audited; acknowledging never hides a report from the Critical panel | Pass | `028_critical_alerts` |
+| | Critical push recipients and the delivery log are service-role only; recipients are active admins only (no residents, office staff, or banned admins); the request sent by the database carries only the kind and report id | Pass | `028_critical_alerts` |
+| | Critical push text names only the main category and barangay; never the description, media, or reporter | Pass | Vitest: `pushPayload.test.ts` |
 | Civic content | News and Citizen's Charter tables: only admins write; residents read only published rows (news limited to their barangay); drafts hidden from residents; office staff read only their own office's draft services | Pass | `021_announcements`, `022_citizens_charter` |
 | | `civic-media` bucket: public read, but only admins upload, replace or delete, only in the allowed folders; JPEG, PNG or WebP up to 5 MB; images re-encoded on the device (EXIF removed) | Pass | `021_announcements` |
 | | Every admin create, update and delete on news and Charter tables is written to the audit log | Pass | `021_announcements`, `022_citizens_charter` |
@@ -78,6 +82,8 @@
 | Report update notifications on lock screens | The text never includes report details, but it shows that the person filed a report and, when it is sent to offices, which office has it (for example, the Municipal Health Office). Residents who share a phone can turn **Report Updates** off in Profile; in-app updates still appear. |
 | Push delivery depends on the browser's push service | Delivery is not guaranteed (phone off, battery saver, push service outage, iPhone not installed to the Home Screen). The in-app status, live updates, and unread badge remain the source of truth; the delivery log records each attempt. |
 | Notifications are kept indefinitely | Each row holds only the report, the event, office ids, and times. For production, add a retention period (for example, delete read notifications after 12 months). |
+| Critical report alerts depend on the browser | Web Push may be delayed or blocked (browser closed, notifications blocked, push service outage), and browsers play the tone only after a click. The banner and the Critical panel do not depend on either; the command center should stay open on a staffed computer. |
+| Admins with push turned on also receive municipality-wide alerts | The same browser subscription serves alerts and critical reports. This is acceptable: admins write those alerts. |
 
 ## 4. How to re-run the checks
 ```bash

@@ -109,6 +109,37 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   pg_net with a shared secret from Vault; the VAPID private key lives only
   in Edge Function secrets.
 
+### Critical report alerts for admins
+- Administrators are alerted at once when a report is critical, on every
+  /admin page, without changing the Critical panel (it still lists every
+  open critical report, whatever the votes, routing, or acknowledgements).
+- critical_report_acks (report, admin, seen_at): append-only; admins
+  insert only their own rows (acknowledge_critical_report, audited once)
+  and read all rows. unseen_critical_reports() (admins only) returns the
+  open critical reports the caller has not seen: id, main category,
+  barangay, and time; never the description or the reporter.
+- The admin area (AdminLayout, CriticalAlertsProvider) reloads it on
+  Realtime report changes, on returning to the tab, and when back online.
+  A banner (role="alert") on every admin page shows the count, category,
+  barangay, and time with Open Report and Mark as Seen; opening
+  /admin/command/:id counts as seen. The tab title becomes
+  "(2) Critical Report - CuencaConnect". A Web Audio tone repeats while
+  reports are unseen, only after Enable Sound or another click (browsers
+  block audio before a gesture); Mute Sound is remembered in localStorage
+  (cc.criticalSound). The banner works without sound.
+- Web Push: a report inserted as critical, or whose is_critical turns from
+  false to true (re-triage), calls send-report-push through pg_net
+  ({"kind": "critical_report", "report_id"}; same Vault secrets; a notice
+  when not configured). critical_push_recipients (service role only)
+  returns the subscriptions of active admins only (not banned or deleted
+  in Auth); critical_push_deliveries and record_critical_push_delivery
+  log attempts. Admins turn push on with Turn On Notifications in the
+  admin header (save_push_subscription).
+- Push text: "Critical Report: Fire, Barangay Dita" (main category and
+  barangay only, from reportPushText.json in the admin's language),
+  urgency high, TTL one hour, requireInteraction, URL /admin/command/:id,
+  one tag per report (critical-<id>).
+
 ### Report status notifications
 - report_notifications: one row for the reporter per real change of the
   overall reports.status or of the review outcome (accepted, routed,

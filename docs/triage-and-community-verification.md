@@ -71,6 +71,15 @@ The following rules hold together:
 4. Priority puts severity first (`priority_score = 100 × severity rank + votes`, with the vote effect capped at ±49), so a disputed critical report always outranks any high-severity report.
 5. The Command Center's critical panel lists every open critical report, whatever the filters.
 
+### 2.3 Alerting administrators
+The abstract states that administrators are alerted immediately when a report contains critical keywords (flowchart step "Activate Alert if Critical"). Three layers implement this step:
+
+1. **Database.** A report inserted as critical, or whose `is_critical` changes from false to true after a keyword re-triage, calls the `send-report-push` Edge Function through `pg_net` with `{"kind": "critical_report", "report_id": ...}`. Because triage is escalate-only, a report can trigger this at most once.
+2. **Web Push.** `critical_push_recipients` returns the push subscriptions of active administrators only (role `admin`, not banned or deleted). The notification names only the main category and the barangay (for example, "Critical Report: Fire, Barangay Dita"), is sent with high urgency, stays on screen until it is clicked, and opens `/admin/command/:id`.
+3. **Admin dashboard.** Every `/admin` page shows a banner, plays a repeating tone (after the administrator allows sound), and shows the count in the tab title while the administrator has unseen critical reports (`unseen_critical_reports`).
+
+Each administrator acknowledges a report separately (`acknowledge_critical_report`, written to the audit log). Acknowledging stops only that administrator's banner and tone. It never removes the report from the Critical panel, so rule 5 above still holds.
+
 ## 3. Verification
 The rules are verified with pgTAP:
 
@@ -79,6 +88,7 @@ The rules are verified with pgTAP:
 | `supabase/tests/008_triage_corpus.test.sql` | 31 simulated reports in English, Filipino and Taglish, including 10 that must not be flagged critical, plus re-triage and audit checks (40 assertions) |
 | `supabase/tests/009_community_thresholds.test.sql` | Threshold boundaries, map visibility, disputed critical reports, threshold editing and auditing (26 assertions) |
 | `supabase/tests/006_keywords_triage.test.sql` | List editing, normalization of terms, and access control |
+| `supabase/tests/028_critical_alerts.test.sql` | Administrator alerts: acknowledgements per administrator and append-only, the Critical panel unchanged after acknowledging, recipients limited to active administrators, and the push request on a critical insert and on a false-to-true change only (45 assertions) |
 
 All corpus texts are fictitious.
 
