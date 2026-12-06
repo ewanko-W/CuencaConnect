@@ -133,7 +133,7 @@ npm run test && npm run lint && npm run test:db && npm run check:secrets
 ```
 
 ### Web Push (optional)
-Alerts always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, the `send-alert-push` Edge Function, and two Vault secrets. Without them, alerts are saved and shown in the app as usual.
+Alerts and report status updates always appear in the app in real time. Web Push also notifies phones and computers when the app is closed. It needs a key pair, two Edge Functions (`send-alert-push` for alerts and `send-report-push` for report status updates), and three Vault secrets. Without them, alerts and report updates are saved and shown in the app as usual.
 
 1. Generate VAPID keys (once): `npx -y web-push generate-vapid-keys`.
 2. Put the **public** key in `.env.local` as `VITE_VAPID_PUBLIC_KEY`, then restart `npm run dev`.
@@ -142,12 +142,23 @@ Alerts always appear in the app in real time. Web Push also notifies phones and 
 5. In Supabase Studio (`http://127.0.0.1:54323`), SQL Editor, store where the database should send new alerts:
    ```sql
    select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-alert-push', 'alert_push_function_url');
+   select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-report-push', 'report_push_function_url');
    select vault.create_secret('THE SAME VALUE AS ALERT_PUSH_SECRET', 'alert_push_secret');
    ```
+   Both functions use the same shared secret (`alert_push_secret`) and the same VAPID keys; `functions serve` in step 4 serves both.
    `npm run db:reset` clears Vault, so repeat this step after a reset.
 6. Sign in, open **Profile**, and choose **Turn On Notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
 
-On Supabase Cloud: `npx supabase secrets set --env-file supabase/functions/.env`, `npx supabase functions deploy send-alert-push --no-verify-jwt`, and the same two Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push`. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+On Supabase Cloud:
+1. `npx supabase secrets set --env-file supabase/functions/.env`
+2. `npx supabase functions deploy send-alert-push --no-verify-jwt` and `npx supabase functions deploy send-report-push --no-verify-jwt` (the database calls them with the shared secret, not a user's sign-in)
+3. In the dashboard SQL Editor, the three Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push` and `https://<project-ref>.supabase.co/functions/v1/send-report-push`. If you set up alerts before, add only `report_push_function_url`:
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/send-report-push', 'report_push_function_url');
+   ```
+4. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+
+To test report updates: sign in as a verified resident on a phone with notifications on, send a report, then accept or route it from `/admin/command` on a computer. My Reports changes at once, and the phone shows "Report Update". Turning **Report Updates** off in Profile stops the notifications but not the in-app updates.
 
 ---
 
@@ -223,10 +234,11 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Feature | Route | Who |
 |---|---|---|
 | Report an incident: GPS with a draggable pin, camera photos (up to 3), one video (up to 60 seconds), one to three categories, a description, and the barangay; saved on the phone when offline | `/app/report` | Verified residents |
-| My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status | `/app/reports` | Verified residents |
+| My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status; statuses update live, reports with a new update are marked **New Update**, and the **My Reports** tab shows the number of unread updates (opening a report marks them as read) | `/app/reports` | Verified residents |
 | Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report); no device location used | `/app/map` | Verified residents |
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
-| Profile: language, up to 5 followed barangays, alert notifications (Web Push) on or off | `/app/profile` | All residents |
+| Profile: language, up to 5 followed barangays, and **Notifications**: Web Push on or off for this device, and the **Report Updates** switch (on by default) for status updates on the resident's own reports | `/app/profile` | All residents |
+| Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, or reopened, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
 | Hotlines and offices, with office hours and a link to each office's services | `/app/directory` | All residents |
 | Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
 | News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |

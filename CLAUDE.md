@@ -109,6 +109,40 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   pg_net with a shared secret from Vault; the VAPID private key lives only
   in Edge Function secrets.
 
+### Report status notifications
+- report_notifications: one row for the reporter per real change of the
+  overall reports.status or of the review outcome (accepted, routed,
+  acknowledged, in_progress, resolved, rejected, duplicate, reopened).
+  Only the deferred trigger reports_notify_status inserts, at commit
+  (report_notify_state holds the last notified state): nothing when the
+  status is unchanged, nothing for route-only changes, and "routed" lists
+  the offices working on the report (office_ids). "acknowledged" is an
+  in_progress report whose offices have only acknowledged it.
+- Residents read only their own rows and may only set read_at
+  (mark_report_notifications_read; never cleared). Nobody else reads
+  them, not even admins. The table is in supabase_realtime: the app
+  subscribes to the user's own rows to refresh My Reports and the report
+  page live and to show the unread count on the My Reports tab; opening a
+  report marks it read. In-app updates work without Web Push.
+- profiles.notify_report_updates (default true; the Profile "Report
+  Updates" switch) controls only Web Push. Alerts and report updates use
+  the same push subscription.
+- report_push_recipients (service role only) returns the reporter's
+  subscriptions and language when notify_report_updates is true;
+  report_push_deliveries and record_report_push_delivery (service role
+  only) log attempts and remove gone subscriptions
+  (apply_push_delivery_result, shared with alerts).
+- A new row calls the send-report-push Edge Function through pg_net
+  ({"kind": "status_update", "notification_id"}), with the Vault secrets
+  report_push_function_url and alert_push_secret; a notice, not an error,
+  when they or pg_net are missing. New kinds go in the function's switch.
+- Push text: fixed English and Filipino templates
+  (supabase/functions/_shared/reportPushText.json) in the recipient's
+  language, never the description, remarks, return or review reasons, or
+  any name except office names; rejected and duplicate only say "reviewed".
+  URL /app/reports/:id; one tag per report (report-<id>), so a newer
+  update replaces the older notification.
+
 ### Civic engagement (Batch 7; plan in docs/batch-7-plan.md)
 - News (announcements): admins write; signed-in users read published
   posts for all barangays (empty target_barangay_ids) or their own

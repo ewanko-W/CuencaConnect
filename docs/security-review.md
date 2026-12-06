@@ -30,6 +30,9 @@
 | | Photos re-encoded on the device, removing EXIF GPS data | Pass | `src/lib/reports/image.ts` |
 | Location privacy | The barangay map takes no device location; it never returns the reporter, the description, or media; sensitive reports show only the barangay reference point and the date; fewer than 3 sensitive reports in a barangay become a count | Pass | `019_nearby_reports` |
 | Web Push | Recipients and the delivery log are service-role only; the Edge Function checks a shared secret from Vault; the VAPID private key is never in the app or Git | Pass | `018_push_recipients`, `src/test/pushPayload.test.ts` |
+| Report status notifications | One notification per real change of the overall status, inserted only by trigger; residents read only their own and may only mark them as read; office staff and admins read none | Pass | `027_report_notifications` |
+| | Report push recipients and the report delivery log are service-role only; the recipients respect the resident's "Report Updates" choice and never include the description, remarks, reasons, or names | Pass | `027_report_notifications` |
+| | Report push text is a fixed template (lock screens are visible to others): no description, remarks, return or review reasons, or names; the notification opens only a page of the app | Pass | `src/test/pushPayload.test.ts`, `src/test/pushNotification.test.ts` |
 | Civic content | News and Citizen's Charter tables: only admins write; residents read only published rows (news limited to their barangay); drafts hidden from residents; office staff read only their own office's draft services | Pass | `021_announcements`, `022_citizens_charter` |
 | | `civic-media` bucket: public read, but only admins upload, replace or delete, only in the allowed folders; JPEG, PNG or WebP up to 5 MB; images re-encoded on the device (EXIF removed) | Pass | `021_announcements` |
 | | Every admin create, update and delete on news and Charter tables is written to the audit log | Pass | `021_announcements`, `022_citizens_charter` |
@@ -72,6 +75,9 @@
 | ID verification not built yet | Until the ID-verification phase, testers are verified manually by SQL. Do not collect real IDs before that phase's controls (private bucket, signed URLs, 7-day purge) exist. |
 | Public `civic-media` bucket | Anyone with a file's URL can view it, by design (public information). Admins must not upload photos showing faces, plate numbers or documents; the upload form warns about this. |
 | Rate limit is per account | Combine with CAPTCHA and email confirmation so new accounts cannot be created freely. |
+| Report update notifications on lock screens | The text never includes report details, but it shows that the person filed a report and, when it is sent to offices, which office has it (for example, the Municipal Health Office). Residents who share a phone can turn **Report Updates** off in Profile; in-app updates still appear. |
+| Push delivery depends on the browser's push service | Delivery is not guaranteed (phone off, battery saver, push service outage, iPhone not installed to the Home Screen). The in-app status, live updates, and unread badge remain the source of truth; the delivery log records each attempt. |
+| Notifications are kept indefinitely | Each row holds only the report, the event, office ids, and times. For production, add a retention period (for example, delete read notifications after 12 months). |
 
 ## 4. How to re-run the checks
 ```bash
