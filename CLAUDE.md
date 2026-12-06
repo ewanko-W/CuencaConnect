@@ -239,6 +239,42 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   audit_log (audit_row_change on admin-only tables, audit_admin_change on
   tables residents also write to).
 
+### Test timing log (Chapter III; testing only)
+- app_settings.timing_log_enabled (single row, default false): only admins
+  change it at /admin/timing (audited). While it is off nothing is written
+  and the app behaves exactly the same; logging never blocks, delays, or
+  breaks the app (client failures are ignored; server triggers swallow
+  their own errors).
+- timing_events holds times only: subject_type, subject_id, client_ref
+  (the report's random client_uuid), event (fixed list), client_at
+  (corrected), server_at (clock_timestamp), round_trip_ms, device_label
+  (40 characters, chosen by the tester, never a name), network (wifi,
+  cellular, unknown), queued_offline, user_role (set by the server), and
+  details limited to {"error_type": offline|network|rule|unknown}. Never
+  report text, coordinates, or names.
+- log_timing_event: signed-in users only; a no-op while off; ignores
+  server-only events, admin-only events (report_shown_on_dashboard,
+  critical_banner_shown) from others, other people's reports, and
+  implausible times; at most 20,000 rows. server_now() gives the server
+  clock. Admins read all rows; nobody else reads; rows are removed only by
+  clear_timing_log() (admins, audited). timing_gps_reports() (admins) lists
+  test reports with coordinates and accuracy.
+- Server events while on: report_stored (report insert), alert_created
+  (alert insert), push_sent (first 'sent' row per alert or critical report
+  in the push delivery logs; the Edge Functions are unchanged).
+- Client (src/lib/timing): clock offset by the midpoint method, best of
+  three samples, once per session and after reconnecting; unsent events
+  wait in localStorage (cc.timing.pending, max 200). Events:
+  report_send_tapped, report_sent, report_send_failed (with queued_offline;
+  outbox retries log only the final delivery), and, once per device and
+  only after a Realtime update, report_shown_on_dashboard,
+  critical_banner_shown, alert_shown_in_app, status_update_shown.
+- Test Settings (device label cc.timing.device, network cc.timing.network)
+  appear only while the log is on: Profile for residents, /admin/timing
+  for admins. Statistics use the sample SD (n - 1) and exclude queued
+  reports. CSV files are UTF-8 with BOM and guard against formula
+  injection.
+
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.
 - Mobile-first UI. Geolocation needs HTTPS.

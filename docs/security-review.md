@@ -42,6 +42,11 @@
 | | Medical and crime reports matched by barangay, not by radius, and returned without distance, status, or time, so moving the pin cannot locate them | Pass | `030_similar_reports` |
 | | `possible_duplicate_reports` (with descriptions) only for admins; radius and window limited by CHECK constraints (50 to 1000 m, 1 to 72 h) and editable only by admins, audited | Pass | `030_similar_reports` |
 | | The check never blocks sending: it runs in the background, is skipped offline or on error, and sending never waits for it | Pass | Vitest: `similar-reports.test.tsx` |
+| Test timing log | Off by default; only admins turn it on or off (audited); while off, client calls and server triggers write nothing | Pass | `031_timing_log` |
+| | `timing_events` has no column for report text, names, or coordinates; `details` holds only an error type from a fixed list; the device label is at most 40 characters; the role is set by the server | Pass | `031_timing_log` |
+| | Only signed-in users log (anonymous visitors cannot call `log_timing_event` or `server_now`); admin-only and server-only events, other people's reports, and implausible times are ignored; at most 20,000 rows | Pass | `031_timing_log` |
+| | Only admins read the log; nobody inserts or deletes rows directly; Clear Log is admin-only and audited; the GPS test export (coordinates) is admin-only | Pass | `031_timing_log` |
+| | Logging never blocks the app: client calls never throw or wait, and the server triggers swallow their own errors; CSV exports escape text that could run as a formula | Pass | Vitest: `timing-client.test.ts`, `timing-analysis.test.ts`, `submitOrSave.test.ts` |
 | Civic content | News and Citizen's Charter tables: only admins write; residents read only published rows (news limited to their barangay); drafts hidden from residents; office staff read only their own office's draft services | Pass | `021_announcements`, `022_citizens_charter` |
 | | `civic-media` bucket: public read, but only admins upload, replace or delete, only in the allowed folders; JPEG, PNG or WebP up to 5 MB; images re-encoded on the device (EXIF removed) | Pass | `021_announcements` |
 | | Every admin create, update and delete on news and Charter tables is written to the audit log | Pass | `021_announcements`, `022_citizens_charter` |
@@ -92,6 +97,11 @@
 | Distances to non-sensitive reports | A verified resident can learn that a non-sensitive report (for example, a flood or a pothole) exists near any point in Cuenca, with its distance rounded to 10 m, by moving the pin. This reveals only incidents that are usually visible in public, never the reporter or description; results are limited to 3 per check and to the time window. Keep the radius small and rely on rate limits if abuse appears. |
 | The flag records only that the warning was shown | `similar_warning_shown` does not record when a resident chose **Confirm This Report Instead**; that choice is counted as an ordinary vote. The evaluation should describe it as "reports sent after a warning", not as "duplicates prevented". |
 | Voting limited to familiar barangays | Residents near a barangay boundary cannot vote on an incident across the boundary unless they follow that barangay. This is intended (the device location is never used); they can follow up to five barangays in Profile. |
+
+| Timing log entries from any signed-in user while it is on | Any signed-in user can add timing rows during a test, so a tester could add misleading times. Each row carries the server-set role, report events must concern the caller's own report, and the table is capped at 20,000 rows. Keep the log on only during supervised testing, then turn it off and clear it. |
+| GPS test export contains coordinates | The CSV of test reports includes exact locations (admin only). Keep the file confidential, use it only for the GPS Localization Test, and delete it after the analysis. |
+| Device labels are typed by testers | A label could contain a name. The field asks for labels such as "Phone A", allows 40 characters, and is shown only to admins. |
+| Measurement accuracy | Corrected times are accurate to within half the round trip; "shown" means drawn on screen, and push_sent means accepted by the push service, not displayed on the phone. These limits are stated in the README. |
 
 ## 4. How to re-run the checks
 ```bash

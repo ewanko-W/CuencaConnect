@@ -269,6 +269,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
 | Append-only audit log of admin actions | `/admin/audit` |
+| Test Timing Log (testing only, off by default): turn the log on or off, Clear Log, Test Settings for this computer, the Summary of Times, Data Transmission, Report Times, and Alert Times tables, and CSV export, including the GPS test reports | `/admin/timing` |
 
 ### Evaluating the similar report warning
 Each report records whether the warning was shown before it was sent (`reports.similar_warning_shown`). For the evaluation, run this in the SQL editor:
@@ -280,6 +281,41 @@ from public.reports;
 ```
 
 Confirmations given instead of a new report are counted as ordinary votes (`report_votes`). See `docs/triage-and-community-verification.md`, Section 3.
+
+### Running the Timing Tests
+The Chapter III Responsiveness Test and Data Transmission Test use the test timing log at `/admin/timing`. It is **off by default**; while it is off nothing is recorded, and the app behaves the same with it on or off. It records only times, the round trip, a device label, the network, and an error type: never report text, locations, or names.
+
+**What is measured**
+
+| Interval | From | To |
+|---|---|---|
+| Send to Stored | The resident taps Send (`report_send_tapped`) | The database stores the report (`report_stored`) |
+| Stored to Dashboard | `report_stored` | The report row first appears on an admin's Command Center after the Realtime update (`report_shown_on_dashboard`) |
+| Send to Dashboard | `report_send_tapped` | `report_shown_on_dashboard` |
+| Stored to Critical Banner | `report_stored` | The critical report banner first shows the report (`critical_banner_shown`) |
+| Created to Push Sent | The alert is saved (`alert_created`) | The push service accepts the first notification (`push_sent`) |
+| Created to Shown | `alert_created` | The alert first appears in the app on each device (`alert_shown_in_app`) |
+
+Device clocks are corrected to the server clock with the midpoint method: offset = server time − (send time + receive time) / 2, using the fastest of three requests to `server_now()` per session and again after reconnecting. The correction is accurate to within half the round trip (`round_trip_ms`, usually under 0.1 s on Wi-Fi). The summary gives the number of trials (n), the mean, the sample standard deviation (n − 1), the minimum, and the maximum. Reports that went through the offline outbox are excluded from the time statistics and counted separately.
+
+For the Data Transmission Test, every tap of Send is an attempt. A **success** is a report delivered at once. Failures include reports refused by a rule, reports saved to the outbox (even if delivered later), and taps with no result. Success rate = successes ÷ attempts × 100.
+
+**Steps**
+1. Apply the migrations (`npx supabase db push`). Set up Web Push (above) if push times are measured.
+2. On the admin computer, open `/admin/timing` and select **Turn On Timing Log**.
+3. On each test device, sign in (or reload the app). In **Profile → Test Settings**, enter a device label such as "Phone A" (never a person's name) and choose **Wi-Fi** or **Cellular Data**. Set the admin computer's label in Test Settings on `/admin/timing`.
+4. Keep `/admin/command` open in a visible tab on the admin computer, with all filters cleared. Background tabs are slowed down by the browser and would add delay.
+5. Run at least **30 trials per condition** (for example, 30 on Wi-Fi and 30 on Cellular Data). For each report trial, send a report from a phone and wait until it appears on the dashboard. Use a critical keyword (for example, "sunog") for critical banner trials. For alert trials, broadcast an alert while the residents' phones have the app open. Change the network setting in Test Settings when you change networks.
+6. Watch the **Target** column of the Data Transmission table, which shows how many trials are still needed for each network.
+7. Select **Export CSV** for each table. The files open in Excel (UTF-8; times in ISO 8601 UTC; intervals in seconds).
+8. **GPS Localization Test:** send reports from points whose coordinates you measured on site, then select **Export GPS Test Reports**. Fill in `reference_lat` and `reference_lng`, and compute the error in metres in column L with the haversine formula (row 2):
+   ```
+   =2*6371000*ASIN(SQRT(SIN(RADIANS(J2-E2)/2)^2+COS(RADIANS(E2))*COS(RADIANS(J2))*SIN(RADIANS(K2-F2)/2)^2))
+   ```
+   This file contains coordinates: keep it confidential and delete it after the analysis.
+9. When testing is finished, select **Turn Off Timing Log**, then **Clear Log**. Both actions are written to the Audit Log. Reject the test reports at `/admin/command` (reason: "System test") so they do not stay in the queue.
+
+**Limitations.** "Shown" means the browser drew the item on the screen, not that a person noticed it. Push Sent is when the push service accepted the notification, not when the phone displayed it. Events that cannot be uploaded are kept on the device (at most 200) and sent later, so a device that is reset before reconnecting loses them. The log holds at most 20,000 events.
 
 ### Weather in Cuenca (Open-Meteo)
 The card is informational only: it never creates alerts or reports. The same rules apply to the Flutter app later.
