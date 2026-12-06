@@ -9,7 +9,9 @@
       "resolved": "Your report was resolved.",
       "rejected": "Your report was reviewed. Open the app for details.",
       "duplicate": "Your report was reviewed. Open the app for details.",
-      "reopened": "Your report was reopened for review."
+      "reopened": "Your report was reopened for review.",
+      "moved_emergency": "Your report was moved to Emergency Reports.",
+      "moved_community_issue": "Your report was moved to Community Issues."
     },
     "routedNoOffice": "Your report was sent to the responsible office.",
     "and": "and",
@@ -43,7 +45,9 @@
       "resolved": "Nalutas na ang iyong ulat.",
       "rejected": "Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye.",
       "duplicate": "Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye.",
-      "reopened": "Muling binuksan ang iyong ulat para suriin."
+      "reopened": "Muling binuksan ang iyong ulat para suriin.",
+      "moved_emergency": "Inilipat ang iyong ulat sa mga Ulat ng Emergency.",
+      "moved_community_issue": "Inilipat ang iyong ulat sa mga Isyu sa Komunidad."
     },
     "routedNoOffice": "Ipinadala ang iyong ulat sa kinauukulang tanggapan.",
     "and": "at",

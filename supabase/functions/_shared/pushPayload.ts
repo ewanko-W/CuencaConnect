@@ -90,6 +90,8 @@ export const REPORT_EVENTS = [
   'rejected',
   'duplicate',
   'reopened',
+  'moved_emergency',
+  'moved_community_issue',
 ] as const
 export type ReportEvent = (typeof REPORT_EVENTS)[number]
 

@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1314. Reviewed: 0.
+Strings: 1316. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1315,6 +1315,8 @@ Strings: 1314. Reviewed: 0.
 | `push.report.events.rejected` | Your report was reviewed. Open the app for details. | Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye. |  |
 | `push.report.events.duplicate` | Your report was reviewed. Open the app for details. | Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye. |  |
 | `push.report.events.reopened` | Your report was reopened for review. | Muling binuksan ang iyong ulat para suriin. |  |
+| `push.report.events.moved_emergency` | Your report was moved to Emergency Reports. | Inilipat ang iyong ulat sa mga Ulat ng Emergency. |  |
+| `push.report.events.moved_community_issue` | Your report was moved to Community Issues. | Inilipat ang iyong ulat sa mga Isyu sa Komunidad. |  |
 | `push.report.routedNoOffice` | Your report was sent to the responsible office. | Ipinadala ang iyong ulat sa kinauukulang tanggapan. |  |
 | `push.report.and` | and | at |  |
 | `push.report.critical.title` | Critical Report: {category}, {barangay} | Kritikal na Ulat: {category}, {barangay} |  |
