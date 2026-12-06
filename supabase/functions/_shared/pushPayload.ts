@@ -169,7 +169,10 @@ export const REPORT_PUSH_OPTIONS = { TTL: 24 * 3600, urgency: 'normal' as const 
 // ---------- Critical reports for admins (send-report-push) ----------
 
 /** public.report_category */
-export const REPORT_CATEGORIES = ['fire', 'flood', 'medical', 'crime', 'road', 'utilities', 'waste', 'other'] as const
+export const REPORT_CATEGORIES = [
+  'fire', 'flood', 'medical', 'accident', 'crime', 'other_emergency',
+  'road', 'utilities', 'waste', 'health_sanitation', 'other_issue',
+] as const
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
 
 /** One row of public.critical_push_recipients(report_id): active admins only. */
@@ -199,7 +202,7 @@ export function criticalPushTitle(
   language: 'en' | 'fil',
 ): string {
   const text = (REPORT_PUSH_TEXT[language] ?? REPORT_PUSH_TEXT.en).critical
-  const categoryText = text.categories[category ?? 'other'] ?? text.categories.other
+  const categoryText = text.categories[category ?? 'other_emergency'] ?? text.categories.other_emergency
   const barangay = barangayLabel(barangayName, language)
   const title = barangay
     ? text.title.replace('{category}', categoryText).replace('{barangay}', barangay)

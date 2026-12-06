@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1304. Reviewed: 0.
+Strings: 1314. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -50,13 +50,18 @@ Strings: 1304. Reviewed: 0.
 | `common.system` | System | Sistema |  |
 | `common.notSaved` | Not saved. | Hindi na-save. |  |
 | `categories.fire` | Fire | Sunog |  |
-| `categories.flood` | Flood | Baha |  |
-| `categories.medical` | Medical | Medikal |  |
-| `categories.crime` | Crime | Krimen |  |
-| `categories.road` | Road | Daan |  |
-| `categories.utilities` | Utilities | Kuryente/Tubig |  |
-| `categories.waste` | Waste | Basura |  |
-| `categories.other` | Other | Iba pa |  |
+| `categories.flood` | Flood or Landslide | Baha o Pagguho ng Lupa |  |
+| `categories.medical` | Medical Emergency | Medikal na Emergency |  |
+| `categories.accident` | Road Accident | Aksidente sa Daan |  |
+| `categories.crime` | Crime or Peace and Order | Krimen o Kapayapaan at Kaayusan |  |
+| `categories.other_emergency` | Other Emergency | Iba pang Emergency |  |
+| `categories.road` | Road, Bridge, or Drainage | Daan, Tulay, o Kanal |  |
+| `categories.utilities` | Streetlights and Public Utilities | Ilaw sa Kalye at Pampublikong Serbisyo |  |
+| `categories.waste` | Garbage and Environment | Basura at Kapaligiran |  |
+| `categories.health_sanitation` | Health and Sanitation | Kalusugan at Kalinisan |  |
+| `categories.other_issue` | Other Community Issue | Iba pang Isyu sa Komunidad |  |
+| `reportTypes.emergency` | Emergency | Emergency |  |
+| `reportTypes.community_issue` | Community Issue | Isyu sa Komunidad |  |
 | `status.submitted` | Submitted | Naipadala |  |
 | `status.routed` | Sent to office | Ipinasa sa opisina |  |
 | `status.acknowledged` | Received | Natanggap |  |
@@ -136,6 +141,8 @@ Strings: 1304. Reviewed: 0.
 | `serverErrors.pollResultsHidden` | Results appear after you vote or when the poll closes. | Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan. |  |
 | `serverErrors.pollNotOpenedYet` | This poll has not opened yet; change its dates instead. | Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito. |  |
 | `serverErrors.suggestionLimit` | You can send up to 5 suggestions a day. Please try again tomorrow. | Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas. |  |
+| `serverErrors.emergencyCategoriesOnly` | Choose only Emergency categories for an emergency report. | Pumili lamang ng mga kategorya ng Emergency para sa ulat ng emergency. |  |
+| `serverErrors.communityCategoriesOnly` | Choose only Community Issue categories for a community issue report. | Pumili lamang ng mga kategorya ng Isyu sa Komunidad para sa ulat ng isyu sa komunidad. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
 | `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
@@ -1315,10 +1322,13 @@ Strings: 1304. Reviewed: 0.
 | `push.report.critical.barangay` | Barangay {name} | Barangay {name} |  |
 | `push.report.critical.body` | Open the Command Center to review it. | Buksan ang Command Center para suriin ito. |  |
 | `push.report.critical.categories.fire` | Fire | Sunog |  |
-| `push.report.critical.categories.flood` | Flood | Baha |  |
-| `push.report.critical.categories.medical` | Medical | Medikal |  |
-| `push.report.critical.categories.crime` | Crime | Krimen |  |
-| `push.report.critical.categories.road` | Road | Daan |  |
-| `push.report.critical.categories.utilities` | Utilities | Kuryente/Tubig |  |
-| `push.report.critical.categories.waste` | Waste | Basura |  |
-| `push.report.critical.categories.other` | Other | Iba pa |  |
+| `push.report.critical.categories.flood` | Flood or Landslide | Baha o Pagguho ng Lupa |  |
+| `push.report.critical.categories.medical` | Medical Emergency | Medikal na Emergency |  |
+| `push.report.critical.categories.accident` | Road Accident | Aksidente sa Daan |  |
+| `push.report.critical.categories.crime` | Crime or Peace and Order | Krimen o Kapayapaan at Kaayusan |  |
+| `push.report.critical.categories.other_emergency` | Other Emergency | Iba pang Emergency |  |
+| `push.report.critical.categories.road` | Road, Bridge, or Drainage | Daan, Tulay, o Kanal |  |
+| `push.report.critical.categories.utilities` | Streetlights and Public Utilities | Ilaw sa Kalye at Pampublikong Serbisyo |  |
+| `push.report.critical.categories.waste` | Garbage and Environment | Basura at Kapaligiran |  |
+| `push.report.critical.categories.health_sanitation` | Health and Sanitation | Kalusugan at Kalinisan |  |
+| `push.report.critical.categories.other_issue` | Other Community Issue | Iba pang Isyu sa Komunidad |  |

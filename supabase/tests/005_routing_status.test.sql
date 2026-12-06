@@ -12,10 +12,10 @@ insert into auth.users (id, email, raw_user_meta_data) values
    '{"display_name":"Routing Resident","barangay_id":"6","consent_given":"true","consent_version":"2026-12-v3"}');
 update public.profiles set verification_status = 'approved' where id = '70000000-0000-4000-8000-000000000001';
 
-insert into public.offices (id, code, name, handles_categories, is_active) overriding system value values
-  (900, 'TSTA', 'Test Office A', '{fire}', true),
-  (901, 'TSTOFF', 'Inactive Office', '{fire}', false),
-  (902, 'TSTB', 'Test Office B', '{road}', true);
+insert into public.offices (id, code, name, handles_type, handles_categories, is_active) overriding system value values
+  (900, 'TSTA', 'Test Office A', 'emergency', '{fire}', true),
+  (901, 'TSTOFF', 'Inactive Office', 'emergency', '{fire}', false),
+  (902, 'TSTB', 'Test Office B', 'community_issue', '{road}', true);
 
 insert into auth.users (id, email, raw_app_meta_data) values
   ('70000000-0000-4000-8000-000000000009', 'rs.admin@example.test', '{"cc_role":"admin"}'),

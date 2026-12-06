@@ -4,6 +4,7 @@ import { isRetryableError } from '../network'
 import { readSupabaseConfig, supabase } from '../supabaseClient'
 import { videoExtension } from './videoValidation'
 import { MEDIA_BUCKET, VIDEO_BUCKET } from './buckets'
+import { draftTypeAndCategories } from './reportTypes'
 import type {
   MyReport,
   NearbyReport,
@@ -41,9 +42,11 @@ export interface SendOptions {
  */
 export async function sendReport(draft: ReportDraft, options: SendOptions = {}): Promise<string> {
   const sb = client()
+  const { reportType, categories } = draftTypeAndCategories(draft)
   const { data: reportId, error } = await sb.rpc('submit_report', {
     p_client_uuid: draft.clientUuid,
-    p_categories: draft.categories,
+    p_report_type: reportType,
+    p_categories: categories,
     p_description: draft.description,
     p_lat: draft.lat,
     p_lng: draft.lng,

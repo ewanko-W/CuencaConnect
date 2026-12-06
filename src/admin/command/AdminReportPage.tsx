@@ -102,7 +102,7 @@ export function AdminReportPage() {
               </section>
 
               <BaseMap center={{ lat: r.lat, lng: r.lng }} zoom={17} label={t('admin.report.mapLabel')} className="map">
-                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other', r.severity ?? 'default')} />
+                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default')} />
               </BaseMap>
 
               {r.video && (

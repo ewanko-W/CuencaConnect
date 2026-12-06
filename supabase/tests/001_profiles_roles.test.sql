@@ -20,7 +20,7 @@ select is((select count(*)::int from public.barangays), 21, 'all 21 barangays of
 select is(public.current_consent_version(), '2026-12-v3', 'current consent version is defined in the database');
 
 -- Fixture office for staff tests (independent of seed data).
-insert into public.offices (id, code, name) overriding system value values (900, 'TST', 'Test Office');
+insert into public.offices (id, code, name, handles_type) overriding system value values (900, 'TST', 'Test Office', 'emergency');
 
 -------------------------------------------------------------------------------
 -- Public sign-up rules
@@ -178,7 +178,7 @@ select throws_ok(
   '42501', null, 'roles cannot be changed through the API, even by an admin');
 
 select lives_ok(
-  $$insert into public.offices (code, name) values ('ADM', 'Admin Created Office')$$,
+  $$insert into public.offices (code, name, handles_type) values ('ADM', 'Admin Created Office', 'community_issue')$$,
   'an admin can create offices');
 
 reset role;

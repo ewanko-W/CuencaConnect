@@ -40,7 +40,7 @@ export function ReportsMap({
         <Marker
           key={r.id}
           position={[r.lat, r.lng]}
-          icon={pinIcon(r.categories[0] ?? 'other', r.severity ?? 'default')}
+          icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default')}
           zIndexOffset={(r.is_critical ? 1000 : 0) + (r.id === selectedId ? 2000 : 0)}
           eventHandlers={{ click: () => onSelect(r.id) }}
           title={`${categoryNames(r.categories, t)}: ${t(`status.${r.status}`)}`}

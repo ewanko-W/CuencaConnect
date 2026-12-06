@@ -107,7 +107,7 @@ describe('critical report banner', () => {
     renderWithAuth('/admin/alerts', authAs('admin'))
     const alert = await banner()
     expect(within(alert).getByRole('heading', { name: '2 Critical Reports' })).toBeInTheDocument()
-    expect(within(alert).getByText('Flood, Barangay 1 (Poblacion)')).toBeInTheDocument()
+    expect(within(alert).getByText('Flood or Landslide, Barangay 1 (Poblacion)')).toBeInTheDocument()
   })
 
   it('appears when a Realtime change brings a new critical report', async () => {

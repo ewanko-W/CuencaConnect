@@ -13,8 +13,8 @@ insert into auth.users (id, email, raw_app_meta_data) values
   ('80000000-0000-4000-8000-000000000009', 'kw.admin@example.test', '{"cc_role":"admin"}');
 
 -- Fixtures that do not depend on seed data.
-insert into public.offices (id, code, name, handles_categories) overriding system value values
-  (910, 'TSTKW', 'Keyword Test Office', '{fire,flood,medical,road,other}');
+insert into public.offices (id, code, name, handles_type, handles_categories) overriding system value values
+  (910, 'TSTKW', 'Keyword Test Office', 'emergency', '{fire,flood,medical,other_emergency}');
 insert into public.keywords (term, lang, category, severity) values
   ('sunog', 'fil', 'fire', 'critical'),
   ('baha', 'fil', 'flood', 'medium'),
@@ -59,15 +59,15 @@ select ok(
    join public.offices o on o.id = r.suggested_office_ids[1]),
   'triage suggests an office that handles the category');
 select results_eq(
-  $$select severity::text, is_critical from pg_temp.report('A man here is NOT BREATHING, please hurry.', 'other')$$,
+  $$select severity::text, is_critical from pg_temp.report('A man here is NOT BREATHING, please hurry.', 'other_emergency')$$,
   $$values ('critical', true)$$,
   'an English multi-word keyword matches regardless of case');
 select ok(
-  (select 'medical' = any (o.handles_categories) from pg_temp.report('Someone is not breathing near the gate.', 'other') r
+  (select 'medical' = any (o.handles_categories) from pg_temp.report('Someone is not breathing near the gate.', 'other_emergency') r
    join public.offices o on o.id = r.suggested_office_ids[1]),
-  'for "other" reports, the keyword''s category picks the suggested office');
+  'for "other emergency" reports, the keyword''s category picks the suggested office');
 select results_eq(
-  $$select severity::text, matched_keywords from pg_temp.report('Malinis ang bahay namin ngayon.', 'other')$$,
+  $$select severity::text, matched_keywords from pg_temp.report('Malinis ang bahay namin ngayon.', 'other_issue')$$,
   $$values ('low', '{}'::text[])$$,
   'whole-word matching: "baha" does not match "bahay"');
 select results_eq(
@@ -75,7 +75,7 @@ select results_eq(
   $$values ('medium', '{baha}'::text[])$$,
   '"baha" matches as a whole word');
 select is(
-  (select severity::text from pg_temp.report('Something kwinactiveterm happened.', 'other')),
+  (select severity::text from pg_temp.report('Something kwinactiveterm happened.', 'other_issue')),
   'low', 'inactive keywords are ignored');
 select is(
   (select severity::text from pg_temp.report('Something is burning at the corner.', 'fire')),

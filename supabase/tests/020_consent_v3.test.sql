@@ -37,7 +37,7 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"ae000000-0000-4000-8000-000000000001","role":"authenticated"}';
 select is(public.has_current_consent(), false, 'a resident who accepted version 2 has not accepted the current notice');
 select throws_ok(
-  $$select public.submit_report(gen_random_uuid(), '{road}', 'Pothole near the chapel, still there.', 13.88, 121.03)$$,
+  $$select public.submit_report(gen_random_uuid(), 'community_issue', '{road}', 'Pothole near the chapel, still there.', 13.88, 121.03)$$,
   '42501', 'Accept the updated privacy notice first', 'reporting requires the current privacy notice');
 select throws_ok(
   $$select * from public.cast_vote('af000000-0000-4000-8000-000000000001', 'confirm')$$,
@@ -48,7 +48,7 @@ select throws_ok(
 select is(public.accept_current_consent(), '2026-12-v3', 'a resident accepts the current notice');
 select is(public.has_current_consent(), true, 'the acceptance is recorded');
 select lives_ok(
-  $$select public.submit_report(gen_random_uuid(), '{road}', 'Pothole near the chapel, still there.', 13.88, 121.03)$$,
+  $$select public.submit_report(gen_random_uuid(), 'community_issue', '{road}', 'Pothole near the chapel, still there.', 13.88, 121.03)$$,
   'after accepting, the resident can report');
 select lives_ok(
   $$select * from public.cast_vote('af000000-0000-4000-8000-000000000001', 'confirm')$$,

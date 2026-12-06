@@ -40,13 +40,20 @@
   },
   "categories": {
     "fire": "Sunog",
-    "flood": "Baha",
-    "medical": "Medikal",
-    "crime": "Krimen",
-    "road": "Daan",
-    "utilities": "Kuryente/​Tubig",
-    "waste": "Basura",
-    "other": "Iba pa"
+    "flood": "Baha o Pagguho ng Lupa",
+    "medical": "Medikal na Emergency",
+    "accident": "Aksidente sa Daan",
+    "crime": "Krimen o Kapayapaan at Kaayusan",
+    "other_emergency": "Iba pang Emergency",
+    "road": "Daan, Tulay, o Kanal",
+    "utilities": "Ilaw sa Kalye at Pampublikong Serbisyo",
+    "waste": "Basura at Kapaligiran",
+    "health_sanitation": "Kalusugan at Kalinisan",
+    "other_issue": "Iba pang Isyu sa Komunidad"
+  },
+  "reportTypes": {
+    "emergency": "Emergency",
+    "community_issue": "Isyu sa Komunidad"
   },
   "status": {
     "submitted": "Naipadala",
@@ -141,7 +148,9 @@
     "pollOptionsDistinct": "Dapat magkakaiba ang bawat pagpipilian.",
     "pollResultsHidden": "Makikita ang resulta pagkatapos mong bumoto o kapag sarado na ang botohan.",
     "pollNotOpenedYet": "Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito.",
-    "suggestionLimit": "Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas."
+    "suggestionLimit": "Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas.",
+    "emergencyCategoriesOnly": "Pumili lamang ng mga kategorya ng Emergency para sa ulat ng emergency.",
+    "communityCategoriesOnly": "Pumili lamang ng mga kategorya ng Isyu sa Komunidad para sa ulat ng isyu sa komunidad."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"

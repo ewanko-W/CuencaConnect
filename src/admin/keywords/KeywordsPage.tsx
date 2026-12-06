@@ -232,7 +232,7 @@ export function AddKeywordForm({
 function TriageTester() {
   const { t } = useTranslation()
   const [text, setText] = useState('')
-  const [categories, setCategories] = useState<ReportCategory[]>(['other'])
+  const [categories, setCategories] = useState<ReportCategory[]>(['other_emergency'])
   const [result, setResult] = useState<TriagePreview | null>(null)
   const [error, setError] = useState<string | null>(null)
 

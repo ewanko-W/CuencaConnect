@@ -191,7 +191,7 @@ describe('send-report-push critical report payload', () => {
 
   it('uses Filipino text and category names for Filipino admins', () => {
     const payload = buildCriticalPushPayload({ ...admin, language: 'fil', main_category: 'utilities' })
-    expect(payload.title).toBe('Kritikal na Ulat: Kuryente/Tubig, Barangay Dita')
+    expect(payload.title).toBe('Kritikal na Ulat: Ilaw sa Kalye at Pampublikong Serbisyo, Barangay Dita')
     expect(payload.body).toBe('Buksan ang Command Center para suriin ito.')
     expect(payload.lang).toBe('fil')
   })
@@ -206,8 +206,8 @@ describe('send-report-push critical report payload', () => {
   it('does not repeat "Barangay" and handles a missing barangay', () => {
     expect(barangayLabel('Barangay 1 (Poblacion)', 'en')).toBe('Barangay 1 (Poblacion)')
     expect(barangayLabel('  ', 'en')).toBe('')
-    expect(criticalPushTitle('flood', null, 'en')).toBe('Critical Report: Flood')
-    expect(criticalPushTitle(null, 'Dita', 'fil')).toBe('Kritikal na Ulat: Iba pa, Barangay Dita')
+    expect(criticalPushTitle('flood', null, 'en')).toBe('Critical Report: Flood or Landslide')
+    expect(criticalPushTitle(null, 'Dita', 'fil')).toBe('Kritikal na Ulat: Iba pang Emergency, Barangay Dita')
   })
 
   it('never includes the description, media, or the reporter', () => {

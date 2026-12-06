@@ -55,7 +55,7 @@ describe('Reports in My Barangays', () => {
     )
     const item = screen.getByRole('button', { name: /Road.*Dita · Nov 30, 2026, around 9 AM/ })
     await user.click(item)
-    expect(screen.getByRole('article', { name: 'Road report' })).toHaveTextContent('Have you seen this?')
+    expect(screen.getByRole('article', { name: 'Road, Bridge, or Drainage report' })).toHaveTextContent('Have you seen this?')
     const hint = screen.getByText(/Follow more barangays in your/)
     expect(within(hint).getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/app/profile')
   })

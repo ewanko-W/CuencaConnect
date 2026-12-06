@@ -162,15 +162,15 @@ reset role;
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select lives_ok(
-  $$select public.submit_report(('c3000000-0000-4000-8000-00000000000' || n)::uuid, '{road}',
+  $$select public.submit_report(('c3000000-0000-4000-8000-00000000000' || n)::uuid, 'community_issue', '{road}',
       'Rate limit test report number ' || n, 13.88, 121.03)
     from generate_series(0, 9) n$$,
   'ten reports within an hour are accepted');
 select throws_ok(
-  $$select public.submit_report('c3000000-0000-4000-8000-0000000000ff', '{road}', 'The eleventh report this hour.', 13.88, 121.03)$$,
+  $$select public.submit_report('c3000000-0000-4000-8000-0000000000ff', 'community_issue', '{road}', 'The eleventh report this hour.', 13.88, 121.03)$$,
   '54000', null, 'the eleventh report within an hour is rejected');
 select lives_ok(
-  $$select public.submit_report('c3000000-0000-4000-8000-000000000003', '{road}', 'Rate limit test report number 3', 13.88, 121.03)$$,
+  $$select public.submit_report('c3000000-0000-4000-8000-000000000003', 'community_issue', '{road}', 'Rate limit test report number 3', 13.88, 121.03)$$,
   'an offline retry of an already-sent report still succeeds');
 reset role;
 

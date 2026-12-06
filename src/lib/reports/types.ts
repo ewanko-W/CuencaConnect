@@ -1,13 +1,15 @@
-export const REPORT_CATEGORIES = [
-  'fire',
-  'flood',
-  'medical',
-  'crime',
-  'road',
-  'utilities',
-  'waste',
-  'other',
-] as const
+/**
+ * Two report types (Emergency Report and Community Issue Report). Every
+ * category belongs to exactly one type, as in public.categories; a report
+ * has categories of its own type only.
+ */
+export const REPORT_TYPES = ['emergency', 'community_issue'] as const
+export type ReportType = (typeof REPORT_TYPES)[number]
+
+export const EMERGENCY_CATEGORIES = ['fire', 'flood', 'medical', 'accident', 'crime', 'other_emergency'] as const
+export const COMMUNITY_ISSUE_CATEGORIES = ['road', 'utilities', 'waste', 'health_sanitation', 'other_issue'] as const
+
+export const REPORT_CATEGORIES = [...EMERGENCY_CATEGORIES, ...COMMUNITY_ISSUE_CATEGORIES] as const
 export type ReportCategory = (typeof REPORT_CATEGORIES)[number]
 
 /** A report has one to three categories; the first is the main one (map pin). */
@@ -149,7 +151,9 @@ export interface VideoAttachment {
 export interface ReportDraft {
   clientUuid: string
   userId: string
-  /** One to three categories, main category first. */
+  /** Emergency or Community Issue (drafts saved before the split lack it). */
+  reportType?: ReportType
+  /** One to three categories of the report's type, main category first. */
   categories: ReportCategory[]
   description: string
   lat: number

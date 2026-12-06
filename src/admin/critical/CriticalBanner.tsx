@@ -34,7 +34,7 @@ export function CriticalBanner() {
       <ul className="critical-banner__list">
         {items.slice(0, SHOWN).map((item) => {
           const labelId = `critical-item-${item.id}`
-          const category = t(`categories.${item.main_category ?? 'other'}`)
+          const category = t(`categories.${item.main_category ?? 'other_emergency'}`)
           const barangay = barangayText(item.barangay_name)
           return (
             <li key={item.id} className="critical-banner__item">

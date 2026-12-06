@@ -3,9 +3,11 @@
 -- * Creates 12 simulated residents (sim-01..sim-12@example.test) that
 --   CANNOT sign in (no password), verified, with recorded consent.
 -- * Creates 60 reports in English, Filipino, and Taglish across all
---   categories, spread over the last 14 days around the town center, with
+--   categories of both report types (Emergency and Community Issue; the
+--   template's category sets the type, about half each), spread over the last 14 days around the town center, with
 --   realistic statuses (routed, received, in progress, resolved, rejected),
---   routes to one office per category (several for multi-category reports),
+--   routes to the suggested offices of the report's type (several for
+--   multi-category reports), a few critical community issues,
 --   timelines, routing history, and Confirm/Dispute votes.
 -- * Deterministic (fixed random seed) and idempotent: it does nothing if the
 --   simulated residents already exist.
@@ -34,15 +36,20 @@ declare
     array['crime', 'May nakawan sa tindahan malapit sa {place} kagabi.'],
     array['crime', 'Suspicious persons loitering near the {place} at night.'],
     array['road', 'Malaking lubak sa daan papunta sa {place}.'],
-    array['road', 'Motorcycle accident near the {place}, rider is injured.'],
+    array['accident', 'Motorcycle accident near the {place}, rider is injured.'],
+    array['accident', 'Banggaan ng tricycle at jeep sa {place}.'],
+    array['other_emergency', 'May naipit sa gumuhong pader sa {place}, tulong!'],
     array['road', 'Fallen tree branch blocking the road near the {place}.'],
     array['utilities', 'Walang ilaw ang poste malapit sa {place} for three nights.'],
     array['utilities', 'May nakalaylay na kawad ng kuryente sa {place}, delikado.'],
     array['utilities', 'Leaking water pipe near the {place}, sayang ang tubig.'],
+    array['utilities', 'Live wire sa {place}, may nakuryente na aso!'],
     array['waste', 'Hindi nakolekta ang basura sa tabi ng {place}.'],
     array['waste', 'Uncollected garbage piling up near the {place}, mabaho na.'],
-    array['other', 'Stray dogs chasing children near the {place}.'],
-    array['other', 'May naipit na pusa sa kanal sa {place}.']
+    array['health_sanitation', 'Stray dogs chasing children near the {place}.'],
+    array['health_sanitation', 'Stagnant water sa kanal malapit sa {place}, maraming lamok.'],
+    array['other_issue', 'Sirang upuan at bubong sa {place}.'],
+    array['other_issue', 'May naipit na pusa sa kanal sa {place}.']
   ];
   v_names text[] := array['Andrea', 'Benjie', 'Carmela', 'Dindo', 'Ellen', 'Ferdie',
                           'Gina', 'Hector', 'Ivy', 'Jomar', 'Karla', 'Lito'];
@@ -110,11 +117,12 @@ begin
     v_user := ('5100' || lpad((1 + floor(random() * 12))::int::text, 4, '0') || '-0000-4000-8000-000000000000')::uuid;
 
     insert into public.reports
-      (client_uuid, reporter_id, description, lat, lng, gps_accuracy_m, location_source,
+      (client_uuid, reporter_id, report_type, description, lat, lng, gps_accuracy_m, location_source,
        barangay_id, created_at)
     values (
       md5('cuencaconnect-simulated-' || i)::uuid,
       v_user,
+      (select k.report_type from public.categories k where k.code = v_template[1]::public.report_category),
       replace(v_template[2], '{place}', v_landmarks[1 + floor(random() * array_length(v_landmarks, 1))::int]),
       13.9094 + (random() - 0.5) * 0.04,
       121.0503 + (random() - 0.5) * 0.04,
@@ -125,13 +133,18 @@ begin
     )
     returning id, barangay_id into v_report, v_barangay;
 
-    -- Categories: the template's category; accidents are also medical.
+    -- Categories: the template's category; road accidents are also medical
+    -- (both Emergency categories).
     insert into public.report_categories (report_id, category, position)
     values (v_report, v_template[1]::public.report_category, 1);
-    if v_template[2] like '%accident%' then
+    if v_template[1] = 'accident' then
       insert into public.report_categories (report_id, category, position) values (v_report, 'medical', 2);
     end if;
-    select coalesce(nullif(r.suggested_office_ids, '{}'), array[1]::smallint[]) into v_offices
+    -- The suggested offices (of the report's type), or the MDRRMO for an
+    -- emergency and the Engineering Office for a community issue.
+    select coalesce(nullif(r.suggested_office_ids, '{}'),
+                    case when r.report_type = 'emergency' then array[1]::smallint[] else array[5]::smallint[] end)
+      into v_offices
     from public.reports r where r.id = v_report;
 
     -- Status: 35% new, 15% routed, 15% received, 10% in progress, 20% resolved, 5% rejected.

@@ -7,9 +7,9 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(21);
 
-insert into public.offices (id, code, name, handles_categories) overriding system value values
-  (960, 'TSTDX', 'Dashboard Office X', '{fire}'),
-  (961, 'TSTDY', 'Dashboard Office Y', '{fire}');
+insert into public.offices (id, code, name, handles_type, handles_categories) overriding system value values
+  (960, 'TSTDX', 'Dashboard Office X', 'emergency', '{fire}'),
+  (961, 'TSTDY', 'Dashboard Office Y', 'emergency', '{fire}');
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('a7000000-0000-4000-8000-000000000001', 'dash.reporter@example.test',

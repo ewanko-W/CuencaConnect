@@ -20,6 +20,8 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/at least one category|needs at least one category/i, 'chooseCategory'],
   [/at most 3 categories/i, 'tooManyCategories'],
   [/each category only once/i, 'duplicateCategory'],
+  [/only Emergency categories/i, 'emergencyCategoriesOnly'],
+  [/only Community Issue categories/i, 'communityCategoriesOnly'],
   [/at most 1 video/i, 'tooManyVideos'],
   [/Route the report to an office first/i, 'routeFirst'],
   [/A note is required/i, 'noteRequired'],

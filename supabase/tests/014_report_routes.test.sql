@@ -9,10 +9,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(52);
 
-insert into public.offices (id, code, name, handles_categories) overriding system value values
-  (950, 'TSTRA', 'Route Office A', '{fire}'),
-  (951, 'TSTRB', 'Route Office B', '{fire}'),
-  (952, 'TSTRC', 'Route Office C', '{fire}');
+insert into public.offices (id, code, name, handles_type, handles_categories) overriding system value values
+  (950, 'TSTRA', 'Route Office A', 'emergency', '{fire}'),
+  (951, 'TSTRB', 'Route Office B', 'emergency', '{fire}'),
+  (952, 'TSTRC', 'Route Office C', 'emergency', '{fire}');
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('f1000000-0000-4000-8000-000000000001', 'route.reporter@example.test',

@@ -82,7 +82,7 @@ export function OfficeReportPage() {
               </section>
 
               <BaseMap center={{ lat: r.lat, lng: r.lng }} zoom={17} label={t('office.report.mapLabel')} className="map">
-                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other', r.is_critical ? 'critical' : 'default')} />
+                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other_issue', r.is_critical ? 'critical' : 'default')} />
               </BaseMap>
 
               {r.video && (

@@ -454,7 +454,7 @@ describe('Keyword lists', () => {
     expect(result).toHaveTextContent('Critical')
     expect(result).toHaveTextContent('Bureau of Fire Protection - Cuenca')
     expect(result).toHaveTextContent('Municipal Health Office')
-    expect(adminApi.previewTriage).toHaveBeenCalledWith('May sunog dito', ['other'])
+    expect(adminApi.previewTriage).toHaveBeenCalledWith('May sunog dito', ['other_emergency'])
   })
 })
 

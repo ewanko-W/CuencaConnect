@@ -68,7 +68,7 @@ function BarangayReports() {
             <Marker
               key={r.id}
               position={[r.lat!, r.lng!]}
-              icon={pinIcon(r.categories[0] ?? 'other', r.is_mine ? 'mine' : r.is_critical ? 'critical' : 'default')}
+              icon={pinIcon(r.categories[0] ?? 'other_issue', r.is_mine ? 'mine' : r.is_critical ? 'critical' : 'default')}
               title={t('resident.map.pinTitle', { category: categoryNames(r.categories, t), barangay: r.barangay_name })}
               eventHandlers={{ click: () => setSelectedId(r.id) }}
             />

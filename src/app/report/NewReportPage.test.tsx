@@ -92,8 +92,8 @@ describe('NewReportPage categories and video', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Place test pin' }))
     await user.click(screen.getByRole('checkbox', { name: /medical/i }))
-    await user.click(screen.getByRole('checkbox', { name: /road/i }))
-    expect(screen.getByText('Main category: Medical')).toBeInTheDocument()
+    await user.click(screen.getByRole('checkbox', { name: /road accident/i }))
+    expect(screen.getByText('Main category: Medical Emergency')).toBeInTheDocument()
     await user.click(screen.getByRole('checkbox', { name: /crime/i }))
     // The limit is reached: other categories are disabled until one is removed.
     expect(screen.getByRole('checkbox', { name: /fire/i })).toBeDisabled()
@@ -110,7 +110,7 @@ describe('NewReportPage categories and video', () => {
     expect(await screen.findByRole('heading', { name: 'Saved on This Device' })).toBeInTheDocument()
 
     const [draft] = await listDrafts('user-resident')
-    expect(draft.categories).toEqual(['medical', 'road'])
+    expect(draft.categories).toEqual(['medical', 'accident'])
     expect(draft.video).toMatchObject({ mimeType: 'video/mp4', durationSeconds: 30, sizeBytes: 2048 })
   })
 

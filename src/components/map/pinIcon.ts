@@ -1,12 +1,15 @@
 import L from 'leaflet'
 import * as ambulance from 'lucide-react/icons/ambulance'
+import * as carFront from 'lucide-react/icons/car-front'
 import * as construction from 'lucide-react/icons/construction'
+import * as droplets from 'lucide-react/icons/droplets'
 import * as flame from 'lucide-react/icons/flame'
 import * as hardHat from 'lucide-react/icons/hard-hat'
 import * as lightbulb from 'lucide-react/icons/lightbulb'
 import * as mapPin from 'lucide-react/icons/map-pin'
-import * as siren from 'lucide-react/icons/siren'
+import * as shieldAlert from 'lucide-react/icons/shield-exclamation-point'
 import * as trash from 'lucide-react/icons/trash'
+import * as triangleAlert from 'lucide-react/icons/triangle-exclamation-point'
 import * as wavesHorizontal from 'lucide-react/icons/waves-horizontal'
 import type { ProjectStatus } from '../../lib/civic/types'
 import type { ReportCategory } from '../../lib/reports/types'
@@ -37,11 +40,14 @@ export const PIN_ICON_DATA: Record<ReportCategory | 'location', IconData> = {
   fire: data(flame),
   flood: data(wavesHorizontal),
   medical: data(ambulance),
-  crime: data(siren),
+  accident: data(carFront),
+  crime: data(shieldAlert),
+  other_emergency: data(triangleAlert),
   road: data(construction),
   utilities: data(lightbulb),
   waste: data(trash),
-  other: data(mapPin),
+  health_sanitation: data(droplets),
+  other_issue: data(mapPin),
   location: data(mapPin),
 }
 

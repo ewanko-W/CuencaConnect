@@ -40,13 +40,20 @@
   },
   "categories": {
     "fire": "Fire",
-    "flood": "Flood",
-    "medical": "Medical",
-    "crime": "Crime",
-    "road": "Road",
-    "utilities": "Utilities",
-    "waste": "Waste",
-    "other": "Other"
+    "flood": "Flood or Landslide",
+    "medical": "Medical Emergency",
+    "accident": "Road Accident",
+    "crime": "Crime or Peace and Order",
+    "other_emergency": "Other Emergency",
+    "road": "Road, Bridge, or Drainage",
+    "utilities": "Streetlights and Public Utilities",
+    "waste": "Garbage and Environment",
+    "health_sanitation": "Health and Sanitation",
+    "other_issue": "Other Community Issue"
+  },
+  "reportTypes": {
+    "emergency": "Emergency",
+    "community_issue": "Community Issue"
   },
   "status": {
     "submitted": "Submitted",
@@ -141,7 +148,9 @@
     "pollOptionsDistinct": "Each option must be different.",
     "pollResultsHidden": "Results appear after you vote or when the poll closes.",
     "pollNotOpenedYet": "This poll has not opened yet; change its dates instead.",
-    "suggestionLimit": "You can send up to 5 suggestions a day. Please try again tomorrow."
+    "suggestionLimit": "You can send up to 5 suggestions a day. Please try again tomorrow.",
+    "emergencyCategoriesOnly": "Choose only Emergency categories for an emergency report.",
+    "communityCategoriesOnly": "Choose only Community Issue categories for a community issue report."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"

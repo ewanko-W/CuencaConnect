@@ -20,13 +20,16 @@
       "body": "Open the Command Center to review it.",
       "categories": {
         "fire": "Fire",
-        "flood": "Flood",
-        "medical": "Medical",
-        "crime": "Crime",
-        "road": "Road",
-        "utilities": "Utilities",
-        "waste": "Waste",
-        "other": "Other"
+        "flood": "Flood or Landslide",
+        "medical": "Medical Emergency",
+        "accident": "Road Accident",
+        "crime": "Crime or Peace and Order",
+        "other_emergency": "Other Emergency",
+        "road": "Road, Bridge, or Drainage",
+        "utilities": "Streetlights and Public Utilities",
+        "waste": "Garbage and Environment",
+        "health_sanitation": "Health and Sanitation",
+        "other_issue": "Other Community Issue"
       }
     }
   },
@@ -51,13 +54,16 @@
       "body": "Buksan ang Command Center para suriin ito.",
       "categories": {
         "fire": "Sunog",
-        "flood": "Baha",
-        "medical": "Medikal",
-        "crime": "Krimen",
-        "road": "Daan",
-        "utilities": "Kuryente/Tubig",
-        "waste": "Basura",
-        "other": "Iba pa"
+        "flood": "Baha o Pagguho ng Lupa",
+        "medical": "Medikal na Emergency",
+        "accident": "Aksidente sa Daan",
+        "crime": "Krimen o Kapayapaan at Kaayusan",
+        "other_emergency": "Iba pang Emergency",
+        "road": "Daan, Tulay, o Kanal",
+        "utilities": "Ilaw sa Kalye at Pampublikong Serbisyo",
+        "waste": "Basura at Kapaligiran",
+        "health_sanitation": "Kalusugan at Kalinisan",
+        "other_issue": "Iba pang Isyu sa Komunidad"
       }
     }
   }

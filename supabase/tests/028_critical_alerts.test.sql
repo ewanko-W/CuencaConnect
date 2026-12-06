@@ -84,7 +84,7 @@ insert into public.reports (id, client_uuid, reporter_id, description, lat, lng,
    'May kakaibang amoy na parang kritikaltest sa kanto.', 13.88, 121.03, 6, now() - interval '10 minutes');
 insert into public.report_categories (report_id, category, position) values
   (pg_temp.rid('0'), 'fire', 1), (pg_temp.rid('1'), 'fire', 1), (pg_temp.rid('2'), 'fire', 1),
-  (pg_temp.rid('3'), 'road', 1), (pg_temp.rid('4'), 'fire', 1), (pg_temp.rid('5'), 'other', 1);
+  (pg_temp.rid('3'), 'road', 1), (pg_temp.rid('4'), 'fire', 1), (pg_temp.rid('5'), 'other_issue', 1);
 
 select is(pg_temp.requests(), 3, 'each critical insert sends one request; a routine insert sends none');
 select ok(not exists (select 1 from pg_temp.sent_requests

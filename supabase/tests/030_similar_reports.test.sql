@@ -42,7 +42,7 @@ select pg_temp.rid(k), gen_random_uuid(), reporter::uuid, 'Simulated report ' ||
        13.8600 + metres * 0.00000904, 121.0000, brgy, now() - hours * interval '1 hour'
 from (values
   ('1',  'e1000000-0000-4000-8000-00000000000b', 100, 9,  1),   -- flood, 100 m, followed barangay
-  ('2',  'e1000000-0000-4000-8000-00000000000b', 40,  14, 2),   -- flood + road, 40 m, other barangay
+  ('2',  'e1000000-0000-4000-8000-00000000000b', 40,  14, 2),   -- flood + accident, 40 m, other barangay
   ('11', 'e1000000-0000-4000-8000-00000000000b', 130, 6,  3),   -- flood, 130 m, own barangay
   ('12', 'e1000000-0000-4000-8000-00000000000b', 140, 6,  4),   -- flood, 140 m (4th match: cut by the limit)
   ('6',  'e1000000-0000-4000-8000-00000000000a', 20,  6,  1),   -- flood by A (own report)
@@ -58,7 +58,7 @@ from (values
 
 insert into public.report_categories (report_id, category, position)
 select pg_temp.rid(k), c::public.report_category, pos
-from (values ('1', 'flood', 1), ('2', 'flood', 1), ('2', 'road', 2), ('11', 'flood', 1), ('12', 'flood', 1),
+from (values ('1', 'flood', 1), ('2', 'flood', 1), ('2', 'accident', 2), ('11', 'flood', 1), ('12', 'flood', 1),
              ('6', 'flood', 1), ('7', 'flood', 1), ('8', 'flood', 1), ('13', 'flood', 1),
              ('21', 'waste', 1), ('22', 'waste', 1), ('23', 'waste', 1),
              ('31', 'medical', 1), ('31', 'flood', 2), ('32', 'medical', 1)) as x (k, c, pos);
@@ -186,10 +186,10 @@ select is((select similar_radius_m::int from public.community_thresholds), 250, 
 -- submit_report records whether the warning was shown
 -------------------------------------------------------------------------------
 select pg_temp.login('e1000000-0000-4000-8000-00000000000a');
-select lives_ok($$select public.submit_report('e3000000-0000-4000-8000-000000000001', '{flood}',
+select lives_ok($$select public.submit_report('e3000000-0000-4000-8000-000000000001', 'emergency', '{flood}',
   'Flooded road near the chapel (test).', 13.8600, 121.0000, 10, 'gps', 6::smallint, true)$$,
   'submit_report accepts p_similar_warning_shown');
-select lives_ok($$select public.submit_report('e3000000-0000-4000-8000-000000000002', '{flood}',
+select lives_ok($$select public.submit_report('e3000000-0000-4000-8000-000000000002', 'emergency', '{flood}',
   'Second flood report (test).', 13.8600, 121.0000)$$, 'submit_report still works without the flag');
 reset role;
 select is((select array_agg(similar_warning_shown order by client_uuid) from public.reports
