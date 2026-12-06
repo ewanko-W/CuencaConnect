@@ -1220,6 +1220,31 @@
         "replyRequired": "Write a reply before marking the suggestion as answered.",
         "replyLength": "The reply can have up to 2,000 characters."
       }
+    },
+    "critical": {
+      "heading_one": "Critical Report",
+      "heading_other": "{{count}} Critical Reports",
+      "hint": "Needs attention now. Critical reports also stay in the Critical panel of the Command Center.",
+      "barangay": "Barangay {{name}}",
+      "openReport": "Open Report",
+      "markSeen": "Mark as Seen",
+      "more_one": "{{count}} more critical report is not shown here.",
+      "more_other": "{{count}} more critical reports are not shown here.",
+      "viewAll": "View All in the Command Center",
+      "ackFailed": "Could not mark the report as seen. Try again.",
+      "tabTitle": "({{count}}) Critical Report - CuencaConnect",
+      "controls": "Critical report alert settings",
+      "push": {
+        "turnOn": "Turn On Notifications",
+        "turnOff": "Turn Off Notifications",
+        "denied": "Notifications are blocked in this browser. Allow them in the browser settings, then try again.",
+        "failed": "Could not change notifications. Try again.",
+        "unsupported": "This browser cannot show notifications."
+      },
+      "sound": {
+        "enable": "Enable Sound",
+        "mute": "Mute Sound"
+      }
     }
   },
   "office": {

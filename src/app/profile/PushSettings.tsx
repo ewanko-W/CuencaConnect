@@ -1,10 +1,7 @@
 import { Bell, BellOff } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { currentSubscription, disablePush, enablePush, pushSupport } from '../../pwa/push'
+import { usePushToggle } from '../../pwa/usePushToggle'
 import { ReportUpdatesSetting } from './ReportUpdatesSetting'
-
-type State = 'loading' | 'on' | 'off'
 
 /**
  * Notifications: turns Web Push on or off for this browser (alerts and
@@ -14,44 +11,13 @@ type State = 'loading' | 'on' | 'off'
  */
 export function PushSettings() {
   const { t } = useTranslation()
-  const support = pushSupport()
-  const [state, setState] = useState<State>(support === 'supported' ? 'loading' : 'off')
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<{ kind: 'error' | 'warning'; text: string } | null>(null)
-
-  useEffect(() => {
-    if (support !== 'supported') return
-    let active = true
-    currentSubscription()
-      .then((sub) => {
-        if (active) setState(sub ? 'on' : 'off')
-      })
-      .catch(() => {
-        if (active) setState('off')
-      })
-    return () => {
-      active = false
-    }
-  }, [support])
-
-  async function toggle() {
-    setBusy(true)
-    setMessage(null)
-    try {
-      if (state === 'on') {
-        await disablePush()
-        setState('off')
-      } else if ((await enablePush()) === 'enabled') {
-        setState('on')
-      } else {
-        setMessage({ kind: 'warning', text: t('resident.profile.push.denied') })
-      }
-    } catch {
-      setMessage({ kind: 'error', text: t('resident.profile.push.failed') })
-    } finally {
-      setBusy(false)
-    }
-  }
+  const { support, state, busy, problem, toggle } = usePushToggle()
+  const message =
+    problem === 'denied'
+      ? { kind: 'warning', text: t('resident.profile.push.denied') }
+      : problem === 'failed'
+        ? { kind: 'error', text: t('resident.profile.push.failed') }
+        : null
 
   return (
     <section className="card stack" aria-labelledby="push-title">

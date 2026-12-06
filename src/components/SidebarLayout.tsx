@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { LogOut, type LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../lib/auth/AuthContext'
 import { OfflineBanner } from '../pwa/OfflineBanner'
@@ -28,17 +29,21 @@ function SidebarLinks({ links }: { links: SidebarLink[] }) {
 /**
  * Desktop-first shell with a left sidebar, used by /admin and /office.
  * Pass `links` for a flat list, or `groups` for links under headings.
+ * `header` is shown at the top of every page (the admin area uses it for
+ * its controls and the critical report banner).
  */
 export function SidebarLayout({
   title,
   label,
   links = [],
   groups = [],
+  header,
 }: {
   title: string
   label: string
   links?: SidebarLink[]
   groups?: SidebarGroup[]
+  header?: ReactNode
 }) {
   const { t } = useTranslation()
   const { profile, signOut } = useAuth()
@@ -67,6 +72,7 @@ export function SidebarLayout({
         </div>
       </aside>
       <main className="content">
+        {header}
         <OfflineBanner context="staff" />
         <Outlet />
       </main>

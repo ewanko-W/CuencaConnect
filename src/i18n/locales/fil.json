@@ -1220,6 +1220,31 @@
         "replyRequired": "Sumulat ng sagot bago markahang nasagot ang mungkahi.",
         "replyLength": "Hanggang 2,000 character lamang ang sagot."
       }
+    },
+    "critical": {
+      "heading_one": "Kritikal na Ulat",
+      "heading_other": "{{count}} Kritikal na Ulat",
+      "hint": "Kailangang asikasuhin ngayon. Nananatili rin ang mga kritikal na ulat sa Critical panel ng Command Center.",
+      "barangay": "Barangay {{name}}",
+      "openReport": "Buksan ang Ulat",
+      "markSeen": "Markahang Nakita",
+      "more_one": "May {{count}} pang kritikal na ulat na hindi ipinapakita rito.",
+      "more_other": "May {{count}} pang kritikal na ulat na hindi ipinapakita rito.",
+      "viewAll": "Tingnan Lahat sa Command Center",
+      "ackFailed": "Hindi namarkahang nakita ang ulat. Subukan muli.",
+      "tabTitle": "({{count}}) Kritikal na Ulat - CuencaConnect",
+      "controls": "Mga setting ng alerto sa kritikal na ulat",
+      "push": {
+        "turnOn": "I-on ang mga Abiso",
+        "turnOff": "I-off ang mga Abiso",
+        "denied": "Naka-block ang mga abiso sa browser na ito. Payagan ang mga ito sa setting ng browser, saka subukan muli.",
+        "failed": "Hindi mabago ang mga abiso. Subukan muli.",
+        "unsupported": "Hindi makapagpakita ng mga abiso ang browser na ito."
+      },
+      "sound": {
+        "enable": "Paganahin ang Tunog",
+        "mute": "I-mute ang Tunog"
+      }
     }
   },
   "office": {

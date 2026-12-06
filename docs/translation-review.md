@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1170. Reviewed: 0.
+Strings: 1189. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1077,6 +1077,25 @@ Strings: 1170. Reviewed: 0.
 | `admin.suggestions.notSaved` | The reply was not saved. Try again. | Hindi na-save ang sagot. Subukang muli. |  |
 | `admin.suggestions.errors.replyRequired` | Write a reply before marking the suggestion as answered. | Sumulat ng sagot bago markahang nasagot ang mungkahi. |  |
 | `admin.suggestions.errors.replyLength` | The reply can have up to 2,000 characters. | Hanggang 2,000 character lamang ang sagot. |  |
+| `admin.critical.heading_one` | Critical Report | Kritikal na Ulat |  |
+| `admin.critical.heading_other` | {{count}} Critical Reports | {{count}} Kritikal na Ulat |  |
+| `admin.critical.hint` | Needs attention now. Critical reports also stay in the Critical panel of the Command Center. | Kailangang asikasuhin ngayon. Nananatili rin ang mga kritikal na ulat sa Critical panel ng Command Center. |  |
+| `admin.critical.barangay` | Barangay {{name}} | Barangay {{name}} |  |
+| `admin.critical.openReport` | Open Report | Buksan ang Ulat |  |
+| `admin.critical.markSeen` | Mark as Seen | Markahang Nakita |  |
+| `admin.critical.more_one` | {{count}} more critical report is not shown here. | May {{count}} pang kritikal na ulat na hindi ipinapakita rito. |  |
+| `admin.critical.more_other` | {{count}} more critical reports are not shown here. | May {{count}} pang kritikal na ulat na hindi ipinapakita rito. |  |
+| `admin.critical.viewAll` | View All in the Command Center | Tingnan Lahat sa Command Center |  |
+| `admin.critical.ackFailed` | Could not mark the report as seen. Try again. | Hindi namarkahang nakita ang ulat. Subukan muli. |  |
+| `admin.critical.tabTitle` | ({{count}}) Critical Report - CuencaConnect | ({{count}}) Kritikal na Ulat - CuencaConnect |  |
+| `admin.critical.controls` | Critical report alert settings | Mga setting ng alerto sa kritikal na ulat |  |
+| `admin.critical.push.turnOn` | Turn On Notifications | I-on ang mga Abiso |  |
+| `admin.critical.push.turnOff` | Turn Off Notifications | I-off ang mga Abiso |  |
+| `admin.critical.push.denied` | Notifications are blocked in this browser. Allow them in the browser settings, then try again. | Naka-block ang mga abiso sa browser na ito. Payagan ang mga ito sa setting ng browser, saka subukan muli. |  |
+| `admin.critical.push.failed` | Could not change notifications. Try again. | Hindi mabago ang mga abiso. Subukan muli. |  |
+| `admin.critical.push.unsupported` | This browser cannot show notifications. | Hindi makapagpakita ng mga abiso ang browser na ito. |  |
+| `admin.critical.sound.enable` | Enable Sound | Paganahin ang Tunog |  |
+| `admin.critical.sound.mute` | Mute Sound | I-mute ang Tunog |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |
