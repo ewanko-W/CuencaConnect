@@ -9,9 +9,12 @@ mark formatting and must stay in the translation.
 
 Reports, alerts, office names, and barangay names entered by people are
 never translated. The privacy notice (`auth.privacy.*`) is a legal text; the
-adviser should review its Filipino version.
+adviser should review its Filipino version. Keys starting with
+`push.report.` are the report-update notifications from
+`supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
+with office names).
 
-Strings: 1141. Reviewed: 0.
+Strings: 1152. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1156,3 +1159,14 @@ Strings: 1141. Reviewed: 0.
 | `suggestionStatus.received` | Received | Natanggap |  |
 | `suggestionStatus.under_review` | Under review | Sinusuri |  |
 | `suggestionStatus.answered` | Answered | Nasagot |  |
+| `push.report.title` | Report Update | Update sa Ulat |  |
+| `push.report.events.accepted` | Your report was accepted and will be sent to the right office. | Tinanggap ang iyong ulat at ipapadala ito sa tamang tanggapan. |  |
+| `push.report.events.routed` | Your report was sent to {offices}. | Ipinadala ang iyong ulat sa {offices}. |  |
+| `push.report.events.acknowledged` | An office received your report. | Natanggap na ng tanggapan ang iyong ulat. |  |
+| `push.report.events.in_progress` | Your report is now in progress. | Inaasikaso na ang iyong ulat. |  |
+| `push.report.events.resolved` | Your report was resolved. | Nalutas na ang iyong ulat. |  |
+| `push.report.events.rejected` | Your report was reviewed. Open the app for details. | Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye. |  |
+| `push.report.events.duplicate` | Your report was reviewed. Open the app for details. | Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye. |  |
+| `push.report.events.reopened` | Your report was reopened for review. | Muling binuksan ang iyong ulat para suriin. |  |
+| `push.report.routedNoOffice` | Your report was sent to the responsible office. | Ipinadala ang iyong ulat sa kinauukulang tanggapan. |  |
+| `push.report.and` | and | at |  |

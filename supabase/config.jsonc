@@ -465,11 +465,14 @@
     // },
   },
 
-  // send-alert-push is called by the alerts trigger (pg_net), not by a
-  // signed-in user, so it checks its own shared secret
-  // (x-alert-push-secret) instead of a user JWT.
+  // send-alert-push and send-report-push are called by database triggers
+  // (pg_net), not by a signed-in user, so they check their own shared
+  // secret (x-alert-push-secret) instead of a user JWT.
   "functions": {
     "send-alert-push": {
+      "verify_jwt": false
+    },
+    "send-report-push": {
       "verify_jwt": false
     }
   },

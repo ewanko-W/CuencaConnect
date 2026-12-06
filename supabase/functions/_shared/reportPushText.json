@@ -1,0 +1,32 @@
+{
+  "en": {
+    "title": "Report Update",
+    "events": {
+      "accepted": "Your report was accepted and will be sent to the right office.",
+      "routed": "Your report was sent to {offices}.",
+      "acknowledged": "An office received your report.",
+      "in_progress": "Your report is now in progress.",
+      "resolved": "Your report was resolved.",
+      "rejected": "Your report was reviewed. Open the app for details.",
+      "duplicate": "Your report was reviewed. Open the app for details.",
+      "reopened": "Your report was reopened for review."
+    },
+    "routedNoOffice": "Your report was sent to the responsible office.",
+    "and": "and"
+  },
+  "fil": {
+    "title": "Update sa Ulat",
+    "events": {
+      "accepted": "Tinanggap ang iyong ulat at ipapadala ito sa tamang tanggapan.",
+      "routed": "Ipinadala ang iyong ulat sa {offices}.",
+      "acknowledged": "Natanggap na ng tanggapan ang iyong ulat.",
+      "in_progress": "Inaasikaso na ang iyong ulat.",
+      "resolved": "Nalutas na ang iyong ulat.",
+      "rejected": "Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye.",
+      "duplicate": "Nasuri na ang iyong ulat. Buksan ang app para sa mga detalye.",
+      "reopened": "Muling binuksan ang iyong ulat para suriin."
+    },
+    "routedNoOffice": "Ipinadala ang iyong ulat sa kinauukulang tanggapan.",
+    "and": "at"
+  }
+}

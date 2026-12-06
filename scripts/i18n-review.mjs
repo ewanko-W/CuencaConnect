@@ -35,10 +35,19 @@ export function readReviewed(markdown) {
   return reviewed
 }
 
-export function renderReview(en, fil, previous = '') {
-  const filMap = new Map(flatten(fil))
+/**
+ * The fixed Web Push texts of report updates
+ * (supabase/functions/_shared/reportPushText.json), listed under "push.report.".
+ */
+export function pushTextEntries(pushText) {
+  const fil = new Map(flatten(pushText.fil, 'push.report.'))
+  return flatten(pushText.en, 'push.report.').map(([key, english]) => [key, english, fil.get(key) ?? ''])
+}
+
+export function renderReview(en, fil, previous = '', extra = []) {
+  const filMap = new Map([...flatten(fil), ...extra.map(([key, , filipino]) => [key, filipino])])
   const reviewed = readReviewed(previous)
-  const rows = flatten(en).map(([key, english]) => {
+  const rows = [...flatten(en), ...extra.map(([key, english]) => [key, english])].map(([key, english]) => {
     const enCell = cell(english)
     const filCell = cell(filMap.get(key) ?? '')
     const old = reviewed.get(key)
@@ -58,7 +67,10 @@ export function renderReview(en, fil, previous = '') {
     '',
     'Reports, alerts, office names, and barangay names entered by people are',
     'never translated. The privacy notice (`auth.privacy.*`) is a legal text; the',
-    'adviser should review its Filipino version.',
+    'adviser should review its Filipino version. Keys starting with',
+    '`push.report.` are the report-update notifications from',
+    '`supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced',
+    'with office names).',
     '',
     `Strings: ${rows.length}. Reviewed: ${done}.`,
     '',
@@ -80,7 +92,8 @@ export function expectedReview(root) {
   // the "Reviewed" marks are kept and the freshness test does not fail.
   const previous = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : ''
   const { en, fil } = loadLocales(root)
-  return { path, previous, next: renderReview(en, fil, previous) }
+  const pushText = JSON.parse(readFileSync(join(root, 'supabase', 'functions', '_shared', 'reportPushText.json'), 'utf8'))
+  return { path, previous, next: renderReview(en, fil, previous, pushTextEntries(pushText)) }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

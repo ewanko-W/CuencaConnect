@@ -1,0 +1,53 @@
+// Edge Function: tells a resident that their report's status changed.
+//
+// Called by the report_notifications insert trigger
+// (public.notify_report_push, through pg_net) with
+// {"kind": "status_update", "notification_id": "..."} and the
+// x-alert-push-secret header (the same ALERT_PUSH_SECRET as alerts). The
+// reporter's subscriptions and language come from
+// public.report_push_recipients (empty when they turned report updates
+// off); each attempt is logged with public.record_report_push_delivery.
+//
+// The text is a fixed template in the recipient's language: it never
+// contains the description, remarks, reasons, or names (lock screens are
+// visible to others). One tag per report, so a newer update replaces the
+// older notification. New request kinds are added to the switch below.
+import {
+  buildReportPushPayload,
+  parseReportPushRequest,
+  REPORT_PUSH_OPTIONS,
+  type ReportPushRecipient,
+} from '../_shared/pushPayload.ts'
+import { configureVapid, deliverAll, json, rejectRequest, serviceClient } from '../_shared/webPush.ts'
+
+Deno.serve(async (req) => {
+  const rejected = rejectRequest(req)
+  if (rejected) return rejected
+
+  const request = parseReportPushRequest(await req.json().catch(() => null))
+  if (!request) return json(400, { error: 'unknown request' })
+  if (!configureVapid()) return json(500, { error: 'VAPID keys are not configured' })
+  const supabase = serviceClient()
+
+  switch (request.kind) {
+    case 'status_update': {
+      const notificationId = request.notification_id
+      const { data, error } = await supabase.rpc('report_push_recipients', { p_notification_id: notificationId })
+      if (error) return json(500, { error: error.message })
+      const recipients = (data ?? []) as ReportPushRecipient[]
+      const counts = await deliverAll(
+        recipients,
+        buildReportPushPayload,
+        () => REPORT_PUSH_OPTIONS,
+        (recipient, status, httpStatus) =>
+          supabase.rpc('record_report_push_delivery', {
+            p_notification_id: notificationId,
+            p_subscription_id: recipient.subscription_id,
+            p_status: status,
+            p_http_status: httpStatus,
+          }),
+      )
+      return json(200, { kind: request.kind, recipients: recipients.length, ...counts })
+    }
+  }
+})

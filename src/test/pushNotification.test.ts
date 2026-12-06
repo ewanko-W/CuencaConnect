@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest'
+import { notificationFromPush } from '../sw/pushNotification'
+
+// The service worker's push handler (src/sw/service-worker.ts) uses this module.
+describe('notificationFromPush', () => {
+  it('shows alerts as before and opens the alerts page', () => {
+    expect(
+      notificationFromPush({ kind: 'alert', title: 'Flood warning', body: 'Prepare.', lang: 'en', tag: 'alert-1', url: '/app/alerts' }),
+    ).toEqual({
+      title: 'Flood warning',
+      options: {
+        body: 'Prepare.',
+        lang: 'en',
+        tag: 'alert-1',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        data: { url: '/app/alerts' },
+      },
+    })
+    expect(notificationFromPush({ title: 'Old sender' })?.options.data.url).toBe('/app/alerts')
+  })
+
+  it('opens the report page and replaces the older update for the same report', () => {
+    const spec = notificationFromPush({
+      kind: 'report_update',
+      title: 'Report Update',
+      body: 'Your report was resolved.',
+      lang: 'en',
+      tag: 'report-r1',
+      url: '/app/reports/r1',
+    })
+    expect(spec?.options).toMatchObject({ tag: 'report-r1', renotify: true, data: { url: '/app/reports/r1' } })
+  })
+
+  it('never opens another site and ignores payloads without a title', () => {
+    expect(notificationFromPush({ kind: 'report_update', title: 'x', url: 'https://evil.example' })?.options.data.url).toBe(
+      '/app/reports',
+    )
+    expect(notificationFromPush({ title: 'x', url: '//evil.example' })?.options.data.url).toBe('/app/alerts')
+    expect(notificationFromPush({ body: 'no title' })).toBeNull()
+    expect(notificationFromPush(null)).toBeNull()
+  })
+})

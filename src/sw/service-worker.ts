@@ -14,6 +14,7 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { ExpirationPlugin } from 'workbox-expiration'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { CacheFirst } from 'workbox-strategies'
+import { notificationFromPush, type NotificationSpec, type PushData } from './pushNotification'
 
 declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: Array<string | { url: string; revision: string | null }>
@@ -38,38 +39,22 @@ registerRoute(
   }),
 )
 
-// ---------- Web Push (alerts) ----------
-// Payload built by supabase/functions/_shared/pushPayload.ts, already in the
-// recipient's language. The service worker never sees a device location.
-interface AlertPush {
-  title: string
-  body: string
-  lang?: string
-  tag?: string
-  url?: string
-}
-
+// ---------- Web Push (alerts and report updates) ----------
+// The payload is already in the recipient's language (src/sw/pushNotification.ts).
+// The service worker never sees a device location.
 self.addEventListener('push', (event) => {
-  let data: AlertPush
+  let spec: NotificationSpec | null
   try {
-    data = event.data?.json() as AlertPush
+    spec = notificationFromPush(event.data?.json() as PushData)
   } catch {
     return
   }
-  if (!data?.title) return
-  event.waitUntil(
-    self.registration.showNotification(data.title, {
-      body: data.body,
-      lang: data.lang,
-      tag: data.tag,
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
-      data: { url: data.url ?? '/app/alerts' },
-    }),
-  )
+  if (!spec) return
+  event.waitUntil(self.registration.showNotification(spec.title, spec.options))
 })
 
-// Opening a notification focuses an open app window or opens the alerts page.
+// Opening a notification focuses an open app window, or opens one, on the
+// page it names (the alerts page or the report page).
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
   const url = new URL((event.notification.data as { url?: string } | null)?.url ?? '/app/alerts', self.location.origin)
