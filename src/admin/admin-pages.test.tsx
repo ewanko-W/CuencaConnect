@@ -40,8 +40,16 @@ vi.mock('../lib/admin/api', () => ({
   deleteKeyword: vi.fn(async () => {}),
   previewTriage: vi.fn(),
   fetchAuditEntries: vi.fn(async () => []),
-  fetchThresholds: vi.fn(async () => ({ min_confirms: 3, min_disputes: 3, dominance_ratio: 2, updated_at: 't1' })),
+  fetchThresholds: vi.fn(async () => ({
+    min_confirms: 3,
+    min_disputes: 3,
+    dominance_ratio: 2,
+    similar_radius_m: 150,
+    similar_window_hours: 24,
+    updated_at: 't1',
+  })),
   updateThresholds: vi.fn(async () => {}),
+  fetchPossibleDuplicates: vi.fn(async () => []),
 }))
 
 const BFP = { id: 2, name: 'Bureau of Fire Protection - Cuenca', code: 'BFP' }
@@ -465,7 +473,72 @@ describe('Community verification thresholds', () => {
     await user.type(disputes, '5')
     await user.click(within(form).getByRole('button', { name: 'Save Thresholds' }))
 
-    expect(adminApi.updateThresholds).toHaveBeenCalledWith({ min_confirms: 3, min_disputes: 5, dominance_ratio: 2 })
+    expect(adminApi.updateThresholds).toHaveBeenCalledWith({
+      min_confirms: 3,
+      min_disputes: 5,
+      dominance_ratio: 2,
+      similar_radius_m: 150,
+      similar_window_hours: 24,
+    })
     expect(await within(form).findByRole('status')).toHaveTextContent(/re-evaluated/i)
+  })
+
+  it('edits the similar report radius and time window', async () => {
+    vi.mocked(adminApi.fetchKeywords).mockResolvedValue([])
+    const user = userEvent.setup()
+    renderWithAuth('/admin/keywords', admin())
+
+    const form = await screen.findByRole('form', { name: 'Community Verification' })
+    const radius = within(form).getByRole('spinbutton', { name: /Similar report radius/ })
+    const window = within(form).getByRole('spinbutton', { name: /Similar report time window/ })
+    expect(radius).toHaveValue(150)
+    expect(radius).toHaveAttribute('min', '50')
+    expect(radius).toHaveAttribute('max', '1000')
+    expect(window).toHaveValue(24)
+    expect(window).toHaveAttribute('max', '72')
+
+    await user.clear(radius)
+    await user.type(radius, '300')
+    await user.clear(window)
+    await user.type(window, '12')
+    await user.click(within(form).getByRole('button', { name: 'Save Thresholds' }))
+    expect(adminApi.updateThresholds).toHaveBeenCalledWith(
+      expect.objectContaining({ similar_radius_m: 300, similar_window_hours: 12 }),
+    )
+  })
+})
+
+describe('Possible duplicates on the admin report page', () => {
+  it('lists similar reports with their description and a link to each', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+    vi.mocked(adminApi.fetchPossibleDuplicates).mockResolvedValue([
+      {
+        id: 'r2',
+        categories: ['fire'],
+        description: 'Makapal na usok malapit sa palengke.',
+        status: 'routed',
+        review_status: 'accepted',
+        community_status: 'pending',
+        is_critical: true,
+        barangay_name: 'Dita',
+        distance_m: 60,
+        created_at: new Date().toISOString(),
+      },
+    ])
+    renderWithAuth('/admin/command/r1', admin())
+
+    const card = await screen.findByRole('region', { name: 'Possible Duplicates' })
+    expect(adminApi.fetchPossibleDuplicates).toHaveBeenCalledWith('r1')
+    expect(await within(card).findByText('Makapal na usok malapit sa palengke.')).toBeInTheDocument()
+    expect(within(card).getByText(/60 m away · Dita/)).toBeInTheDocument()
+    expect(within(card).getByRole('link', { name: 'Open Report' })).toHaveAttribute('href', '/admin/command/r2')
+  })
+
+  it('says when there are no similar reports', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+    vi.mocked(adminApi.fetchPossibleDuplicates).mockResolvedValue([])
+    renderWithAuth('/admin/command/r1', admin())
+    const card = await screen.findByRole('region', { name: 'Possible Duplicates' })
+    expect(await within(card).findByText('No similar reports nearby.')).toBeInTheDocument()
   })
 })

@@ -1,4 +1,4 @@
-import { Camera, LocateFixed, X } from 'lucide-react'
+import { Camera, CheckCircle2, LocateFixed, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
@@ -14,6 +14,7 @@ import { describeAccuracy, isUsableFix, useGeolocation } from '../../lib/geo/use
 import { prepareImage } from '../../lib/reports/image'
 import { validatePhoto } from '../../lib/reports/photoValidation'
 import { useOutbox } from '../../lib/reports/OutboxContext'
+import { castVote } from '../../lib/reports/api'
 import { submitOrSave } from '../../lib/reports/submitOrSave'
 import { useAsyncData } from '../../lib/useAsyncData'
 import type { LocationSource, ReportCategory, ReportDraft, VideoAttachment } from '../../lib/reports/types'
@@ -23,6 +24,8 @@ import {
   validateReportForm,
   type ReportFormErrors,
 } from '../../lib/reports/validation'
+import { SimilarReportsCard } from './SimilarReportsCard'
+import { useSimilarReports } from './useSimilarReports'
 
 interface Photo {
   blob: Blob
@@ -68,6 +71,24 @@ function ReportForm() {
   const [savedMessage, setSavedMessage] = useState<string | null>(null)
   const [photoError, setPhotoError] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  // Similar open reports (background check; never blocks sending).
+  const similar = useSimilarReports(location, categories, barangayId)
+  const [confirmingId, setConfirmingId] = useState<string | null>(null)
+  const [confirmError, setConfirmError] = useState<string | null>(null)
+  const [confirmedInstead, setConfirmedInstead] = useState(false)
+
+  async function confirmInstead(reportId: string) {
+    setConfirmingId(reportId)
+    setConfirmError(null)
+    try {
+      await castVote(reportId, 'confirm')
+      setConfirmedInstead(true)
+    } catch (err) {
+      setConfirmError(err instanceof Error ? translateServerError(err.message) : t('votes.notSaved'))
+    } finally {
+      setConfirmingId(null)
+    }
+  }
 
   const locateMe = useCallback(() => {
     setManualLocation(null) // follow the new GPS fix
@@ -122,6 +143,7 @@ function ReportForm() {
       createdAt: new Date().toISOString(),
       attempts: 0,
       lastError: null,
+      similarWarningShown: similar.length > 0,
     }
 
     setSubmitting(true)
@@ -141,6 +163,21 @@ function ReportForm() {
       setSubmitting(false)
       setVideoProgress(null)
     }
+  }
+
+  if (confirmedInstead) {
+    return (
+      <div className="card stack" role="status">
+        <h2 className="with-icon">
+          <CheckCircle2 size={22} aria-hidden="true" />
+          <span>{t('resident.report.similar.confirmedTitle')}</span>
+        </h2>
+        <p>{t('resident.report.similar.confirmedBody')}</p>
+        <Link className="button button--primary" to="/app">
+          {t('resident.report.similar.backHome')}
+        </Link>
+      </div>
+    )
   }
 
   if (savedMessage) {
@@ -282,9 +319,19 @@ function ReportForm() {
         </p>
       )}
 
-      <button type="submit" className="button button--primary button--block" disabled={submitting}>
-        {submitting ? t('resident.report.sending') : t('resident.report.send')}
-      </button>
+      {similar.length > 0 ? (
+        <SimilarReportsCard
+          items={similar}
+          submitting={submitting}
+          confirmingId={confirmingId}
+          error={confirmError}
+          onConfirm={(id) => void confirmInstead(id)}
+        />
+      ) : (
+        <button type="submit" className="button button--primary button--block" disabled={submitting}>
+          {submitting ? t('resident.report.sending') : t('resident.report.send')}
+        </button>
+      )}
     </form>
   )
 }

@@ -184,5 +184,23 @@ export interface CommunityThresholds {
   min_confirms: number
   min_disputes: number
   dominance_ratio: number
+  /** Similar report warning and possible duplicates: radius in metres (50 to 1000). */
+  similar_radius_m: number
+  /** Similar report warning and possible duplicates: time window in hours (1 to 72). */
+  similar_window_hours: number
   updated_at: string
+}
+
+/** One row of possible_duplicate_reports() (admins only). */
+export interface PossibleDuplicate {
+  id: string
+  categories: ReportCategory[]
+  description: string
+  status: ReportStatus
+  review_status: ReviewStatus
+  community_status: CommunityStatus
+  is_critical: boolean
+  barangay_name: string | null
+  distance_m: number
+  created_at: string
 }

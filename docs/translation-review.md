@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1190. Reviewed: 0.
+Strings: 1212. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -321,6 +321,19 @@ Strings: 1190. Reviewed: 0.
 | `resident.report.video.errors.duration` | This video is longer than {{max}} seconds. Record a shorter clip. | Lampas sa {{max}} segundo ang video na ito. Mag-record ng mas maikling clip. |  |
 | `resident.report.video.errors.unreadable` | This video could not be read. Try recording it again. | Hindi mabasa ang video na ito. Subukang i-record itong muli. |  |
 | `resident.report.mainCategoryIs` | Main category: {{category}} | Pangunahing kategorya: {{category}} |  |
+| `resident.report.similar.title` | A Similar Report May Already Exist | Maaaring May Katulad na Ulat |  |
+| `resident.report.similar.hint` | Someone may have already reported this nearby. If it is the same incident, you can confirm that report instead of sending a new one. You can still send yours. | Maaaring may nakapag-ulat na nito sa malapit. Kung parehong insidente ito, puwede mong kumpirmahin ang ulat na iyon sa halip na magpadala ng bago. Puwede mo pa ring ipadala ang iyo. |  |
+| `resident.report.similar.listLabel` | Similar reports | Mga katulad na ulat |  |
+| `resident.report.similar.distance` | About {{meters}} m away | Mga {{meters}} m ang layo |  |
+| `resident.report.similar.inBarangay` | In {{name}} | Sa {{name}} |  |
+| `resident.report.similar.sensitive` | Medical and crime reports show only the barangay. | Barangay lang ang ipinapakita para sa mga ulat na medikal at krimen. |  |
+| `resident.report.similar.confirmInstead` | Confirm This Report Instead | Kumpirmahin na Lang ang Ulat na Ito |  |
+| `resident.report.similar.confirming` | Confirming… | Kinukumpirma… |  |
+| `resident.report.similar.alreadyConfirmed` | You already confirmed this report. | Nakumpirma mo na ang ulat na ito. |  |
+| `resident.report.similar.sendAnyway` | Send My Report Anyway | Ipadala Pa Rin ang Aking Ulat |  |
+| `resident.report.similar.confirmedTitle` | Your Confirmation Was Counted | Nabilang ang Iyong Kumpirmasyon |  |
+| `resident.report.similar.confirmedBody` | Your report was not sent. Thank you for helping verify the existing report. | Hindi ipinadala ang iyong ulat. Salamat sa pagtulong na beripikahin ang naunang ulat. |  |
+| `resident.report.similar.backHome` | Back to Home | Bumalik sa Home |  |
 | `resident.geo.denied` | Location permission was denied. Drag the pin or tap the map to set the location. | Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.unavailable` | Your location is unavailable. Drag the pin or tap the map to set the location. | Hindi makuha ang iyong lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.timeout` | Finding your location took too long. Try again or set the pin manually. | Masyadong natagalan ang paghahanap ng iyong lokasyon. Subukang muli o manwal na ilagay ang pin. |  |
@@ -773,6 +786,9 @@ Strings: 1190. Reviewed: 0.
 | `admin.thresholds.ratio` | Ratio | Ratio |  |
 | `admin.thresholds.saved` | Saved. All reports were re-evaluated with the new thresholds. | Na-save. Muling sinuri ang lahat ng ulat gamit ang mga bagong threshold. |  |
 | `admin.thresholds.save` | Save Thresholds | I-save ang mga Threshold |  |
+| `admin.thresholds.similarExplain` | Similar report warning: before sending, residents are shown open reports with a shared category within this radius and time window. Admins see the same matches as Possible Duplicates on each report. | Babala sa katulad na ulat: bago magpadala, ipinapakita sa mga residente ang mga bukas na ulat na may parehong kategorya sa loob ng radius at oras na ito. Nakikita ng mga admin ang parehong mga tugma bilang Posibleng Doble sa bawat ulat. |  |
+| `admin.thresholds.similarRadius` | Similar report radius (metres, 50 to 1000) | Radius ng katulad na ulat (metro, 50 hanggang 1000) |  |
+| `admin.thresholds.similarWindow` | Similar report time window (hours, 1 to 72) | Saklaw na oras ng katulad na ulat (oras, 1 hanggang 72) |  |
 | `admin.audit.title` | Audit Log | Talaan ng Audit |  |
 | `admin.audit.intro` | Every admin action, newest first. Entries cannot be edited or deleted. | Bawat aksyon ng admin, pinakabago muna. Hindi maaaring baguhin o burahin ang mga entry. |  |
 | `admin.audit.show` | Show | Ipakita |  |
@@ -1097,6 +1113,12 @@ Strings: 1190. Reviewed: 0.
 | `admin.critical.push.unsupported` | This browser cannot show notifications. | Hindi makapagpakita ng mga abiso ang browser na ito. |  |
 | `admin.critical.sound.enable` | Enable Sound | Paganahin ang Tunog |  |
 | `admin.critical.sound.mute` | Mute Sound | I-mute ang Tunog |  |
+| `admin.duplicates.title` | Possible Duplicates | Posibleng Doble |  |
+| `admin.duplicates.hint` | Other reports with a shared category, near this one and close in time (radius and time window on the Keywords page). Open one to compare before using Mark as Duplicate. | Iba pang ulat na may parehong kategorya, malapit dito at malapit ang oras (ang radius at oras ay nasa pahina ng Keywords). Buksan ang isa para ikumpara bago gamitin ang Markahang doble. |  |
+| `admin.duplicates.none` | No similar reports nearby. | Walang katulad na ulat sa malapit. |  |
+| `admin.duplicates.distance` | {{meters}} m away | {{meters}} m ang layo |  |
+| `admin.duplicates.critical` | Critical | Kritikal |  |
+| `admin.duplicates.open` | Open Report | Buksan ang Ulat |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |

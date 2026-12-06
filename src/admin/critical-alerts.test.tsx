@@ -12,6 +12,7 @@ vi.mock('../lib/admin/api', () => ({
   fetchOpenCriticalReports: vi.fn(async () => []),
   subscribeToReports: vi.fn(() => () => {}),
   fetchAdminReport: vi.fn(() => new Promise(() => {})),
+  fetchPossibleDuplicates: vi.fn(async () => []),
   fetchActiveOffices: vi.fn(async () => []),
   fetchAllAlerts: vi.fn(async () => []),
   checkAlertText: vi.fn(async () => []),

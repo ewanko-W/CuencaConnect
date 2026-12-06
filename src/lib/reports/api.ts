@@ -50,6 +50,7 @@ export async function sendReport(draft: ReportDraft, options: SendOptions = {}):
     p_accuracy_m: draft.accuracy,
     p_location_source: draft.locationSource,
     p_barangay_id: draft.barangayId ?? null,
+    p_similar_warning_shown: draft.similarWarningShown ?? false,
   })
   if (error) fail(error.message)
 

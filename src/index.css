@@ -2924,3 +2924,80 @@ ul.button-row {
   color: var(--color-critical);
   font-weight: 600;
 }
+
+/* =====================================================================
+ * Similar report warning (New Report) and possible duplicates (admin)
+ * ===================================================================== */
+.similar-reports {
+  border: 2px solid #e0a800;
+  background: var(--color-warning-bg);
+  overflow-wrap: anywhere;
+}
+
+.similar-reports h2 {
+  margin: 0;
+}
+
+.similar-reports__list,
+.duplicate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.similar-reports__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--color-surface);
+}
+
+.similar-reports__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.similar-reports__text p,
+.similar-reports__done {
+  margin: 0;
+}
+
+.similar-reports__done {
+  color: #1e6b33;
+}
+
+.duplicate-list__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.duplicate-list__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.duplicate-list__item p {
+  margin: 0;
+}
+
+.duplicate-list__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -369,7 +369,22 @@
           "unreadable": "Hindi mabasa ang video na ito. Subukang i-record itong muli."
         }
       },
-      "mainCategoryIs": "Pangunahing kategorya: {{category}}"
+      "mainCategoryIs": "Pangunahing kategorya: {{category}}",
+      "similar": {
+        "title": "Maaaring May Katulad na Ulat",
+        "hint": "Maaaring may nakapag-ulat na nito sa malapit. Kung parehong insidente ito, puwede mong kumpirmahin ang ulat na iyon sa halip na magpadala ng bago. Puwede mo pa ring ipadala ang iyo.",
+        "listLabel": "Mga katulad na ulat",
+        "distance": "Mga {{meters}} m ang layo",
+        "inBarangay": "Sa {{name}}",
+        "sensitive": "Barangay lang ang ipinapakita para sa mga ulat na medikal at krimen.",
+        "confirmInstead": "Kumpirmahin na Lang ang Ulat na Ito",
+        "confirming": "Kinukumpirma…",
+        "alreadyConfirmed": "Nakumpirma mo na ang ulat na ito.",
+        "sendAnyway": "Ipadala Pa Rin ang Aking Ulat",
+        "confirmedTitle": "Nabilang ang Iyong Kumpirmasyon",
+        "confirmedBody": "Hindi ipinadala ang iyong ulat. Salamat sa pagtulong na beripikahin ang naunang ulat.",
+        "backHome": "Bumalik sa Home"
+      }
     },
     "geo": {
       "denied": "Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon.",
@@ -879,7 +894,10 @@
       "disputes": "Kailangang pagkuwestiyon",
       "ratio": "Ratio",
       "saved": "Na-save. Muling sinuri ang lahat ng ulat gamit ang mga bagong threshold.",
-      "save": "I-save ang mga Threshold"
+      "save": "I-save ang mga Threshold",
+      "similarExplain": "Babala sa katulad na ulat: bago magpadala, ipinapakita sa mga residente ang mga bukas na ulat na may parehong kategorya sa loob ng radius at oras na ito. Nakikita ng mga admin ang parehong mga tugma bilang Posibleng Doble sa bawat ulat.",
+      "similarRadius": "Radius ng katulad na ulat (metro, 50 hanggang 1000)",
+      "similarWindow": "Saklaw na oras ng katulad na ulat (oras, 1 hanggang 72)"
     },
     "audit": {
       "title": "Talaan ng Audit",
@@ -1246,6 +1264,14 @@
         "enable": "Paganahin ang Tunog",
         "mute": "I-mute ang Tunog"
       }
+    },
+    "duplicates": {
+      "title": "Posibleng Doble",
+      "hint": "Iba pang ulat na may parehong kategorya, malapit dito at malapit ang oras (ang radius at oras ay nasa pahina ng Keywords). Buksan ang isa para ikumpara bago gamitin ang Markahang doble.",
+      "none": "Walang katulad na ulat sa malapit.",
+      "distance": "{{meters}} m ang layo",
+      "critical": "Kritikal",
+      "open": "Buksan ang Ulat"
     }
   },
   "office": {

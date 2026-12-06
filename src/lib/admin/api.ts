@@ -15,6 +15,7 @@ import type {
   Keyword,
   KeywordLang,
   OfficeRef,
+  PossibleDuplicate,
   ReportFilters,
   RouteHistoryEntry,
   AdminRoute,
@@ -265,16 +266,29 @@ export async function fetchThresholds(): Promise<CommunityThresholds> {
   return check(
     await client()
       .from('community_thresholds')
-      .select('min_confirms, min_disputes, dominance_ratio, updated_at')
+      .select('min_confirms, min_disputes, dominance_ratio, similar_radius_m, similar_window_hours, updated_at')
       .single(),
   ) as CommunityThresholds
 }
 
 /** Statuses of all reports are recomputed by the database; the change is audited. */
 export async function updateThresholds(
-  values: Pick<CommunityThresholds, 'min_confirms' | 'min_disputes' | 'dominance_ratio'>,
+  values: Pick<
+    CommunityThresholds,
+    'min_confirms' | 'min_disputes' | 'dominance_ratio' | 'similar_radius_m' | 'similar_window_hours'
+  >,
 ): Promise<void> {
   check(await client().from('community_thresholds').update(values).eq('id', true))
+}
+
+// ---------- Possible duplicates ----------
+
+/**
+ * Other reports with a shared category, within the similarity radius and
+ * time window of this report, of any status (possible_duplicate_reports).
+ */
+export async function fetchPossibleDuplicates(reportId: string): Promise<PossibleDuplicate[]> {
+  return check(await client().rpc('possible_duplicate_reports', { p_report_id: reportId })) as PossibleDuplicate[]
 }
 
 // ---------- Audit ----------

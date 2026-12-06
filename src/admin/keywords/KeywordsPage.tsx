@@ -293,6 +293,8 @@ function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; on
     min_confirms: initial.min_confirms,
     min_disputes: initial.min_disputes,
     dominance_ratio: Number(initial.dominance_ratio),
+    similar_radius_m: initial.similar_radius_m ?? 150,
+    similar_window_hours: initial.similar_window_hours ?? 24,
   })
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -341,6 +343,11 @@ function ThresholdsForm({ initial, onSaved }: { initial: CommunityThresholds; on
         {number('min_confirms', t('admin.thresholds.confirms'), 1, 100)}
         {number('min_disputes', t('admin.thresholds.disputes'), 1, 100)}
         {number('dominance_ratio', t('admin.thresholds.ratio'), 1, 10, 0.5)}
+      </div>
+      <p className="muted small">{t('admin.thresholds.similarExplain')}</p>
+      <div className="inline-form">
+        {number('similar_radius_m', t('admin.thresholds.similarRadius'), 50, 1000, 10)}
+        {number('similar_window_hours', t('admin.thresholds.similarWindow'), 1, 72)}
       </div>
       {message && (
         <p className={`alert alert--${message.kind} small`} role={message.kind === 'error' ? 'alert' : 'status'}>

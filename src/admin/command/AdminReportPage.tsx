@@ -13,6 +13,7 @@ import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { fetchActiveOffices, fetchAdminReport } from '../../lib/admin/api'
 import { formatDateTime } from '../../lib/format'
 import { RouteHistory } from '../../components/reports/RouteHistory'
+import { PossibleDuplicates } from './PossibleDuplicates'
 import { ReviewCard, RoutingCard } from './RoutingCards'
 import { useAsyncData } from '../../lib/useAsyncData'
 
@@ -137,6 +138,7 @@ export function AdminReportPage() {
 
             <div className="stack">
               <ReviewCard key={`review-${r.review_status}`} report={r} onDone={report.reload} />
+              <PossibleDuplicates reportId={r.id} />
               {/* Remount after each change so the preselected offices follow the new routes. */}
               <RoutingCard
                 key={`routing-${r.office_ids.join(',')}-${r.status}-${offices.data?.length ?? 0}`}

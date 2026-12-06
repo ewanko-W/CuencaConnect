@@ -164,4 +164,30 @@ export interface ReportDraft {
   createdAt: string
   attempts: number
   lastError: string | null
+  /**
+   * The "similar report may already exist" warning was on screen when the
+   * resident sent it (stored for the evaluation; older drafts lack it).
+   */
+  similarWarningShown?: boolean
+}
+
+/**
+ * One row of similar_reports(): an open report that may describe the same
+ * incident. Medical and crime reports (is_sensitive) carry only the main
+ * category and the barangay, never a distance, status, or time.
+ */
+export interface SimilarReport {
+  id: string
+  main_category: ReportCategory
+  status: ReportStatus | null
+  community_status: CommunityStatus | null
+  /** Rounded to 10 m; null for sensitive reports. */
+  distance_m: number | null
+  created_at: string | null
+  /** Sensitive reports only. */
+  barangay_name: string | null
+  is_sensitive: boolean
+  /** The report is in the resident's own or followed barangays (the vote rule). */
+  can_confirm: boolean
+  my_vote: VoteType | null
 }

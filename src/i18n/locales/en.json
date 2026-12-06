@@ -369,7 +369,22 @@
           "unreadable": "This video could not be read. Try recording it again."
         }
       },
-      "mainCategoryIs": "Main category: {{category}}"
+      "mainCategoryIs": "Main category: {{category}}",
+      "similar": {
+        "title": "A Similar Report May Already Exist",
+        "hint": "Someone may have already reported this nearby. If it is the same incident, you can confirm that report instead of sending a new one. You can still send yours.",
+        "listLabel": "Similar reports",
+        "distance": "About {{meters}} m away",
+        "inBarangay": "In {{name}}",
+        "sensitive": "Medical and crime reports show only the barangay.",
+        "confirmInstead": "Confirm This Report Instead",
+        "confirming": "Confirming…",
+        "alreadyConfirmed": "You already confirmed this report.",
+        "sendAnyway": "Send My Report Anyway",
+        "confirmedTitle": "Your Confirmation Was Counted",
+        "confirmedBody": "Your report was not sent. Thank you for helping verify the existing report.",
+        "backHome": "Back to Home"
+      }
     },
     "geo": {
       "denied": "Location permission was denied. Drag the pin or tap the map to set the location.",
@@ -879,7 +894,10 @@
       "disputes": "Disputes needed",
       "ratio": "Ratio",
       "saved": "Saved. All reports were re-evaluated with the new thresholds.",
-      "save": "Save Thresholds"
+      "save": "Save Thresholds",
+      "similarExplain": "Similar report warning: before sending, residents are shown open reports with a shared category within this radius and time window. Admins see the same matches as Possible Duplicates on each report.",
+      "similarRadius": "Similar report radius (metres, 50 to 1000)",
+      "similarWindow": "Similar report time window (hours, 1 to 72)"
     },
     "audit": {
       "title": "Audit Log",
@@ -1246,6 +1264,14 @@
         "enable": "Enable Sound",
         "mute": "Mute Sound"
       }
+    },
+    "duplicates": {
+      "title": "Possible Duplicates",
+      "hint": "Other reports with a shared category, near this one and close in time (radius and time window on the Keywords page). Open one to compare before using Mark as Duplicate.",
+      "none": "No similar reports nearby.",
+      "distance": "{{meters}} m away",
+      "critical": "Critical",
+      "open": "Open Report"
     }
   },
   "office": {
