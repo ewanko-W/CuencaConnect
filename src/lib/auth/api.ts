@@ -6,7 +6,7 @@ import type { Barangay, Profile } from './types'
 /** Must equal public.current_consent_version() in the database. */
 export const CONSENT_VERSION = '2026-12-v3'
 
-const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status, language, consent_version'
+const PROFILE_COLUMNS = 'id, role, display_name, barangay_id, office_id, verification_status, language, consent_version, notify_report_updates'
 
 function requireClient(client: SupabaseClient | null = supabase): SupabaseClient {
   if (!client) {
@@ -81,6 +81,12 @@ export function friendlyAuthError(message: string): string {
   }
   if (/email not confirmed/i.test(message)) return i18n.t('auth.errors.emailNotConfirmed')
   return message
+}
+
+/** Saves whether report updates are sent as Web Push; RLS limits it to the user's own profile. */
+export async function updateNotifyReportUpdates(userId: string, on: boolean): Promise<void> {
+  const { error } = await requireClient().from('profiles').update({ notify_report_updates: on }).eq('id', userId)
+  if (error) throw new Error(error.message)
 }
 
 /** Saves the user's language; RLS limits the update to their own profile. */

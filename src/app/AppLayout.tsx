@@ -7,6 +7,8 @@ import { CONSENT_VERSION } from '../lib/auth/api'
 import { useAuth } from '../lib/auth/AuthContext'
 import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
+import { useReportUpdates } from '../lib/reports/ReportUpdatesContext'
+import { ReportUpdatesProvider } from '../lib/reports/ReportUpdatesProvider'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { ConsentUpdatePage } from './ConsentUpdatePage'
 import { isHomeSection } from './homeSection'
@@ -28,7 +30,9 @@ export function AppLayout() {
   return (
     <OutboxProvider userId={session?.user.id ?? 'anonymous'}>
       <AlertsProvider>
-        <AppShell />
+        <ReportUpdatesProvider userId={session?.user.id ?? null}>
+          <AppShell />
+        </ReportUpdatesProvider>
       </AlertsProvider>
     </OutboxProvider>
   )
@@ -38,6 +42,7 @@ function AppShell() {
   const { t } = useTranslation()
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
+  const { unreadCount } = useReportUpdates()
   const { profile } = useAuth()
   const urgent = alerts.filter((a) => a.level !== 'advisory').length
   // Residents who accepted an older privacy notice must accept the current one first.
@@ -78,6 +83,14 @@ function AppShell() {
             {drafts.length > 0 && (
               <span className="nav-badge" aria-label={t('resident.nav.unsent', { count: drafts.length })}>
                 {drafts.length}
+              </span>
+            )}
+            {unreadCount > 0 && (
+              <span
+                className="nav-badge nav-badge--updates"
+                aria-label={t('resident.nav.updates', { count: unreadCount })}
+              >
+                {unreadCount}
               </span>
             )}
           </NavLink>

@@ -2,13 +2,15 @@ import { Bell, BellOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { currentSubscription, disablePush, enablePush, pushSupport } from '../../pwa/push'
+import { ReportUpdatesSetting } from './ReportUpdatesSetting'
 
 type State = 'loading' | 'on' | 'off'
 
 /**
- * Turns alert notifications on or off for this browser. Explains why when
- * push is not possible (iPhone not installed, unsupported browser, blocked
- * permission, or not set up on this server).
+ * Notifications: turns Web Push on or off for this browser (alerts and
+ * report updates share the subscription), explaining why when push is not
+ * possible (iPhone not installed, unsupported browser, blocked permission,
+ * or not set up on this server), and the "Report Updates" switch.
  */
 export function PushSettings() {
   const { t } = useTranslation()
@@ -80,6 +82,7 @@ export function PushSettings() {
           {message.text}
         </p>
       )}
+      <ReportUpdatesSetting />
     </section>
   )
 }

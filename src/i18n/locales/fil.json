@@ -211,7 +211,9 @@
       "hotlines": "Mga Hotline at Opisina",
       "profile": "Profile",
       "unsent": "{{count}} hindi pa naipapadala",
-      "urgent": "{{count}} agaran"
+      "urgent": "{{count}} agaran",
+      "updates_one": "{{count}} bagong update",
+      "updates_other": "{{count}} bagong update"
     },
     "home": {
       "greeting": "Kumusta, {{name}}",
@@ -265,8 +267,8 @@
         "follow": "Subaybayan"
       },
       "push": {
-        "title": "Mga Abiso ng Alerto",
-        "hint": "Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon.",
+        "title": "Mga Abiso",
+        "hint": "Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, at kapag may update sa isa sa iyong mga ulat, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon.",
         "on": "Naka-on ang mga abiso sa device na ito.",
         "off": "Naka-off ang mga abiso sa device na ito.",
         "turnOn": "I-on ang mga Abiso",
@@ -276,6 +278,11 @@
         "ios": "Sa iPhone at iPad, gumagana lamang ang mga abiso kapag idinagdag mo ang CuencaConnect sa Home Screen: pindutin ang Share, piliin ang Add to Home Screen, at buksan ito mula roon.",
         "unsupported": "Hindi sinusuportahan ng browser na ito ang mga abiso. Lalabas pa rin ang mga alerto sa app.",
         "notConfigured": "Hindi pa naka-set up ang mga abiso sa server na ito. Lalabas pa rin ang mga alerto sa app."
+      },
+      "reportUpdates": {
+        "label": "Mga Update sa Ulat",
+        "hint": "Abisuhan ako kapag nagbago ang status ng isa sa aking mga ulat. Ginagamit ng mga update sa ulat ang setting ng abiso ng device na ito sa itaas, at lagi itong makikita sa app.",
+        "failed": "Hindi na-save ang setting. Suriin ang iyong koneksiyon at subukang muli."
       }
     },
     "verificationStatus": {
@@ -386,7 +393,8 @@
       "empty": "Wala ka pang naipapadalang ulat.",
       "listLabel": "Mga naipadalang ulat",
       "offlineSaved": "Offline ka noon.",
-      "videoCount": "1 video"
+      "videoCount": "1 video",
+      "newUpdate": "Bagong Update"
     },
     "detail": {
       "back": "Aking mga ulat",

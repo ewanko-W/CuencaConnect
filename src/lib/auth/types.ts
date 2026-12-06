@@ -14,6 +14,8 @@ export interface Profile {
   language: 'en' | 'fil'
   /** Version of the privacy notice the user accepted (residents). */
   consent_version: string | null
+  /** Send report status updates as Web Push (default true; missing in older cached profiles). */
+  notify_report_updates?: boolean
 }
 
 export interface Barangay {

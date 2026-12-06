@@ -8,6 +8,7 @@ import { useAuth } from '../../lib/auth/AuthContext'
 import { formatRelative } from '../../lib/format'
 import { fetchMyReports } from '../../lib/reports/api'
 import { useOutbox } from '../../lib/reports/OutboxContext'
+import { useReportUpdates } from '../../lib/reports/ReportUpdatesContext'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 export function MyReportsPage() {
@@ -82,9 +83,11 @@ function SubmittedList() {
   const { t } = useTranslation()
   const { session } = useAuth()
   const { drafts } = useOutbox()
+  const { version, unreadReportIds } = useReportUpdates()
   const userId = session?.user.id ?? ''
-  // Reload when the outbox shrinks (a draft was just sent).
-  const { data, error, loading, reload } = useAsyncData(() => fetchMyReports(), [userId, drafts.length])
+  // Reload when the outbox shrinks (a draft was just sent) and when a
+  // report update arrives (Realtime), so statuses change while the page is open.
+  const { data, error, loading, reload } = useAsyncData(() => fetchMyReports(), [userId, drafts.length, version])
 
   if (loading && !data) return <p role="status">{t('resident.myReports.loading')}</p>
   if (error)
@@ -120,7 +123,12 @@ function SubmittedList() {
                 {formatRelative(report.created_at)} · <VoteCounts confirms={report.confirm_count} disputes={report.dispute_count} compact />
               </p>
             </div>
-            <StatusBadge status={report.status} />
+            <span className="report-badges">
+              <StatusBadge status={report.status} />
+              {unreadReportIds.includes(report.id) && (
+                <span className="badge badge--new">{t('resident.myReports.newUpdate')}</span>
+              )}
+            </span>
           </Link>
         </li>
       ))}

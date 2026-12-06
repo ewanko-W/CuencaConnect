@@ -450,6 +450,13 @@ h2 {
   background: var(--color-critical);
 }
 
+/* Unread report updates: on the other side of the icon from the unsent-drafts badge. */
+.nav-badge--updates {
+  right: auto;
+  left: calc(50% - 22px);
+  background: #1e6b3a;
+}
+
 .quick-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -661,6 +668,72 @@ h2 {
   border-left: 4px solid #d08700;
 }
 
+/* My Reports: status and "New Update" stacked at the end of each row. */
+.report-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+/* Profile: on/off switch (a styled checkbox with role="switch"). */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 999px;
+  background: #b8bec6;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch input::before {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: var(--color-primary);
+}
+
+.switch input:checked::before {
+  transform: translateX(1.25rem);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.switch input:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.notification-setting {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e3e6ea;
+}
+
 /* Badges */
 .badge {
   display: inline-block;
@@ -693,6 +766,12 @@ h2 {
 
 .badge--emergency {
   background: var(--color-critical);
+  color: #fff;
+}
+
+/* My Reports: a report with unread updates. */
+.badge--new {
+  background: #1e6b3a;
   color: #fff;
 }
 

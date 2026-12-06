@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
@@ -8,6 +9,7 @@ import { RouteStatusBadge } from '../../components/reports/RouteStatusBadge'
 import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { formatDateTime } from '../../lib/format'
 import { fetchReportDetail } from '../../lib/reports/api'
+import { useReportUpdates } from '../../lib/reports/ReportUpdatesContext'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 export function ReportDetailPage() {
@@ -15,7 +17,14 @@ export function ReportDetailPage() {
   const { id = '' } = useParams()
   const location = useLocation()
   const justSubmitted = (location.state as { justSubmitted?: boolean } | null)?.justSubmitted
-  const { data: report, error, loading, reload } = useAsyncData(() => fetchReportDetail(id), [id])
+  const { version, unreadReportIds, markRead } = useReportUpdates()
+  // Reload when a report update arrives (Realtime), so the status changes live.
+  const { data: report, error, loading, reload } = useAsyncData(() => fetchReportDetail(id), [id, version])
+  // Opening the report (or seeing a new update while it is open) marks its updates as read.
+  const hasUnread = unreadReportIds.includes(id)
+  useEffect(() => {
+    if (hasUnread) markRead(id)
+  }, [hasUnread, id, markRead])
 
   return (
     <section className="stack">

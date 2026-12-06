@@ -16,6 +16,7 @@ export function makeProfile(role: Role, overrides: Partial<Profile> = {}): Profi
     verification_status: 'unverified',
     language: 'en',
     consent_version: role === 'resident' ? '2026-12-v3' : null,
+    notify_report_updates: true,
     ...overrides,
   }
 }
