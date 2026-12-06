@@ -336,6 +336,8 @@ h2 {
 
 .layout--sidebar .content {
   padding: 1.5rem 2rem;
+  /* A wide table scrolls inside .table-wrap instead of widening the page. */
+  min-width: 0;
 }
 
 @media (max-width: 900px) {
