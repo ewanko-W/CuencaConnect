@@ -3001,3 +3001,26 @@ ul.button-row {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Test timing log (/admin/timing) */
+.timing-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timing-card__head h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.timing-negative {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  color: var(--color-danger, #b42318);
+  font-weight: 600;
+}

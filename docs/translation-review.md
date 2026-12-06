@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1221. Reviewed: 0.
+Strings: 1304. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -631,6 +631,7 @@ Strings: 1221. Reviewed: 0.
 | `admin.nav.projects` | Projects | Mga Proyekto |  |
 | `admin.nav.polls` | Polls | Mga Botohan |  |
 | `admin.nav.suggestions` | Suggestions | Mga Mungkahi |  |
+| `admin.nav.timing` | Timing Log | Talaan ng Oras |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -815,6 +816,10 @@ Strings: 1221. Reviewed: 0.
 | `admin.audit.summary.routeStatusChanged` | Office #{{office}}: {{from}} to {{to}} | Opisina #{{office}}: {{from}} papuntang {{to}} |  |
 | `admin.audit.summary.returned` | Office #{{office}} returned the report | Ibinalik ng opisina #{{office}} ang ulat |  |
 | `admin.audit.summary.remark` | Remark from office #{{office}} | Tala mula sa opisina #{{office}} |  |
+| `admin.audit.summary.timingOn` | Turned the test timing log on | Ini-on ang talaan ng oras ng pagsubok |  |
+| `admin.audit.summary.timingOff` | Turned the test timing log off | Ini-off ang talaan ng oras ng pagsubok |  |
+| `admin.audit.summary.timingCleared_one` | Cleared the test timing log ({{count}} event) | Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari) |  |
+| `admin.audit.summary.timingCleared_other` | Cleared the test timing log ({{count}} events) | Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari) |  |
 | `admin.review.title` | Review | Pagsusuri |  |
 | `admin.review.current` | Review: {{state}} | Pagsusuri: {{state}} |  |
 | `admin.review.state.pending` | Waiting for review | Hinihintay ang pagsusuri |  |
@@ -1119,6 +1124,84 @@ Strings: 1221. Reviewed: 0.
 | `admin.duplicates.distance` | {{meters}} m away | {{meters}} m ang layo |  |
 | `admin.duplicates.critical` | Critical | Kritikal |  |
 | `admin.duplicates.open` | Open Report | Buksan ang Ulat |  |
+| `admin.timing.title` | Test Timing Log | Talaan ng Oras ng Pagsubok |  |
+| `admin.timing.intro` | Measures the times for the Chapter III Responsiveness and Data Transmission tests. Turn it on only while testing. It records no report text, location, or name, and the app works the same with it on or off. | Sinusukat ang mga oras para sa Responsiveness Test at Data Transmission Test ng Chapter III. I-on lamang ito habang may pagsubok. Walang itinatalang teksto ng ulat, lokasyon, o pangalan, at pareho ang takbo ng app naka-on man o naka-off ito. |  |
+| `admin.timing.statusOn` | Timing Log Is On | Naka-on ang Talaan ng Oras |  |
+| `admin.timing.statusOff` | Timing Log Is Off | Naka-off ang Talaan ng Oras |  |
+| `admin.timing.statusOnHint` | Signed-in devices record timing events. Reload each test device after turning the log on, then set its label and network in Test Settings (Profile on phones, this page for administrators). | Nagtatala ng oras ang mga device na naka-sign in. I-reload ang bawat device ng pagsubok matapos i-on ang talaan, saka itakda ang label at network nito sa Mga Setting ng Pagsubok (sa Profile sa mga telepono, sa pahinang ito para sa mga administrator). |  |
+| `admin.timing.statusOffHint` | Nothing is recorded. | Walang itinatala. |  |
+| `admin.timing.lastChanged` | Last changed {{when}}. | Huling binago: {{when}}. |  |
+| `admin.timing.turnOn` | Turn On Timing Log | I-on ang Talaan ng Oras |  |
+| `admin.timing.turnOff` | Turn Off Timing Log | I-off ang Talaan ng Oras |  |
+| `admin.timing.refresh` | Refresh | I-refresh |  |
+| `admin.timing.clear` | Clear Log | Burahin ang Talaan |  |
+| `admin.timing.clearConfirm` | Delete every timing event? Export the CSV files first. This cannot be undone. | Burahin ang lahat ng naitalang oras? I-export muna ang mga CSV file. Hindi na ito maibabalik. |  |
+| `admin.timing.cleared_one` | {{count}} timing event deleted. | {{count}} naitalang oras ang nabura. |  |
+| `admin.timing.cleared_other` | {{count}} timing events deleted. | {{count}} naitalang oras ang nabura. |  |
+| `admin.timing.turnedOn` | The timing log is on. | Naka-on na ang talaan ng oras. |  |
+| `admin.timing.turnedOff` | The timing log is off. | Naka-off na ang talaan ng oras. |  |
+| `admin.timing.eventCount_one` | {{count}} event recorded. | {{count}} naitalang pangyayari. |  |
+| `admin.timing.eventCount_other` | {{count}} events recorded. | {{count}} naitalang pangyayari. |  |
+| `admin.timing.exportCsv` | Export CSV | I-export ang CSV |  |
+| `admin.timing.seconds` | {{value}} s | {{value}} s |  |
+| `admin.timing.allNetworks` | All Networks | Lahat ng Network |  |
+| `admin.timing.negativeHint` | Negative interval: the clock correction was off. Check the round trip and repeat the trial. | Negatibong pagitan: hindi tama ang pagtutuwid sa orasan. Tingnan ang round trip at ulitin ang pagsubok. |  |
+| `admin.timing.summaryTitle` | Summary of Times | Buod ng mga Oras |  |
+| `admin.timing.summaryHint` | Number of trials, mean, sample standard deviation (n − 1), minimum, and maximum, in seconds. Reports that went through the offline outbox are excluded from the report times ({{count}}). | Bilang ng pagsubok, mean, sample standard deviation (n − 1), pinakamababa, at pinakamataas, sa segundo. Hindi kasama sa mga oras ng ulat ang mga ulat na dumaan sa offline outbox ({{count}}). |  |
+| `admin.timing.colInterval` | Interval | Pagitan |  |
+| `admin.timing.colNetwork` | Network | Network |  |
+| `admin.timing.colTrials` | Trials (n) | Mga Pagsubok (n) |  |
+| `admin.timing.colMean` | Mean | Mean |  |
+| `admin.timing.colSd` | SD | SD |  |
+| `admin.timing.colMin` | Minimum | Pinakamababa |  |
+| `admin.timing.colMax` | Maximum | Pinakamataas |  |
+| `admin.timing.transmissionTitle` | Data Transmission | Pagpapadala ng Data |  |
+| `admin.timing.transmissionHint` | Each tap of Send is an attempt; a success is a report delivered at once. Queued reports count as failures even if delivered later. At least {{count}} trials are needed per network. | Bawat pindot ng Ipadala ay isang pagtatangka; tagumpay ang ulat na naipadala agad. Itinuturing na hindi tagumpay ang mga naka-queue kahit naipadala kalaunan. Kailangan ng hindi bababa sa {{count}} pagsubok sa bawat network. |  |
+| `admin.timing.colAttempts` | Attempts | Mga Pagtatangka |  |
+| `admin.timing.colSuccesses` | Successes | Tagumpay |  |
+| `admin.timing.colFailures` | Failures | Hindi Tagumpay |  |
+| `admin.timing.colQueued` | Queued Offline | Naka-queue Offline |  |
+| `admin.timing.colDeliveredLater` | Delivered Later | Naipadala Kalaunan |  |
+| `admin.timing.colNoResult` | No Result | Walang Resulta |  |
+| `admin.timing.colSuccessRate` | Success Rate | Success Rate |  |
+| `admin.timing.colTarget` | Target | Target |  |
+| `admin.timing.targetMet` | Target met | Naabot ang target |  |
+| `admin.timing.targetMissing_one` | {{count}} more trial needed | Kailangan pa ng {{count}} pagsubok |  |
+| `admin.timing.targetMissing_other` | {{count}} more trials needed | Kailangan pa ng {{count}} pagsubok |  |
+| `admin.timing.reportsTitle` | Report Times | Mga Oras ng Ulat |  |
+| `admin.timing.reportsHint` | One row per report. Times are server times (device clocks corrected). Keep the Command Center filters cleared during the test. | Isang hilera bawat ulat. Oras ng server ang mga oras (itinuwid ang orasan ng mga device). Panatilihing walang filter ang Command Center habang may pagsubok. |  |
+| `admin.timing.colTrial` | Trial | Pagsubok |  |
+| `admin.timing.colDevice` | Device | Device |  |
+| `admin.timing.colResult` | Result | Resulta |  |
+| `admin.timing.colTapped` | Send Tapped | Pinindot ang Ipadala |  |
+| `admin.timing.colStored` | Stored | Naitala |  |
+| `admin.timing.colDashboard` | Shown on Dashboard | Lumabas sa Dashboard |  |
+| `admin.timing.colBanner` | Critical Banner | Critical Banner |  |
+| `admin.timing.intervals.sendToStored` | Send to Stored | Ipadala Hanggang Maitala |  |
+| `admin.timing.intervals.storedToDashboard` | Stored to Dashboard | Maitala Hanggang Dashboard |  |
+| `admin.timing.intervals.sendToDashboard` | Send to Dashboard | Ipadala Hanggang Dashboard |  |
+| `admin.timing.intervals.storedToBanner` | Stored to Critical Banner | Maitala Hanggang Critical Banner |  |
+| `admin.timing.intervals.createdToPush` | Created to Push Sent | Nagawa Hanggang Naipadala ang Push |  |
+| `admin.timing.intervals.createdToShown` | Created to Shown | Nagawa Hanggang Lumabas |  |
+| `admin.timing.outcome.sent` | Sent | Naipadala |  |
+| `admin.timing.outcome.queued` | Queued offline | Naka-queue offline |  |
+| `admin.timing.outcome.failed` | Failed | Hindi naipadala |  |
+| `admin.timing.outcome.no_result` | No result | Walang resulta |  |
+| `admin.timing.errorType.offline` | Offline | Offline |  |
+| `admin.timing.errorType.network` | Connection failed | Pumalya ang koneksyon |  |
+| `admin.timing.errorType.rule` | Refused by a rule | Tinanggihan ng isang patakaran |  |
+| `admin.timing.errorType.unknown` | Unknown error | Hindi kilalang error |  |
+| `admin.timing.noTrials` | No report trials recorded yet. | Wala pang naitalang pagsubok ng ulat. |  |
+| `admin.timing.alertsTitle` | Alert Times | Mga Oras ng Alerto |  |
+| `admin.timing.alertsHint` | One row per alert and device that showed it. Push Sent is when the push service accepted the first notification. | Isang hilera bawat alerto at device na nagpakita nito. Ang Naipadala ang Push ay kung kailan tinanggap ng push service ang unang notification. |  |
+| `admin.timing.colAlert` | Alert | Alerto |  |
+| `admin.timing.colCreated` | Created | Nagawa |  |
+| `admin.timing.colPush` | Push Sent | Naipadala ang Push |  |
+| `admin.timing.colShown` | Shown | Lumabas |  |
+| `admin.timing.noAlerts` | No alerts recorded yet. | Wala pang naitalang alerto. |  |
+| `admin.timing.gpsTitle` | GPS Localization Test | Pagsubok sa GPS Localization |  |
+| `admin.timing.gpsHint` | Exports the test reports with their coordinates and GPS accuracy (administrators only), with empty columns for the reference latitude and longitude measured on site. Keep this file confidential and delete it after the analysis. | Ine-export ang mga ulat ng pagsubok kasama ang coordinates at GPS accuracy (para lamang sa mga administrator), na may mga bakanteng column para sa reference latitude at longitude na sinukat sa lugar. Ituring na kumpidensyal ang file na ito at burahin pagkatapos ng pagsusuri. |  |
+| `admin.timing.gpsExport` | Export GPS Test Reports | I-export ang mga Ulat ng GPS Test |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |

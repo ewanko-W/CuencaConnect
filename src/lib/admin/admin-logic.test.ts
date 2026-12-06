@@ -135,6 +135,12 @@ describe('audit summaries', () => {
   }
 
   it('describes routing, reviews, and office actions', () => {
+    expect(summarize({ ...base, action: 'app_settings.update', old_data: { timing_log_enabled: false }, new_data: { timing_log_enabled: true } })).toBe(
+      'Turned the test timing log on',
+    )
+    expect(summarize({ ...base, action: 'timing_events.clear', new_data: { rows_deleted: 42 } })).toBe(
+      'Cleared the test timing log (42 events)',
+    )
     expect(summarize({ ...base, action: 'report.routed', new_data: { assigned_office_id: 2, note: 'Nearest' } })).toBe(
       'Routed to office #2 (Nearest)',
     )

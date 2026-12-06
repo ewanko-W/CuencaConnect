@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, HardHat, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, ScrollText, Vote } from 'lucide-react'
+import { BookOpenText, HardHat, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, ScrollText, Timer, Vote } from 'lucide-react'
 import { SidebarLayout } from '../components/SidebarLayout'
 import { useTimingSync } from '../lib/timing/hooks'
 import { AdminHeader } from './critical/AdminHeader'
@@ -45,7 +45,10 @@ export function AdminLayout() {
           },
           {
             heading: t('admin.nav.groupRecords'),
-            links: [{ to: '/admin/audit', label: t('admin.nav.audit'), icon: ScrollText }],
+            links: [
+              { to: '/admin/audit', label: t('admin.nav.audit'), icon: ScrollText },
+              { to: '/admin/timing', label: t('admin.nav.timing'), icon: Timer },
+            ],
           },
         ]}
       />

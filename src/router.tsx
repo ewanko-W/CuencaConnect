@@ -8,6 +8,7 @@ import { AdminPollEditorPage } from './admin/polls/AdminPollEditorPage'
 import { AdminPollsPage } from './admin/polls/AdminPollsPage'
 import { AdminSuggestionsPage } from './admin/suggestions/AdminSuggestionsPage'
 import { AuditPage } from './admin/audit/AuditPage'
+import { TimingPage } from './admin/timing/TimingPage'
 import { AdminReportPage } from './admin/command/AdminReportPage'
 import { CommandPage } from './admin/command/CommandPage'
 import { KeywordsPage } from './admin/keywords/KeywordsPage'
@@ -103,6 +104,7 @@ export const routes: RouteObject[] = [
           { path: 'polls/:id', element: <AdminPollEditorPage /> },
           { path: 'suggestions', element: <AdminSuggestionsPage /> },
           { path: 'audit', element: <AuditPage /> },
+          { path: 'timing', element: <TimingPage /> },
         ],
       },
     ],
