@@ -16,7 +16,7 @@ vi.mock('../../lib/timing/adminApi', () => ({
   fetchTimingEvents: vi.fn(),
   clearTimingLog: vi.fn(async () => 12),
   fetchGpsTestReports: vi.fn(async () => [
-    { report_id: 'rep-a', created_at: '2026-12-10T02:00:00Z', device_label: 'Phone A', network: 'wifi', lat: 13.9, lng: 121.05, gps_accuracy_m: 5, location_source: 'gps', barangay_name: 'Dita' },
+    { report_id: 'rep-a', report_type: 'emergency', created_at: '2026-12-10T02:00:00Z', device_label: 'Phone A', network: 'wifi', lat: 13.9, lng: 121.05, gps_accuracy_m: 5, location_source: 'gps', barangay_name: 'Dita' },
   ]),
 }))
 vi.mock('../../lib/timing/csv', async (importOriginal) => {
@@ -43,11 +43,11 @@ const row = (id: number, partial: Partial<TimingEventRow>): TimingEventRow => ({
 })
 const EVENTS = [
   row(1, { event: 'report_send_tapped', client_ref: 'ref-a', client_at: at(0), device_label: 'Phone A', network: 'wifi' }),
-  row(2, { event: 'report_stored', subject_id: 'rep-a', client_ref: 'ref-a', server_at: at(700), user_role: null }),
+  row(2, { event: 'report_stored', subject_id: 'rep-a', client_ref: 'ref-a', server_at: at(700), user_role: null, report_type: 'emergency' }),
   row(3, { event: 'report_sent', subject_id: 'rep-a', client_ref: 'ref-a', client_at: at(900) }),
   row(4, { event: 'report_shown_on_dashboard', subject_id: 'rep-a', client_at: at(1900), user_role: 'admin' }),
   row(5, { event: 'report_send_tapped', client_ref: 'ref-b', client_at: at(5000), device_label: 'Phone A', network: 'wifi' }),
-  row(6, { event: 'report_stored', subject_id: 'rep-b', client_ref: 'ref-b', server_at: at(5900), user_role: null }),
+  row(6, { event: 'report_stored', subject_id: 'rep-b', client_ref: 'ref-b', server_at: at(5900), user_role: null, report_type: 'community_issue' }),
   row(7, { event: 'report_sent', subject_id: 'rep-b', client_ref: 'ref-b', client_at: at(6000) }),
   // Clock correction was off for this admin device: the interval is negative.
   row(8, { event: 'report_shown_on_dashboard', subject_id: 'rep-b', client_at: at(5800), user_role: 'admin' }),
@@ -129,6 +129,30 @@ describe('Test Timing Log page', () => {
     const [gpsName, gpsContent] = vi.mocked(csv.downloadCsv).mock.calls[1]
     expect(gpsName).toMatch(/gps-reports/)
     expect(gpsContent).toContain('reference_lat,reference_lng')
-    expect(gpsContent).toContain('rep-a,2026-12-10T02:00:00Z,Phone A,wifi,13.9,121.05,5,gps,Dita,,')
+    expect(gpsContent).toContain('rep-a,emergency,2026-12-10T02:00:00Z,Phone A,wifi,13.9,121.05,5,gps,Dita,,')
+  })
+
+  it('filters the report tables by report type and writes the type in the CSV files', async () => {
+    const user = userEvent.setup()
+    renderWithAuth('/admin/timing', authAs('admin'))
+    const reports = await screen.findByRole('region', { name: 'Report Times' })
+    await waitFor(() => expect(within(reports).getAllByRole('row')).toHaveLength(3))
+    expect(within(reports).getByText('Emergency')).toBeInTheDocument()
+    expect(within(reports).getByText('Community Issue')).toBeInTheDocument()
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Report type' }), 'community_issue')
+    expect(within(reports).getAllByRole('row')).toHaveLength(2) // header and the community issue
+    expect(within(reports).queryByText('Emergency')).not.toBeInTheDocument()
+
+    await user.click(within(reports).getByRole('button', { name: 'Export CSV' }))
+    const [, content] = vi.mocked(csv.downloadCsv).mock.calls.at(-1)!
+    expect(content.split('\r\n')[0]).toContain('trial,report_id,report_type,')
+    expect(content).toContain('rep-b,community_issue,')
+    expect(content).not.toContain('rep-a')
+
+    const summary = screen.getByRole('region', { name: 'Summary of Times' })
+    await user.click(within(summary).getByRole('button', { name: 'Export CSV' }))
+    const [, summaryContent] = vi.mocked(csv.downloadCsv).mock.calls.at(-1)!
+    expect(summaryContent).toContain('community_issue,send_to_stored,all,1,')
   })
 })

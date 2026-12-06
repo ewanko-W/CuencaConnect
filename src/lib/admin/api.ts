@@ -1,7 +1,7 @@
 import i18n from '../../i18n'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { signMedia } from '../reports/api'
-import type { ReportCategory, StatusEvent } from '../reports/types'
+import type { ReportCategory, ReportType, StatusEvent } from '../reports/types'
 import { supabase } from '../supabaseClient'
 import { ACTIVE_STATUSES, filterConditions } from './filters'
 import type {
@@ -34,7 +34,7 @@ function check<T>(result: { data: T | null; error: { message: string } | null })
   return result.data as T
 }
 
-const REPORT_COLUMNS = `id, categories, description, status, review_status, severity, is_critical, priority_score,
+const REPORT_COLUMNS = `id, report_type, categories, description, status, review_status, severity, is_critical, priority_score,
   created_at, lat, lng, confirm_count, dispute_count, community_status, matched_keywords, suggested_office_ids,
   office_ids,
   barangay:barangays (id, name),
@@ -137,6 +137,26 @@ export async function fetchAdminRoutes(reportId: string): Promise<AdminRoute[]> 
   return check(await client().rpc('admin_report_routes', { p_report_id: reportId })) as AdminRoute[]
 }
 
+/**
+ * Moves a report to the other type with new categories of that type
+ * (reclassify_report: admins only, a reason, no office working on it).
+ */
+export async function reclassifyReport(
+  reportId: string,
+  newType: ReportType,
+  categories: ReportCategory[],
+  reason: string,
+): Promise<void> {
+  check(
+    await client().rpc('reclassify_report', {
+      p_report_id: reportId,
+      p_new_type: newType,
+      p_new_categories: categories,
+      p_reason: reason,
+    }),
+  )
+}
+
 /** Sends a report to one or more offices; a pending report is accepted at the same time. */
 export async function routeReport(reportId: string, officeIds: number[], note: string): Promise<void> {
   check(await client().rpc('route_report', { p_report_id: reportId, p_office_ids: officeIds, p_note: note || null }))
@@ -154,7 +174,7 @@ export async function reviewReport(reportId: string, decision: ReviewStatus, rea
 
 export async function fetchActiveOffices(): Promise<AdminOffice[]> {
   return check(
-    await client().from('offices').select('id, name, code, handles_categories').eq('is_active', true).order('name'),
+    await client().from('offices').select('id, name, code, handles_type, handles_categories').eq('is_active', true).order('name'),
   ) as AdminOffice[]
 }
 

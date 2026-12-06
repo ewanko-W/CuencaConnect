@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1335. Reviewed: 0.
+Strings: 1369. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -143,6 +143,11 @@ Strings: 1335. Reviewed: 0.
 | `serverErrors.suggestionLimit` | You can send up to 5 suggestions a day. Please try again tomorrow. | Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas. |  |
 | `serverErrors.emergencyCategoriesOnly` | Choose only Emergency categories for an emergency report. | Pumili lamang ng mga kategorya ng Emergency para sa ulat ng emergency. |  |
 | `serverErrors.communityCategoriesOnly` | Choose only Community Issue categories for a community issue report. | Pumili lamang ng mga kategorya ng Isyu sa Komunidad para sa ulat ng isyu sa komunidad. |  |
+| `serverErrors.officeWrongType` | This office does not handle this type of report. | Hindi hinahawakan ng tanggapang ito ang ganitong uri ng ulat. |  |
+| `serverErrors.otherReportType` | Choose the other report type. | Piliin ang ibang uri ng ulat. |  |
+| `serverErrors.reclassifyClosed` | Closed reports cannot be reclassified. Reopen the report first. | Hindi maaaring ilipat ang saradong ulat. Buksan muna itong muli. |  |
+| `serverErrors.reclassifyActiveRoutes` | Remove the offices working on this report before reclassifying it. | Alisin muna ang mga tanggapang gumagawa sa ulat na ito bago ito ilipat. |  |
+| `serverErrors.reasonTooLong` | The reason must be at most 500 characters. | Hanggang 500 character lamang ang dahilan. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
 | `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
@@ -671,10 +676,15 @@ Strings: 1335. Reviewed: 0.
 | `admin.filters.office` | Office | Opisina |  |
 | `admin.filters.allOffices` | All offices | Lahat ng opisina |  |
 | `admin.map.label` | Map of reports | Mapa ng mga ulat |  |
+| `admin.map.legendLabel` | Map legend | Gabay sa mapa |  |
+| `admin.map.legendEmergency` | Emergency (round pin) | Emergency (bilog na pin) |  |
+| `admin.map.legendCommunity` | Community issue (square pin) | Isyu sa komunidad (parisukat na pin) |  |
+| `admin.map.legendCritical` | Critical (red, pulsing) | Kritikal (pula, kumikislap) |  |
+| `admin.map.legendBorder` | The border colour shows the priority. | Ipinapakita ng kulay ng gilid ang priyoridad. |  |
 | `admin.command.title` | Command Center | Command Center |  |
 | `admin.command.intro` | Triage incoming reports and route them to the responding office. | Suriin ang mga papasok na ulat at ipasa ang mga ito sa tumutugong opisina. |  |
 | `admin.command.criticalTitle` | Critical, Open ({{count}}) | Kritikal, Bukas ({{count}}) |  |
-| `admin.command.criticalNote` | Always shown, whatever the filters. | Laging ipinapakita, anuman ang mga filter. |  |
+| `admin.command.criticalNote` | Always shown, whatever the tab and filters. | Laging ipinapakita, anuman ang tab at mga filter. |  |
 | `admin.command.barangayNotSet` | Barangay not set | Hindi nakatakda ang barangay |  |
 | `admin.command.routedTo` | Routed to {{office}} | Ipinasa sa {{office}} |  |
 | `admin.command.notRouted` | NOT ROUTED | HINDI PA NAIPAPASA |  |
@@ -686,6 +696,10 @@ Strings: 1335. Reviewed: 0.
 | `admin.command.colStatus` | Status | Status |  |
 | `admin.command.colOffice` | Office | Opisina |  |
 | `admin.command.noMatches` | No reports match these filters. | Walang ulat na tugma sa mga filter na ito. |  |
+| `admin.command.typeTabs` | Report types | Mga uri ng ulat |  |
+| `admin.command.tabAll` | All Reports | Lahat ng Ulat |  |
+| `admin.command.tabEmergency` | Emergencies | Mga Emergency |  |
+| `admin.command.tabCommunity` | Community Issues | Mga Isyu sa Komunidad |  |
 | `admin.report.back` | Command Center | Command Center |  |
 | `admin.report.loading` | Loading report… | Nilo-load ang ulat… |  |
 | `admin.report.report` | Report | Ulat |  |
@@ -730,6 +744,7 @@ Strings: 1335. Reviewed: 0.
 | `admin.routing.add` | Send to offices | Ipadala sa mga opisina |  |
 | `admin.routing.alreadyOn` |  (already on the report) |  (nasa ulat na) |  |
 | `admin.routing.selectAtLeastOne` | Select at least one office. | Pumili ng kahit isang opisina. |  |
+| `admin.routing.typeOnly` | Only offices that handle {{type}} reports are listed. | Ang nakalista lamang ay mga tanggapang humahawak ng ulat na {{type}}. |  |
 | `admin.alerts.title` | Alerts | Mga Alerto |  |
 | `admin.alerts.intro` | Broadcast advisories, warnings, and emergencies to residents. Delivered live to the app. | Magpadala ng mga paalala, babala, at emergency sa mga residente. Agad itong lalabas sa app. |  |
 | `admin.alerts.recent` | Recent Alerts | Mga Kamakailang Alerto |  |
@@ -873,6 +888,7 @@ Strings: 1335. Reviewed: 0.
 | `admin.history.event.status_changed` | {{office}}: {{from}} to {{to}} | {{office}}: {{from}} papuntang {{to}} |  |
 | `admin.history.event.returned` | {{office}} returned the report | Ibinalik ng {{office}} ang ulat |  |
 | `admin.history.event.remark` | Remark from {{office}} | Tala mula sa {{office}} |  |
+| `admin.history.event.reclassified` | Moved from {{from}} to {{to}} | Inilipat mula {{from}} papuntang {{to}} |  |
 | `admin.announcements.title` | News and Announcements | Mga Balita at Anunsiyo |  |
 | `admin.announcements.intro` | Write posts for residents. Published posts appear on the resident Home screen, pinned posts first. Residents see posts for all barangays and for their own barangay. | Sumulat ng mga post para sa mga residente. Lumalabas sa Home ng residente ang mga nakalathalang post, nauuna ang mga naka-pin. Nakikita ng mga residente ang mga post para sa lahat ng barangay at para sa sarili nilang barangay. |  |
 | `admin.announcements.newPost` | New Post | Bagong Post |  |
@@ -1228,6 +1244,24 @@ Strings: 1335. Reviewed: 0.
 | `admin.timing.gpsTitle` | GPS Localization Test | Pagsubok sa GPS Localization |  |
 | `admin.timing.gpsHint` | Exports the test reports with their coordinates and GPS accuracy (administrators only), with empty columns for the reference latitude and longitude measured on site. Keep this file confidential and delete it after the analysis. | Ine-export ang mga ulat ng pagsubok kasama ang coordinates at GPS accuracy (para lamang sa mga administrator), na may mga bakanteng column para sa reference latitude at longitude na sinukat sa lugar. Ituring na kumpidensyal ang file na ito at burahin pagkatapos ng pagsusuri. |  |
 | `admin.timing.gpsExport` | Export GPS Test Reports | I-export ang mga Ulat ng GPS Test |  |
+| `admin.timing.reportTypeFilter` | Report type | Uri ng ulat |  |
+| `admin.timing.allReportTypes` | All report types | Lahat ng uri ng ulat |  |
+| `admin.timing.typeNotRecorded` | Not recorded | Hindi naitala |  |
+| `admin.timing.colReportType` | Report Type | Uri ng Ulat |  |
+| `admin.timing.typeFilterHint` | The report type filter applies to the summary of report times, the data transmission table, and the report table. Alert times are never filtered. Events recorded before the two report types have no type and appear only under All report types. | Ang filter ng uri ng ulat ay para sa buod ng mga oras ng ulat, sa talahanayan ng paghahatid ng datos, at sa talahanayan ng mga ulat. Hindi sinasala ang mga oras ng alerto. Ang mga event na naitala bago ang dalawang uri ng ulat ay walang uri at makikita lamang sa Lahat ng uri ng ulat. |  |
+| `admin.reclassify.title` | Reclassify Report | Ilipat ang Uri ng Ulat |  |
+| `admin.reclassify.current` | Current type: | Kasalukuyang uri: |  |
+| `admin.reclassify.intro` | Move the report to the other type when the resident chose the wrong form. The routing history and the audit log record the change, and the resident is notified. | Ilipat ang ulat sa ibang uri kapag mali ang napiling form ng residente. Itatala ang pagbabago sa kasaysayan ng pagpasa at sa audit log, at aabisuhan ang residente. |  |
+| `admin.reclassify.start` | Reclassify as {{type}} | Ilipat Bilang {{type}} |  |
+| `admin.reclassify.criticalHint` | Triage marked this community issue critical. If it is an emergency, reclassify it so the emergency offices can receive it. | Minarkahang kritikal ng triage ang isyung ito sa komunidad. Kung emergency ito, ilipat ito para matanggap ng mga tanggapan para sa emergency. |  |
+| `admin.reclassify.blocked` | Remove the offices working on this report, or wait until they return it, before reclassifying it. | Alisin muna ang mga tanggapang gumagawa sa ulat na ito, o hintaying ibalik nila ito, bago ito ilipat. |  |
+| `admin.reclassify.closed` | Reopen the report to reclassify it. | Buksang muli ang ulat para mailipat ito. |  |
+| `admin.reclassify.categories` | New categories ({{type}}) | Mga bagong kategorya ({{type}}) |  |
+| `admin.reclassify.reason` | Reason (required; recorded in the routing history) | Dahilan (kailangan; itatala sa kasaysayan ng pagpasa) |  |
+| `admin.reclassify.confirm` | Move to {{type}} | Ilipat sa {{type}} |  |
+| `admin.reclassify.moving` | Moving… | Inililipat… |  |
+| `admin.reclassify.done` | The report was moved to {{type}}. | Nailipat ang ulat sa {{type}}. |  |
+| `admin.reclassify.failed` | The report could not be reclassified. | Hindi nailipat ang ulat. |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |

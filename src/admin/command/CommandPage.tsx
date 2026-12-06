@@ -1,18 +1,22 @@
-import { TriangleAlert } from 'lucide-react'
+import { Construction, LayoutList, Siren, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { CategoryList } from '../../components/icons/CategoryLabel'
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FilterBar } from '../../components/admin/FilterBar'
+import { MapLegend } from '../../components/admin/MapLegend'
 import { ReportsMap } from '../../components/admin/ReportsMap'
 import { SeverityBadge } from '../../components/admin/SeverityBadge'
 import { CommunityBadge } from '../../components/reports/CommunityBadge'
+import { ReportTypeBadge } from '../../components/reports/ReportTypeBadge'
 import { StatusBadge } from '../../components/reports/StatusBadge'
 import { fetchActiveOffices, fetchAdminReports, fetchOpenCriticalReports, subscribeToReports } from '../../lib/admin/api'
 import { filtersFromSearch, filtersToSearch } from '../../lib/admin/filters'
-import { workingRoutes, type AdminReport, type ReportFilters } from '../../lib/admin/types'
+import { workingRoutes, type AdminOffice, type AdminReport, type ReportFilters } from '../../lib/admin/types'
 import { fetchBarangays } from '../../lib/auth/api'
+import { typeOfCategory } from '../../lib/reports/reportTypes'
+import type { ReportType } from '../../lib/reports/types'
 import { formatRelative } from '../../lib/format'
 import { useShownTiming } from '../../lib/timing/hooks'
 import { useAsyncData } from '../../lib/useAsyncData'
@@ -44,6 +48,7 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
               <strong>
                 <CategoryList categories={r.categories} />
               </strong>
+              <ReportTypeBadge type={r.report_type} />
               <span>{r.barangay?.name ?? t('admin.command.barangayNotSet')}</span>
               <span>
                 {workingRoutes(r).length > 0
@@ -57,6 +62,39 @@ export function CriticalPanel({ reports }: { reports: AdminReport[] }) {
         ))}
       </ul>
     </section>
+  )
+}
+
+const TABS: { type: ReportType | ''; labelKey: 'admin.command.tabAll' | 'admin.command.tabEmergency' | 'admin.command.tabCommunity'; Icon: typeof Siren }[] = [
+  { type: '', labelKey: 'admin.command.tabAll', Icon: LayoutList },
+  { type: 'emergency', labelKey: 'admin.command.tabEmergency', Icon: Siren },
+  { type: 'community_issue', labelKey: 'admin.command.tabCommunity', Icon: Construction },
+]
+
+/** All / Emergencies / Community Issues. The other filters are kept (a category of the other type is dropped). */
+function TypeTabs({ filters, offices }: { filters: ReportFilters; offices: AdminOffice[] }) {
+  const { t } = useTranslation()
+  return (
+    <nav className="type-tabs" aria-label={t('admin.command.typeTabs')}>
+      {TABS.map(({ type, labelKey, Icon }) => {
+        const active = filters.reportType === type
+        const category = filters.category && type && typeOfCategory(filters.category) !== type ? '' : filters.category
+        const office = offices.find((o) => o.id === filters.officeId)
+        const officeId = office && type && office.handles_type !== type ? '' : filters.officeId
+        const search = filtersToSearch({ ...filters, reportType: type, category, officeId }).toString()
+        return (
+          <Link
+            key={type || 'all'}
+            to={{ pathname: '/admin/command', search: search ? `?${search}` : '' }}
+            className={active ? 'active' : undefined}
+            aria-current={active ? 'page' : undefined}
+          >
+            <Icon size={18} aria-hidden="true" />
+            {t(labelKey)}
+          </Link>
+        )
+      })}
+    </nav>
   )
 }
 
@@ -104,6 +142,8 @@ export function CommandPage() {
 
       <CriticalPanel reports={critical.data ?? []} />
 
+      <TypeTabs filters={filters} offices={offices.data ?? []} />
+
       <FilterBar
         filters={filters}
         barangays={barangays.data ?? []}
@@ -121,7 +161,10 @@ export function CommandPage() {
       )}
 
       <div className="command-grid">
-        <ReportsMap reports={list} onSelect={open} />
+        <div>
+          <ReportsMap reports={list} onSelect={open} />
+          <MapLegend />
+        </div>
 
         <div className="table-wrap">
           <table className="data-table" aria-label={t('admin.command.tableLabel')}>
@@ -146,6 +189,7 @@ export function CommandPage() {
                     <Link to={`/admin/command/${r.id}`} className="table-link">
                       <CategoryList categories={r.categories} />
                     </Link>
+                    <ReportTypeBadge type={r.report_type} />
                     <div className="small clamp-2">{r.description}</div>
                     <div className="muted small">
                       {r.barangay?.name ?? t('admin.command.barangayNotSet')} · {formatRelative(r.created_at)}

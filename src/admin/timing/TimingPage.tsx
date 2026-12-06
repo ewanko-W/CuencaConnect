@@ -1,6 +1,7 @@
 import { Download, Eraser, Power, RefreshCw, Timer, TriangleAlert } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { REPORT_TYPES } from '../../lib/reports/types'
 import { TimingSettingsPanel } from '../../components/timing/TimingSettingsPanel'
 import { formatDateTime } from '../../lib/format'
 import { translateServerError } from '../../lib/serverErrors'
@@ -14,6 +15,8 @@ import {
 import {
   buildAlertRows,
   buildReportTrials,
+  filterTrialsByType,
+  type ReportTypeFilter,
   summaryRows,
   transmissionByNetwork,
   type TimingNetwork,
@@ -94,7 +97,10 @@ export function TimingPage() {
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const trials = useMemo(() => buildReportTrials(events.data ?? []), [events.data])
+  const [reportType, setReportType] = useState<ReportTypeFilter>('all')
+  const allTrials = useMemo(() => buildReportTrials(events.data ?? []), [events.data])
+  // The Report Type filter: summary (report intervals), transmission, and report tables.
+  const trials = useMemo(() => filterTrialsByType(allTrials, reportType), [allTrials, reportType])
   const alerts = useMemo(() => buildAlertRows(events.data ?? []), [events.data])
   const transmission = useMemo(() => transmissionByNetwork(trials), [trials])
   const summary = useMemo(() => summaryRows(trials, alerts), [trials, alerts])
@@ -186,11 +192,26 @@ export function TimingPage() {
 
       <TimingSettingsPanel />
 
+      <section className="card stack" aria-label={t('admin.timing.reportTypeFilter')}>
+        <label className="field field--inline">
+          <span>{t('admin.timing.reportTypeFilter')}</span>
+          <select value={reportType} onChange={(e) => setReportType(e.target.value as ReportTypeFilter)}>
+            <option value="all">{t('admin.timing.allReportTypes')}</option>
+            {REPORT_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {t(`reportTypes.${type}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="small muted">{t('admin.timing.typeFilterHint')}</p>
+      </section>
+
       <TableCard
         id="timing-summary"
         title={t('admin.timing.summaryTitle')}
         hint={t('admin.timing.summaryHint', { count: summary.excludedQueued })}
-        onExport={() => downloadCsv(csvFileName('summary'), summaryCsv(summary.rows, summary.excludedQueued))}
+        onExport={() => downloadCsv(csvFileName('summary'), summaryCsv(summary.rows, summary.excludedQueued, reportType))}
       >
         <table className="data-table">
           <thead>
@@ -272,6 +293,7 @@ export function TimingPage() {
           <thead>
             <tr>
               <th scope="col">{t('admin.timing.colTrial')}</th>
+              <th scope="col">{t('admin.timing.colReportType')}</th>
               <th scope="col">{t('admin.timing.colDevice')}</th>
               <th scope="col">{t('admin.timing.colResult')}</th>
               <th scope="col">{t('admin.timing.colTapped')}</th>
@@ -288,6 +310,9 @@ export function TimingPage() {
             {trials.map((trial, index) => (
               <tr key={trial.key}>
                 <th scope="row">{index + 1}</th>
+                <td className="small">
+                  {trial.reportType ? t(`reportTypes.${trial.reportType}`) : t('admin.timing.typeNotRecorded')}
+                </td>
                 <td>
                   {trial.device ?? '—'}
                   <div className="muted small">{f.network(trial.network)}</div>
@@ -308,7 +333,7 @@ export function TimingPage() {
             ))}
             {trials.length === 0 && (
               <tr>
-                <td colSpan={11} className="muted">{t('admin.timing.noTrials')}</td>
+                <td colSpan={12} className="muted">{t('admin.timing.noTrials')}</td>
               </tr>
             )}
           </tbody>

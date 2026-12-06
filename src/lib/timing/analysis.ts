@@ -5,6 +5,8 @@
  * maximum) per interval. All times are server times in milliseconds:
  * client events use their corrected client_at, server events server_at.
  */
+import type { ReportType } from '../reports/types'
+
 export type TimingNetwork = 'wifi' | 'cellular' | 'unknown'
 export type TrialErrorType = 'offline' | 'network' | 'rule' | 'unknown'
 const ERROR_TYPES: readonly string[] = ['offline', 'network', 'rule', 'unknown']
@@ -24,6 +26,8 @@ export interface TimingEventRow {
   queued_offline: boolean
   user_role: string | null
   details: { error_type?: string } | null
+  /** Reports only; null for events recorded before the two report types. */
+  report_type?: ReportType | null
 }
 
 export function eventTime(row: TimingEventRow): number {
@@ -43,6 +47,8 @@ export interface ReportTrial {
   key: string
   reportId: string | null
   clientRef: string | null
+  /** Emergency or Community Issue; null when no event of the trial recorded it. */
+  reportType: ReportType | null
   device: string | null
   network: TimingNetwork
   tappedAt: number | null
@@ -80,6 +86,7 @@ export function buildReportTrials(rows: readonly TimingEventRow[]): ReportTrial[
         order: r.id,
         reportId: null,
         clientRef: ref,
+        reportType: null,
         device: null,
         network: 'unknown',
         tappedAt: null,
@@ -106,6 +113,7 @@ export function buildReportTrials(rows: readonly TimingEventRow[]): ReportTrial[
     const trial = trialFor(r)
     const at = eventTime(r)
     if (r.subject_id) trial.reportId ??= r.subject_id
+    if (r.report_type) trial.reportType ??= r.report_type
     switch (r.event) {
       case 'report_send_tapped':
         trial.tappedAt = earliest(trial.tappedAt, at)
@@ -151,6 +159,13 @@ export function buildReportTrials(rows: readonly TimingEventRow[]): ReportTrial[
       trial.storedToBanner = seconds(trial.storedAt, trial.bannerAt)
       return trial
     })
+}
+
+export type ReportTypeFilter = ReportType | 'all'
+
+/** Trials of one report type; 'all' also keeps trials without a recorded type. */
+export function filterTrialsByType(trials: readonly ReportTrial[], type: ReportTypeFilter): ReportTrial[] {
+  return type === 'all' ? [...trials] : trials.filter((t) => t.reportType === type)
 }
 
 export interface AlertDeviceRow {

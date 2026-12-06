@@ -150,7 +150,12 @@
     "pollNotOpenedYet": "Hindi pa nagbubukas ang botohang ito; baguhin na lamang ang mga petsa nito.",
     "suggestionLimit": "Hanggang 5 mungkahi lamang ang maipapadala sa isang araw. Subukang muli bukas.",
     "emergencyCategoriesOnly": "Pumili lamang ng mga kategorya ng Emergency para sa ulat ng emergency.",
-    "communityCategoriesOnly": "Pumili lamang ng mga kategorya ng Isyu sa Komunidad para sa ulat ng isyu sa komunidad."
+    "communityCategoriesOnly": "Pumili lamang ng mga kategorya ng Isyu sa Komunidad para sa ulat ng isyu sa komunidad.",
+    "officeWrongType": "Hindi hinahawakan ng tanggapang ito ang ganitong uri ng ulat.",
+    "otherReportType": "Piliin ang ibang uri ng ulat.",
+    "reclassifyClosed": "Hindi maaaring ilipat ang saradong ulat. Buksan muna itong muli.",
+    "reclassifyActiveRoutes": "Alisin muna ang mga tanggapang gumagawa sa ulat na ito bago ito ilipat.",
+    "reasonTooLong": "Hanggang 500 character lamang ang dahilan."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -765,13 +770,18 @@
       "allOffices": "Lahat ng opisina"
     },
     "map": {
-      "label": "Mapa ng mga ulat"
+      "label": "Mapa ng mga ulat",
+      "legendLabel": "Gabay sa mapa",
+      "legendEmergency": "Emergency (bilog na pin)",
+      "legendCommunity": "Isyu sa komunidad (parisukat na pin)",
+      "legendCritical": "Kritikal (pula, kumikislap)",
+      "legendBorder": "Ipinapakita ng kulay ng gilid ang priyoridad."
     },
     "command": {
       "title": "Command Center",
       "intro": "Suriin ang mga papasok na ulat at ipasa ang mga ito sa tumutugong opisina.",
       "criticalTitle": "Kritikal, Bukas ({{count}})",
-      "criticalNote": "Laging ipinapakita, anuman ang mga filter.",
+      "criticalNote": "Laging ipinapakita, anuman ang tab at mga filter.",
       "barangayNotSet": "Hindi nakatakda ang barangay",
       "routedTo": "Ipinasa sa {{office}}",
       "notRouted": "HINDI PA NAIPAPASA",
@@ -782,7 +792,11 @@
       "colReport": "Ulat",
       "colStatus": "Status",
       "colOffice": "Opisina",
-      "noMatches": "Walang ulat na tugma sa mga filter na ito."
+      "noMatches": "Walang ulat na tugma sa mga filter na ito.",
+      "typeTabs": "Mga uri ng ulat",
+      "tabAll": "Lahat ng Ulat",
+      "tabEmergency": "Mga Emergency",
+      "tabCommunity": "Mga Isyu sa Komunidad"
     },
     "report": {
       "back": "Command Center",
@@ -830,7 +844,8 @@
       "returnedReason": "Ibinalik: {{reason}}",
       "add": "Ipadala sa mga opisina",
       "alreadyOn": " (nasa ulat na)",
-      "selectAtLeastOne": "Pumili ng kahit isang opisina."
+      "selectAtLeastOne": "Pumili ng kahit isang opisina.",
+      "typeOnly": "Ang nakalista lamang ay mga tanggapang humahawak ng ulat na {{type}}."
     },
     "alerts": {
       "title": "Mga Alerto",
@@ -1000,7 +1015,8 @@
         "removed": "Inalis ang {{office}}",
         "status_changed": "{{office}}: {{from}} papuntang {{to}}",
         "returned": "Ibinalik ng {{office}} ang ulat",
-        "remark": "Tala mula sa {{office}}"
+        "remark": "Tala mula sa {{office}}",
+        "reclassified": "Inilipat mula {{from}} papuntang {{to}}"
       }
     },
     "announcements": {
@@ -1394,7 +1410,27 @@
       "noAlerts": "Wala pang naitalang alerto.",
       "gpsTitle": "Pagsubok sa GPS Localization",
       "gpsHint": "Ine-export ang mga ulat ng pagsubok kasama ang coordinates at GPS accuracy (para lamang sa mga administrator), na may mga bakanteng column para sa reference latitude at longitude na sinukat sa lugar. Ituring na kumpidensyal ang file na ito at burahin pagkatapos ng pagsusuri.",
-      "gpsExport": "I-export ang mga Ulat ng GPS Test"
+      "gpsExport": "I-export ang mga Ulat ng GPS Test",
+      "reportTypeFilter": "Uri ng ulat",
+      "allReportTypes": "Lahat ng uri ng ulat",
+      "typeNotRecorded": "Hindi naitala",
+      "colReportType": "Uri ng Ulat",
+      "typeFilterHint": "Ang filter ng uri ng ulat ay para sa buod ng mga oras ng ulat, sa talahanayan ng paghahatid ng datos, at sa talahanayan ng mga ulat. Hindi sinasala ang mga oras ng alerto. Ang mga event na naitala bago ang dalawang uri ng ulat ay walang uri at makikita lamang sa Lahat ng uri ng ulat."
+    },
+    "reclassify": {
+      "title": "Ilipat ang Uri ng Ulat",
+      "current": "Kasalukuyang uri:",
+      "intro": "Ilipat ang ulat sa ibang uri kapag mali ang napiling form ng residente. Itatala ang pagbabago sa kasaysayan ng pagpasa at sa audit log, at aabisuhan ang residente.",
+      "start": "Ilipat Bilang {{type}}",
+      "criticalHint": "Minarkahang kritikal ng triage ang isyung ito sa komunidad. Kung emergency ito, ilipat ito para matanggap ng mga tanggapan para sa emergency.",
+      "blocked": "Alisin muna ang mga tanggapang gumagawa sa ulat na ito, o hintaying ibalik nila ito, bago ito ilipat.",
+      "closed": "Buksang muli ang ulat para mailipat ito.",
+      "categories": "Mga bagong kategorya ({{type}})",
+      "reason": "Dahilan (kailangan; itatala sa kasaysayan ng pagpasa)",
+      "confirm": "Ilipat sa {{type}}",
+      "moving": "Inililipat…",
+      "done": "Nailipat ang ulat sa {{type}}.",
+      "failed": "Hindi nailipat ang ulat."
     }
   },
   "office": {

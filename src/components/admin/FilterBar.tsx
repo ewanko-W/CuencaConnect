@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import type { OfficeRef, ReportFilters, StatusFilter } from '../../lib/admin/types'
+import { categoriesOfType } from '../../lib/reports/reportTypes'
 import { DEFAULT_FILTERS, SEVERITIES } from '../../lib/admin/types'
 import type { Barangay } from '../../lib/auth/types'
-import { REPORT_CATEGORIES, REPORT_STATUSES } from '../../lib/reports/types'
+import { REPORT_CATEGORIES, REPORT_STATUSES, type ReportType } from '../../lib/reports/types'
 
 export function FilterBar({
   filters,
@@ -12,7 +13,8 @@ export function FilterBar({
 }: {
   filters: ReportFilters
   barangays: Barangay[]
-  offices: OfficeRef[]
+  /** With handles_type, only the offices of the selected tab's type are listed. */
+  offices: (OfficeRef & { handles_type?: ReportType })[]
   onChange: (next: ReportFilters) => void
 }) {
   const { t } = useTranslation()
@@ -21,6 +23,11 @@ export function FilterBar({
     { value: 'all', label: t('admin.filters.allStatuses') },
     ...REPORT_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) })),
   ]
+  // On the Emergencies or Community Issues tab, only that type's categories and offices.
+  const categories = filters.reportType ? categoriesOfType(filters.reportType) : REPORT_CATEGORIES
+  const officeOptions = filters.reportType
+    ? offices.filter((o) => !o.handles_type || o.handles_type === filters.reportType)
+    : offices
   const set = <K extends keyof ReportFilters>(key: K, value: ReportFilters[K]) => onChange({ ...filters, [key]: value })
 
   return (
@@ -29,7 +36,7 @@ export function FilterBar({
         <span>{t('admin.filters.category')}</span>
         <select value={filters.category} onChange={(e) => set('category', e.target.value as ReportFilters['category'])}>
           <option value="">{t('admin.filters.allCategories')}</option>
-          {REPORT_CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <option key={c} value={c}>
               {t(`categories.${c}`)}
             </option>
@@ -78,14 +85,14 @@ export function FilterBar({
           onChange={(e) => set('officeId', e.target.value ? Number(e.target.value) : '')}
         >
           <option value="">{t('admin.filters.allOffices')}</option>
-          {offices.map((o) => (
+          {officeOptions.map((o) => (
             <option key={o.id} value={o.id}>
               {o.code}
             </option>
           ))}
         </select>
       </label>
-      <button type="button" className="button button--small" onClick={() => onChange(DEFAULT_FILTERS)}>
+      <button type="button" className="button button--small" onClick={() => onChange({ ...DEFAULT_FILTERS, reportType: filters.reportType })}>
         {t('common.reset')}
       </button>
     </form>

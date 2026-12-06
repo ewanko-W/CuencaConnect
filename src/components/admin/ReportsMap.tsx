@@ -22,7 +22,10 @@ function FitToReports({ reports }: { reports: AdminReport[] }) {
   return null
 }
 
-/** All filtered reports at their exact location, colored by priority. */
+/**
+ * All filtered reports at their exact location, coloured by priority:
+ * round pins for emergencies, square pins for community issues.
+ */
 export function ReportsMap({
   reports,
   selectedId,
@@ -40,7 +43,7 @@ export function ReportsMap({
         <Marker
           key={r.id}
           position={[r.lat, r.lng]}
-          icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default')}
+          icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default', r.report_type)}
           zIndexOffset={(r.is_critical ? 1000 : 0) + (r.id === selectedId ? 2000 : 0)}
           eventHandlers={{ click: () => onSelect(r.id) }}
           title={`${categoryNames(r.categories, t)}: ${t(`status.${r.status}`)}`}

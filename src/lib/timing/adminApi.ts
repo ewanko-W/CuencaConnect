@@ -1,3 +1,4 @@
+import type { ReportType } from '../reports/types'
 import i18n from '../../i18n'
 import { supabase } from '../supabaseClient'
 import type { TimingEventRow } from './analysis'
@@ -20,6 +21,7 @@ export interface TimingSettings {
 
 export interface GpsTestReport {
   report_id: string
+  report_type: ReportType
   created_at: string
   device_label: string | null
   network: string | null
@@ -49,7 +51,7 @@ export async function fetchTimingEvents(): Promise<TimingEventRow[]> {
       await client()
         .from('timing_events')
         .select(
-          'id, subject_type, subject_id, client_ref, event, client_at, server_at, round_trip_ms, device_label, network, queued_offline, user_role, details',
+          'id, subject_type, subject_id, client_ref, event, client_at, server_at, round_trip_ms, device_label, network, queued_offline, user_role, details, report_type',
         )
         .order('id')
         .range(from, from + PAGE - 1),

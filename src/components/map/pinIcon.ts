@@ -12,7 +12,7 @@ import * as trash from 'lucide-react/icons/trash'
 import * as triangleAlert from 'lucide-react/icons/triangle-exclamation-point'
 import * as wavesHorizontal from 'lucide-react/icons/waves-horizontal'
 import type { ProjectStatus } from '../../lib/civic/types'
-import type { ReportCategory } from '../../lib/reports/types'
+import type { ReportCategory, ReportType } from '../../lib/reports/types'
 
 /**
  * HTML (divIcon) pins avoid Leaflet's default image markers, whose asset
@@ -73,16 +73,26 @@ export function iconSvg(icon: IconData, size = 20, strokeWidth = 2.25): string {
 
 const cache = new Map<string, L.DivIcon>()
 
-export function pinIcon(category: ReportCategory | 'location', variant: PinVariant = 'default'): L.DivIcon {
-  const key = `${category}:${variant}`
+/**
+ * Emergency reports use the round (teardrop) pin; Community Issue reports
+ * use a rounded square in another colour, so the two types differ in shape
+ * as well as colour (the admin map shows a legend).
+ */
+export function pinIcon(
+  category: ReportCategory | 'location',
+  variant: PinVariant = 'default',
+  reportType: ReportType = 'emergency',
+): L.DivIcon {
+  const key = `${category}:${variant}:${reportType}`
   const cached = cache.get(key)
   if (cached) return cached
 
+  const issue = reportType === 'community_issue'
   const icon = L.divIcon({
-    className: `map-pin map-pin--${variant}`,
+    className: `map-pin map-pin--${variant}${issue ? ' map-pin--issue' : ''}`,
     html: `<span class="map-pin__body"><span class="map-pin__symbol">${iconSvg(PIN_ICON_DATA[category])}</span></span>`,
     iconSize: [40, 48],
-    iconAnchor: [20, 46],
+    iconAnchor: issue ? [20, 42] : [20, 46],
     popupAnchor: [0, -44],
   })
   cache.set(key, icon)

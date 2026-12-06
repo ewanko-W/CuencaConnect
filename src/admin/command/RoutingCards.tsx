@@ -114,12 +114,14 @@ export function RoutingCard({
   onDone: () => void
 }) {
   const { t } = useTranslation()
+  // An office receives reports of its own type only (route_report refuses the others).
+  const typeOffices = offices.filter((o) => o.handles_type === report.report_type)
   const current = report.adminRoutes.filter((r) => !r.removed_at)
   const removed = report.adminRoutes.filter((r) => r.removed_at)
   const working = new Set(current.filter((r) => r.status !== 'returned').map((r) => r.office_id))
   const initial =
     working.size === 0
-      ? report.suggested_office_ids.filter((id) => offices.length === 0 || offices.some((o) => o.id === id))
+      ? report.suggested_office_ids.filter((id) => offices.length === 0 || typeOffices.some((o) => o.id === id))
       : []
   const [selected, setSelected] = useState<number[]>(initial)
   const [note, setNote] = useState('')
@@ -189,7 +191,10 @@ export function RoutingCard({
         <form className="stack" onSubmit={submit} aria-label={t('admin.routing.add')}>
           <fieldset className="checkbox-grid">
             <legend>{t('admin.routing.add')}</legend>
-            {offices.map((o) => {
+            <p className="muted small">
+              {t('admin.routing.typeOnly', { type: t(`reportTypes.${report.report_type}`) })}
+            </p>
+            {typeOffices.map((o) => {
               const on = working.has(o.id)
               return (
                 <label key={o.id} className="checkbox">

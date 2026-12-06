@@ -8,12 +8,14 @@ import { SeverityBadge } from '../../components/admin/SeverityBadge'
 import { BaseMap } from '../../components/map/BaseMap'
 import { pinIcon } from '../../components/map/pinIcon'
 import { CommunityBadge } from '../../components/reports/CommunityBadge'
+import { ReportTypeBadge } from '../../components/reports/ReportTypeBadge'
 import { StatusBadge } from '../../components/reports/StatusBadge'
 import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { fetchActiveOffices, fetchAdminReport } from '../../lib/admin/api'
 import { formatDateTime } from '../../lib/format'
 import { RouteHistory } from '../../components/reports/RouteHistory'
 import { PossibleDuplicates } from './PossibleDuplicates'
+import { ReclassifyCard } from './ReclassifyCard'
 import { ReviewCard, RoutingCard } from './RoutingCards'
 import { useAsyncData } from '../../lib/useAsyncData'
 
@@ -51,6 +53,7 @@ export function AdminReportPage() {
               <CategoryList categories={r.categories} size={28} />
             </h1>
             <div className="badge-row">
+              <ReportTypeBadge type={r.report_type} />
               <SeverityBadge severity={r.severity} />
               <StatusBadge status={r.status} />
             </div>
@@ -102,7 +105,7 @@ export function AdminReportPage() {
               </section>
 
               <BaseMap center={{ lat: r.lat, lng: r.lng }} zoom={17} label={t('admin.report.mapLabel')} className="map">
-                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default')} />
+                <Marker position={[r.lat, r.lng]} icon={pinIcon(r.categories[0] ?? 'other_issue', r.severity ?? 'default', r.report_type)} />
               </BaseMap>
 
               {r.video && (
@@ -137,15 +140,22 @@ export function AdminReportPage() {
             </div>
 
             <div className="stack">
+              {/* A critical community issue: Reclassify as Emergency comes first. */}
+              {r.report_type === 'community_issue' && r.is_critical && (
+                <ReclassifyCard key="reclassify" report={r} onDone={report.reload} />
+              )}
               <ReviewCard key={`review-${r.review_status}`} report={r} onDone={report.reload} />
               <PossibleDuplicates reportId={r.id} />
               {/* Remount after each change so the preselected offices follow the new routes. */}
               <RoutingCard
-                key={`routing-${r.office_ids.join(',')}-${r.status}-${offices.data?.length ?? 0}`}
+                key={`routing-${r.report_type}-${r.office_ids.join(',')}-${r.status}-${offices.data?.length ?? 0}`}
                 report={r}
                 offices={offices.data ?? []}
                 onDone={report.reload}
               />
+              {!(r.report_type === 'community_issue' && r.is_critical) && (
+                <ReclassifyCard key="reclassify" report={r} onDone={report.reload} />
+              )}
               <section className="card">
                 <h2>{t('admin.report.timeline')}</h2>
                 <StatusTimeline status={r.status} events={r.events} />

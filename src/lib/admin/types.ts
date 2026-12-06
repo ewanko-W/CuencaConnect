@@ -1,5 +1,5 @@
 import type { AlertLevel } from '../alerts/types'
-import type { CommunityStatus, ReportCategory, ReportStatus, RouteStatus, StatusEvent } from '../reports/types'
+import type { CommunityStatus, ReportCategory, ReportStatus, ReportType, RouteStatus, StatusEvent } from '../reports/types'
 
 export type Severity = 'low' | 'medium' | 'high' | 'critical'
 /** "Priority" in the dashboard is the triage severity (labels: priority.* translation keys). */
@@ -13,7 +13,9 @@ export interface OfficeRef {
 
 export interface AdminReport {
   id: string
-  /** One to three categories, main category first. */
+  /** Emergency (MDRRMO, BFP, PNP) or Community Issue (MHO, MEO, MENRO). */
+  report_type: ReportType
+  /** One to three categories of that type, main category first. */
   categories: ReportCategory[]
   description: string
   status: ReportStatus
@@ -72,6 +74,8 @@ export type RouteHistoryEvent =
   | 'status_changed'
   | 'returned'
   | 'remark'
+  /** An admin moved the report to the other type (from/to hold the types). */
+  | 'reclassified'
 
 export interface RouteHistoryEntry {
   id: number
@@ -104,12 +108,16 @@ export interface AdminReportDetail extends AdminReport {
 }
 
 export interface AdminOffice extends OfficeRef {
+  /** An office receives reports of this type only (route_report enforces it). */
+  handles_type: ReportType
   handles_categories: ReportCategory[]
 }
 
 export type StatusFilter = 'active' | 'all' | ReportStatus
 
 export interface ReportFilters {
+  /** Command Center tab: All, Emergencies, or Community Issues. */
+  reportType: ReportType | ''
   category: ReportCategory | ''
   status: StatusFilter
   severity: Severity | ''
@@ -118,7 +126,7 @@ export interface ReportFilters {
   officeId: number | ''
 }
 
-export const DEFAULT_FILTERS: ReportFilters = { category: '', status: 'active', severity: '', barangayId: '', officeId: '' }
+export const DEFAULT_FILTERS: ReportFilters = { reportType: '', category: '', status: 'active', severity: '', barangayId: '', officeId: '' }
 
 export interface AdminAlert {
   id: string

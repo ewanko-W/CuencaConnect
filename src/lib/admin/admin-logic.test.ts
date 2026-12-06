@@ -12,10 +12,17 @@ describe('report filters', () => {
     expect(filterConditions(DEFAULT_FILTERS)).toEqual([{ op: 'in', column: 'status', value: ACTIVE_STATUSES }])
   })
 
+  it('maps the report type tab to report_type', () => {
+    expect(filterConditions({ ...DEFAULT_FILTERS, reportType: 'community_issue', status: 'all' })).toEqual([
+      { op: 'eq', column: 'report_type', value: 'community_issue' },
+    ])
+  })
+
   it('maps category and office (any of the report\'s), status, priority, and barangay to columns', () => {
     expect(
-      filterConditions({ category: 'fire', status: 'resolved', severity: 'critical', barangayId: 6, officeId: 2 }),
+      filterConditions({ reportType: 'emergency', category: 'fire', status: 'resolved', severity: 'critical', barangayId: 6, officeId: 2 }),
     ).toEqual([
+      { op: 'eq', column: 'report_type', value: 'emergency' },
       { op: 'contains', column: 'categories', value: ['fire'] },
       { op: 'eq', column: 'status', value: 'resolved' },
       { op: 'eq', column: 'severity', value: 'critical' },
@@ -29,10 +36,21 @@ describe('report filters', () => {
   })
 
   it('round-trips through the URL so filtered views can be bookmarked', () => {
-    const filters = { category: 'flood', status: 'all', severity: 'high', barangayId: 14, officeId: 5 } as const
+    const filters = { reportType: 'emergency', category: 'flood', status: 'all', severity: 'high', barangayId: 14, officeId: 5 } as const
+    expect(filtersToSearch(filters).get('type')).toBe('emergency')
     expect(filtersFromSearch(filtersToSearch(filters))).toEqual(filters)
     expect(filtersToSearch(DEFAULT_FILTERS).toString()).toBe('')
     expect(filtersFromSearch(new URLSearchParams('barangay=abc')).barangayId).toBe('')
+  })
+
+  it('ignores an unknown type and a category of the other type', () => {
+    expect(filtersFromSearch(new URLSearchParams('type=other')).reportType).toBe('')
+    expect(filtersFromSearch(new URLSearchParams('type=community_issue&category=fire'))).toMatchObject({
+      reportType: 'community_issue',
+      category: '',
+    })
+    expect(filtersFromSearch(new URLSearchParams('category=other')).category).toBe('')
+    expect(filtersFromSearch(new URLSearchParams('category=road')).category).toBe('road')
   })
 })
 

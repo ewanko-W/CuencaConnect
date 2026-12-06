@@ -54,10 +54,12 @@ vi.mock('../lib/admin/api', () => ({
 
 const BFP = { id: 2, name: 'Bureau of Fire Protection - Cuenca', code: 'BFP' }
 const MEO = { id: 5, name: 'Municipal Engineering Office', code: 'MEO' }
+const PNP = { id: 3, name: 'Philippine National Police - Cuenca', code: 'PNP' }
 
 function report(overrides: Partial<AdminReport> = {}): AdminReport {
   return {
     id: 'r1',
+    report_type: 'emergency',
     categories: ['fire'],
     description: 'May sunog sa likod ng palengke.',
     status: 'submitted',
@@ -103,8 +105,9 @@ const admin = () => authAs('admin')
 
 beforeEach(() => {
   vi.mocked(adminApi.fetchActiveOffices).mockResolvedValue([
-    { ...BFP, handles_categories: ['fire'] },
-    { ...MEO, handles_categories: ['road'] },
+    { ...BFP, handles_type: 'emergency', handles_categories: ['fire'] },
+    { ...MEO, handles_type: 'community_issue', handles_categories: ['road'] },
+    { ...PNP, handles_type: 'emergency', handles_categories: ['crime', 'accident'] },
   ])
   vi.spyOn(window, 'confirm').mockReturnValue(true)
 })
@@ -144,6 +147,7 @@ describe('Command Center', () => {
       }),
       report({
         id: 'r2',
+        report_type: 'community_issue',
         categories: ['road', 'utilities'],
         severity: 'low',
         is_critical: false,
@@ -168,6 +172,7 @@ describe('Command Center', () => {
 
     await waitFor(() =>
       expect(adminApi.fetchAdminReports).toHaveBeenLastCalledWith({
+        reportType: '',
         category: '',
         status: 'active',
         severity: 'critical',
@@ -197,20 +202,23 @@ function route(office: { id: number; name: string; code: string }, overrides: Pa
 describe('Admin report detail', () => {
   it('preselects the suggested offices and routes to several at once', async () => {
     vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(
-      detail({ suggested_office_ids: [BFP.id, MEO.id], suggested_offices: [BFP, MEO] }),
+      detail({ suggested_office_ids: [BFP.id, PNP.id], suggested_offices: [BFP, PNP] }),
     )
     const user = userEvent.setup()
     renderWithAuth('/admin/command/r1', admin())
 
     const routing = await screen.findByRole('form', { name: 'Send to offices' })
     await waitFor(() => expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeChecked())
-    expect(within(routing).getByRole('checkbox', { name: /Municipal Engineering Office/ })).toBeChecked()
+    expect(within(routing).getByRole('checkbox', { name: /Philippine National Police/ })).toBeChecked()
+    // Only offices of the report's type (Emergency) are listed.
+    expect(within(routing).queryByRole('checkbox', { name: /Municipal Engineering Office/ })).not.toBeInTheDocument()
+    expect(within(routing).getByText('Only offices that handle Emergency reports are listed.')).toBeInTheDocument()
     await user.type(within(routing).getByRole('textbox'), 'Nearest stations')
     await user.click(within(routing).getByRole('button', { name: 'Route to Selected Offices' }))
 
-    expect(adminApi.routeReport).toHaveBeenCalledWith('r1', [2, 5], 'Nearest stations')
+    expect(adminApi.routeReport).toHaveBeenCalledWith('r1', [2, 3], 'Nearest stations')
     expect(await screen.findByRole('status')).toHaveTextContent(
-      'Sent to Bureau of Fire Protection - Cuenca, Municipal Engineering Office.',
+      'Sent to Bureau of Fire Protection - Cuenca, Philippine National Police - Cuenca.',
     )
   })
 
@@ -240,10 +248,10 @@ describe('Admin report detail', () => {
       detail({
         status: 'in_progress',
         review_status: 'accepted',
-        office_ids: [2, 5],
+        office_ids: [2, 3],
         adminRoutes: [
           route(BFP, { status: 'returned', return_reason: 'Not a fire' }),
-          route(MEO, { status: 'new' }),
+          route(PNP, { status: 'new' }),
         ],
       }),
     )
@@ -251,23 +259,23 @@ describe('Admin report detail', () => {
     renderWithAuth('/admin/command/r1', admin())
 
     const table = await screen.findByRole('list', { name: 'Offices on this report' })
-    const [bfp, meo] = within(table).getAllByRole('listitem')
+    const [bfp, pnp] = within(table).getAllByRole('listitem')
     expect(bfp).toHaveTextContent('Bureau of Fire Protection - Cuenca')
     expect(bfp).toHaveTextContent('Returned: Not a fire')
-    expect(meo).toHaveTextContent('Sent')
+    expect(pnp).toHaveTextContent('Sent')
     // Only the office that has not started can be removed, and only with a reason.
     expect(within(table).queryByRole('button', { name: /Remove Bureau/ })).not.toBeInTheDocument()
-    await user.click(within(table).getByRole('button', { name: 'Remove Municipal Engineering Office' }))
+    await user.click(within(table).getByRole('button', { name: 'Remove Philippine National Police - Cuenca' }))
     const confirm = within(table).getByRole('button', { name: 'Remove Office' })
     expect(confirm).toBeDisabled()
     await user.type(within(table).getByRole('textbox'), 'Added by mistake')
     await user.click(confirm)
-    expect(adminApi.removeRoute).toHaveBeenCalledWith('r1', 5, 'Added by mistake')
+    expect(adminApi.removeRoute).toHaveBeenCalledWith('r1', 3, 'Added by mistake')
 
     // A returned office can be sent the report again; an office still working on it cannot be re-added.
     const routing = screen.getByRole('form', { name: 'Send to offices' })
     expect(within(routing).getByRole('checkbox', { name: /Bureau of Fire Protection/ })).toBeEnabled()
-    expect(within(routing).getByRole('checkbox', { name: /Municipal Engineering Office.*already on the report/ })).toBeDisabled()
+    expect(within(routing).getByRole('checkbox', { name: /Philippine National Police.*already on the report/ })).toBeDisabled()
   })
 
   it('requires a reason before rejecting', async () => {
@@ -528,8 +536,8 @@ describe('Possible duplicates on the admin report page', () => {
     renderWithAuth('/admin/command/r1', admin())
 
     const card = await screen.findByRole('region', { name: 'Possible Duplicates' })
-    expect(adminApi.fetchPossibleDuplicates).toHaveBeenCalledWith('r1')
     expect(await within(card).findByText('Makapal na usok malapit sa palengke.')).toBeInTheDocument()
+    expect(adminApi.fetchPossibleDuplicates).toHaveBeenCalledWith('r1')
     expect(within(card).getByText(/60 m away · Dita/)).toBeInTheDocument()
     expect(within(card).getByRole('link', { name: 'Open Report' })).toHaveAttribute('href', '/admin/command/r2')
   })

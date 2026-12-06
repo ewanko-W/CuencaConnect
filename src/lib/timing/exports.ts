@@ -1,5 +1,13 @@
 import type { GpsTestReport } from './adminApi'
-import { REPORT_INTERVALS, type AlertDeviceRow, type IntervalName, type ReportTrial, type SummaryRow, type TransmissionRow } from './analysis'
+import {
+  REPORT_INTERVALS,
+  type AlertDeviceRow,
+  type IntervalName,
+  type ReportTrial,
+  type ReportTypeFilter,
+  type SummaryRow,
+  type TransmissionRow,
+} from './analysis'
 import { isoTime, secondsCell, toCsv } from './csv'
 
 /**
@@ -23,10 +31,15 @@ export function intervalId(interval: IntervalName): string {
 const round = (value: number | null, digits: number) =>
   value === null ? null : Math.round(value * 10 ** digits) / 10 ** digits
 
-export function summaryCsv(rows: readonly SummaryRow[], excludedQueued: number): string {
+/**
+ * reportType is the Report Type filter of the page: report intervals are for
+ * that type; alert intervals are never filtered (the column says "all").
+ */
+export function summaryCsv(rows: readonly SummaryRow[], excludedQueued: number, reportType: ReportTypeFilter = 'all'): string {
   return toCsv(
-    ['interval', 'network', 'n', 'mean_s', 'sd_s', 'min_s', 'max_s', 'queued_trials_excluded'],
+    ['report_type', 'interval', 'network', 'n', 'mean_s', 'sd_s', 'min_s', 'max_s', 'queued_trials_excluded'],
     rows.map((r) => [
+      (REPORT_INTERVALS as readonly IntervalName[]).includes(r.interval) ? reportType : 'all',
       intervalId(r.interval),
       r.network,
       r.n,
@@ -42,12 +55,12 @@ export function summaryCsv(rows: readonly SummaryRow[], excludedQueued: number):
 export function reportsCsv(trials: readonly ReportTrial[]): string {
   return toCsv(
     [
-      'trial', 'report_id', 'device_label', 'network', 'result', 'error_type', 'queued_offline', 'delivered_later',
+      'trial', 'report_id', 'report_type', 'device_label', 'network', 'result', 'error_type', 'queued_offline', 'delivered_later',
       'send_tapped_at', 'report_sent_at', 'stored_at', 'shown_on_dashboard_at', 'critical_banner_at', 'critical_push_at',
       'send_to_stored_s', 'stored_to_dashboard_s', 'send_to_dashboard_s', 'stored_to_critical_banner_s',
     ],
     trials.map((t, i) => [
-      i + 1, t.reportId, t.device, t.network, t.outcome, t.errorType, t.queued, t.deliveredLater,
+      i + 1, t.reportId, t.reportType, t.device, t.network, t.outcome, t.errorType, t.queued, t.deliveredLater,
       isoTime(t.tappedAt), isoTime(t.sentAt), isoTime(t.storedAt), isoTime(t.dashboardAt), isoTime(t.bannerAt), isoTime(t.pushAt),
       secondsCell(t.sendToStored), secondsCell(t.storedToDashboard), secondsCell(t.sendToDashboard), secondsCell(t.storedToBanner),
     ]),
@@ -77,10 +90,10 @@ export function transmissionCsv(rows: readonly TransmissionRow[]): string {
 /** GPS Localization Test: the reference coordinates are filled in by the testers. */
 export function gpsCsv(reports: readonly GpsTestReport[]): string {
   return toCsv(
-    ['report_id', 'created_at', 'device_label', 'network', 'lat', 'lng', 'gps_accuracy_m', 'location_source', 'barangay',
+    ['report_id', 'report_type', 'created_at', 'device_label', 'network', 'lat', 'lng', 'gps_accuracy_m', 'location_source', 'barangay',
      'reference_lat', 'reference_lng'],
     reports.map((r) => [
-      r.report_id, r.created_at, r.device_label, r.network, r.lat, r.lng, r.gps_accuracy_m, r.location_source, r.barangay_name,
+      r.report_id, r.report_type, r.created_at, r.device_label, r.network, r.lat, r.lng, r.gps_accuracy_m, r.location_source, r.barangay_name,
       null, null,
     ]),
   )

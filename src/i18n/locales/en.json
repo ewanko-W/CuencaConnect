@@ -150,7 +150,12 @@
     "pollNotOpenedYet": "This poll has not opened yet; change its dates instead.",
     "suggestionLimit": "You can send up to 5 suggestions a day. Please try again tomorrow.",
     "emergencyCategoriesOnly": "Choose only Emergency categories for an emergency report.",
-    "communityCategoriesOnly": "Choose only Community Issue categories for a community issue report."
+    "communityCategoriesOnly": "Choose only Community Issue categories for a community issue report.",
+    "officeWrongType": "This office does not handle this type of report.",
+    "otherReportType": "Choose the other report type.",
+    "reclassifyClosed": "Closed reports cannot be reclassified. Reopen the report first.",
+    "reclassifyActiveRoutes": "Remove the offices working on this report before reclassifying it.",
+    "reasonTooLong": "The reason must be at most 500 characters."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -765,13 +770,18 @@
       "allOffices": "All offices"
     },
     "map": {
-      "label": "Map of reports"
+      "label": "Map of reports",
+      "legendLabel": "Map legend",
+      "legendEmergency": "Emergency (round pin)",
+      "legendCommunity": "Community issue (square pin)",
+      "legendCritical": "Critical (red, pulsing)",
+      "legendBorder": "The border colour shows the priority."
     },
     "command": {
       "title": "Command Center",
       "intro": "Triage incoming reports and route them to the responding office.",
       "criticalTitle": "Critical, Open ({{count}})",
-      "criticalNote": "Always shown, whatever the filters.",
+      "criticalNote": "Always shown, whatever the tab and filters.",
       "barangayNotSet": "Barangay not set",
       "routedTo": "Routed to {{office}}",
       "notRouted": "NOT ROUTED",
@@ -782,7 +792,11 @@
       "colReport": "Report",
       "colStatus": "Status",
       "colOffice": "Office",
-      "noMatches": "No reports match these filters."
+      "noMatches": "No reports match these filters.",
+      "typeTabs": "Report types",
+      "tabAll": "All Reports",
+      "tabEmergency": "Emergencies",
+      "tabCommunity": "Community Issues"
     },
     "report": {
       "back": "Command Center",
@@ -830,7 +844,8 @@
       "returnedReason": "Returned: {{reason}}",
       "add": "Send to offices",
       "alreadyOn": " (already on the report)",
-      "selectAtLeastOne": "Select at least one office."
+      "selectAtLeastOne": "Select at least one office.",
+      "typeOnly": "Only offices that handle {{type}} reports are listed."
     },
     "alerts": {
       "title": "Alerts",
@@ -1000,7 +1015,8 @@
         "removed": "{{office}} removed",
         "status_changed": "{{office}}: {{from}} to {{to}}",
         "returned": "{{office}} returned the report",
-        "remark": "Remark from {{office}}"
+        "remark": "Remark from {{office}}",
+        "reclassified": "Moved from {{from}} to {{to}}"
       }
     },
     "announcements": {
@@ -1394,7 +1410,27 @@
       "noAlerts": "No alerts recorded yet.",
       "gpsTitle": "GPS Localization Test",
       "gpsHint": "Exports the test reports with their coordinates and GPS accuracy (administrators only), with empty columns for the reference latitude and longitude measured on site. Keep this file confidential and delete it after the analysis.",
-      "gpsExport": "Export GPS Test Reports"
+      "gpsExport": "Export GPS Test Reports",
+      "reportTypeFilter": "Report type",
+      "allReportTypes": "All report types",
+      "typeNotRecorded": "Not recorded",
+      "colReportType": "Report Type",
+      "typeFilterHint": "The report type filter applies to the summary of report times, the data transmission table, and the report table. Alert times are never filtered. Events recorded before the two report types have no type and appear only under All report types."
+    },
+    "reclassify": {
+      "title": "Reclassify Report",
+      "current": "Current type:",
+      "intro": "Move the report to the other type when the resident chose the wrong form. The routing history and the audit log record the change, and the resident is notified.",
+      "start": "Reclassify as {{type}}",
+      "criticalHint": "Triage marked this community issue critical. If it is an emergency, reclassify it so the emergency offices can receive it.",
+      "blocked": "Remove the offices working on this report, or wait until they return it, before reclassifying it.",
+      "closed": "Reopen the report to reclassify it.",
+      "categories": "New categories ({{type}})",
+      "reason": "Reason (required; recorded in the routing history)",
+      "confirm": "Move to {{type}}",
+      "moving": "Moving…",
+      "done": "The report was moved to {{type}}.",
+      "failed": "The report could not be reclassified."
     }
   },
   "office": {

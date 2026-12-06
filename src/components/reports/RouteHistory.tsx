@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { RouteHistoryEntry } from '../../lib/admin/types'
 import { formatDateTime } from '../../lib/format'
-import type { RouteStatus } from '../../lib/reports/types'
+import type { ReportType, RouteStatus } from '../../lib/reports/types'
 
 /**
  * What happened to a report's routing, with who, when, and why. Admins see
@@ -19,6 +19,8 @@ export function RouteHistory({
 }) {
   const { t } = useTranslation()
   const routeLabel = (status: string | null) => (status ? t(`routeStatus.${status as RouteStatus}`) : '')
+  // A reclassification stores the old and new report type in from_status and to_status.
+  const typeLabel = (type: string | null) => (type ? t(`reportTypes.${type as ReportType}`) : '')
   return (
     <section className="card" aria-labelledby="history-title">
       <h2 id="history-title">{title ?? t('admin.history.title')}</h2>
@@ -31,8 +33,8 @@ export function RouteHistory({
               <strong>
                 {t(`admin.history.event.${entry.event}`, {
                   office: entry.office?.name ?? '',
-                  from: routeLabel(entry.from_status),
-                  to: routeLabel(entry.to_status),
+                  from: entry.event === 'reclassified' ? typeLabel(entry.from_status) : routeLabel(entry.from_status),
+                  to: entry.event === 'reclassified' ? typeLabel(entry.to_status) : routeLabel(entry.to_status),
                 })}
               </strong>
               <span className="muted small">

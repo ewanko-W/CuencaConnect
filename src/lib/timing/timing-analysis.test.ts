@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildAlertRows, buildReportTrials, summarize, summaryRows, transmissionByNetwork, type TimingEventRow } from './analysis'
+import { buildAlertRows, buildReportTrials, filterTrialsByType, summarize, summaryRows, transmissionByNetwork, type TimingEventRow } from './analysis'
 import { toCsv } from './csv'
 import { alertsCsv, csvFileName, gpsCsv, reportsCsv, summaryCsv, transmissionCsv } from './exports'
 
@@ -26,15 +26,17 @@ function ev(partial: Partial<TimingEventRow> & { event: string; at: number; serv
 }
 
 // Trials A and B (Wi-Fi) are delivered at once; C (cellular) went through the
-// outbox; D was refused by a rule; E has a tap but no result.
+// outbox; D was refused by a rule; E has a tap but no result. A is an
+// Emergency (from the server), B a Community Issue (from the tap); the
+// others were recorded before the report types.
 const rows: TimingEventRow[] = [
   ev({ event: 'report_send_tapped', at: 0, client_ref: 'ref-a', device_label: 'Phone A', network: 'wifi' }),
-  ev({ event: 'report_stored', at: 800, server: true, subject_id: 'rep-a', client_ref: 'ref-a' }),
+  ev({ event: 'report_stored', at: 800, server: true, subject_id: 'rep-a', client_ref: 'ref-a', report_type: 'emergency' }),
   ev({ event: 'report_sent', at: 1200, subject_id: 'rep-a', client_ref: 'ref-a', device_label: 'Phone A', network: 'wifi' }),
   ev({ event: 'report_shown_on_dashboard', at: 2000, subject_id: 'rep-a', user_role: 'admin', device_label: 'Admin PC' }),
   ev({ event: 'report_shown_on_dashboard', at: 2600, subject_id: 'rep-a', user_role: 'admin', device_label: 'Admin Tablet' }),
 
-  ev({ event: 'report_send_tapped', at: 10_000, client_ref: 'ref-b', device_label: 'Phone A', network: 'wifi' }),
+  ev({ event: 'report_send_tapped', at: 10_000, client_ref: 'ref-b', device_label: 'Phone A', network: 'wifi', report_type: 'community_issue' }),
   ev({ event: 'report_stored', at: 11_000, server: true, subject_id: 'rep-b', client_ref: 'ref-b' }),
   ev({ event: 'report_sent', at: 11_300, subject_id: 'rep-b', client_ref: 'ref-b' }),
   ev({ event: 'critical_banner_shown', at: 11_500, subject_id: 'rep-b', user_role: 'admin' }),
@@ -115,6 +117,18 @@ describe('statistics', () => {
   })
 })
 
+describe('report type filter', () => {
+  it('keeps the trials of one type, and every trial under all', () => {
+    const trials = buildReportTrials(rows)
+    expect(trials.map((t) => t.reportType)).toEqual(['emergency', 'community_issue', null, null, null])
+    expect(filterTrialsByType(trials, 'emergency').map((t) => t.reportId)).toEqual(['rep-a'])
+    expect(filterTrialsByType(trials, 'community_issue').map((t) => t.reportId)).toEqual(['rep-b'])
+    expect(filterTrialsByType(trials, 'all')).toHaveLength(5)
+    const emergency = summaryRows(filterTrialsByType(trials, 'emergency'), buildAlertRows(rows))
+    expect(emergency.rows.find((r) => r.interval === 'sendToStored' && r.network === 'all')).toMatchObject({ n: 1, mean: 0.8 })
+  })
+})
+
 describe('alert rows', () => {
   it('gives one row per alert and device, and one empty row for an alert nobody showed', () => {
     expect(buildAlertRows(rows).map((r) => [r.alertId, r.device, r.createdToPush, r.createdToShown])).toEqual([
@@ -142,26 +156,32 @@ describe('CSV output', () => {
     const trials = buildReportTrials(rows)
     const lines = reportsCsv(trials).split('\r\n')
     expect(lines[0]).toBe(
-      '﻿trial,report_id,device_label,network,result,error_type,queued_offline,delivered_later,send_tapped_at,report_sent_at,stored_at,shown_on_dashboard_at,critical_banner_at,critical_push_at,send_to_stored_s,stored_to_dashboard_s,send_to_dashboard_s,stored_to_critical_banner_s',
+      '﻿trial,report_id,report_type,device_label,network,result,error_type,queued_offline,delivered_later,send_tapped_at,report_sent_at,stored_at,shown_on_dashboard_at,critical_banner_at,critical_push_at,send_to_stored_s,stored_to_dashboard_s,send_to_dashboard_s,stored_to_critical_banner_s',
     )
     expect(lines[1]).toBe(
-      '1,rep-a,Phone A,wifi,sent,,FALSE,FALSE,2026-12-10T02:00:00.000Z,2026-12-10T02:00:01.200Z,2026-12-10T02:00:00.800Z,2026-12-10T02:00:02.000Z,,,0.8,1.2,2,',
+      '1,rep-a,emergency,Phone A,wifi,sent,,FALSE,FALSE,2026-12-10T02:00:00.000Z,2026-12-10T02:00:01.200Z,2026-12-10T02:00:00.800Z,2026-12-10T02:00:02.000Z,,,0.8,1.2,2,',
     )
     expect(transmissionCsv(transmissionByNetwork(trials)).split('\r\n')[1]).toBe('wifi,2,2,0,0,0,0,100')
     expect(alertsCsv(buildAlertRows(rows)).split('\r\n')[2]).toBe(
       'al-1,Phone B,cellular,2026-12-10T02:00:50.000Z,2026-12-10T02:00:50.400Z,2026-12-10T02:00:52.500Z,0.4,2.5',
     )
     const summary = summaryRows(trials, buildAlertRows(rows))
-    expect(summaryCsv(summary.rows, summary.excludedQueued).split('\r\n')[1]).toBe('send_to_stored,all,2,0.9,0.141,0.8,1,1')
+    const summaryLines = summaryCsv(summary.rows, summary.excludedQueued).split('\r\n')
+    expect(summaryLines[0]).toBe('﻿report_type,interval,network,n,mean_s,sd_s,min_s,max_s,queued_trials_excluded')
+    expect(summaryLines[1]).toBe('all,send_to_stored,all,2,0.9,0.141,0.8,1,1')
+    // The page's Report Type filter is written on report intervals only; alert intervals are never filtered.
+    const filtered = summaryCsv(summary.rows, summary.excludedQueued, 'emergency').split('\r\n')
+    expect(filtered[1]).toMatch(/^emergency,send_to_stored,/)
+    expect(filtered.find((line) => line.includes('alert_created_to_push_sent'))).toMatch(/^all,/)
   })
 
   it('exports the GPS test reports with empty reference columns', () => {
     const csv = gpsCsv([
-      { report_id: 'rep-a', created_at: '2026-12-10T02:00:00.800Z', device_label: 'Phone A', network: 'wifi', lat: 13.91234, lng: 121.05123, gps_accuracy_m: 6.5, location_source: 'gps', barangay_name: 'Dita' },
+      { report_id: 'rep-a', report_type: 'community_issue', created_at: '2026-12-10T02:00:00.800Z', device_label: 'Phone A', network: 'wifi', lat: 13.91234, lng: 121.05123, gps_accuracy_m: 6.5, location_source: 'gps', barangay_name: 'Dita' },
     ])
     expect(csv.split('\r\n').slice(0, 2)).toEqual([
-      '﻿report_id,created_at,device_label,network,lat,lng,gps_accuracy_m,location_source,barangay,reference_lat,reference_lng',
-      'rep-a,2026-12-10T02:00:00.800Z,Phone A,wifi,13.91234,121.05123,6.5,gps,Dita,,',
+      '﻿report_id,report_type,created_at,device_label,network,lat,lng,gps_accuracy_m,location_source,barangay,reference_lat,reference_lng',
+      'rep-a,community_issue,2026-12-10T02:00:00.800Z,Phone A,wifi,13.91234,121.05123,6.5,gps,Dita,,',
     ])
     expect(csvFileName('gps-reports', new Date(2026, 11, 9))).toBe('cuencaconnect-timing-gps-reports-2026-12-09.csv')
   })
