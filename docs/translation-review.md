@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1212. Reviewed: 0.
+Strings: 1221. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1207,6 +1207,15 @@ Strings: 1212. Reviewed: 0.
 | `suggestionStatus.received` | Received | Natanggap |  |
 | `suggestionStatus.under_review` | Under review | Sinusuri |  |
 | `suggestionStatus.answered` | Answered | Nasagot |  |
+| `timing.panel.title` | Test Settings | Mga Setting ng Pagsubok |  |
+| `timing.panel.intro` | The test timing log is on. This device records when reports and alerts are sent and shown, for the system tests. No report text, location, or name is recorded. | Naka-on ang talaan ng oras para sa pagsubok. Itinatala ng device na ito kung kailan ipinadala at ipinakita ang mga ulat at alerto, para sa pagsubok ng sistema. Walang itinatalang teksto ng ulat, lokasyon, o pangalan. |  |
+| `timing.panel.deviceLabel` | Device label | Label ng device |  |
+| `timing.panel.deviceHint` | Use a label such as Phone A, not a person's name. | Gumamit ng label gaya ng Phone A, hindi pangalan ng tao. |  |
+| `timing.panel.network` | Network used for this test | Network na ginamit sa pagsubok na ito |  |
+| `timing.panel.chooseNetwork` | Choose the network before starting the trials. | Piliin ang network bago simulan ang mga pagsubok. |  |
+| `timing.network.wifi` | Wi-Fi | Wi-Fi |  |
+| `timing.network.cellular` | Cellular Data | Cellular Data |  |
+| `timing.network.unknown` | Not Set | Hindi Nakatakda |  |
 | `push.report.title` | Report Update | Update sa Ulat |  |
 | `push.report.events.accepted` | Your report was accepted and will be sent to the right office. | Tinanggap ang iyong ulat at ipapadala ito sa tamang tanggapan. |  |
 | `push.report.events.routed` | Your report was sent to {offices}. | Ipinadala ang iyong ulat sa {offices}. |  |

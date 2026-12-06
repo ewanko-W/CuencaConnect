@@ -2,7 +2,7 @@ import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { CategoryList } from '../../components/icons/CategoryLabel'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { FilterBar } from '../../components/admin/FilterBar'
 import { ReportsMap } from '../../components/admin/ReportsMap'
@@ -14,6 +14,7 @@ import { filtersFromSearch, filtersToSearch } from '../../lib/admin/filters'
 import { workingRoutes, type AdminReport, type ReportFilters } from '../../lib/admin/types'
 import { fetchBarangays } from '../../lib/auth/api'
 import { formatRelative } from '../../lib/format'
+import { useShownTiming } from '../../lib/timing/hooks'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 function officeLabel(r: AdminReport, t: TFunction): string {
@@ -73,14 +74,19 @@ export function CommandPage() {
 
   const { reload: reloadReports } = reports
   const { reload: reloadCritical } = critical
+  // Timing log (testing only): the first time a report row appears after a Realtime update.
+  const liveReload = useRef(false)
   useEffect(
     () =>
       subscribeToReports(() => {
+        liveReload.current = true
         reloadReports()
         reloadCritical()
       }),
     [reloadReports, reloadCritical],
   )
+  const shownIds = useMemo(() => reports.data?.map((r) => r.id) ?? null, [reports.data])
+  useShownTiming(shownIds, liveReload, 'report_shown_on_dashboard', 'report')
 
   function changeFilters(next: ReportFilters) {
     setSearch(filtersToSearch(next), { replace: true })

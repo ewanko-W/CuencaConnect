@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as reportsApi from '../../lib/reports/api'
 import { deleteDraft, listDrafts, resetOutboxConnection } from '../../lib/reports/outbox'
 import * as similarApi from '../../lib/reports/similar'
+import { flushTiming, refreshTiming, resetTimingForTests, type TimingRow } from '../../lib/timing/logger'
 import type { SimilarReport } from '../../lib/reports/types'
 import { authAs, makeProfile, renderWithAuth } from '../../test/renderWithAuth'
 
@@ -195,5 +196,28 @@ describe('similar report warning', () => {
     await user.click(screen.getByRole('button', { name: 'Send Report' }))
     expect(await screen.findByRole('heading', { name: /saved on this device/i })).toBeInTheDocument()
     expect(send).not.toHaveBeenCalled()
+  })
+
+  it('timing log: records the tap and the outcome for the same report (testing only)', async () => {
+    const rows: TimingRow[] = []
+    resetTimingForTests({ readEnabled: async () => true, serverNow: async () => Date.now(), log: async (row) => void rows.push(row) })
+    await refreshTiming()
+    similar.mockResolvedValue([])
+    const user = userEvent.setup()
+    renderWithAuth('/app/report', verifiedResident())
+    await fillReport(user)
+    await waitFor(() => expect(similar).toHaveBeenCalled(), { timeout: 3000 })
+    const before = Date.now()
+    await user.click(screen.getByRole('button', { name: 'Send Report' }))
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(1))
+    await flushTiming()
+    resetTimingForTests()
+
+    const clientUuid = send.mock.calls[0][0].clientUuid
+    expect(rows.map((r) => [r.p_event, r.p_client_ref, r.p_subject_id])).toEqual([
+      ['report_send_tapped', clientUuid, null],
+      ['report_sent', clientUuid, 'new-report'],
+    ])
+    expect(Date.parse(rows[0].p_client_at)).toBeGreaterThanOrEqual(before - 1000)
   })
 })

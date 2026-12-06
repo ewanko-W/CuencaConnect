@@ -1391,5 +1391,20 @@
     "received": "Natanggap",
     "under_review": "Sinusuri",
     "answered": "Nasagot"
+  },
+  "timing": {
+    "panel": {
+      "title": "Mga Setting ng Pagsubok",
+      "intro": "Naka-on ang talaan ng oras para sa pagsubok. Itinatala ng device na ito kung kailan ipinadala at ipinakita ang mga ulat at alerto, para sa pagsubok ng sistema. Walang itinatalang teksto ng ulat, lokasyon, o pangalan.",
+      "deviceLabel": "Label ng device",
+      "deviceHint": "Gumamit ng label gaya ng Phone A, hindi pangalan ng tao.",
+      "network": "Network na ginamit sa pagsubok na ito",
+      "chooseNetwork": "Piliin ang network bago simulan ang mga pagsubok."
+    },
+    "network": {
+      "wifi": "Wi-Fi",
+      "cellular": "Cellular Data",
+      "unknown": "Hindi Nakatakda"
+    }
   }
 }

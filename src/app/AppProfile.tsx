@@ -1,6 +1,7 @@
 import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { LanguageToggle } from '../components/i18n/LanguageToggle'
+import { TimingSettingsPanel } from '../components/timing/TimingSettingsPanel'
 import { useAuth } from '../lib/auth/AuthContext'
 import { FollowedBarangays } from './profile/FollowedBarangays'
 import { PushSettings } from './profile/PushSettings'
@@ -26,6 +27,7 @@ export function AppProfile() {
       </section>
       <FollowedBarangays />
       <PushSettings />
+      <TimingSettingsPanel />
       <button type="button" className="button with-icon" onClick={() => void signOut()}>
         <LogOut size={18} aria-hidden="true" />
         {t('common.signOut')}

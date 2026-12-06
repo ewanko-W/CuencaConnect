@@ -6,6 +6,8 @@ import {
   type ReportNotification,
 } from './notifications'
 import { ReportUpdatesContext, type ReportUpdatesState } from './ReportUpdatesContext'
+import { afterPaint } from '../timing/newIds'
+import { logTimingOnce } from '../timing/logger'
 
 /**
  * Keeps the resident's unread report updates and tells pages to reload when
@@ -28,29 +30,45 @@ export function ReportUpdatesProvider({ userId, children }: { userId: string | n
   useEffect(() => {
     if (!userId) return
     let active = true
-    const load = () => {
+    const load = (onShown?: () => void) => {
       void fetchUnreadNotifications()
         .then((rows) => {
-          if (active) setUnread(rows)
+          if (!active) return
+          setUnread(rows)
+          if (onShown) afterPaint(onShown)
         })
         .catch(() => {})
     }
     load()
     const unsubscribe = subscribeToMyNotifications(userId, (change) => {
       if (!active) return
-      if (change.type === 'INSERT') setVersion((v) => v + 1)
-      load()
+      if (change.type !== 'INSERT') return load()
+      setVersion((v) => v + 1)
+      // Timing log (testing only): when the new update is shown, once per update.
+      const { id, reportId } = change
+      load(
+        id && reportId
+          ? () =>
+              logTimingOnce(`status_update_shown:${id}`, {
+                subjectType: 'report',
+                event: 'status_update_shown',
+                subjectId: reportId,
+                at: Date.now(),
+              })
+          : undefined,
+      )
     })
     const onVisible = () => {
       if (document.visibilityState === 'visible') load()
     }
+    const onOnline = () => load()
     document.addEventListener('visibilitychange', onVisible)
-    window.addEventListener('online', load)
+    window.addEventListener('online', onOnline)
     return () => {
       active = false
       unsubscribe()
       document.removeEventListener('visibilitychange', onVisible)
-      window.removeEventListener('online', load)
+      window.removeEventListener('online', onOnline)
     }
   }, [userId])
 

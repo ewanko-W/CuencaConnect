@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest'
-import { submitOrSave, type SubmitDeps } from './submitOrSave'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { flushTiming, refreshTiming, resetTimingForTests, type TimingRow } from '../timing/logger'
+import { retryDraft, submitOrSave, type SubmitDeps } from './submitOrSave'
 import type { ReportDraft } from './types'
 
 const draft: ReportDraft = {
@@ -63,5 +64,62 @@ describe('submitOrSave (offline draft handling)', () => {
     const send = vi.fn(async () => 'report-1')
     await submitOrSave({ ...draft, attempts: 2 }, deps({ send }))
     expect(send).toHaveBeenCalledWith(expect.objectContaining({ clientUuid: draft.clientUuid }), {})
+  })
+})
+
+describe('timing log events for sending (testing only)', () => {
+  async function timingOn() {
+    const rows: TimingRow[] = []
+    resetTimingForTests({
+      readEnabled: async () => true,
+      serverNow: async () => Date.now(),
+      log: async (row) => void rows.push(row),
+    })
+    await refreshTiming()
+    return rows
+  }
+  const events = (rows: TimingRow[]) =>
+    rows.map((r) => [r.p_event, r.p_subject_id, r.p_queued_offline, r.p_details?.error_type ?? null])
+  afterEach(() => resetTimingForTests())
+
+  it('logs report_sent with the report id once the server returns it', async () => {
+    const rows = await timingOn()
+    await submitOrSave(draft, deps())
+    await flushTiming()
+    expect(events(rows)).toEqual([['report_sent', 'report-1', false, null]])
+    expect(rows[0].p_client_ref).toBe(draft.clientUuid)
+  })
+
+  it('logs a failure with the error type when the report goes to the outbox', async () => {
+    const rows = await timingOn()
+    await submitOrSave(draft, deps({ isOnline: () => false }))
+    await submitOrSave(draft, deps({ send: vi.fn(async () => Promise.reject(new Error('Failed to fetch'))) }))
+    await flushTiming()
+    expect(events(rows)).toEqual([
+      ['report_send_failed', null, true, 'offline'],
+      ['report_send_failed', null, true, 'network'],
+    ])
+  })
+
+  it('logs a rule violation as a failure that was not queued', async () => {
+    const rows = await timingOn()
+    await expect(submitOrSave(draft, deps({ send: vi.fn(async () => Promise.reject(new Error('outside Cuenca'))) }))).rejects.toThrow()
+    await flushTiming()
+    expect(events(rows)).toEqual([['report_send_failed', null, false, 'rule']])
+  })
+
+  it('logs only the final delivery of a queued report, not each retry', async () => {
+    const rows = await timingOn()
+    await retryDraft(draft, deps({ send: vi.fn(async () => Promise.reject(new Error('Failed to fetch'))) }))
+    await retryDraft(draft, deps({ isOnline: () => false }))
+    await retryDraft(draft, deps())
+    await flushTiming()
+    expect(events(rows)).toEqual([['report_sent', 'report-1', true, null]])
+  })
+
+  it('logs nothing while the log is off', async () => {
+    resetTimingForTests({ readEnabled: async () => false, serverNow: async () => 0, log: vi.fn() })
+    await refreshTiming()
+    await expect(submitOrSave(draft, deps())).resolves.toEqual({ kind: 'sent', reportId: 'report-1' })
   })
 })

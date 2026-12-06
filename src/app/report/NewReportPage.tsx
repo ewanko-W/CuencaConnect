@@ -16,6 +16,8 @@ import { validatePhoto } from '../../lib/reports/photoValidation'
 import { useOutbox } from '../../lib/reports/OutboxContext'
 import { castVote } from '../../lib/reports/api'
 import { submitOrSave } from '../../lib/reports/submitOrSave'
+import { isOffline } from '../../lib/network'
+import { logTiming } from '../../lib/timing/logger'
 import { useAsyncData } from '../../lib/useAsyncData'
 import type { LocationSource, ReportCategory, ReportDraft, VideoAttachment } from '../../lib/reports/types'
 import {
@@ -123,6 +125,7 @@ function ReportForm() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
+    const tappedAt = Date.now() // timing log: the moment Send was tapped
     setSubmitError(null)
     const found = validateReportForm({ categories, description, location, photoCount: photos.length })
     setErrors(found)
@@ -145,6 +148,13 @@ function ReportForm() {
       lastError: null,
       similarWarningShown: similar.length > 0,
     }
+    logTiming({
+      subjectType: 'report',
+      event: 'report_send_tapped',
+      clientRef: draft.clientUuid,
+      queuedOffline: isOffline(),
+      at: tappedAt,
+    })
 
     setSubmitting(true)
     try {

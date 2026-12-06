@@ -11,7 +11,7 @@ export interface ReportNotification {
   read_at: string | null
 }
 
-export type NotificationChange = { type: 'INSERT' | 'UPDATE' | 'DELETE'; reportId: string | null }
+export type NotificationChange = { type: 'INSERT' | 'UPDATE' | 'DELETE'; reportId: string | null; id?: string | null }
 
 const COLUMNS = 'id, report_id, event, office_ids, created_at, read_at'
 
@@ -50,7 +50,7 @@ export function subscribeToMyNotifications(userId: string, onChange: (change: No
       { event: '*', schema: 'public', table: 'report_notifications', filter: `user_id=eq.${userId}` },
       (payload) => {
         const row = (payload.new ?? payload.old ?? {}) as Partial<ReportNotification>
-        onChange({ type: payload.eventType, reportId: row.report_id ?? null })
+        onChange({ type: payload.eventType, reportId: row.report_id ?? null, id: row.id ?? null })
       },
     )
     .subscribe()

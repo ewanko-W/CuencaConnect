@@ -10,6 +10,7 @@ import {
   subscribeToCriticalChanges,
   type UnseenCritical,
 } from '../../lib/admin/critical'
+import { useShownTiming } from '../../lib/timing/hooks'
 import { CriticalAlertsContext, type CriticalAlertsState } from './CriticalAlertsContext'
 
 const REPORT_PATH = /^\/admin\/command\/([^/]+)\/?$/
@@ -31,12 +32,20 @@ export function CriticalAlertsProvider({ children }: { children: ReactNode }) {
   // returns before the acknowledgement is saved.
   const seen = useRef(new Set<string>())
   const latest = useRef(0)
+  // Timing log (testing only): the first time a report appears in the banner after a Realtime update.
+  const liveLoad = useRef(false)
+  const [loadedIds, setLoadedIds] = useState<string[] | null>(null)
+  useShownTiming(loadedIds, liveLoad, 'critical_banner_shown', 'report')
 
   const load = useCallback(() => {
     const request = ++latest.current
     fetchUnseenCritical()
       .then((list) => {
-        if (request === latest.current) setItems(list.filter((item) => !seen.current.has(item.id)))
+        if (request === latest.current) {
+          const visible = list.filter((item) => !seen.current.has(item.id))
+          setItems(visible)
+          setLoadedIds(visible.map((item) => item.id))
+        }
       })
       .catch(() => {
         // Keep the last list; the next change or reconnect tries again.
@@ -45,7 +54,10 @@ export function CriticalAlertsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     load()
-    const unsubscribe = subscribeToCriticalChanges(load)
+    const unsubscribe = subscribeToCriticalChanges(() => {
+      liveLoad.current = true
+      load()
+    })
     const onVisible = () => {
       if (document.visibilityState === 'visible') load()
     }

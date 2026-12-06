@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import i18n from '../../i18n'
 import { isRetryableError, offlineLoadMessage } from '../network'
 import { supabase } from '../supabaseClient'
+import { useShownTiming } from '../timing/hooks'
 import { AlertsContext, type AlertsState } from './AlertsContext'
 import { isAlertForBarangays, sortAlerts, type Alert } from './types'
 
@@ -48,6 +49,10 @@ export function AlertsProvider({
   const [loading, setLoading] = useState(client !== null)
   const [error, setError] = useState<string | null>(null)
   const [live, setLive] = useState(false)
+  // Timing log (testing only): the first time an alert appears after a Realtime update.
+  const liveReload = useRef(false)
+  const shownIds = useMemo(() => (loading ? null : allAlerts.map((a) => a.id)), [allAlerts, loading])
+  useShownTiming(shownIds, liveReload, 'alert_shown_in_app', 'alert')
 
   const apply = useCallback((result: FetchResult) => {
     setError(result.error)
@@ -73,7 +78,10 @@ export function AlertsProvider({
     refresh()
     const channel = client
       .channel('alerts-feed')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'alerts' }, refresh)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'alerts' }, () => {
+        liveReload.current = true
+        refresh()
+      })
       .subscribe((status) => setLive(status === 'SUBSCRIBED'))
 
     const onVisible = () => {

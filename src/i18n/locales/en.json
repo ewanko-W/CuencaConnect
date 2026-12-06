@@ -1391,5 +1391,20 @@
     "received": "Received",
     "under_review": "Under review",
     "answered": "Answered"
+  },
+  "timing": {
+    "panel": {
+      "title": "Test Settings",
+      "intro": "The test timing log is on. This device records when reports and alerts are sent and shown, for the system tests. No report text, location, or name is recorded.",
+      "deviceLabel": "Device label",
+      "deviceHint": "Use a label such as Phone A, not a person's name.",
+      "network": "Network used for this test",
+      "chooseNetwork": "Choose the network before starting the trials."
+    },
+    "network": {
+      "wifi": "Wi-Fi",
+      "cellular": "Cellular Data",
+      "unknown": "Not Set"
+    }
   }
 }

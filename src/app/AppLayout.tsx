@@ -9,6 +9,7 @@ import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
 import { useReportUpdates } from '../lib/reports/ReportUpdatesContext'
 import { ReportUpdatesProvider } from '../lib/reports/ReportUpdatesProvider'
+import { useTimingSync } from '../lib/timing/hooks'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { ConsentUpdatePage } from './ConsentUpdatePage'
 import { isHomeSection } from './homeSection'
@@ -43,7 +44,8 @@ function AppShell() {
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
   const { unreadCount } = useReportUpdates()
-  const { profile } = useAuth()
+  const { profile, session } = useAuth()
+  useTimingSync(Boolean(session)) // test timing log; does nothing while it is off
   const urgent = alerts.filter((a) => a.level !== 'advisory').length
   // Residents who accepted an older privacy notice must accept the current one first.
   const needsConsent = profile?.role === 'resident' && profile.consent_version !== CONSENT_VERSION
