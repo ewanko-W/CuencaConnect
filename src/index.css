@@ -1624,8 +1624,10 @@ fieldset > legend + * {
 }
 
 @media (max-width: 420px) {
+  /* Long category names (for example "Iba pang Emergency") need the full
+     width on small phones, so whole words are never split. */
   .category-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .data-table th,
@@ -3025,4 +3027,104 @@ ul.button-row {
   align-items: center;
   color: var(--color-danger, #b42318);
   font-weight: 600;
+}
+
+/* Two report types: Home cards (above the weather card). */
+.report-choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+  .report-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.report-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 120px;
+  padding: 1.1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.report-choice svg {
+  flex-shrink: 0;
+}
+
+.report-choice__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.report-choice__hint {
+  font-size: 0.9rem;
+  overflow-wrap: break-word;
+}
+
+.report-choice--emergency {
+  background: var(--color-critical);
+  border-color: var(--color-critical);
+  color: #fff;
+}
+
+.report-choice--emergency:hover,
+.report-choice--emergency:focus-visible {
+  background: #8c1d18;
+}
+
+.report-choice--issue {
+  background: #e8f1fb;
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.report-choice--issue:hover,
+.report-choice--issue:focus-visible {
+  background: #d6e6f7;
+}
+
+/* Report type badge (icon and text). */
+.badge--type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.badge--type svg {
+  flex-shrink: 0;
+}
+
+.badge--type-emergency {
+  background: #fde8e7;
+  color: #8c1d18;
+}
+
+.badge--type-community_issue {
+  background: #e3f1ec;
+  color: #1d5c45;
+}
+
+/* A Community Issue marked critical: call a hotline now. */
+.urgent-advice {
+  border-left: 4px solid var(--color-critical);
+  background: var(--color-error-bg);
+}
+
+.hotline-list .list {
+  gap: 0.5rem;
+}
+
+/* Report page header: the type and status badges sit side by side. */
+.report-header .report-badges {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
 }

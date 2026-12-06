@@ -21,7 +21,7 @@ describe('Title Case for headings, navigation, and buttons', () => {
   it('finds the titles in the source', () => {
     expect(found.keys.has('resident.home.participation.title')).toBe(true) // heading
     expect(found.keys.has('resident.nav.myReports')).toBe(true) // bottom navigation
-    expect(found.keys.has('resident.home.reportIncident')).toBe(true) // quick-action link
+    expect(found.keys.has('resident.home.reportEmergency')).toBe(true) // report card link
     expect(found.keys.has('admin.polls.save')).toBe(true) // button
     expect(found.prefixes.has('resident.gate.title.')).toBe(true) // template key
     expect(found.keys.has('resident.weather.unavailable')).toBe(false) // a message, not a title

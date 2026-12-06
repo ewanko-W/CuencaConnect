@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1316. Reviewed: 0.
+Strings: 1335. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -205,7 +205,6 @@ Strings: 1316. Reviewed: 0.
 | `resident.home.seeAllAlerts` | See all {{count}} alerts | Tingnan ang lahat ng {{count}} alerto |  |
 | `resident.home.waitingToSend` | {{count}} report(s) waiting to send. | {{count}} ulat ang naghihintay na maipadala. |  |
 | `resident.home.review` | Review | Suriin |  |
-| `resident.home.reportIncident` | Report an Incident | Mag-ulat ng Insidente |  |
 | `resident.home.nearbyIncidents` | Nearby Incidents | Mga Kalapit na Insidente |  |
 | `resident.home.myReports` | My Reports | Aking mga Ulat |  |
 | `resident.home.hotlines` | Hotlines | Mga Hotline |  |
@@ -229,6 +228,11 @@ Strings: 1316. Reviewed: 0.
 | `resident.home.participation.polls` | Polls answered | Nasagutang botohan |  |
 | `resident.home.participation.suggestions` | Suggestions sent | Naipadalang mungkahi |  |
 | `resident.home.participation.note` | Only you can see these counts. | Ikaw lamang ang nakakakita ng mga bilang na ito. |  |
+| `resident.home.reportChoices` | Send a Report | Magpadala ng Ulat |  |
+| `resident.home.reportEmergency` | Report an Emergency | Mag-ulat ng Emergency |  |
+| `resident.home.reportEmergencyHint` | Fire, flood or landslide, medical emergency, road accident, or crime | Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen |  |
+| `resident.home.reportIssue` | Report a Community Issue | Iulat ang Isyu sa Komunidad |  |
+| `resident.home.reportIssueHint` | Roads, streetlights, garbage, sanitation, and other concerns | Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -269,7 +273,6 @@ Strings: 1316. Reviewed: 0.
 | `resident.gate.pending` | Your ID is being reviewed. You can report incidents once it is approved. | Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito. |  |
 | `resident.gate.rejected` | Your ID verification was not approved. Please submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID. |  |
 | `resident.gate.stillAvailable` | You can still read &lt;alertsLink&gt;alerts&lt;/alertsLink&gt; and the &lt;directoryLink&gt;hotline directory&lt;/directoryLink&gt;. | Mababasa mo pa rin ang mga &lt;alertsLink&gt;alerto&lt;/alertsLink&gt; at ang &lt;directoryLink&gt;direktoryo ng mga hotline&lt;/directoryLink&gt;. |  |
-| `resident.report.title` | Report an Incident | Mag-ulat ng Insidente |  |
 | `resident.report.where` | Where is it? | Saan ito nangyari? |  |
 | `resident.report.mapLabel` | Incident location map. Drag the pin to adjust. | Mapa ng lokasyon ng insidente. I-drag ang pin para ayusin. |  |
 | `resident.report.pinTitle` | Incident location (drag to adjust) | Lokasyon ng insidente (i-drag para ayusin) |  |
@@ -341,6 +344,20 @@ Strings: 1316. Reviewed: 0.
 | `resident.report.similar.confirmedTitle` | Your Confirmation Was Counted | Nabilang ang Iyong Kumpirmasyon |  |
 | `resident.report.similar.confirmedBody` | Your report was not sent. Thank you for helping verify the existing report. | Hindi ipinadala ang iyong ulat. Salamat sa pagtulong na beripikahin ang naunang ulat. |  |
 | `resident.report.similar.backHome` | Back to Home | Bumalik sa Home |  |
+| `resident.report.emergencyTitle` | Report an Emergency | Mag-ulat ng Emergency |  |
+| `resident.report.issueTitle` | Report a Community Issue | Iulat ang Isyu sa Komunidad |  |
+| `resident.report.switchToIssue` | Report a Community Issue Instead | Iulat Bilang Isyu sa Komunidad |  |
+| `resident.report.whatIsTheIssue` | What is the issue? | Ano ang isyu? |  |
+| `resident.report.issueNote` | For emergencies, use &lt;emergencyLink&gt;Report an Emergency&lt;/emergencyLink&gt; or call a &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;. | Para sa emergency, gamitin ang &lt;emergencyLink&gt;Mag-ulat ng Emergency&lt;/emergencyLink&gt; o tumawag sa &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;. |  |
+| `resident.report.healthHint` | Do not name people or describe anyone's illness. | Huwag pangalanan ang mga tao o ilarawan ang sakit ng sinuman. |  |
+| `resident.report.hotlines.title` | Call a Hotline | Tumawag sa Hotline |  |
+| `resident.report.hotlines.intro` | If someone is in danger, call now. You can send this report after the call. | Kung may nasa panganib, tumawag ngayon. Maaari mong ipadala ang ulat na ito pagkatapos tumawag. |  |
+| `resident.report.hotlines.national` | National Emergency Hotline | Pambansang Emergency Hotline |  |
+| `resident.report.hotlines.call` | Call {{name}}, {{number}} | Tawagan ang {{name}}, {{number}} |  |
+| `resident.report.hotlines.allHotlines` | See All Hotlines | Tingnan ang Lahat ng Hotline |  |
+| `resident.report.hotlines.unavailable` | Office hotlines could not be loaded. Call 911 or open the hotline list. | Hindi ma-load ang mga hotline ng tanggapan. Tumawag sa 911 o buksan ang listahan ng hotline. |  |
+| `resident.report.urgent.title` | Your Report Was Marked as Urgent | Minarkahang Kagyat ang Iyong Ulat |  |
+| `resident.report.urgent.body` | Your report was marked as urgent. If this is an emergency, call a hotline now. | Minarkahang kagyat ang iyong ulat. Kung ito ay emergency, tumawag agad sa hotline. |  |
 | `resident.geo.denied` | Location permission was denied. Drag the pin or tap the map to set the location. | Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.unavailable` | Your location is unavailable. Drag the pin or tap the map to set the location. | Hindi makuha ang iyong lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
 | `resident.geo.timeout` | Finding your location took too long. Try again or set the pin manually. | Masyadong natagalan ang paghahanap ng iyong lokasyon. Subukang muli o manwal na ilagay ang pin. |  |
@@ -379,6 +396,8 @@ Strings: 1316. Reviewed: 0.
 | `resident.detail.videoLabel` | Video of the incident | Video ng insidente |  |
 | `resident.detail.offices` | Offices Working on It | Mga Opisinang Umaaksyon |  |
 | `resident.detail.reason` | Reason: {{reason}} | Dahilan: {{reason}} |  |
+| `resident.detail.movedEmergency` | Moved to Emergency Reports. | Inilipat sa mga Ulat ng Emergency. |  |
+| `resident.detail.movedCommunityIssue` | Moved to Community Issues. | Inilipat sa mga Isyu sa Komunidad. |  |
 | `resident.map.title` | Reports in My Barangays | Mga Ulat sa Aking mga Barangay |  |
 | `resident.map.intro` | Open reports from the last 14 days in your barangay and the barangays you follow. Medical and crime reports show only the barangay and the date. | Mga bukas na ulat mula sa nakaraang 14 na araw sa iyong barangay at sa mga barangay na sinusubaybayan mo. Barangay at petsa lamang ang ipinapakita para sa mga ulat na medikal at krimen. |  |
 | `resident.map.followHint` | Follow more barangays in your &lt;profileLink&gt;Profile&lt;/profileLink&gt;. | Sumubaybay ng iba pang barangay sa iyong &lt;profileLink&gt;Profile&lt;/profileLink&gt;. |  |
@@ -568,7 +587,7 @@ Strings: 1316. Reviewed: 0.
 | `resident.polls.totalVotes_other` | {{count}} votes in total | {{count}} boto sa kabuuan |  |
 | `resident.suggestions.title` | Suggestion Box | Kahon ng Mungkahi |  |
 | `resident.suggestions.intro` | Share an idea or a concern with the municipality. Only you and the municipal admins can read your suggestions. | Ibahagi ang iyong ideya o alalahanin sa munisipyo. Ikaw at ang mga admin ng munisipyo lamang ang makakabasa ng iyong mga mungkahi. |  |
-| `resident.suggestions.emergency` | For emergencies, call 911 or the &lt;directoryLink&gt;hotlines&lt;/directoryLink&gt;, or use &lt;reportLink&gt;Report&lt;/reportLink&gt;. Suggestions are not monitored around the clock. | Kung emergency, tumawag sa 911 o sa mga &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;, o gamitin ang &lt;reportLink&gt;Mag-ulat&lt;/reportLink&gt;. Hindi binabantayan ang mga mungkahi nang 24 oras. |  |
+| `resident.suggestions.emergency` | For emergencies, call 911 or the &lt;directoryLink&gt;hotlines&lt;/directoryLink&gt;, or use &lt;reportLink&gt;Report an Emergency&lt;/reportLink&gt;. Suggestions are not monitored around the clock. | Kung emergency, tumawag sa 911 o sa mga &lt;directoryLink&gt;hotline&lt;/directoryLink&gt;, o gamitin ang &lt;reportLink&gt;Mag-ulat ng Emergency&lt;/reportLink&gt;. Hindi binabantayan ang mga mungkahi nang 24 oras. |  |
 | `resident.suggestions.formTitle` | Send a Suggestion | Magpadala ng Mungkahi |  |
 | `resident.suggestions.category` | Topic | Paksa |  |
 | `resident.suggestions.chooseCategory` | Choose a topic | Pumili ng paksa |  |

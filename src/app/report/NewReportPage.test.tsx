@@ -37,14 +37,14 @@ describe('NewReportPage', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('asks unverified residents to verify first (no form)', async () => {
-    renderWithAuth('/app/report', authAs('resident'))
+    renderWithAuth('/app/report/emergency', authAs('resident'))
     expect(await screen.findByRole('heading', { name: /reporting requires a verified account/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Send Report' })).not.toBeInTheDocument()
   })
 
   it('shows validation messages before sending', async () => {
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await user.click(await screen.findByRole('button', { name: 'Send Report' }))
     expect(screen.getByText(/choose what kind of incident/i)).toBeInTheDocument()
     expect(screen.getByText(/set the location/i)).toBeInTheDocument()
@@ -53,7 +53,7 @@ describe('NewReportPage', () => {
   it('keeps the draft on the device when offline and lets the user retry from My reports', async () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
 
     await fillReport(user)
     await user.click(screen.getByRole('button', { name: 'Send Report' }))
@@ -88,7 +88,7 @@ describe('NewReportPage categories and video', () => {
   it('keeps up to three categories in the order chosen and saves a checked video with the draft', async () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
 
     await user.click(await screen.findByRole('button', { name: 'Place test pin' }))
     await user.click(screen.getByRole('checkbox', { name: /medical/i }))
@@ -116,7 +116,7 @@ describe('NewReportPage categories and video', () => {
 
   it('rejects an unsupported video format before anything is uploaded', async () => {
     const user = userEvent.setup({ applyAccept: false })
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     const clip = new File([new Uint8Array(10)], 'clip.avi', { type: 'video/x-msvideo' })
     await user.upload(await screen.findByLabelText('Record or Choose a Video'), clip)
     expect(await screen.findByRole('alert')).toHaveTextContent(/format is not supported/i)
@@ -141,14 +141,14 @@ describe('NewReportPage location accuracy', () => {
 
   it('uses a precise GPS fix as the pin', async () => {
     mockGeolocation(12)
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     expect(await screen.findByText(/GPS location \(accuracy about 12 m\)/)).toBeInTheDocument()
   })
 
   it('does not place the pin from an approximate fix (e.g., a desktop with ~50 km accuracy)', async () => {
     mockGeolocation(50000)
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     expect(await screen.findByText(/only an approximate location \(about 50 km\)/)).toBeInTheDocument()
     expect(screen.queryByText(/GPS location/)).not.toBeInTheDocument()
 

@@ -35,7 +35,7 @@ export function SuggestionsPage() {
         <span>
           <Trans
             i18nKey="resident.suggestions.emergency"
-            components={{ directoryLink: <Link to="/app/directory" />, reportLink: <Link to="/app/report" /> }}
+            components={{ directoryLink: <Link to="/app/directory" />, reportLink: <Link to="/app/report/emergency" /> }}
           />
         </span>
       </p>

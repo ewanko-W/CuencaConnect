@@ -62,7 +62,10 @@ export const routes: RouteObject[] = [
         element: <AppLayout />,
         children: [
           { index: true, element: <AppHome /> },
-          { path: 'report', element: <NewReportPage /> },
+          // Two report types; /app/report (old links) goes to Home, where both cards are.
+          { path: 'report', element: <Navigate to="/app" replace /> },
+          { path: 'report/emergency', element: <NewReportPage type="emergency" /> },
+          { path: 'report/issue', element: <NewReportPage type="community_issue" /> },
           { path: 'reports', element: <MyReportsPage /> },
           { path: 'reports/:id', element: <ReportDetailPage /> },
           { path: 'map', element: <NearbyMapPage /> },

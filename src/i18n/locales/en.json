@@ -230,7 +230,6 @@
       "seeAllAlerts": "See all {{count}} alerts",
       "waitingToSend": "{{count}} report(s) waiting to send.",
       "review": "Review",
-      "reportIncident": "Report an Incident",
       "nearbyIncidents": "Nearby Incidents",
       "myReports": "My Reports",
       "hotlines": "Hotlines",
@@ -257,7 +256,12 @@
         "polls": "Polls answered",
         "suggestions": "Suggestions sent",
         "note": "Only you can see these counts."
-      }
+      },
+      "reportChoices": "Send a Report",
+      "reportEmergency": "Report an Emergency",
+      "reportEmergencyHint": "Fire, flood or landslide, medical emergency, road accident, or crime",
+      "reportIssue": "Report a Community Issue",
+      "reportIssueHint": "Roads, streetlights, garbage, sanitation, and other concerns"
     },
     "profile": {
       "title": "Profile",
@@ -314,7 +318,6 @@
       "stillAvailable": "You can still read <alertsLink>alerts</alertsLink> and the <directoryLink>hotline directory</directoryLink>."
     },
     "report": {
-      "title": "Report an Incident",
       "where": "Where is it?",
       "mapLabel": "Incident location map. Drag the pin to adjust.",
       "pinTitle": "Incident location (drag to adjust)",
@@ -393,6 +396,24 @@
         "confirmedTitle": "Your Confirmation Was Counted",
         "confirmedBody": "Your report was not sent. Thank you for helping verify the existing report.",
         "backHome": "Back to Home"
+      },
+      "emergencyTitle": "Report an Emergency",
+      "issueTitle": "Report a Community Issue",
+      "switchToIssue": "Report a Community Issue Instead",
+      "whatIsTheIssue": "What is the issue?",
+      "issueNote": "For emergencies, use <emergencyLink>Report an Emergency</emergencyLink> or call a <directoryLink>hotline</directoryLink>.",
+      "healthHint": "Do not name people or describe anyone's illness.",
+      "hotlines": {
+        "title": "Call a Hotline",
+        "intro": "If someone is in danger, call now. You can send this report after the call.",
+        "national": "National Emergency Hotline",
+        "call": "Call {{name}}, {{number}}",
+        "allHotlines": "See All Hotlines",
+        "unavailable": "Office hotlines could not be loaded. Call 911 or open the hotline list."
+      },
+      "urgent": {
+        "title": "Your Report Was Marked as Urgent",
+        "body": "Your report was marked as urgent. If this is an emergency, call a hotline now."
       }
     },
     "geo": {
@@ -437,7 +458,9 @@
       "video": "Video",
       "videoLabel": "Video of the incident",
       "offices": "Offices Working on It",
-      "reason": "Reason: {{reason}}"
+      "reason": "Reason: {{reason}}",
+      "movedEmergency": "Moved to Emergency Reports.",
+      "movedCommunityIssue": "Moved to Community Issues."
     },
     "map": {
       "title": "Reports in My Barangays",
@@ -645,7 +668,7 @@
     "suggestions": {
       "title": "Suggestion Box",
       "intro": "Share an idea or a concern with the municipality. Only you and the municipal admins can read your suggestions.",
-      "emergency": "For emergencies, call 911 or the <directoryLink>hotlines</directoryLink>, or use <reportLink>Report</reportLink>. Suggestions are not monitored around the clock.",
+      "emergency": "For emergencies, call 911 or the <directoryLink>hotlines</directoryLink>, or use <reportLink>Report an Emergency</reportLink>. Suggestions are not monitored around the clock.",
       "formTitle": "Send a Suggestion",
       "category": "Topic",
       "chooseCategory": "Choose a topic",

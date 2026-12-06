@@ -21,7 +21,9 @@ function currentLinks(nav: HTMLElement): string[] {
 describe('resident bottom navigation highlights exactly one current page', () => {
   it.each([
     ['/app', 'Home'],
-    ['/app/report', 'Report'],
+    ['/app/report/emergency', 'Report'],
+    ['/app/report/issue', 'Report'],
+    ['/app/report', 'Home'], // redirects to Home, where both report cards are
     ['/app/reports', 'My Reports'],
     ['/app/reports/some-report-id', 'My Reports'],
     ['/app/map', 'Map'],

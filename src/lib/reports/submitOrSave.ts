@@ -2,6 +2,7 @@ import i18n from '../../i18n'
 import { isRetryableError, sendReport, type SendOptions } from './api'
 import { deleteDraft, saveDraft } from './outbox'
 import { logTiming, type TimingErrorType } from '../timing/logger'
+import { draftTypeAndCategories } from './reportTypes'
 import type { ReportDraft } from './types'
 
 export type SubmitOutcome =
@@ -31,6 +32,7 @@ function logOutcome(draft: ReportDraft, outcome: { reportId?: string; errorType?
     clientRef: draft.clientUuid,
     queuedOffline,
     errorType: outcome.errorType,
+    reportType: draftTypeAndCategories(draft).reportType,
   })
 }
 

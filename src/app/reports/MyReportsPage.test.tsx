@@ -35,6 +35,7 @@ const resident = () =>
 function report(overrides: Partial<MyReport> = {}): MyReport {
   return {
     id: 'r1',
+    report_type: 'emergency',
     categories: ['fire'],
     description: 'Smoke behind the market.',
     status: 'routed',
@@ -95,6 +96,27 @@ describe('My Reports live updates', () => {
   })
 })
 
+describe('My Reports: report types', () => {
+  it('shows the type of each report', async () => {
+    vi.mocked(reportsApi.fetchMyReports).mockResolvedValue([
+      report(),
+      report({ id: 'r2', report_type: 'community_issue', categories: ['waste'], description: 'Uncollected garbage.' }),
+    ])
+    renderWithAuth('/app/reports', resident())
+    const list = await screen.findByRole('list', { name: /reports/i })
+    const items = within(list).getAllByRole('listitem')
+    expect(within(items[0]).getByText('Emergency')).toHaveClass('badge--type-emergency')
+    expect(within(items[1]).getByText('Community Issue')).toHaveClass('badge--type-community_issue')
+  })
+
+  it('offers both report forms when there are no reports yet', async () => {
+    vi.mocked(reportsApi.fetchMyReports).mockResolvedValue([])
+    renderWithAuth('/app/reports', resident())
+    expect(await screen.findByRole('link', { name: 'Report an Emergency' })).toHaveAttribute('href', '/app/report/emergency')
+    expect(screen.getByRole('link', { name: 'Report a Community Issue' })).toHaveAttribute('href', '/app/report/issue')
+  })
+})
+
 describe('Report page', () => {
   it('marks the report\'s updates as read when it is opened', async () => {
     vi.mocked(notifications.fetchUnreadNotifications).mockResolvedValue([notification()])
@@ -108,6 +130,7 @@ describe('Report page', () => {
       videoUrl: null,
       offices: [],
       review_reason: null,
+      is_critical: false,
     })
     renderWithAuth('/app/reports/r1', resident())
     await vi.waitFor(() => expect(notifications.markReportRead).toHaveBeenCalledWith('r1'))

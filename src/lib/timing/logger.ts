@@ -3,6 +3,7 @@ import { isRetryableError } from '../network'
 import { supabase } from '../supabaseClient'
 import { measureClockOffset, type ClockOffset } from './clock'
 import { readTestSettings } from './settings'
+import type { ReportType } from '../reports/types'
 
 /**
  * Test timing log (Chapter III). Testers turn it on at /admin/timing; while
@@ -35,6 +36,8 @@ export interface TimingInput {
   clientRef?: string | null
   queuedOffline?: boolean
   errorType?: TimingErrorType
+  /** Reports only: Emergency or Community Issue (stored with the event). */
+  reportType?: ReportType
   /** Local time of the event (ms); defaults to now. */
   at?: number
 }
@@ -51,6 +54,8 @@ export interface TimingRow {
   p_network: 'wifi' | 'cellular' | 'unknown'
   p_queued_offline: boolean
   p_details: { error_type: TimingErrorType } | null
+  /** Sent only for report events whose type is known. */
+  p_report_type?: ReportType
 }
 
 export interface TimingTransport {
@@ -234,6 +239,7 @@ export function logTiming(input: TimingInput): void {
         p_network: network,
         p_queued_offline: input.queuedOffline ?? false,
         p_details: input.errorType ? { error_type: input.errorType } : null,
+        ...(input.subjectType === 'report' && input.reportType ? { p_report_type: input.reportType } : {}),
       },
     })
     void flushTiming()

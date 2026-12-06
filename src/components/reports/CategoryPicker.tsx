@@ -1,12 +1,14 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MAX_CATEGORIES, REPORT_CATEGORIES, type ReportCategory } from '../../lib/reports/types'
+import { categoriesOfType } from '../../lib/reports/reportTypes'
+import { MAX_CATEGORIES, REPORT_CATEGORIES, type ReportCategory, type ReportType } from '../../lib/reports/types'
 import { CategoryIcon } from '../icons/CategoryLabel'
 
 /**
  * Choose one to three categories. The order of selection is kept: the first
  * one is the main category (used for the map pin). Once the limit is reached,
- * the other options are disabled until one is removed.
+ * the other options are disabled until one is removed. With a report type,
+ * only that type's categories are offered (a report never mixes types).
  */
 export function CategoryPicker({
   legend,
@@ -14,16 +16,20 @@ export function CategoryPicker({
   onChange,
   error,
   max = MAX_CATEGORIES,
+  type,
 }: {
   legend: string
   value: ReportCategory[]
   onChange: (next: ReportCategory[]) => void
   error?: string
   max?: number
+  /** Emergency or Community Issue; all categories when omitted (admin tools). */
+  type?: ReportType
 }) {
   const { t } = useTranslation()
   const hintId = useId()
   const full = value.length >= max
+  const options = type ? categoriesOfType(type) : REPORT_CATEGORIES
 
   function toggle(category: ReportCategory) {
     onChange(value.includes(category) ? value.filter((c) => c !== category) : [...value, category])
@@ -36,7 +42,7 @@ export function CategoryPicker({
         {t('resident.report.categoriesHint', { max })}
       </p>
       <div className="category-grid">
-        {REPORT_CATEGORIES.map((c) => {
+        {options.map((c) => {
           const position = value.indexOf(c)
           const selected = position >= 0
           const disabled = !selected && full

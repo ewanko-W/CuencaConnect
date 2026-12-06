@@ -230,7 +230,6 @@
       "seeAllAlerts": "Tingnan ang lahat ng {{count}} alerto",
       "waitingToSend": "{{count}} ulat ang naghihintay na maipadala.",
       "review": "Suriin",
-      "reportIncident": "Mag-ulat ng Insidente",
       "nearbyIncidents": "Mga Kalapit na Insidente",
       "myReports": "Aking mga Ulat",
       "hotlines": "Mga Hotline",
@@ -257,7 +256,12 @@
         "polls": "Nasagutang botohan",
         "suggestions": "Naipadalang mungkahi",
         "note": "Ikaw lamang ang nakakakita ng mga bilang na ito."
-      }
+      },
+      "reportChoices": "Magpadala ng Ulat",
+      "reportEmergency": "Mag-ulat ng Emergency",
+      "reportEmergencyHint": "Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen",
+      "reportIssue": "Iulat ang Isyu sa Komunidad",
+      "reportIssueHint": "Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin"
     },
     "profile": {
       "title": "Profile",
@@ -314,7 +318,6 @@
       "stillAvailable": "Mababasa mo pa rin ang mga <alertsLink>alerto</alertsLink> at ang <directoryLink>direktoryo ng mga hotline</directoryLink>."
     },
     "report": {
-      "title": "Mag-ulat ng Insidente",
       "where": "Saan ito nangyari?",
       "mapLabel": "Mapa ng lokasyon ng insidente. I-drag ang pin para ayusin.",
       "pinTitle": "Lokasyon ng insidente (i-drag para ayusin)",
@@ -393,6 +396,24 @@
         "confirmedTitle": "Nabilang ang Iyong Kumpirmasyon",
         "confirmedBody": "Hindi ipinadala ang iyong ulat. Salamat sa pagtulong na beripikahin ang naunang ulat.",
         "backHome": "Bumalik sa Home"
+      },
+      "emergencyTitle": "Mag-ulat ng Emergency",
+      "issueTitle": "Iulat ang Isyu sa Komunidad",
+      "switchToIssue": "Iulat Bilang Isyu sa Komunidad",
+      "whatIsTheIssue": "Ano ang isyu?",
+      "issueNote": "Para sa emergency, gamitin ang <emergencyLink>Mag-ulat ng Emergency</emergencyLink> o tumawag sa <directoryLink>hotline</directoryLink>.",
+      "healthHint": "Huwag pangalanan ang mga tao o ilarawan ang sakit ng sinuman.",
+      "hotlines": {
+        "title": "Tumawag sa Hotline",
+        "intro": "Kung may nasa panganib, tumawag ngayon. Maaari mong ipadala ang ulat na ito pagkatapos tumawag.",
+        "national": "Pambansang Emergency Hotline",
+        "call": "Tawagan ang {{name}}, {{number}}",
+        "allHotlines": "Tingnan ang Lahat ng Hotline",
+        "unavailable": "Hindi ma-load ang mga hotline ng tanggapan. Tumawag sa 911 o buksan ang listahan ng hotline."
+      },
+      "urgent": {
+        "title": "Minarkahang Kagyat ang Iyong Ulat",
+        "body": "Minarkahang kagyat ang iyong ulat. Kung ito ay emergency, tumawag agad sa hotline."
       }
     },
     "geo": {
@@ -437,7 +458,9 @@
       "video": "Video",
       "videoLabel": "Video ng insidente",
       "offices": "Mga Opisinang Umaaksyon",
-      "reason": "Dahilan: {{reason}}"
+      "reason": "Dahilan: {{reason}}",
+      "movedEmergency": "Inilipat sa mga Ulat ng Emergency.",
+      "movedCommunityIssue": "Inilipat sa mga Isyu sa Komunidad."
     },
     "map": {
       "title": "Mga Ulat sa Aking mga Barangay",
@@ -645,7 +668,7 @@
     "suggestions": {
       "title": "Kahon ng Mungkahi",
       "intro": "Ibahagi ang iyong ideya o alalahanin sa munisipyo. Ikaw at ang mga admin ng munisipyo lamang ang makakabasa ng iyong mga mungkahi.",
-      "emergency": "Kung emergency, tumawag sa 911 o sa mga <directoryLink>hotline</directoryLink>, o gamitin ang <reportLink>Mag-ulat</reportLink>. Hindi binabantayan ang mga mungkahi nang 24 oras.",
+      "emergency": "Kung emergency, tumawag sa 911 o sa mga <directoryLink>hotline</directoryLink>, o gamitin ang <reportLink>Mag-ulat ng Emergency</reportLink>. Hindi binabantayan ang mga mungkahi nang 24 oras.",
       "formTitle": "Magpadala ng Mungkahi",
       "category": "Paksa",
       "chooseCategory": "Pumili ng paksa",

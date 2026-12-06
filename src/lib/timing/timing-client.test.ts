@@ -126,6 +126,21 @@ describe('timing logger', () => {
     expect(JSON.parse(localStorage.getItem(PENDING_KEY)!)).toHaveLength(0)
   })
 
+  it('sends the report type with report events only', async () => {
+    const { transport, rows } = fakeTransport()
+    resetTimingForTests(transport)
+    await refreshTiming()
+    logTiming({ subjectType: 'report', event: 'report_send_tapped', clientRef: 'c1', reportType: 'community_issue' })
+    logTiming({ subjectType: 'alert', event: 'alert_shown_in_app', subjectId: 'a1', reportType: 'emergency' })
+    logTiming({ subjectType: 'report', event: 'report_sent', subjectId: 'r1' })
+    await vi.waitFor(() => expect(rows).toHaveLength(3))
+    expect(rows.map((r) => [r.p_event, r.p_report_type])).toEqual([
+      ['report_send_tapped', 'community_issue'],
+      ['alert_shown_in_app', undefined],
+      ['report_sent', undefined],
+    ])
+  })
+
   it('drops an event the server rejects instead of retrying it forever', async () => {
     const { transport } = fakeTransport({ fail: () => new Error('new row violates check constraint') })
     resetTimingForTests(transport)

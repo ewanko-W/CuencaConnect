@@ -5,12 +5,19 @@ import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { StatusBadge } from '../../components/reports/StatusBadge'
+import { ReportTypeBadge } from '../../components/reports/ReportTypeBadge'
+import { UrgentReportAdvice } from '../../components/reports/UrgentReportAdvice'
 import { RouteStatusBadge } from '../../components/reports/RouteStatusBadge'
 import { StatusTimeline } from '../../components/reports/StatusTimeline'
 import { formatDateTime } from '../../lib/format'
 import { fetchReportDetail } from '../../lib/reports/api'
 import { useReportUpdates } from '../../lib/reports/ReportUpdatesContext'
 import { useAsyncData } from '../../lib/useAsyncData'
+import type { ReportStatus } from '../../lib/reports/types'
+
+function isActiveStatus(status: ReportStatus): boolean {
+  return status !== 'resolved' && status !== 'rejected' && status !== 'duplicate'
+}
 
 export function ReportDetailPage() {
   const { t } = useTranslation()
@@ -55,8 +62,15 @@ export function ReportDetailPage() {
             <h1>
               <CategoryList categories={report.categories} size={28} />
             </h1>
-            <StatusBadge status={report.status} />
+            <span className="report-badges">
+              <ReportTypeBadge type={report.report_type} />
+              <StatusBadge status={report.status} />
+            </span>
           </header>
+          {/* A Community Issue that triage marked critical (for example, a live wire). */}
+          {report.report_type === 'community_issue' && report.is_critical && isActiveStatus(report.status) && (
+            <UrgentReportAdvice />
+          )}
           <p className="muted small">{t('resident.detail.reported', { date: formatDateTime(report.created_at) })}</p>
 
           <section className="card">

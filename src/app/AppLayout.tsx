@@ -25,6 +25,25 @@ function HomeTab({ label }: { label: string }) {
   )
 }
 
+/**
+ * The Report tab opens the Emergency form (the fastest path in an
+ * emergency) and stays highlighted on both report forms.
+ */
+function ReportTab({ label }: { label: string }) {
+  const { pathname } = useLocation()
+  const active = pathname.startsWith('/app/report/')
+  return (
+    <Link
+      to="/app/report/emergency"
+      className={active ? 'active' : undefined}
+      aria-current={active ? 'page' : undefined}
+    >
+      <CirclePlus size={22} aria-hidden="true" />
+      <span className="bottom-nav__label">{label}</span>
+    </Link>
+  )
+}
+
 /** Mobile-first resident shell: top bar plus bottom navigation. */
 export function AppLayout() {
   const { session } = useAuth()
@@ -75,10 +94,7 @@ function AppShell() {
       {!needsConsent && (
         <nav className="bottom-nav" aria-label={t('resident.nav.label')}>
           <HomeTab label={t('resident.nav.home')} />
-          <NavLink to="/app/report">
-            <CirclePlus size={22} aria-hidden="true" />
-            <span className="bottom-nav__label">{t('resident.nav.report')}</span>
-          </NavLink>
+          <ReportTab label={t('resident.nav.report')} />
           <NavLink to="/app/reports">
             <ClipboardList size={22} aria-hidden="true" />
             <span className="bottom-nav__label">{t('resident.nav.myReports')}</span>

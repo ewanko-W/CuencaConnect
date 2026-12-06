@@ -1,13 +1,16 @@
 import { useTranslation } from 'react-i18next'
+import { Construction, Siren } from 'lucide-react'
 import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '../../components/reports/StatusBadge'
+import { ReportTypeBadge } from '../../components/reports/ReportTypeBadge'
 import { VerificationGate } from '../../components/VerificationGate'
 import { useAuth } from '../../lib/auth/AuthContext'
 import { formatRelative } from '../../lib/format'
 import { fetchMyReports } from '../../lib/reports/api'
 import { useOutbox } from '../../lib/reports/OutboxContext'
+import { draftTypeAndCategories } from '../../lib/reports/reportTypes'
 import { useReportUpdates } from '../../lib/reports/ReportUpdatesContext'
 import { useAsyncData } from '../../lib/useAsyncData'
 
@@ -37,12 +40,15 @@ export function OutboxList() {
       <ul className="list">
         {drafts.map((draft) => {
           const isSending = sending.includes(draft.clientUuid)
+          // Drafts saved before the two report types follow the same rule as the server.
+          const { reportType, categories } = draftTypeAndCategories(draft)
           return (
             <li key={draft.clientUuid} className="list__item">
               <div>
                 <strong>
-                  <CategoryList categories={draft.categories} />
+                  <CategoryList categories={categories} />
                 </strong>
+                <ReportTypeBadge type={reportType} />
                 <p className="small">{draft.description}</p>
                 <p className="muted small">
                   {t('resident.myReports.savedAgo', { time: formatRelative(draft.createdAt) })}
@@ -103,9 +109,16 @@ function SubmittedList() {
     return (
       <div className="card">
         <p>{t('resident.myReports.empty')}</p>
-        <Link to="/app/report" className="button button--primary">
-          {t('resident.report.title')}
-        </Link>
+        <div className="button-row">
+          <Link to="/app/report/emergency" className="button button--danger">
+            <Siren size={18} aria-hidden="true" />
+            {t('resident.home.reportEmergency')}
+          </Link>
+          <Link to="/app/report/issue" className="button button--primary">
+            <Construction size={18} aria-hidden="true" />
+            {t('resident.home.reportIssue')}
+          </Link>
+        </div>
       </div>
     )
 
@@ -124,6 +137,7 @@ function SubmittedList() {
               </p>
             </div>
             <span className="report-badges">
+              <ReportTypeBadge type={report.report_type} />
               <StatusBadge status={report.status} />
               {unreadReportIds.includes(report.id) && (
                 <span className="badge badge--new">{t('resident.myReports.newUpdate')}</span>

@@ -68,6 +68,7 @@ export interface StatusEvent {
 
 export interface MyReport {
   id: string
+  report_type: ReportType
   categories: ReportCategory[]
   description: string
   status: ReportStatus
@@ -89,6 +90,8 @@ export interface ReportDetail extends MyReport {
   offices: OfficeProgress[]
   /** The admin's reason, for rejected or duplicate reports. */
   review_reason: string | null
+  /** Triage marked the report critical (shows the "call a hotline" advice). */
+  is_critical: boolean
 }
 
 /**

@@ -12,7 +12,8 @@ vi.mock('../lib/reports/api', async (importOriginal) => {
 
 describe('resident area: verification gating (CLAUDE.md)', () => {
   it.each([
-    ['/app/report', /reporting requires a verified account/i],
+    ['/app/report/emergency', /reporting requires a verified account/i],
+    ['/app/report/issue', /reporting requires a verified account/i],
     ['/app/map', /reports in your barangays require a verified account/i],
     ['/app/reports', /reporting requires a verified account/i],
   ])('unverified residents see a verification notice on %s', async (path, heading) => {
@@ -37,7 +38,7 @@ describe('resident area: verification gating (CLAUDE.md)', () => {
     const links = within(nav).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])
     expect(links).toEqual([
       ['Home', '/app'],
-      ['Report', '/app/report'],
+      ['Report', '/app/report/emergency'],
       ['My Reports', '/app/reports'],
       ['Map', '/app/map'],
       ['Alerts', '/app/alerts'],

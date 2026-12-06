@@ -1,11 +1,12 @@
-import { Camera, CheckCircle2, LocateFixed, X } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { Camera, CheckCircle2, Construction, LocateFixed, X } from 'lucide-react'
+import { Trans, useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { LocationPicker } from '../../components/map/LocationPicker'
 import { VerificationGate } from '../../components/VerificationGate'
 import { CategoryPicker } from '../../components/reports/CategoryPicker'
+import { EmergencyHotlines } from '../../components/reports/EmergencyHotlines'
 import { VideoField } from '../../components/reports/VideoField'
 import { fetchBarangays } from '../../lib/auth/api'
 import { useAuth } from '../../lib/auth/AuthContext'
@@ -19,7 +20,7 @@ import { submitOrSave } from '../../lib/reports/submitOrSave'
 import { isOffline } from '../../lib/network'
 import { logTiming } from '../../lib/timing/logger'
 import { useAsyncData } from '../../lib/useAsyncData'
-import type { LocationSource, ReportCategory, ReportDraft, VideoAttachment } from '../../lib/reports/types'
+import type { LocationSource, ReportCategory, ReportDraft, ReportType, VideoAttachment } from '../../lib/reports/types'
 import {
   DESCRIPTION_MAX,
   MAX_PHOTOS,
@@ -34,19 +35,46 @@ interface Photo {
   url: string
 }
 
-export function NewReportPage() {
+/**
+ * The two report forms: /app/report/emergency (MDRRMO, BFP, PNP) and
+ * /app/report/issue (MHO, MEO, MENRO). Both use the same form; the type
+ * decides the categories offered and the guidance shown.
+ */
+export function NewReportPage({ type }: { type: ReportType }) {
   const { t } = useTranslation()
+  const emergency = type === 'emergency'
   return (
     <section className="stack">
-      <h1>{t('resident.report.title')}</h1>
+      <h1>{t(emergency ? 'resident.report.emergencyTitle' : 'resident.report.issueTitle')}</h1>
+      {emergency ? (
+        <>
+          <section className="card stack" aria-labelledby="hotlines-title">
+            <h2 id="hotlines-title">{t('resident.report.hotlines.title')}</h2>
+            <p className="small">{t('resident.report.hotlines.intro')}</p>
+            <EmergencyHotlines />
+          </section>
+          <Link to="/app/report/issue" className="with-icon small">
+            <Construction size={16} aria-hidden="true" />
+            {t('resident.report.switchToIssue')}
+          </Link>
+        </>
+      ) : (
+        <p className="alert alert--warning">
+          <Trans
+            i18nKey="resident.report.issueNote"
+            components={{ emergencyLink: <Link to="/app/report/emergency" />, directoryLink: <Link to="/app/directory" /> }}
+          />
+        </p>
+      )}
       <VerificationGate feature="reporting">
-        <ReportForm />
+        {/* A new form (empty state) for each type. */}
+        <ReportForm key={type} type={type} />
       </VerificationGate>
     </section>
   )
 }
 
-function ReportForm() {
+function ReportForm({ type }: { type: ReportType }) {
   const { t } = useTranslation()
   const { session, profile } = useAuth()
   const barangays = useAsyncData(fetchBarangays, [])
@@ -134,6 +162,7 @@ function ReportForm() {
     const draft: ReportDraft = {
       clientUuid: crypto.randomUUID(),
       userId: session.user.id,
+      reportType: type,
       categories,
       description: description.trim(),
       lat: location.lat,
@@ -153,6 +182,7 @@ function ReportForm() {
       event: 'report_send_tapped',
       clientRef: draft.clientUuid,
       queuedOffline: isOffline(),
+      reportType: type,
       at: tappedAt,
     })
 
@@ -297,11 +327,17 @@ function ReportForm() {
 
       {/* 4. Categories */}
       <CategoryPicker
-        legend={t('resident.report.whatHappened')}
+        legend={t(type === 'emergency' ? 'resident.report.whatHappened' : 'resident.report.whatIsTheIssue')}
+        type={type}
         value={categories}
         onChange={setCategories}
         error={errors.categories}
       />
+      {categories.includes('health_sanitation') && (
+        <p className="alert alert--warning small" role="note">
+          {t('resident.report.healthHint')}
+        </p>
+      )}
 
       {/* 5. Description */}
       <fieldset className="card">

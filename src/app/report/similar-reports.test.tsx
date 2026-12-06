@@ -68,7 +68,7 @@ describe('similar report warning', () => {
 
   it('appears with the category, distance, time, and status, using the pin, categories, and barangay', async () => {
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     const warning = await card()
@@ -82,7 +82,7 @@ describe('similar report warning', () => {
 
   it('confirms the existing report instead, without sending the new one', async () => {
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     await user.click(within(await card()).getByRole('button', { name: 'Confirm This Report Instead' }))
@@ -94,12 +94,12 @@ describe('similar report warning', () => {
 
   it('sends the report anyway and records that the warning was shown', async () => {
     const user = userEvent.setup()
-    const { router } = renderWithAuth('/app/report', verifiedResident())
+    const { router } = renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     await user.click(within(await card()).getByRole('button', { name: 'Send My Report Anyway' }))
     await waitFor(() => expect(send).toHaveBeenCalledTimes(1))
-    expect(send.mock.calls[0][0]).toMatchObject({ categories: ['flood'], similarWarningShown: true })
+    expect(send.mock.calls[0][0]).toMatchObject({ reportType: 'emergency', categories: ['flood'], similarWarningShown: true })
     await waitFor(() => expect(router.state.location.pathname).toBe('/app/reports/new-report'))
   })
 
@@ -108,7 +108,7 @@ describe('similar report warning', () => {
       new Error('You can confirm or dispute only reports in your barangay or the barangays you follow.'),
     )
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     const warning = await card()
@@ -124,7 +124,7 @@ describe('similar report warning', () => {
       { ...FLOOD, id: 's3', distance_m: 120, my_vote: 'confirm' },
     ])
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     const warning = await card()
@@ -139,7 +139,7 @@ describe('similar report warning', () => {
       { ...FLOOD, id: 's4', main_category: 'medical', is_sensitive: true, barangay_name: 'Dita', distance_m: null, status: null, community_status: null, created_at: null },
     ])
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     const item = within(await card()).getByRole('listitem')
@@ -151,7 +151,7 @@ describe('similar report warning', () => {
   it('sends normally, without the flag, when there is no similar report', async () => {
     similar.mockResolvedValue([])
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
     await waitFor(() => expect(similar).toHaveBeenCalled(), { timeout: 3000 })
 
@@ -163,7 +163,7 @@ describe('similar report warning', () => {
   it('never blocks sending while the check is slow, or when it fails', async () => {
     similar.mockReturnValue(new Promise(() => {}))
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
 
     const sendButton = screen.getByRole('button', { name: 'Send Report' })
@@ -176,7 +176,7 @@ describe('similar report warning', () => {
   it('skips the check silently when it fails', async () => {
     similar.mockRejectedValue(new Error('Failed to fetch'))
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
     await waitFor(() => expect(similar).toHaveBeenCalled(), { timeout: 3000 })
 
@@ -188,7 +188,7 @@ describe('similar report warning', () => {
   it('skips the check when offline (the draft is saved, not checked)', async () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
     await new Promise((resolve) => setTimeout(resolve, 900))
 
@@ -204,7 +204,7 @@ describe('similar report warning', () => {
     await refreshTiming()
     similar.mockResolvedValue([])
     const user = userEvent.setup()
-    renderWithAuth('/app/report', verifiedResident())
+    renderWithAuth('/app/report/emergency', verifiedResident())
     await fillReport(user)
     await waitFor(() => expect(similar).toHaveBeenCalled(), { timeout: 3000 })
     const before = Date.now()
@@ -214,9 +214,9 @@ describe('similar report warning', () => {
     resetTimingForTests()
 
     const clientUuid = send.mock.calls[0][0].clientUuid
-    expect(rows.map((r) => [r.p_event, r.p_client_ref, r.p_subject_id])).toEqual([
-      ['report_send_tapped', clientUuid, null],
-      ['report_sent', clientUuid, 'new-report'],
+    expect(rows.map((r) => [r.p_event, r.p_client_ref, r.p_subject_id, r.p_report_type])).toEqual([
+      ['report_send_tapped', clientUuid, null, 'emergency'],
+      ['report_sent', clientUuid, 'new-report', 'emergency'],
     ])
     expect(Date.parse(rows[0].p_client_at)).toBeGreaterThanOrEqual(before - 1000)
   })

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, CirclePlus, ClipboardList, HardHat, Map as MapIcon, MessageSquareText, Newspaper, Phone, Vote } from 'lucide-react'
+import { BookOpenText, ClipboardList, Construction, HardHat, Map as MapIcon, MessageSquareText, Newspaper, Phone, Siren, Vote } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
@@ -23,6 +23,25 @@ export function AppHome() {
     <section className="stack">
       <h1>{t('resident.home.greeting', { name: profile?.display_name ?? '' })}</h1>
 
+      {/* The two report types come first: Emergency (MDRRMO, BFP, PNP) and Community Issue (MHO, MEO, MENRO). */}
+      <section aria-labelledby="report-choices-title">
+        <h2 id="report-choices-title" className="visually-hidden">
+          {t('resident.home.reportChoices')}
+        </h2>
+        <div className="report-choices">
+          <Link to="/app/report/emergency" className="report-choice report-choice--emergency">
+            <Siren size={32} aria-hidden="true" />
+            <span className="report-choice__title">{t('resident.home.reportEmergency')}</span>
+            <span className="report-choice__hint">{t('resident.home.reportEmergencyHint')}</span>
+          </Link>
+          <Link to="/app/report/issue" className="report-choice report-choice--issue">
+            <Construction size={32} aria-hidden="true" />
+            <span className="report-choice__title">{t('resident.home.reportIssue')}</span>
+            <span className="report-choice__hint">{t('resident.home.reportIssueHint')}</span>
+          </Link>
+        </div>
+      </section>
+
       <WeatherCard />
 
       {topAlert && (
@@ -40,9 +59,6 @@ export function AppHome() {
       )}
 
       <div className="quick-actions">
-        <Link to="/app/report" className="quick-action quick-action--primary">
-          <CirclePlus size={28} aria-hidden="true" /> {t('resident.home.reportIncident')}
-        </Link>
         <Link to="/app/map" className="quick-action">
           <MapIcon size={28} aria-hidden="true" /> {t('resident.home.nearbyIncidents')}
         </Link>
