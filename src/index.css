@@ -2764,6 +2764,33 @@ ul.button-row {
    ========================================================================== */
 .weather {
   overflow-wrap: break-word;
+  /* Photo of Cuenca's forested hills under a Pine (#344E41) tint, so white
+     text keeps at least 4.5:1 contrast over the brightest part of the
+     photo. Decorative only (CSS background, not announced). */
+  border-color: var(--color-pine);
+  background:
+    linear-gradient(rgba(52, 78, 65, 0.8), rgba(52, 78, 65, 0.88)),
+    url('/images/weather-cuenca.webp') center 35% / cover no-repeat,
+    var(--color-pine);
+  color: #fff;
+}
+
+.weather .muted {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Boxes, alerts, and buttons inside the card stay light with dark text. */
+.weather .alert,
+.weather .button,
+.weather__facts > div,
+.weather__day {
+  color: var(--color-text);
+}
+
+.weather__facts > div .muted,
+.weather__facts dt,
+.weather__day .muted {
+  color: var(--color-muted);
 }
 
 .weather h2,
@@ -2780,7 +2807,7 @@ ul.button-row {
 
 .weather__icon {
   flex: none;
-  color: var(--color-primary);
+  color: #fff;
 }
 
 .weather__now-text {
@@ -2809,7 +2836,7 @@ ul.button-row {
   min-width: 0;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
-  background: #f1f0eb;
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .weather__facts dt {
@@ -2857,6 +2884,7 @@ ul.button-row {
   padding: 0.5rem 0.25rem;
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.94);
   text-align: center;
   overflow-wrap: break-word;
   hyphens: auto;

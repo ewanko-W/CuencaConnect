@@ -403,7 +403,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   never creates alerts): Open-Meteo, no key, always for the Cuenca town
   centre (the device location is never used), cached 30 minutes in
   localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"
-  and a PAGASA link.
+  and a PAGASA link. Background: a photo of Cuenca's hills
+  (public/images/weather-cuenca.webp, no metadata, precached) under a
+  Pine tint, decorative CSS only; text on it is white with AA contrast.
 - Headings, navigation labels, and button labels use Title Case (APA 7)
   in English and Filipino: src/i18n/titleCase.ts; the guard test
   src/test/title-case.test.ts checks every such label. Minor words of
