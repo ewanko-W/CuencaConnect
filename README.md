@@ -283,6 +283,8 @@ Newer Cloudflare dashboards offer only **Create application → From Git reposit
    - **Build variables:** `NODE_VERSION=22`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optionally `VITE_VAPID_PUBLIC_KEY`. They must be **build** variables, because Vite builds them into the app; runtime variables are not seen by the build. Anon key only.
 4. Select **Deploy**. The site is published at `https://cuencaconnect.<your-subdomain>.workers.dev`. If the first build ran before the variables were set, select **Retry deployment** after adding them.
 5. Use that address in Supabase **URL Configuration** (step 6 above) and check it with `curl -sI` (step 7).
+6. Every push to the production branch (`main`) builds and deploys again. Saving settings or merging before the settings were fixed does not start a build; push a new commit instead (**Retry build** reruns the old commit).
+7. If **Settings → Build → API token** shows "Configured API token unavailable", choose **Create new token** and save, otherwise builds cannot deploy.
 
 ---
 
