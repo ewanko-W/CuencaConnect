@@ -38,6 +38,18 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   Office staff never see the reporter's name (profiles are not readable).
 - Residents never read the reports table directly: they use my_reports()
   and my_report_detail(), which return office names and statuses only.
+- Only administrators learn who sent a report. reports.reporter_id and
+  report_media.uploaded_by are not selectable by any client (column
+  grants; a new reports column needs an explicit SELECT grant); admins read
+  the name through admin_report_reporter(). Evidence is stored as
+  {client_uuid}/file, so paths and signed URLs carry no user id; older
+  {user_id}/{client_uuid}/file rows and objects are visible only to admins
+  and the reporter.
+- Privacy note: both report forms (next to Send) and the resident's report
+  page (under the status) show a lock-icon line, "Your name is never shown
+  to other residents or to responding offices. Only the municipal
+  administrator can see who sent this report."; /admin/command/:id labels
+  the field "Reporter (visible to administrators only)".
 - The resident map ("Reports in my barangays") uses only nearby_reports(),
   which takes no device location: accepted, open reports from the last 14
   days in the user's own and followed barangays (max 50, critical first).
@@ -149,7 +161,8 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   baseline and is escalate-only.
 - Evidence: at most 3 photos (JPEG/PNG/WebP, 5 MB) and 1 video (MP4/MOV/
   WebM, 50 MB, 60 seconds) per report, in private buckets, uploaded only
-  for the reporter's own open report. Videos use resumable (TUS) upload.
+  for the reporter's own open report, into the report's {client_uuid}/
+  folder. Videos use resumable (TUS) upload.
 - Critical reports must always be visible to all admins, whether routed or
   unrouted and regardless of votes, and of either report type.
 - /admin/command has All / Emergencies / Community Issues tabs (?type=);
