@@ -89,7 +89,7 @@ function detail(overrides: Partial<AdminReportDetail> = {}): AdminReportDetail {
     location_source: 'gps',
     gps_accuracy_m: 9,
     resolved_at: null,
-    reporter: { display_name: 'Maria Santos (Demo)' },
+    reporterName: 'Maria Santos (Demo)',
     events: [{ status: 'submitted', note: null, created_at: '2026-11-27T01:00:00Z' }],
     review_reason: null,
     reviewed_at: null,
@@ -241,6 +241,14 @@ describe('Admin report detail', () => {
     expect(offices).toHaveTextContent('Triage suggests Bureau of Fire Protection - Cuenca, Municipal Health Office.')
     expect(screen.getByLabelText('Video attached to the report')).toHaveAttribute('src', 'https://example.test/video.mp4')
     expect(screen.getByText('24.5 s')).toBeInTheDocument()
+  })
+
+  it('labels the reporter as visible to administrators only', async () => {
+    vi.mocked(adminApi.fetchAdminReport).mockResolvedValue(detail())
+    renderWithAuth('/admin/command/r1', admin())
+    const label = await screen.findByText('Reporter (visible to administrators only)')
+    expect(label.tagName).toBe('DT')
+    expect(label.nextElementSibling).toHaveTextContent('Maria Santos (Demo)')
   })
 
   it('lists each office with its status and return reason, and removes an office that has not started', async () => {

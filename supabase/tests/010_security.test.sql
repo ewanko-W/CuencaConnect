@@ -105,32 +105,32 @@ set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000001","
 
 select lives_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000001/1.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/1.jpg')$$,
   'a verified resident can upload a photo for their own open report');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
     ('report-media', 'c1000000-0000-4000-8000-000000000002/c2000000-0000-4000-8000-000000000001/1.jpg')$$,
-  '42501', null, 'uploading into another user''s folder is rejected');
+  '42501', null, 'the older two-folder path (with a user id) is rejected');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/' || gen_random_uuid() || '/1.jpg')$$,
+    ('report-media', gen_random_uuid() || '/1.jpg')$$,
   '42501', null, 'uploading for a report that does not exist is rejected (no free storage)');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000002/1.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000002/1.jpg')$$,
   '42501', null, 'uploading for a report that is already routed is rejected');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000001/extra/1.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/extra/1.jpg')$$,
   '42501', null, 'deeper folder paths are rejected');
 select lives_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000001/2.jpg'),
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000001/3.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/2.jpg'),
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/3.jpg')$$,
   'up to three photos per report are accepted');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000001/c2000000-0000-4000-8000-000000000001/4.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/4.jpg')$$,
   '42501', null, 'a fourth photo is rejected by the storage policy');
 reset role;
 
@@ -138,7 +138,7 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select is(
   (select count(*)::int from storage.objects where bucket_id = 'report-media'
-     and name like 'c1000000-0000-4000-8000-000000000001/%'),
+     and name like 'c2000000-0000-4000-8000-000000000001/%'),
   0, 'other residents cannot list or read someone else''s photos');
 reset role;
 
@@ -146,7 +146,7 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"c1000000-0000-4000-8000-000000000003","role":"authenticated"}';
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-media', 'c1000000-0000-4000-8000-000000000003/c2000000-0000-4000-8000-000000000001/1.jpg')$$,
+    ('report-media', 'c2000000-0000-4000-8000-000000000001/1.jpg')$$,
   '42501', null, 'unverified residents cannot upload');
 reset role;
 

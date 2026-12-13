@@ -68,7 +68,7 @@ export function AdminReportPage() {
                   <dt>{t('admin.report.reported')}</dt>
                   <dd>{formatDateTime(r.created_at)}</dd>
                   <dt>{t('admin.report.reporter')}</dt>
-                  <dd>{r.reporter?.display_name ?? t('common.unknown')}</dd>
+                  <dd>{r.reporterName ?? t('common.unknown')}</dd>
                   <dt>{t('admin.report.barangay')}</dt>
                   <dd>{r.barangay?.name ?? t('common.notSet')}</dd>
                   <dt>{t('admin.report.location')}</dt>

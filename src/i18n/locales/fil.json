@@ -831,7 +831,8 @@
       "submit": "Isumite para Masuri",
       "submitting": "Isinusumite…",
       "failed": "Hindi naipadala ang ID. Suriin ang iyong koneksiyon at subukang muli."
-    }
+    },
+    "reporterPrivacy": "Hindi kailanman ipinapakita ang iyong pangalan sa ibang residente o sa mga tumutugong opisina. Ang administrador lamang ng munisipyo ang makakakita kung sino ang nagpadala ng ulat na ito."
   },
   "admin": {
     "nav": {
@@ -903,7 +904,7 @@
       "loading": "Nilo-load ang ulat…",
       "report": "Ulat",
       "reported": "Iniulat noong",
-      "reporter": "Nag-ulat",
+      "reporter": "Nag-ulat (nakikita lamang ng mga administrador)",
       "barangay": "Barangay",
       "location": "Lokasyon",
       "community": "Komunidad",

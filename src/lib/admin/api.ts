@@ -98,7 +98,6 @@ export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
       .from('reports')
       .select(
         `${REPORT_COLUMNS}, location_source, gps_accuracy_m, resolved_at, review_reason, reviewed_at,
-         reporter:profiles!reports_reporter_id_fkey (display_name),
          report_status_history (status, note, created_at),
          report_media (storage_path, media_type, duration_seconds),
          report_route_history (id, event, from_status, to_status, note, created_at,
@@ -108,15 +107,16 @@ export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
       .eq('id', id)
       .single(),
   ) as unknown as ReportRow &
-    Pick<AdminReportDetail, 'location_source' | 'gps_accuracy_m' | 'resolved_at' | 'reporter' | 'review_reason' | 'reviewed_at'> & {
+    Pick<AdminReportDetail, 'location_source' | 'gps_accuracy_m' | 'resolved_at' | 'review_reason' | 'reviewed_at'> & {
       report_status_history: StatusEvent[]
       report_media: { storage_path: string; media_type: 'photo' | 'video'; duration_seconds: number | null }[]
       report_route_history: RouteHistoryEntry[]
     }
 
-  const [{ photoUrls, videoUrl }, adminRoutes] = await Promise.all([
+  const [{ photoUrls, videoUrl }, adminRoutes, reporterName] = await Promise.all([
     signMedia(sb, row.report_media),
     fetchAdminRoutes(id),
+    fetchReporterName(id),
   ])
   const videoRow = row.report_media.find((m) => m.media_type === 'video')
 
@@ -127,9 +127,18 @@ export async function fetchAdminReport(id: string): Promise<AdminReportDetail> {
     events: [...report_status_history].sort((a, b) => a.created_at.localeCompare(b.created_at)),
     history: [...report_route_history].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id - b.id),
     adminRoutes,
+    reporterName,
     photoUrls,
     video: videoUrl ? { url: videoUrl, durationSeconds: videoRow?.duration_seconds ?? null } : null,
   }
+}
+
+/**
+ * Who sent the report (admin_report_reporter; admins only). reports.reporter_id
+ * is not selectable by any client, so this is the only way to the name.
+ */
+export async function fetchReporterName(reportId: string): Promise<string | null> {
+  return (check(await client().rpc('admin_report_reporter', { p_report_id: reportId })) as string | null) ?? null
 }
 
 /** Every route of a report with its return and removal reasons (admins only). */

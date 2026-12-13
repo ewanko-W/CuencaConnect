@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { CategoryList } from '../../components/icons/CategoryLabel'
 import { VoteCounts } from '../../components/reports/VoteCounts'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { ReporterPrivacyNote } from '../../components/reports/ReporterPrivacyNote'
 import { StatusBadge } from '../../components/reports/StatusBadge'
 import { ReportTypeBadge } from '../../components/reports/ReportTypeBadge'
 import { UrgentReportAdvice } from '../../components/reports/UrgentReportAdvice'
@@ -79,6 +80,7 @@ export function ReportDetailPage() {
               <p className="alert alert--warning small">{t('resident.detail.reason', { reason: report.review_reason })}</p>
             )}
             <StatusTimeline status={report.status} events={report.events} />
+            <ReporterPrivacyNote />
           </section>
 
           {report.offices.length > 0 && (

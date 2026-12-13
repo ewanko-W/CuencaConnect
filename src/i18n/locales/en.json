@@ -831,7 +831,8 @@
       "submit": "Submit for Review",
       "submitting": "Submitting…",
       "failed": "The ID could not be sent. Check your connection and try again."
-    }
+    },
+    "reporterPrivacy": "Your name is never shown to other residents or to responding offices. Only the municipal administrator can see who sent this report."
   },
   "admin": {
     "nav": {
@@ -903,7 +904,7 @@
       "loading": "Loading report…",
       "report": "Report",
       "reported": "Reported",
-      "reporter": "Reporter",
+      "reporter": "Reporter (visible to administrators only)",
       "barangay": "Barangay",
       "location": "Location",
       "community": "Community",

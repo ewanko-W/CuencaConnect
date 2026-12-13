@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1592. Reviewed: 0.
+Strings: 1593. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -728,6 +728,7 @@ Strings: 1592. Reviewed: 0.
 | `resident.verify.submit` | Submit for Review | Isumite para Masuri |  |
 | `resident.verify.submitting` | Submitting… | Isinusumite… |  |
 | `resident.verify.failed` | The ID could not be sent. Check your connection and try again. | Hindi naipadala ang ID. Suriin ang iyong koneksiyon at subukang muli. |  |
+| `resident.reporterPrivacy` | Your name is never shown to other residents or to responding offices. Only the municipal administrator can see who sent this report. | Hindi kailanman ipinapakita ang iyong pangalan sa ibang residente o sa mga tumutugong opisina. Ang administrador lamang ng munisipyo ang makakakita kung sino ang nagpadala ng ulat na ito. |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |
@@ -788,7 +789,7 @@ Strings: 1592. Reviewed: 0.
 | `admin.report.loading` | Loading report… | Nilo-load ang ulat… |  |
 | `admin.report.report` | Report | Ulat |  |
 | `admin.report.reported` | Reported | Iniulat noong |  |
-| `admin.report.reporter` | Reporter | Nag-ulat |  |
+| `admin.report.reporter` | Reporter (visible to administrators only) | Nag-ulat (nakikita lamang ng mga administrador) |  |
 | `admin.report.barangay` | Barangay | Barangay |  |
 | `admin.report.location` | Location | Lokasyon |  |
 | `admin.report.community` | Community | Komunidad |  |

@@ -39,7 +39,7 @@ insert into public.report_categories (report_id, category, position) values
   ('f2000000-0000-4000-8000-000000000002', 'fire', 1);
 -- A photo of R1 in storage (inserted directly, as the upload would be).
 insert into storage.objects (bucket_id, name) values
-  ('report-media', 'f1000000-0000-4000-8000-000000000001/f3000000-0000-4000-8000-000000000001/1.jpg');
+  ('report-media', 'f3000000-0000-4000-8000-000000000001/1.jpg');
 
 -- Signs in as the given user for the following statements.
 create function pg_temp.login(p_user text) returns void language sql as $$
@@ -166,14 +166,14 @@ select pg_temp.login('00000000000c');
 select is((select count(*)::int from public.reports where id = 'f2000000-0000-4000-8000-000000000001'),
   0, 'a removed office loses access to the report');
 select is((select count(*)::int from storage.objects where bucket_id = 'report-media'
-            and name like 'f1000000-0000-4000-8000-000000000001/f3000000-0000-4000-8000-000000000001/%'),
+            and name like 'f3000000-0000-4000-8000-000000000001/%'),
   0, 'a removed office loses access to the report''s photos');
 reset role;
 
 set local role authenticated;
 select pg_temp.login('00000000000a');
 select is((select count(*)::int from storage.objects where bucket_id = 'report-media'
-            and name like 'f1000000-0000-4000-8000-000000000001/f3000000-0000-4000-8000-000000000001/%'),
+            and name like 'f3000000-0000-4000-8000-000000000001/%'),
   1, 'a routed office can view the report''s photos');
 reset role;
 

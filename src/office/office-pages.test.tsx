@@ -143,6 +143,31 @@ describe('Office report', () => {
     expect(officeApi.setRouteStatus).toHaveBeenCalledWith('r1', 'acknowledged', '')
   })
 
+  it('never renders a reporter name, phone, or profile id, even if the data held one', async () => {
+    const leaked = {
+      ...detail(),
+      reporter_id: '50000000-0000-4000-8000-000000000001',
+      reporter: { display_name: 'Maria Santos (Demo)', phone: '0917 000 0000' },
+    } as OfficeReportDetail
+    vi.mocked(officeApi.fetchOfficeReport).mockResolvedValue(leaked)
+    vi.mocked(officeApi.fetchOfficeReports).mockResolvedValue([
+      { ...row(), reporter_id: '50000000-0000-4000-8000-000000000001', display_name: 'Maria Santos (Demo)' } as OfficeReportRow,
+    ])
+
+    const { unmount } = renderWithAuth('/office/reports/r1', staff())
+    expect(await screen.findByText('May sunog sa likod ng palengke, may sugatan.')).toBeInTheDocument()
+    for (const text of ['Maria Santos', '0917 000 0000', '50000000-0000-4000-8000-000000000001']) {
+      expect(document.body).not.toHaveTextContent(text)
+    }
+    expect(screen.queryByText(/Reporter|Nag-ulat/)).not.toBeInTheDocument()
+    unmount()
+
+    renderWithAuth('/office', staff())
+    expect(await screen.findByText('May sunog sa likod ng palengke.')).toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent('Maria Santos')
+    expect(document.body).not.toHaveTextContent('50000000-0000-4000-8000-000000000001')
+  })
+
   it('requires a reason to return a report', async () => {
     vi.mocked(officeApi.fetchOfficeReport).mockResolvedValue(detail())
     const user = userEvent.setup()

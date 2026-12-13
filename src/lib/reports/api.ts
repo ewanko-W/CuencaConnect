@@ -36,8 +36,8 @@ export interface SendOptions {
 
 /**
  * Sends a draft: creates the report with its categories (idempotent by
- * clientUuid), uploads each photo to "<userId>/<clientUuid>/<n>.jpg" and the
- * video (resumable) to "<userId>/<clientUuid>/video.<ext>", and records each
+ * clientUuid), uploads each photo to "<clientUuid>/<n>.jpg" and the
+ * video (resumable) to "<clientUuid>/video.<ext>", and records each
  * file in report_media. Safe to call again after a partial failure.
  */
 export async function sendReport(draft: ReportDraft, options: SendOptions = {}): Promise<string> {
@@ -58,7 +58,9 @@ export async function sendReport(draft: ReportDraft, options: SendOptions = {}):
   if (error) fail(error.message)
 
   // On a retry, skip photos that an earlier attempt already uploaded.
-  const folder = `${draft.userId}/${draft.clientUuid}`
+  // The folder is the report's random client_uuid: no user id in the path
+  // or in signed URLs, so offices never learn who sent the report.
+  const folder = draft.clientUuid
   const existing = draft.photos.length
     ? new Set(((await sb.storage.from(MEDIA_BUCKET).list(folder)).data ?? []).map((f) => f.name))
     : new Set<string>()
@@ -95,7 +97,7 @@ async function sendVideo(sb: SupabaseClient, reportId: string, draft: ReportDraf
   const config = readSupabaseConfig()
   const { data } = await sb.auth.getSession()
   if (!config || !data.session) fail(i18n.t('serverErrors.signInRequired'))
-  const path = `${draft.userId}/${draft.clientUuid}/video.${videoExtension(video.mimeType)}`
+  const path = `${draft.clientUuid}/video.${videoExtension(video.mimeType)}`
   // Loaded only when a report has a video, keeping tus-js-client out of the first page load.
   const { uploadVideo } = await import('./videoUpload')
   await uploadVideo({

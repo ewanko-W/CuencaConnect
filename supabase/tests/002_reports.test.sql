@@ -87,31 +87,31 @@ select results_eq(
 
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/1.jpg', 'image/jpeg', 2048
+    select id, '51000000-0000-4000-8000-000000000005/1.jpg', 'image/jpeg', 2048
     from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
-  'the reporter can attach a photo stored in their own folder');
+  'the reporter can attach a photo stored in the report''s folder');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    select id, '50000000-0000-4000-8000-000000000003/x/1.jpg', 'image/jpeg', 2048
+    select id, '50000000-0000-4000-8000-000000000003/1.jpg', 'image/jpeg', 2048
     from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
-  '42501', null, 'a photo path in another user''s folder is rejected');
+  '42501', null, 'a photo path outside the report''s folder is rejected');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/big.jpg', 'image/jpeg', 6000000
+    select id, '51000000-0000-4000-8000-000000000005/big.jpg', 'image/jpeg', 6000000
     from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   '23514', null, 'a photo larger than 5 MB is rejected');
 
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/' || n || '.jpg', 'image/jpeg', 2048
+    select id, '51000000-0000-4000-8000-000000000005/' || n || '.jpg', 'image/jpeg', 2048
     from public.my_reports(), generate_series(2, 3) n where description = 'Smoke coming from a grass fire behind the market.'$$,
   'up to three photos are accepted');
 
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    select id, '50000000-0000-4000-8000-000000000001/51000000-0000-4000-8000-000000000005/4.jpg', 'image/jpeg', 2048
+    select id, '51000000-0000-4000-8000-000000000005/4.jpg', 'image/jpeg', 2048
     from public.my_reports() where description = 'Smoke coming from a grass fire behind the market.'$$,
   '23514', 'A report can have at most 3 photos', 'a fourth photo is rejected');
 
@@ -190,8 +190,8 @@ select results_eq(
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"50000000-0000-4000-8000-000000000009","role":"authenticated"}';
 select ok(
-  (select count(*) from public.reports where reporter_id in
-    ('50000000-0000-4000-8000-000000000001', '50000000-0000-4000-8000-000000000003')) = 2,
+  (select count(*) from public.reports
+     where public.admin_report_reporter(id) in ('Report Verified', 'Report Other')) = 2,
   'an admin sees every report');
 reset role;
 

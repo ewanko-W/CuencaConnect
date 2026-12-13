@@ -69,7 +69,7 @@ function detail(overrides: Partial<AdminReportDetail> = {}): AdminReportDetail {
     location_source: 'gps',
     gps_accuracy_m: 9,
     resolved_at: null,
-    reporter: { display_name: 'Maria Santos (Demo)' },
+    reporterName: 'Maria Santos (Demo)',
     events: [{ status: 'submitted', note: null, created_at: '2026-12-06T01:00:00Z' }],
     review_reason: null,
     reviewed_at: null,

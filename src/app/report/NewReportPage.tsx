@@ -1,4 +1,5 @@
 import { Camera, CheckCircle2, Construction, LocateFixed, X } from 'lucide-react'
+import { ReporterPrivacyNote } from '../../components/reports/ReporterPrivacyNote'
 import { Trans, useTranslation } from 'react-i18next'
 import { translateServerError } from '../../lib/serverErrors'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
@@ -365,6 +366,7 @@ function ReportForm({ type }: { type: ReportType }) {
         </p>
       )}
 
+      <ReporterPrivacyNote />
       {similar.length > 0 ? (
         <SimilarReportsCard
           items={similar}

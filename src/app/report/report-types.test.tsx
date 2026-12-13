@@ -145,3 +145,31 @@ describe('Community Issue form (/app/report/issue)', () => {
     expect(send.mock.calls[0][0]).toMatchObject({ reportType: 'community_issue', categories: ['utilities'] })
   })
 })
+
+describe('Reporter privacy note on both report forms', () => {
+  const NOTE =
+    'Your name is never shown to other residents or to responding offices. Only the municipal administrator can see who sent this report.'
+
+  it.each(['/app/report/emergency', '/app/report/issue'])('%s shows the note with a lock icon next to Send', async (path) => {
+    renderWithAuth(path, verifiedResident())
+    const note = (await screen.findByText(NOTE)).closest('p') as HTMLElement
+    expect(note).toHaveClass('privacy-note')
+    expect(note.querySelector('svg[aria-hidden="true"]')).not.toBeNull()
+    // Directly before the Send button.
+    const send = screen.getByRole('button', { name: 'Send Report' })
+    expect(note.nextElementSibling).toBe(send)
+  })
+
+  it('is shown in Filipino', async () => {
+    const i18n = (await import('../../i18n')).default
+    await i18n.changeLanguage('fil')
+    try {
+      renderWithAuth('/app/report/issue', verifiedResident())
+      expect(
+        await screen.findByText(/Ang administrador lamang ng munisipyo ang makakakita kung sino ang nagpadala ng ulat na ito\./),
+      ).toBeInTheDocument()
+    } finally {
+      await i18n.changeLanguage('en')
+    }
+  })
+})

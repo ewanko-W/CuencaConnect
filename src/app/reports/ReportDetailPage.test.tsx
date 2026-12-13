@@ -133,4 +133,17 @@ describe('ReportDetailPage', () => {
       await i18n.changeLanguage('en')
     }
   })
+
+  it('shows the reporter privacy note once, under the report status', async () => {
+    vi.mocked(reportsApi.fetchReportDetail).mockResolvedValue(detail())
+    renderWithAuth('/app/reports/r1', resident())
+    const timeline = await screen.findByRole('list', { name: 'Report status timeline' })
+    const notes = screen.getAllByText(/Only the municipal administrator can see who sent this report\./)
+    expect(notes).toHaveLength(1)
+    const note = notes[0].closest('p') as HTMLElement
+    expect(note).toHaveClass('privacy-note')
+    // In the Status card, after the timeline.
+    expect(timeline.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(note.closest('section')).toBe(timeline.closest('section'))
+  })
 })

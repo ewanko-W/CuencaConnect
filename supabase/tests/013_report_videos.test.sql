@@ -52,31 +52,31 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"e1000000-0000-4000-8000-000000000001","role":"authenticated"}';
 select lives_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/video.mp4')$$,
+    ('report-videos', 'e3000000-0000-4000-8000-000000000001/video.mp4')$$,
   'a verified resident can upload a video for their own open report');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/video2.mp4')$$,
+    ('report-videos', 'e3000000-0000-4000-8000-000000000001/video2.mp4')$$,
   '42501', null, 'a second video for the same report is rejected');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000002/video.mp4')$$,
+    ('report-videos', 'e3000000-0000-4000-8000-000000000002/video.mp4')$$,
   '42501', null, 'a video cannot be added once the report is routed');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000001/' || gen_random_uuid() || '/video.mp4')$$,
+    ('report-videos', gen_random_uuid() || '/video.mp4')$$,
   '42501', null, 'a video cannot be uploaded for a report that does not exist');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000002/e3000000-0000-4000-8000-000000000001/video.mp4')$$,
-  '42501', null, 'a video cannot be uploaded into another user''s folder');
+    ('report-videos', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/video.mp4')$$,
+  '42501', null, 'the older two-folder path (with a user id) is rejected');
 reset role;
 
 set local role authenticated;
 set local request.jwt.claims to '{"sub":"e1000000-0000-4000-8000-000000000002","role":"authenticated"}';
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000002/e3000000-0000-4000-8000-000000000001/video.mp4')$$,
+    ('report-videos', 'e3000000-0000-4000-8000-000000000001/video.mp4')$$,
   '42501', null, 'a resident cannot attach a video to someone else''s report');
 select is(
   (select count(*)::int from storage.objects where bucket_id = 'report-videos'),
@@ -87,7 +87,7 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"e1000000-0000-4000-8000-000000000003","role":"authenticated"}';
 select throws_ok(
   $$insert into storage.objects (bucket_id, name) values
-    ('report-videos', 'e1000000-0000-4000-8000-000000000003/e3000000-0000-4000-8000-000000000001/video.mp4')$$,
+    ('report-videos', 'e3000000-0000-4000-8000-000000000001/video.mp4')$$,
   '42501', null, 'unverified residents cannot upload videos');
 reset role;
 
@@ -102,7 +102,7 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"e1000000-0000-4000-8000-000000000009","role":"authenticated"}';
 select is(
   (select count(*)::int from storage.objects where bucket_id = 'report-videos'
-     and name like 'e1000000-0000-4000-8000-000000000001/%'),
+     and name like 'e3000000-0000-4000-8000-000000000001/%'),
   1, 'admins can read report videos');
 reset role;
 
@@ -119,42 +119,42 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"e1000000-0000-4000-8000-000000000001","role":"authenticated"}';
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/long.mp4',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/long.mp4',
             'video/mp4', 1000000, 'video', 61)$$,
   '23514', null, 'a video longer than 60 seconds is rejected');
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/nolength.mp4',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/nolength.mp4',
             'video/mp4', 1000000, 'video', null)$$,
   '23514', null, 'a video must have a recorded duration');
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/huge.mp4',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/huge.mp4',
             'video/mp4', 52428801, 'video', 30)$$,
   '23514', null, 'a video larger than 50 MB is rejected');
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/clip.avi',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/clip.avi',
             'video/x-msvideo', 1000000, 'video', 30)$$,
   '23514', null, 'video formats other than MP4, MOV, and WebM are rejected');
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/photo.mp4',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/photo.mp4',
             'video/mp4', 1000000, 'photo')$$,
   '23514', null, 'a video file cannot be recorded as a photo');
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/video.mov',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/video.mov',
             'video/quicktime', 20000000, 'video', 30)$$,
   'a 30-second MOV video of 20 MB is accepted');
 select throws_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes, media_type, duration_seconds)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/second.webm',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/second.webm',
             'video/webm', 1000000, 'video', 10)$$,
   '23514', 'A report can have at most 1 video', 'only one video per report is recorded');
 select lives_ok(
   $$insert into public.report_media (report_id, storage_path, mime_type, size_bytes)
-    values ('e2000000-0000-4000-8000-000000000001', 'e1000000-0000-4000-8000-000000000001/e3000000-0000-4000-8000-000000000001/1.jpg',
+    values ('e2000000-0000-4000-8000-000000000001', 'e3000000-0000-4000-8000-000000000001/1.jpg',
             'image/jpeg', 200000)$$,
   'photos can still be added next to the video (photo is the default type)');
 reset role;

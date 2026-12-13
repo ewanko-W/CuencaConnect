@@ -97,7 +97,8 @@ export interface AdminReportDetail extends AdminReport {
   location_source: string
   gps_accuracy_m: number | null
   resolved_at: string | null
-  reporter: { display_name: string } | null
+  /** From admin_report_reporter(): only administrators see who sent a report. */
+  reporterName: string | null
   review_reason: string | null
   reviewed_at: string | null
   events: StatusEvent[]

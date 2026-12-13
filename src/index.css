@@ -200,7 +200,9 @@ h2 {
 
 .details {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* Labels wrap after 40% of the width (long labels such as "Reporter
+     (visible to administrators only)" must not push values off screen). */
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
   gap: 0.25rem 1rem;
   margin: 0;
 }
@@ -1623,6 +1625,7 @@ fieldset > legend + * {
 .details dd,
 .details dt {
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .filter-bar .field--inline {
@@ -3338,4 +3341,23 @@ ul.button-row {
 
 .id-type-row .field:nth-child(2) {
   flex: 0 1 7rem;
+}
+
+/* Reporter privacy note (report forms and the resident's report page) */
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.privacy-note span {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
