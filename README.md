@@ -253,7 +253,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
 | Profile: language, up to 5 followed barangays, and **Notifications**: Web Push on or off for this device, and the **Report Updates** switch (on by default) for status updates on the resident's own reports | `/app/profile` | All residents |
 | Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, reopened, or moved to the other report type, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
-| Hotlines and offices, with office hours and a link to each office's services | `/app/directory` | All residents |
+| Hotlines and offices, with office hours and a link to each office's services, then **Other Contacts** (such as the municipal hall, hospitals, and barangay halls); every number can be tapped to call | `/app/directory` | All residents |
 | Home: Community links and the latest news (pinned posts first, filter by category) | `/app` | All residents |
 | News and announcements: advisories, news, events and ordinances for all of Cuenca or the resident's barangay | `/app/news`, `/app/news/:id` | All residents |
 | Citizen's Charter (service guide): search by keyword or office; requirements checklist, numbered steps, fees (for information only), processing time, office hours and numbers | `/app/services`, `/app/services/:id` | All residents |
@@ -279,9 +279,10 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Projects: create, edit, publish, or delete a project with its location on the map; up to 10 photos; progress updates (the latest one sets the progress percentage) | `/admin/projects`, `/admin/projects/new`, `/admin/projects/:id` |
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
+| Directory: edit each responding office's name, hotline, contact information, and active status (the code and report type are read-only; an office that still has open reports cannot be deactivated), and add, edit, deactivate, or activate other contacts; every change is audited | `/admin/directory` |
 | ID Verifications (sidebar badge with the number waiting): pending requests oldest first, a warning if image deletion is overdue; the review page shows the resident's name, barangay, and ID type, loads each side of the ID only on request through a link that expires after about a minute (every view is audited), and offers **Approve** or **Reject** with a required reason | `/admin/verifications`, `/admin/verifications/:id` |
 | Accepted ID types: add, rename, reorder, activate, or deactivate | `/admin/verifications/id-types` |
-| Append-only audit log of admin actions, with filters for ID verifications and ID types | `/admin/audit` |
+| Append-only audit log of admin actions, with filters for ID verifications, ID types, offices, and directory contacts | `/admin/audit` |
 | Test Timing Log (testing only, off by default): turn the log on or off, Clear Log, Test Settings for this computer, the Summary of Times, Data Transmission, Report Times, and Alert Times tables, a **Report Type** filter, and CSV export (with `report_type`), including the GPS test reports | `/admin/timing` |
 
 ### Report types

@@ -279,6 +279,25 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   (save_office_service). Fees are shown for information only; no payments.
 - The responsible party of a service step is a position or unit, never a
   person's name.
+- Office directory (/app/directory, edited at /admin/directory): offices is
+  the single source for responding offices. Admins change name, hotline,
+  contact_info, and is_active only through update_office (trimmed,
+  validated, updated_at set, audited as offices.edited with old and new
+  values; the generic offices.update row is suppressed for it). Clients
+  have UPDATE only on office_hours, contact_numbers, and
+  handles_categories. offices.code and handles_type are never changed from
+  the app (routing and report types depend on them). Deactivating an office
+  with open routes (not removed; new, acknowledged, or in_progress; report
+  still open) is refused: "This office still has open reports. Resolve,
+  return, or remove them first."
+- Other directory entries (municipal hall, barangay halls, hospitals,
+  utilities) live in directory_contacts (name, category, phone, address,
+  is_active, sort_order), never in offices, so they never appear in the
+  office picker or routing. Signed-in users read active rows; admins read
+  all and write only through save_directory_contact,
+  set_directory_contact_active, and delete_directory_contact (audited).
+  DirectoryPage shows the 911 card first, then the offices, then these
+  contacts; every number is a tel: link (telHref).
 - civic-media is a public-read bucket that only admins write to
   (announcements/, projects/, project-updates/). Photos must not show
   faces or personal data; the forms warn about this.
