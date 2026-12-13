@@ -177,6 +177,16 @@ To test ID verification: register a new resident, open **Verify My ID** (Home, P
 
 ## 2. Deploy for testing on phones (free, HTTPS)
 
+**Current test deployment** (Cloudflare Workers, built from `main`; simulated data only):
+
+| Portal | Sign-in link |
+|---|---|
+| Resident app (install on phones) | <https://cuencaconnect.cuenca-batangas.workers.dev/app/login> |
+| Admin Command Center | <https://cuencaconnect.cuenca-batangas.workers.dev/admin/login> |
+| Office dashboard | <https://cuencaconnect.cuenca-batangas.workers.dev/office/login> |
+
+If this address changes, update the Supabase **URL Configuration** (Site URL and Redirect URLs) and this table. Testers must install the app and turn on notifications again, because both are tied to the exact address.
+
 Phones allow GPS and installing the app only on **HTTPS** sites. The camera works through the photo picker either way. This setup uses two free services:
 - **Supabase Cloud** (free plan): database, auth, storage and realtime;
 - **Netlify** or **Cloudflare Pages** (free plans): hosts the app with automatic HTTPS.
