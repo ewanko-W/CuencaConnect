@@ -49,6 +49,16 @@ export function summarize(entry: AuditEntry): string {
       })
     case 'keywords.delete':
       return t('admin.audit.summary.keywordDeleted', { term: String(o.term), lang: String(o.lang) })
+    case 'id_verification.submitted':
+      return t('admin.audit.summary.idSubmitted', { type: String(n.id_type_id) })
+    case 'id_verification.approved':
+      return t('admin.audit.summary.idApproved')
+    case 'id_verification.rejected':
+      return withNote(t('admin.audit.summary.idRejected'), n.reason)
+    case 'id_verification.image_viewed':
+      return t(n.side === 'back' ? 'admin.audit.summary.idViewedBack' : 'admin.audit.summary.idViewedFront')
+    case 'id_verification.images_purged':
+      return t('admin.audit.summary.idPurged')
     case 'timing_events.clear':
       return t('admin.audit.summary.timingCleared', { count: Number(n.rows_deleted ?? 0) })
     default: {

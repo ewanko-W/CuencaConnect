@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1432. Reviewed: 0.
+Strings: 1518. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -723,6 +723,9 @@ Strings: 1432. Reviewed: 0.
 | `admin.nav.polls` | Polls | Mga Botohan |  |
 | `admin.nav.suggestions` | Suggestions | Mga Mungkahi |  |
 | `admin.nav.timing` | Timing Log | Talaan ng Oras |  |
+| `admin.nav.groupResidents` | Residents | Mga Residente |  |
+| `admin.nav.verifications` | Verifications | Mga Beripikasyon |  |
+| `admin.nav.pendingVerifications` | {{count}} pending verifications | {{count}} beripikasyong naghihintay |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -904,6 +907,8 @@ Strings: 1432. Reviewed: 0.
 | `admin.audit.filters.alerts` | Alerts | Mga alerto |  |
 | `admin.audit.filters.keywords` | Keywords | Mga keyword |  |
 | `admin.audit.filters.offices` | Offices | Mga opisina |  |
+| `admin.audit.filters.idVerification` | ID verifications | Mga beripikasyon ng ID |  |
+| `admin.audit.filters.idTypes` | ID types | Mga uri ng ID |  |
 | `admin.audit.summary.routed` | Routed to office #{{office}} | Ipinasa sa opisina #{{office}} |  |
 | `admin.audit.summary.statusChanged` | {{from}} to {{to}} | {{from}} papuntang {{to}} |  |
 | `admin.audit.summary.broadcast` | Broadcast {{level}}: {{title}} | Ipinadala ang {{level}}: {{title}} |  |
@@ -921,6 +926,12 @@ Strings: 1432. Reviewed: 0.
 | `admin.audit.summary.timingOff` | Turned the test timing log off | Ini-off ang talaan ng oras ng pagsubok |  |
 | `admin.audit.summary.timingCleared_one` | Cleared the test timing log ({{count}} event) | Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari) |  |
 | `admin.audit.summary.timingCleared_other` | Cleared the test timing log ({{count}} events) | Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari) |  |
+| `admin.audit.summary.idSubmitted` | ID submitted for review (type #{{type}}) | Isinumite ang ID para masuri (uri #{{type}}) |  |
+| `admin.audit.summary.idApproved` | ID approved | Naaprubahan ang ID |  |
+| `admin.audit.summary.idRejected` | ID not approved | Hindi naaprubahan ang ID |  |
+| `admin.audit.summary.idViewedFront` | Front image of an ID viewed | Tiningnan ang larawan ng harap ng ID |  |
+| `admin.audit.summary.idViewedBack` | Back image of an ID viewed | Tiningnan ang larawan ng likod ng ID |  |
+| `admin.audit.summary.idPurged` | ID images deleted after review | Binura ang mga larawan ng ID pagkatapos ng pagsusuri |  |
 | `admin.review.title` | Review | Pagsusuri |  |
 | `admin.review.current` | Review: {{state}} | Pagsusuri: {{state}} |  |
 | `admin.review.state.pending` | Waiting for review | Hinihintay ang pagsusuri |  |
@@ -1322,6 +1333,81 @@ Strings: 1432. Reviewed: 0.
 | `admin.reclassify.moving` | Moving… | Inililipat… |  |
 | `admin.reclassify.done` | The report was moved to {{type}}. | Nailipat ang ulat sa {{type}}. |  |
 | `admin.reclassify.failed` | The report could not be reclassified. | Hindi nailipat ang ulat. |  |
+| `admin.verifications.title` | ID Verifications | Mga Beripikasyon ng ID |  |
+| `admin.verifications.intro` | Residents waiting for their ID to be reviewed, oldest first. Check that the ID is valid and that the name matches the account, then approve, or reject with a reason the resident will see. | Mga residenteng naghihintay na masuri ang kanilang ID, mula sa pinakamatagal. Tiyaking balido ang ID at tugma ang pangalan sa account, saka aprubahan, o tanggihan nang may dahilang makikita ng residente. |  |
+| `admin.verifications.loading` | Loading verifications… | Nilo-load ang mga beripikasyon… |  |
+| `admin.verifications.none` | No ID verifications are waiting for review. | Walang beripikasyon ng ID na naghihintay ng pagsusuri. |  |
+| `admin.verifications.tableLabel` | Pending ID verifications | Mga beripikasyon ng ID na naghihintay |  |
+| `admin.verifications.resident` | Resident | Residente |  |
+| `admin.verifications.barangay` | Barangay | Barangay |  |
+| `admin.verifications.idType` | ID type | Uri ng ID |  |
+| `admin.verifications.submitted` | Submitted | Isinumite |  |
+| `admin.verifications.actions` | Actions | Mga aksyon |  |
+| `admin.verifications.noBarangay` | Not set | Hindi nakatakda |  |
+| `admin.verifications.withBack` | (front and back) | (harap at likod) |  |
+| `admin.verifications.open` | Review | Suriin |  |
+| `admin.verifications.openLabel` | Review the ID of {{name}} | Suriin ang ID ni {{name}} |  |
+| `admin.verifications.manageTypes` | Manage ID Types | Pamahalaan ang mga Uri ng ID |  |
+| `admin.verifications.purgeOverdue` | The images of {{count}} reviewed verifications are more than a day past their 7-day deletion. Check that the daily purge job (pg_cron and the purge-id-images function) is running. | Lampas na nang higit sa isang araw sa 7-araw na pagbura ang mga larawan ng {{count}} nasuring beripikasyon. Tiyaking tumatakbo ang araw-araw na purge job (pg_cron at ang function na purge-id-images). |  |
+| `admin.verifications.decided.approved` | The ID of {{name}} was approved. | Naaprubahan ang ID ni {{name}}. |  |
+| `admin.verifications.decided.rejected` | The ID of {{name}} was not approved. The resident will see your reason. | Hindi naaprubahan ang ID ni {{name}}. Makikita ng residente ang iyong dahilan. |  |
+| `admin.verifications.back` | Back to Verifications | Bumalik sa mga Beripikasyon |  |
+| `admin.verifications.notFound` | This verification was not found. | Hindi nakita ang beripikasyong ito. |  |
+| `admin.verifications.reviewTitle` | ID of {{name}} | ID ni {{name}} |  |
+| `admin.verifications.reviewIntro` | The ID number is never recorded. Load the images only when you need them: every view is written to the audit log. | Hindi kailanman itinatala ang numero ng ID. I-load lamang ang mga larawan kapag kailangan: itinatala sa audit log ang bawat pagtingin. |  |
+| `admin.verifications.status` | Status | Status |  |
+| `admin.verifications.statuses.pending` | Waiting for review | Naghihintay ng pagsusuri |  |
+| `admin.verifications.statuses.approved` | Approved | Naaprubahan |  |
+| `admin.verifications.statuses.rejected` | Not approved | Hindi naaprubahan |  |
+| `admin.verifications.reviewed` | Reviewed | Nasuri |  |
+| `admin.verifications.reason` | Reason | Dahilan |  |
+| `admin.verifications.images` | ID Images | Mga Larawan ng ID |  |
+| `admin.verifications.imagesNote` | Each link works for about a minute. Reload the image to view it again. | Gumagana ang bawat link nang mga isang minuto. I-reload ang larawan para makita itong muli. |  |
+| `admin.verifications.side.front` | Front | Harap |  |
+| `admin.verifications.side.back` | Back | Likod |  |
+| `admin.verifications.sideName.front` | front | harap |  |
+| `admin.verifications.sideName.back` | back | likod |  |
+| `admin.verifications.loadImage` | Load Image | I-load ang Larawan |  |
+| `admin.verifications.reloadImage` | Reload Image | I-reload ang Larawan |  |
+| `admin.verifications.loadImageLabel` | Load the {{side}} image | I-load ang larawan ng {{side}} |  |
+| `admin.verifications.reloadImageLabel` | Reload the {{side}} image | I-reload ang larawan ng {{side}} |  |
+| `admin.verifications.imageAlt` | {{side}} of the ID of {{name}} | {{side}} ng ID ni {{name}} |  |
+| `admin.verifications.imageLoading` | Loading the image… | Nilo-load ang larawan… |  |
+| `admin.verifications.imageExpired` | The image link expired. Reload the image to view it again. | Nag-expire na ang link ng larawan. I-reload ang larawan para makita itong muli. |  |
+| `admin.verifications.imageDeleted` | Image deleted after review | Binura ang larawan pagkatapos ng pagsusuri |  |
+| `admin.verifications.imageErrors.unauthorized` | Your session expired. Sign in again to view the image. | Nag-expire ang iyong session. Mag-sign in muli para makita ang larawan. |  |
+| `admin.verifications.imageErrors.forbidden` | Only admins can view ID images. | Mga admin lamang ang makakakita ng mga larawan ng ID. |  |
+| `admin.verifications.imageErrors.not_found` | The image was not found. | Hindi nakita ang larawan. |  |
+| `admin.verifications.imageErrors.image_deleted` | Image deleted after review | Binura ang larawan pagkatapos ng pagsusuri |  |
+| `admin.verifications.imageErrors.bad_request` | The image could not be requested. | Hindi mahiling ang larawan. |  |
+| `admin.verifications.imageErrors.unavailable` | The image could not be loaded. Check your connection and try again. | Hindi ma-load ang larawan. Suriin ang iyong koneksiyon at subukang muli. |  |
+| `admin.verifications.decision` | Decision | Desisyon |  |
+| `admin.verifications.decisionHint` | Approve only if the ID is valid, readable, and in the name of this resident. | Aprubahan lamang kung balido, nababasa, at nakapangalan sa residenteng ito ang ID. |  |
+| `admin.verifications.approve` | Approve | Aprubahan |  |
+| `admin.verifications.reject` | Reject | Tanggihan |  |
+| `admin.verifications.reasonLabel` | Reason (shown to the resident) | Dahilan (makikita ng residente) |  |
+| `admin.verifications.reasonHint` | Required. For example: the photo is blurred, or the ID has expired. Do not write the ID number. | Kailangan. Halimbawa: malabo ang larawan, o expired na ang ID. Huwag isulat ang numero ng ID. |  |
+| `admin.verifications.reasonRequired` | Write a reason before rejecting. | Sumulat ng dahilan bago tumanggi. |  |
+| `admin.verifications.confirmReject` | Reject With This Reason | Tanggihan nang May Dahilang Ito |  |
+| `admin.verifications.decidedNote` | This verification was already reviewed and cannot be changed. | Nasuri na ang beripikasyong ito at hindi na mababago. |  |
+| `admin.idTypes.title` | Accepted ID Types | Mga Tinatanggap na Uri ng ID |  |
+| `admin.idTypes.intro` | The ID types residents can choose. A type that is in use cannot be deleted; deactivate it instead, and residents will no longer see it. | Ang mga uri ng ID na mapipili ng mga residente. Hindi mabubura ang uring ginagamit na; i-deactivate na lamang ito, at hindi na ito makikita ng mga residente. |  |
+| `admin.idTypes.addTitle` | Add an ID Type | Magdagdag ng Uri ng ID |  |
+| `admin.idTypes.name` | Name | Pangalan |  |
+| `admin.idTypes.order` | Order | Pagkakasunod |  |
+| `admin.idTypes.add` | Add | Idagdag |  |
+| `admin.idTypes.save` | Save | I-save |  |
+| `admin.idTypes.activate` | Activate | I-activate |  |
+| `admin.idTypes.deactivate` | Deactivate | I-deactivate |  |
+| `admin.idTypes.activateLabel` | Activate {{name}} | I-activate ang {{name}} |  |
+| `admin.idTypes.deactivateLabel` | Deactivate {{name}} | I-deactivate ang {{name}} |  |
+| `admin.idTypes.active` | Active | Aktibo |  |
+| `admin.idTypes.inactive` | Inactive | Hindi aktibo |  |
+| `admin.idTypes.listLabel` | ID types | Mga uri ng ID |  |
+| `admin.idTypes.nameRequired` | Enter a name. | Maglagay ng pangalan. |  |
+| `admin.idTypes.nameLength` | The name must be 2 to 80 characters. | Dapat 2 hanggang 80 karakter ang pangalan. |  |
+| `admin.idTypes.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
+| `admin.idTypes.duplicate` | An ID type with this name already exists. | Mayroon nang uri ng ID na may ganitong pangalan. |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |

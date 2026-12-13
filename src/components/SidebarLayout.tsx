@@ -10,6 +10,8 @@ export interface SidebarLink {
   label: string
   icon: LucideIcon
   end?: boolean
+  /** A count shown after the label (e.g., pending verifications); hidden when 0. */
+  badge?: { count: number; label: string }
 }
 
 export interface SidebarGroup {
@@ -22,6 +24,11 @@ function SidebarLinks({ links }: { links: SidebarLink[] }) {
     <NavLink key={link.to} to={link.to} end={link.end}>
       <link.icon size={20} aria-hidden="true" />
       <span>{link.label}</span>
+      {link.badge && link.badge.count > 0 && (
+        <span className="sidebar-badge" aria-label={link.badge.label}>
+          {link.badge.count}
+        </span>
+      )}
     </NavLink>
   ))
 }

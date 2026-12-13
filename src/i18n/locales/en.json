@@ -827,7 +827,10 @@
       "projects": "Projects",
       "polls": "Polls",
       "suggestions": "Suggestions",
-      "timing": "Timing Log"
+      "timing": "Timing Log",
+      "groupResidents": "Residents",
+      "verifications": "Verifications",
+      "pendingVerifications": "{{count}} pending verifications"
     },
     "filters": {
       "label": "Report filters",
@@ -1035,7 +1038,9 @@
         "report": "Report routing and status",
         "alerts": "Alerts",
         "keywords": "Keywords",
-        "offices": "Offices"
+        "offices": "Offices",
+        "idVerification": "ID verifications",
+        "idTypes": "ID types"
       },
       "summary": {
         "routed": "Routed to office #{{office}}",
@@ -1054,7 +1059,13 @@
         "timingOn": "Turned the test timing log on",
         "timingOff": "Turned the test timing log off",
         "timingCleared_one": "Cleared the test timing log ({{count}} event)",
-        "timingCleared_other": "Cleared the test timing log ({{count}} events)"
+        "timingCleared_other": "Cleared the test timing log ({{count}} events)",
+        "idSubmitted": "ID submitted for review (type #{{type}})",
+        "idApproved": "ID approved",
+        "idRejected": "ID not approved",
+        "idViewedFront": "Front image of an ID viewed",
+        "idViewedBack": "Back image of an ID viewed",
+        "idPurged": "ID images deleted after review"
       }
     },
     "review": {
@@ -1505,6 +1516,95 @@
       "moving": "Moving…",
       "done": "The report was moved to {{type}}.",
       "failed": "The report could not be reclassified."
+    },
+    "verifications": {
+      "title": "ID Verifications",
+      "intro": "Residents waiting for their ID to be reviewed, oldest first. Check that the ID is valid and that the name matches the account, then approve, or reject with a reason the resident will see.",
+      "loading": "Loading verifications…",
+      "none": "No ID verifications are waiting for review.",
+      "tableLabel": "Pending ID verifications",
+      "resident": "Resident",
+      "barangay": "Barangay",
+      "idType": "ID type",
+      "submitted": "Submitted",
+      "actions": "Actions",
+      "noBarangay": "Not set",
+      "withBack": "(front and back)",
+      "open": "Review",
+      "openLabel": "Review the ID of {{name}}",
+      "manageTypes": "Manage ID Types",
+      "purgeOverdue": "The images of {{count}} reviewed verifications are more than a day past their 7-day deletion. Check that the daily purge job (pg_cron and the purge-id-images function) is running.",
+      "decided": {
+        "approved": "The ID of {{name}} was approved.",
+        "rejected": "The ID of {{name}} was not approved. The resident will see your reason."
+      },
+      "back": "Back to Verifications",
+      "notFound": "This verification was not found.",
+      "reviewTitle": "ID of {{name}}",
+      "reviewIntro": "The ID number is never recorded. Load the images only when you need them: every view is written to the audit log.",
+      "status": "Status",
+      "statuses": {
+        "pending": "Waiting for review",
+        "approved": "Approved",
+        "rejected": "Not approved"
+      },
+      "reviewed": "Reviewed",
+      "reason": "Reason",
+      "images": "ID Images",
+      "imagesNote": "Each link works for about a minute. Reload the image to view it again.",
+      "side": {
+        "front": "Front",
+        "back": "Back"
+      },
+      "sideName": {
+        "front": "front",
+        "back": "back"
+      },
+      "loadImage": "Load Image",
+      "reloadImage": "Reload Image",
+      "loadImageLabel": "Load the {{side}} image",
+      "reloadImageLabel": "Reload the {{side}} image",
+      "imageAlt": "{{side}} of the ID of {{name}}",
+      "imageLoading": "Loading the image…",
+      "imageExpired": "The image link expired. Reload the image to view it again.",
+      "imageDeleted": "Image deleted after review",
+      "imageErrors": {
+        "unauthorized": "Your session expired. Sign in again to view the image.",
+        "forbidden": "Only admins can view ID images.",
+        "not_found": "The image was not found.",
+        "image_deleted": "Image deleted after review",
+        "bad_request": "The image could not be requested.",
+        "unavailable": "The image could not be loaded. Check your connection and try again."
+      },
+      "decision": "Decision",
+      "decisionHint": "Approve only if the ID is valid, readable, and in the name of this resident.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "reasonLabel": "Reason (shown to the resident)",
+      "reasonHint": "Required. For example: the photo is blurred, or the ID has expired. Do not write the ID number.",
+      "reasonRequired": "Write a reason before rejecting.",
+      "confirmReject": "Reject With This Reason",
+      "decidedNote": "This verification was already reviewed and cannot be changed."
+    },
+    "idTypes": {
+      "title": "Accepted ID Types",
+      "intro": "The ID types residents can choose. A type that is in use cannot be deleted; deactivate it instead, and residents will no longer see it.",
+      "addTitle": "Add an ID Type",
+      "name": "Name",
+      "order": "Order",
+      "add": "Add",
+      "save": "Save",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "activateLabel": "Activate {{name}}",
+      "deactivateLabel": "Deactivate {{name}}",
+      "active": "Active",
+      "inactive": "Inactive",
+      "listLabel": "ID types",
+      "nameRequired": "Enter a name.",
+      "nameLength": "The name must be 2 to 80 characters.",
+      "orderRange": "The order must be a whole number from 0 to 999.",
+      "duplicate": "An ID type with this name already exists."
     }
   },
   "office": {

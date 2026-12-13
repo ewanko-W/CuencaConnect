@@ -11,6 +11,8 @@ const ACTION_FILTERS = [
   { value: 'alerts.', key: 'alerts' },
   { value: 'keywords.', key: 'keywords' },
   { value: 'offices.', key: 'offices' },
+  { value: 'id_verification.', key: 'idVerification' },
+  { value: 'accepted_id_types.', key: 'idTypes' },
 ] as const
 
 export function AuditPage() {

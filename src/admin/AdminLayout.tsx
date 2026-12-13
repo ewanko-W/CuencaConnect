@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, HardHat, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, ScrollText, Timer, Vote } from 'lucide-react'
+import { BookOpenText, HardHat, IdCard, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, ScrollText, Timer, Vote } from 'lucide-react'
 import { SidebarLayout } from '../components/SidebarLayout'
 import { useTimingSync } from '../lib/timing/hooks'
 import { AdminHeader } from './critical/AdminHeader'
 import { CriticalAlertsProvider } from './critical/CriticalAlertsProvider'
 import { CriticalBanner } from './critical/CriticalBanner'
+import { usePendingVerificationCount } from './verifications/usePendingVerificationCount'
 
 /**
  * The admin area. Every page shows the header controls and, while this
@@ -13,6 +14,7 @@ import { CriticalBanner } from './critical/CriticalBanner'
 export function AdminLayout() {
   const { t } = useTranslation()
   useTimingSync(true) // test timing log; does nothing while it is off
+  const pendingVerifications = usePendingVerificationCount()
   return (
     <CriticalAlertsProvider>
       <SidebarLayout
@@ -41,6 +43,20 @@ export function AdminLayout() {
               { to: '/admin/projects', label: t('admin.nav.projects'), icon: HardHat },
               { to: '/admin/polls', label: t('admin.nav.polls'), icon: Vote },
               { to: '/admin/suggestions', label: t('admin.nav.suggestions'), icon: MessageSquareText },
+            ],
+          },
+          {
+            heading: t('admin.nav.groupResidents'),
+            links: [
+              {
+                to: '/admin/verifications',
+                label: t('admin.nav.verifications'),
+                icon: IdCard,
+                badge: {
+                  count: pendingVerifications,
+                  label: t('admin.nav.pendingVerifications', { count: pendingVerifications }),
+                },
+              },
             ],
           },
           {

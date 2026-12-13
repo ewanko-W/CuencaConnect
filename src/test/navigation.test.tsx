@@ -69,6 +69,9 @@ describe('admin sidebar highlights the current page', () => {
     ['/admin/polls', 'Polls'],
     ['/admin/polls/new', 'Polls'],
     ['/admin/suggestions', 'Suggestions'],
+    ['/admin/verifications', 'Verifications'],
+    ['/admin/verifications/id-types', 'Verifications'],
+    ['/admin/verifications/some-verification-id', 'Verifications'],
     ['/admin/audit', 'Audit Log'],
   ])('%s highlights %s', async (path, label) => {
     renderWithAuth(path, authAs('admin'))

@@ -827,7 +827,10 @@
       "projects": "Mga Proyekto",
       "polls": "Mga Botohan",
       "suggestions": "Mga Mungkahi",
-      "timing": "Talaan ng Oras"
+      "timing": "Talaan ng Oras",
+      "groupResidents": "Mga Residente",
+      "verifications": "Mga Beripikasyon",
+      "pendingVerifications": "{{count}} beripikasyong naghihintay"
     },
     "filters": {
       "label": "Mga filter ng ulat",
@@ -1035,7 +1038,9 @@
         "report": "Pagpasa at status ng ulat",
         "alerts": "Mga alerto",
         "keywords": "Mga keyword",
-        "offices": "Mga opisina"
+        "offices": "Mga opisina",
+        "idVerification": "Mga beripikasyon ng ID",
+        "idTypes": "Mga uri ng ID"
       },
       "summary": {
         "routed": "Ipinasa sa opisina #{{office}}",
@@ -1054,7 +1059,13 @@
         "timingOn": "Ini-on ang talaan ng oras ng pagsubok",
         "timingOff": "Ini-off ang talaan ng oras ng pagsubok",
         "timingCleared_one": "Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari)",
-        "timingCleared_other": "Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari)"
+        "timingCleared_other": "Binura ang talaan ng oras ng pagsubok ({{count}} pangyayari)",
+        "idSubmitted": "Isinumite ang ID para masuri (uri #{{type}})",
+        "idApproved": "Naaprubahan ang ID",
+        "idRejected": "Hindi naaprubahan ang ID",
+        "idViewedFront": "Tiningnan ang larawan ng harap ng ID",
+        "idViewedBack": "Tiningnan ang larawan ng likod ng ID",
+        "idPurged": "Binura ang mga larawan ng ID pagkatapos ng pagsusuri"
       }
     },
     "review": {
@@ -1505,6 +1516,95 @@
       "moving": "Inililipat…",
       "done": "Nailipat ang ulat sa {{type}}.",
       "failed": "Hindi nailipat ang ulat."
+    },
+    "verifications": {
+      "title": "Mga Beripikasyon ng ID",
+      "intro": "Mga residenteng naghihintay na masuri ang kanilang ID, mula sa pinakamatagal. Tiyaking balido ang ID at tugma ang pangalan sa account, saka aprubahan, o tanggihan nang may dahilang makikita ng residente.",
+      "loading": "Nilo-load ang mga beripikasyon…",
+      "none": "Walang beripikasyon ng ID na naghihintay ng pagsusuri.",
+      "tableLabel": "Mga beripikasyon ng ID na naghihintay",
+      "resident": "Residente",
+      "barangay": "Barangay",
+      "idType": "Uri ng ID",
+      "submitted": "Isinumite",
+      "actions": "Mga aksyon",
+      "noBarangay": "Hindi nakatakda",
+      "withBack": "(harap at likod)",
+      "open": "Suriin",
+      "openLabel": "Suriin ang ID ni {{name}}",
+      "manageTypes": "Pamahalaan ang mga Uri ng ID",
+      "purgeOverdue": "Lampas na nang higit sa isang araw sa 7-araw na pagbura ang mga larawan ng {{count}} nasuring beripikasyon. Tiyaking tumatakbo ang araw-araw na purge job (pg_cron at ang function na purge-id-images).",
+      "decided": {
+        "approved": "Naaprubahan ang ID ni {{name}}.",
+        "rejected": "Hindi naaprubahan ang ID ni {{name}}. Makikita ng residente ang iyong dahilan."
+      },
+      "back": "Bumalik sa mga Beripikasyon",
+      "notFound": "Hindi nakita ang beripikasyong ito.",
+      "reviewTitle": "ID ni {{name}}",
+      "reviewIntro": "Hindi kailanman itinatala ang numero ng ID. I-load lamang ang mga larawan kapag kailangan: itinatala sa audit log ang bawat pagtingin.",
+      "status": "Status",
+      "statuses": {
+        "pending": "Naghihintay ng pagsusuri",
+        "approved": "Naaprubahan",
+        "rejected": "Hindi naaprubahan"
+      },
+      "reviewed": "Nasuri",
+      "reason": "Dahilan",
+      "images": "Mga Larawan ng ID",
+      "imagesNote": "Gumagana ang bawat link nang mga isang minuto. I-reload ang larawan para makita itong muli.",
+      "side": {
+        "front": "Harap",
+        "back": "Likod"
+      },
+      "sideName": {
+        "front": "harap",
+        "back": "likod"
+      },
+      "loadImage": "I-load ang Larawan",
+      "reloadImage": "I-reload ang Larawan",
+      "loadImageLabel": "I-load ang larawan ng {{side}}",
+      "reloadImageLabel": "I-reload ang larawan ng {{side}}",
+      "imageAlt": "{{side}} ng ID ni {{name}}",
+      "imageLoading": "Nilo-load ang larawan…",
+      "imageExpired": "Nag-expire na ang link ng larawan. I-reload ang larawan para makita itong muli.",
+      "imageDeleted": "Binura ang larawan pagkatapos ng pagsusuri",
+      "imageErrors": {
+        "unauthorized": "Nag-expire ang iyong session. Mag-sign in muli para makita ang larawan.",
+        "forbidden": "Mga admin lamang ang makakakita ng mga larawan ng ID.",
+        "not_found": "Hindi nakita ang larawan.",
+        "image_deleted": "Binura ang larawan pagkatapos ng pagsusuri",
+        "bad_request": "Hindi mahiling ang larawan.",
+        "unavailable": "Hindi ma-load ang larawan. Suriin ang iyong koneksiyon at subukang muli."
+      },
+      "decision": "Desisyon",
+      "decisionHint": "Aprubahan lamang kung balido, nababasa, at nakapangalan sa residenteng ito ang ID.",
+      "approve": "Aprubahan",
+      "reject": "Tanggihan",
+      "reasonLabel": "Dahilan (makikita ng residente)",
+      "reasonHint": "Kailangan. Halimbawa: malabo ang larawan, o expired na ang ID. Huwag isulat ang numero ng ID.",
+      "reasonRequired": "Sumulat ng dahilan bago tumanggi.",
+      "confirmReject": "Tanggihan nang May Dahilang Ito",
+      "decidedNote": "Nasuri na ang beripikasyong ito at hindi na mababago."
+    },
+    "idTypes": {
+      "title": "Mga Tinatanggap na Uri ng ID",
+      "intro": "Ang mga uri ng ID na mapipili ng mga residente. Hindi mabubura ang uring ginagamit na; i-deactivate na lamang ito, at hindi na ito makikita ng mga residente.",
+      "addTitle": "Magdagdag ng Uri ng ID",
+      "name": "Pangalan",
+      "order": "Pagkakasunod",
+      "add": "Idagdag",
+      "save": "I-save",
+      "activate": "I-activate",
+      "deactivate": "I-deactivate",
+      "activateLabel": "I-activate ang {{name}}",
+      "deactivateLabel": "I-deactivate ang {{name}}",
+      "active": "Aktibo",
+      "inactive": "Hindi aktibo",
+      "listLabel": "Mga uri ng ID",
+      "nameRequired": "Maglagay ng pangalan.",
+      "nameLength": "Dapat 2 hanggang 80 karakter ang pangalan.",
+      "orderRange": "Dapat buong numero mula 0 hanggang 999 ang pagkakasunod.",
+      "duplicate": "Mayroon nang uri ng ID na may ganitong pangalan."
     }
   },
   "office": {
