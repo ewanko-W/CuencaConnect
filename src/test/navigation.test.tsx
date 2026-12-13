@@ -69,6 +69,7 @@ describe('admin sidebar highlights the current page', () => {
     ['/admin/polls', 'Polls'],
     ['/admin/polls/new', 'Polls'],
     ['/admin/suggestions', 'Suggestions'],
+    ['/admin/directory', 'Directory'],
     ['/admin/verifications', 'Verifications'],
     ['/admin/verifications/id-types', 'Verifications'],
     ['/admin/verifications/some-verification-id', 'Verifications'],

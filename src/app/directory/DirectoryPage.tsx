@@ -1,12 +1,14 @@
 import { BookOpenText, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { fetchOffices, telHref } from '../../lib/directory/api'
+import { fetchDirectoryContacts, fetchOffices, telHref } from '../../lib/directory/api'
 import { useAsyncData } from '../../lib/useAsyncData'
 
 export function DirectoryPage() {
   const { t } = useTranslation()
   const { data, error, loading, reload } = useAsyncData(fetchOffices, [])
+  // Other contacts load separately: if they fail, the offices and 911 still show.
+  const contacts = useAsyncData(fetchDirectoryContacts, [])
 
   return (
     <section className="stack">
@@ -62,6 +64,39 @@ export function DirectoryPage() {
             </li>
           ))}
         </ul>
+      )}
+
+      {contacts.data && contacts.data.length > 0 && (
+        <section className="stack" aria-labelledby="directory-contacts-title">
+          <h2 id="directory-contacts-title">{t('resident.directory.contactsTitle')}</h2>
+          <ul className="list" aria-label={t('resident.directory.contactsLabel')}>
+            {contacts.data.map((contact) => (
+              <li key={contact.id} className="card directory-contact">
+                <div>
+                  <strong>{contact.name}</strong>
+                  <span className="muted small"> · {t(`resident.directory.categories.${contact.category}`)}</span>
+                  {contact.address && <p className="muted small">{contact.address}</p>}
+                </div>
+                <a
+                  className="button button--primary"
+                  href={telHref(contact.phone)}
+                  aria-label={t('resident.directory.call', { name: contact.name })}
+                >
+                  <Phone size={18} aria-hidden="true" />
+                  {contact.phone}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {contacts.error && (
+        <div className="alert alert--error" role="alert">
+          <p>{contacts.error}</p>
+          <button type="button" className="button button--small" onClick={contacts.reload}>
+            {t('common.tryAgain')}
+          </button>
+        </div>
       )}
       <p className="muted small">{t('resident.directory.sampleNote')}</p>
     </section>

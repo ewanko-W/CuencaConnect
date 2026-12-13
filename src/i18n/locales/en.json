@@ -166,7 +166,19 @@
     "idReusedPhoto": "Upload new photos of your ID for each request.",
     "idAlreadyReviewed": "This verification was already reviewed.",
     "idOwnReview": "You cannot review your own verification.",
-    "idImageDeleted": "Image deleted after review."
+    "idImageDeleted": "Image deleted after review.",
+    "officeOpenReports": "This office still has open reports. Resolve, return, or remove them first.",
+    "officeName": "The office name must be 2 to 120 characters.",
+    "officeNameTaken": "Another office already has this name.",
+    "hotlineFormat": "Enter the hotline as a phone number of at most 40 characters (digits, spaces, and ( ) + - only).",
+    "contactInfoLength": "The contact information must be at most 500 characters.",
+    "contactName": "The contact name must be 2 to 120 characters.",
+    "contactCategory": "Choose a category for the contact.",
+    "contactPhone": "Enter the phone number with 3 to 40 characters (digits, spaces, and ( ) + - only).",
+    "contactAddress": "The address must be at most 300 characters.",
+    "sortOrderRange": "The order must be a whole number from 0 to 999.",
+    "officeNotFound": "The office was not found. Reload the page.",
+    "contactNotFound": "The contact was not found. Reload the page."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -526,7 +538,17 @@
       "sampleNote": "Prototype: the office numbers are sample data, not real hotlines.",
       "hours": "Hours: {{hours}}",
       "servicesLink": "Services",
-      "servicesLinkLabel": "Services of {{name}}"
+      "servicesLinkLabel": "Services of {{name}}",
+      "contactsTitle": "Other Contacts",
+      "contactsLabel": "Other contacts",
+      "categories": {
+        "emergency": "Emergency",
+        "government": "Government",
+        "barangay": "Barangay",
+        "health": "Health",
+        "utility": "Utilities",
+        "other": "Other"
+      }
     },
     "consentUpdate": {
       "title": "Updated Privacy Notice",
@@ -830,7 +852,8 @@
       "timing": "Timing Log",
       "groupResidents": "Residents",
       "verifications": "Verifications",
-      "pendingVerifications": "{{count}} pending verifications"
+      "pendingVerifications": "{{count}} pending verifications",
+      "directory": "Directory"
     },
     "filters": {
       "label": "Report filters",
@@ -1040,7 +1063,8 @@
         "keywords": "Keywords",
         "offices": "Offices",
         "idVerification": "ID verifications",
-        "idTypes": "ID types"
+        "idTypes": "ID types",
+        "directoryContacts": "Directory contacts"
       },
       "summary": {
         "routed": "Routed to office #{{office}}",
@@ -1599,6 +1623,66 @@
       "nameLength": "The name must be 2 to 80 characters.",
       "orderRange": "The order must be a whole number from 0 to 999.",
       "duplicate": "An ID type with this name already exists."
+    },
+    "directory": {
+      "title": "Directory",
+      "intro": "Edit the hotlines and contact details residents see under Hotlines and Offices. The 911 card is always shown.",
+      "officesTitle": "Responding Offices",
+      "officesIntro": "Offices receive routed reports. Their code and report type are used for routing and cannot be changed here.",
+      "officesLabel": "Responding offices",
+      "code": "Code",
+      "name": "Name",
+      "hotline": "Hotline",
+      "contactInfo": "Contact Information",
+      "reportType": "Report Type",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Inactive",
+      "none": "None",
+      "edit": "Edit",
+      "editLabel": "Edit {{name}}",
+      "editOfficeTitle": "Edit Office",
+      "readOnlyNote": "Code and report type cannot be changed because routing depends on them.",
+      "activeSwitch": "Active (shown to residents and in the office picker)",
+      "hotlineHelp": "Digits, spaces, and ( ) + - only.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "officeSaved": "Office saved.",
+      "loading": "Loading the directory…",
+      "contactsTitle": "Other Contacts",
+      "contactsIntro": "Hospitals, barangay halls, and other numbers. They are not responding offices and are never routed to.",
+      "contactsLabel": "Other contacts",
+      "addContact": "Add Contact",
+      "addContactTitle": "Add Contact",
+      "editContactTitle": "Edit Contact",
+      "category": "Category",
+      "chooseCategory": "Choose a category",
+      "phone": "Phone",
+      "address": "Address (optional)",
+      "addressColumn": "Address",
+      "order": "Order",
+      "orderHelp": "Lower numbers are listed first.",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "deactivateLabel": "Deactivate {{name}}",
+      "activateLabel": "Activate {{name}}",
+      "contactSaved": "Contact saved.",
+      "contactDeactivated": "Contact deactivated.",
+      "contactActivated": "Contact activated.",
+      "noContacts": "No other contacts yet.",
+      "nameLength": "The name must be 2 to 120 characters.",
+      "hotlineFormat": "Enter a phone number of at most 40 characters (digits, spaces, and ( ) + - only).",
+      "contactInfoLength": "The contact information must be at most 500 characters.",
+      "phoneFormat": "Enter a phone number of 3 to 40 characters (digits, spaces, and ( ) + - only).",
+      "addressLength": "The address must be at most 300 characters.",
+      "orderRange": "The order must be a whole number from 0 to 999.",
+      "categoryRequired": "Choose a category.",
+      "types": {
+        "emergency": "Emergency",
+        "community_issue": "Community Issue"
+      }
     }
   },
   "office": {

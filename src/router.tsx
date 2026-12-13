@@ -9,6 +9,7 @@ import { AdminPollsPage } from './admin/polls/AdminPollsPage'
 import { AdminSuggestionsPage } from './admin/suggestions/AdminSuggestionsPage'
 import { AuditPage } from './admin/audit/AuditPage'
 import { TimingPage } from './admin/timing/TimingPage'
+import { AdminDirectoryPage } from './admin/directory/AdminDirectoryPage'
 import { AdminIdTypesPage } from './admin/verifications/AdminIdTypesPage'
 import { AdminVerificationReviewPage } from './admin/verifications/AdminVerificationReviewPage'
 import { AdminVerificationsPage } from './admin/verifications/AdminVerificationsPage'
@@ -111,6 +112,7 @@ export const routes: RouteObject[] = [
           { path: 'polls', element: <AdminPollsPage /> },
           { path: 'polls/:id', element: <AdminPollEditorPage /> },
           { path: 'suggestions', element: <AdminSuggestionsPage /> },
+          { path: 'directory', element: <AdminDirectoryPage /> },
           { path: 'verifications', element: <AdminVerificationsPage /> },
           { path: 'verifications/id-types', element: <AdminIdTypesPage /> },
           { path: 'verifications/:id', element: <AdminVerificationReviewPage /> },

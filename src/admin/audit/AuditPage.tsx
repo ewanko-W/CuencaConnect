@@ -13,6 +13,7 @@ const ACTION_FILTERS = [
   { value: 'offices.', key: 'offices' },
   { value: 'id_verification.', key: 'idVerification' },
   { value: 'accepted_id_types.', key: 'idTypes' },
+  { value: 'directory_contacts.', key: 'directoryContacts' },
 ] as const
 
 export function AuditPage() {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, HardHat, IdCard, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, ScrollText, Timer, Vote } from 'lucide-react'
+import { BookOpenText, HardHat, IdCard, Languages, Map as MapIcon, Megaphone, MessageSquareText, Newspaper, PhoneCall, ScrollText, Timer, Vote } from 'lucide-react'
 import { SidebarLayout } from '../components/SidebarLayout'
 import { useTimingSync } from '../lib/timing/hooks'
 import { AdminHeader } from './critical/AdminHeader'
@@ -43,6 +43,7 @@ export function AdminLayout() {
               { to: '/admin/projects', label: t('admin.nav.projects'), icon: HardHat },
               { to: '/admin/polls', label: t('admin.nav.polls'), icon: Vote },
               { to: '/admin/suggestions', label: t('admin.nav.suggestions'), icon: MessageSquareText },
+              { to: '/admin/directory', label: t('admin.nav.directory'), icon: PhoneCall },
             ],
           },
           {

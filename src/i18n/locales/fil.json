@@ -166,7 +166,19 @@
     "idReusedPhoto": "Mag-upload ng mga bagong larawan ng iyong ID sa bawat kahilingan.",
     "idAlreadyReviewed": "Nasuri na ang beripikasyong ito.",
     "idOwnReview": "Hindi mo maaaring suriin ang sarili mong beripikasyon.",
-    "idImageDeleted": "Binura ang larawan pagkatapos ng pagsusuri."
+    "idImageDeleted": "Binura ang larawan pagkatapos ng pagsusuri.",
+    "officeOpenReports": "May bukas pang ulat ang opisinang ito. Lutasin, ibalik, o alisin muna ang mga ito.",
+    "officeName": "Dapat 2 hanggang 120 karakter ang pangalan ng opisina.",
+    "officeNameTaken": "May ibang opisina na may ganitong pangalan.",
+    "hotlineFormat": "Ilagay ang hotline bilang numero ng telepono na hindi hihigit sa 40 karakter (mga numero, espasyo, at ( ) + - lamang).",
+    "contactInfoLength": "Hindi dapat lumampas sa 500 karakter ang impormasyon sa pakikipag-ugnayan.",
+    "contactName": "Dapat 2 hanggang 120 karakter ang pangalan ng contact.",
+    "contactCategory": "Pumili ng kategorya para sa contact.",
+    "contactPhone": "Ilagay ang numero ng telepono na may 3 hanggang 40 karakter (mga numero, espasyo, at ( ) + - lamang).",
+    "contactAddress": "Hindi dapat lumampas sa 300 karakter ang address.",
+    "sortOrderRange": "Dapat buong numero mula 0 hanggang 999 ang pagkakasunod.",
+    "officeNotFound": "Hindi nahanap ang opisina. I-reload ang pahina.",
+    "contactNotFound": "Hindi nahanap ang contact. I-reload ang pahina."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -526,7 +538,17 @@
       "sampleNote": "Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline.",
       "hours": "Oras: {{hours}}",
       "servicesLink": "Mga serbisyo",
-      "servicesLinkLabel": "Mga serbisyo ng {{name}}"
+      "servicesLinkLabel": "Mga serbisyo ng {{name}}",
+      "contactsTitle": "Iba Pang Contact",
+      "contactsLabel": "Iba pang contact",
+      "categories": {
+        "emergency": "Emergency",
+        "government": "Pamahalaan",
+        "barangay": "Barangay",
+        "health": "Kalusugan",
+        "utility": "Mga Utility",
+        "other": "Iba Pa"
+      }
     },
     "consentUpdate": {
       "title": "Na-update na Abiso sa Privacy",
@@ -830,7 +852,8 @@
       "timing": "Talaan ng Oras",
       "groupResidents": "Mga Residente",
       "verifications": "Mga Beripikasyon",
-      "pendingVerifications": "{{count}} beripikasyong naghihintay"
+      "pendingVerifications": "{{count}} beripikasyong naghihintay",
+      "directory": "Direktoryo"
     },
     "filters": {
       "label": "Mga filter ng ulat",
@@ -1040,7 +1063,8 @@
         "keywords": "Mga keyword",
         "offices": "Mga opisina",
         "idVerification": "Mga beripikasyon ng ID",
-        "idTypes": "Mga uri ng ID"
+        "idTypes": "Mga uri ng ID",
+        "directoryContacts": "Mga contact ng direktoryo"
       },
       "summary": {
         "routed": "Ipinasa sa opisina #{{office}}",
@@ -1599,6 +1623,66 @@
       "nameLength": "Dapat 2 hanggang 80 karakter ang pangalan.",
       "orderRange": "Dapat buong numero mula 0 hanggang 999 ang pagkakasunod.",
       "duplicate": "Mayroon nang uri ng ID na may ganitong pangalan."
+    },
+    "directory": {
+      "title": "Direktoryo",
+      "intro": "I-edit ang mga hotline at detalye ng pakikipag-ugnayan na nakikita ng mga residente sa Mga Hotline at Opisina. Laging ipinapakita ang card ng 911.",
+      "officesTitle": "Mga Tumutugong Opisina",
+      "officesIntro": "Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito.",
+      "officesLabel": "Mga tumutugong opisina",
+      "code": "Code",
+      "name": "Pangalan",
+      "hotline": "Hotline",
+      "contactInfo": "Impormasyon sa Pakikipag-ugnayan",
+      "reportType": "Uri ng Ulat",
+      "status": "Status",
+      "actions": "Mga Aksyon",
+      "active": "Aktibo",
+      "inactive": "Hindi Aktibo",
+      "none": "Wala",
+      "edit": "I-edit",
+      "editLabel": "I-edit ang {{name}}",
+      "editOfficeTitle": "I-edit ang Opisina",
+      "readOnlyNote": "Hindi mababago ang code at uri ng ulat dahil nakasalalay rito ang pagpasa.",
+      "activeSwitch": "Aktibo (ipinapakita sa mga residente at sa pagpili ng opisina)",
+      "hotlineHelp": "Mga numero, espasyo, at ( ) + - lamang.",
+      "save": "I-save",
+      "cancel": "Kanselahin",
+      "saving": "Sine-save…",
+      "officeSaved": "Na-save ang opisina.",
+      "loading": "Nilo-load ang direktoryo…",
+      "contactsTitle": "Iba Pang Contact",
+      "contactsIntro": "Mga ospital, barangay hall, at iba pang numero. Hindi sila tumutugong opisina at hindi kailanman pinapasahan ng ulat.",
+      "contactsLabel": "Iba pang contact",
+      "addContact": "Magdagdag ng Contact",
+      "addContactTitle": "Magdagdag ng Contact",
+      "editContactTitle": "I-edit ang Contact",
+      "category": "Kategorya",
+      "chooseCategory": "Pumili ng kategorya",
+      "phone": "Telepono",
+      "address": "Address (opsyonal)",
+      "addressColumn": "Address",
+      "order": "Pagkakasunod",
+      "orderHelp": "Unang nakalista ang mas mababang numero.",
+      "deactivate": "I-deactivate",
+      "activate": "I-activate",
+      "deactivateLabel": "I-deactivate ang {{name}}",
+      "activateLabel": "I-activate ang {{name}}",
+      "contactSaved": "Na-save ang contact.",
+      "contactDeactivated": "Na-deactivate ang contact.",
+      "contactActivated": "Na-activate ang contact.",
+      "noContacts": "Wala pang ibang contact.",
+      "nameLength": "Dapat 2 hanggang 120 karakter ang pangalan.",
+      "hotlineFormat": "Maglagay ng numero ng telepono na hindi hihigit sa 40 karakter (mga numero, espasyo, at ( ) + - lamang).",
+      "contactInfoLength": "Hindi dapat lumampas sa 500 karakter ang impormasyon sa pakikipag-ugnayan.",
+      "phoneFormat": "Maglagay ng numero ng telepono na may 3 hanggang 40 karakter (mga numero, espasyo, at ( ) + - lamang).",
+      "addressLength": "Hindi dapat lumampas sa 300 karakter ang address.",
+      "orderRange": "Dapat buong numero mula 0 hanggang 999 ang pagkakasunod.",
+      "categoryRequired": "Pumili ng kategorya.",
+      "types": {
+        "emergency": "Emergency",
+        "community_issue": "Isyu sa Komunidad"
+      }
     }
   },
   "office": {

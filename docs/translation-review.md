@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1514. Reviewed: 0.
+Strings: 1592. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -159,6 +159,18 @@ Strings: 1514. Reviewed: 0.
 | `serverErrors.idAlreadyReviewed` | This verification was already reviewed. | Nasuri na ang beripikasyong ito. |  |
 | `serverErrors.idOwnReview` | You cannot review your own verification. | Hindi mo maaaring suriin ang sarili mong beripikasyon. |  |
 | `serverErrors.idImageDeleted` | Image deleted after review. | Binura ang larawan pagkatapos ng pagsusuri. |  |
+| `serverErrors.officeOpenReports` | This office still has open reports. Resolve, return, or remove them first. | May bukas pang ulat ang opisinang ito. Lutasin, ibalik, o alisin muna ang mga ito. |  |
+| `serverErrors.officeName` | The office name must be 2 to 120 characters. | Dapat 2 hanggang 120 karakter ang pangalan ng opisina. |  |
+| `serverErrors.officeNameTaken` | Another office already has this name. | May ibang opisina na may ganitong pangalan. |  |
+| `serverErrors.hotlineFormat` | Enter the hotline as a phone number of at most 40 characters (digits, spaces, and ( ) + - only). | Ilagay ang hotline bilang numero ng telepono na hindi hihigit sa 40 karakter (mga numero, espasyo, at ( ) + - lamang). |  |
+| `serverErrors.contactInfoLength` | The contact information must be at most 500 characters. | Hindi dapat lumampas sa 500 karakter ang impormasyon sa pakikipag-ugnayan. |  |
+| `serverErrors.contactName` | The contact name must be 2 to 120 characters. | Dapat 2 hanggang 120 karakter ang pangalan ng contact. |  |
+| `serverErrors.contactCategory` | Choose a category for the contact. | Pumili ng kategorya para sa contact. |  |
+| `serverErrors.contactPhone` | Enter the phone number with 3 to 40 characters (digits, spaces, and ( ) + - only). | Ilagay ang numero ng telepono na may 3 hanggang 40 karakter (mga numero, espasyo, at ( ) + - lamang). |  |
+| `serverErrors.contactAddress` | The address must be at most 300 characters. | Hindi dapat lumampas sa 300 karakter ang address. |  |
+| `serverErrors.sortOrderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
+| `serverErrors.officeNotFound` | The office was not found. Reload the page. | Hindi nahanap ang opisina. I-reload ang pahina. |  |
+| `serverErrors.contactNotFound` | The contact was not found. Reload the page. | Hindi nahanap ang contact. I-reload ang pahina. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
 | `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
@@ -458,6 +470,14 @@ Strings: 1514. Reviewed: 0.
 | `resident.directory.hours` | Hours: {{hours}} | Oras: {{hours}} |  |
 | `resident.directory.servicesLink` | Services | Mga serbisyo |  |
 | `resident.directory.servicesLinkLabel` | Services of {{name}} | Mga serbisyo ng {{name}} |  |
+| `resident.directory.contactsTitle` | Other Contacts | Iba Pang Contact |  |
+| `resident.directory.contactsLabel` | Other contacts | Iba pang contact |  |
+| `resident.directory.categories.emergency` | Emergency | Emergency |  |
+| `resident.directory.categories.government` | Government | Pamahalaan |  |
+| `resident.directory.categories.barangay` | Barangay | Barangay |  |
+| `resident.directory.categories.health` | Health | Kalusugan |  |
+| `resident.directory.categories.utility` | Utilities | Mga Utility |  |
+| `resident.directory.categories.other` | Other | Iba Pa |  |
 | `resident.consentUpdate.title` | Updated Privacy Notice | Na-update na Abiso sa Privacy |  |
 | `resident.consentUpdate.intro` | We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app. | Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app. |  |
 | `resident.consentUpdate.changes` | What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications. | Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso. |  |
@@ -726,6 +746,7 @@ Strings: 1514. Reviewed: 0.
 | `admin.nav.groupResidents` | Residents | Mga Residente |  |
 | `admin.nav.verifications` | Verifications | Mga Beripikasyon |  |
 | `admin.nav.pendingVerifications` | {{count}} pending verifications | {{count}} beripikasyong naghihintay |  |
+| `admin.nav.directory` | Directory | Direktoryo |  |
 | `admin.filters.label` | Report filters | Mga filter ng ulat |  |
 | `admin.filters.category` | Category | Kategorya |  |
 | `admin.filters.allCategories` | All categories | Lahat ng kategorya |  |
@@ -909,6 +930,7 @@ Strings: 1514. Reviewed: 0.
 | `admin.audit.filters.offices` | Offices | Mga opisina |  |
 | `admin.audit.filters.idVerification` | ID verifications | Mga beripikasyon ng ID |  |
 | `admin.audit.filters.idTypes` | ID types | Mga uri ng ID |  |
+| `admin.audit.filters.directoryContacts` | Directory contacts | Mga contact ng direktoryo |  |
 | `admin.audit.summary.routed` | Routed to office #{{office}} | Ipinasa sa opisina #{{office}} |  |
 | `admin.audit.summary.statusChanged` | {{from}} to {{to}} | {{from}} papuntang {{to}} |  |
 | `admin.audit.summary.broadcast` | Broadcast {{level}}: {{title}} | Ipinadala ang {{level}}: {{title}} |  |
@@ -1404,6 +1426,62 @@ Strings: 1514. Reviewed: 0.
 | `admin.idTypes.nameLength` | The name must be 2 to 80 characters. | Dapat 2 hanggang 80 karakter ang pangalan. |  |
 | `admin.idTypes.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
 | `admin.idTypes.duplicate` | An ID type with this name already exists. | Mayroon nang uri ng ID na may ganitong pangalan. |  |
+| `admin.directory.title` | Directory | Direktoryo |  |
+| `admin.directory.intro` | Edit the hotlines and contact details residents see under Hotlines and Offices. The 911 card is always shown. | I-edit ang mga hotline at detalye ng pakikipag-ugnayan na nakikita ng mga residente sa Mga Hotline at Opisina. Laging ipinapakita ang card ng 911. |  |
+| `admin.directory.officesTitle` | Responding Offices | Mga Tumutugong Opisina |  |
+| `admin.directory.officesIntro` | Offices receive routed reports. Their code and report type are used for routing and cannot be changed here. | Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito. |  |
+| `admin.directory.officesLabel` | Responding offices | Mga tumutugong opisina |  |
+| `admin.directory.code` | Code | Code |  |
+| `admin.directory.name` | Name | Pangalan |  |
+| `admin.directory.hotline` | Hotline | Hotline |  |
+| `admin.directory.contactInfo` | Contact Information | Impormasyon sa Pakikipag-ugnayan |  |
+| `admin.directory.reportType` | Report Type | Uri ng Ulat |  |
+| `admin.directory.status` | Status | Status |  |
+| `admin.directory.actions` | Actions | Mga Aksyon |  |
+| `admin.directory.active` | Active | Aktibo |  |
+| `admin.directory.inactive` | Inactive | Hindi Aktibo |  |
+| `admin.directory.none` | None | Wala |  |
+| `admin.directory.edit` | Edit | I-edit |  |
+| `admin.directory.editLabel` | Edit {{name}} | I-edit ang {{name}} |  |
+| `admin.directory.editOfficeTitle` | Edit Office | I-edit ang Opisina |  |
+| `admin.directory.readOnlyNote` | Code and report type cannot be changed because routing depends on them. | Hindi mababago ang code at uri ng ulat dahil nakasalalay rito ang pagpasa. |  |
+| `admin.directory.activeSwitch` | Active (shown to residents and in the office picker) | Aktibo (ipinapakita sa mga residente at sa pagpili ng opisina) |  |
+| `admin.directory.hotlineHelp` | Digits, spaces, and ( ) + - only. | Mga numero, espasyo, at ( ) + - lamang. |  |
+| `admin.directory.save` | Save | I-save |  |
+| `admin.directory.cancel` | Cancel | Kanselahin |  |
+| `admin.directory.saving` | Saving… | Sine-save… |  |
+| `admin.directory.officeSaved` | Office saved. | Na-save ang opisina. |  |
+| `admin.directory.loading` | Loading the directory… | Nilo-load ang direktoryo… |  |
+| `admin.directory.contactsTitle` | Other Contacts | Iba Pang Contact |  |
+| `admin.directory.contactsIntro` | Hospitals, barangay halls, and other numbers. They are not responding offices and are never routed to. | Mga ospital, barangay hall, at iba pang numero. Hindi sila tumutugong opisina at hindi kailanman pinapasahan ng ulat. |  |
+| `admin.directory.contactsLabel` | Other contacts | Iba pang contact |  |
+| `admin.directory.addContact` | Add Contact | Magdagdag ng Contact |  |
+| `admin.directory.addContactTitle` | Add Contact | Magdagdag ng Contact |  |
+| `admin.directory.editContactTitle` | Edit Contact | I-edit ang Contact |  |
+| `admin.directory.category` | Category | Kategorya |  |
+| `admin.directory.chooseCategory` | Choose a category | Pumili ng kategorya |  |
+| `admin.directory.phone` | Phone | Telepono |  |
+| `admin.directory.address` | Address (optional) | Address (opsyonal) |  |
+| `admin.directory.addressColumn` | Address | Address |  |
+| `admin.directory.order` | Order | Pagkakasunod |  |
+| `admin.directory.orderHelp` | Lower numbers are listed first. | Unang nakalista ang mas mababang numero. |  |
+| `admin.directory.deactivate` | Deactivate | I-deactivate |  |
+| `admin.directory.activate` | Activate | I-activate |  |
+| `admin.directory.deactivateLabel` | Deactivate {{name}} | I-deactivate ang {{name}} |  |
+| `admin.directory.activateLabel` | Activate {{name}} | I-activate ang {{name}} |  |
+| `admin.directory.contactSaved` | Contact saved. | Na-save ang contact. |  |
+| `admin.directory.contactDeactivated` | Contact deactivated. | Na-deactivate ang contact. |  |
+| `admin.directory.contactActivated` | Contact activated. | Na-activate ang contact. |  |
+| `admin.directory.noContacts` | No other contacts yet. | Wala pang ibang contact. |  |
+| `admin.directory.nameLength` | The name must be 2 to 120 characters. | Dapat 2 hanggang 120 karakter ang pangalan. |  |
+| `admin.directory.hotlineFormat` | Enter a phone number of at most 40 characters (digits, spaces, and ( ) + - only). | Maglagay ng numero ng telepono na hindi hihigit sa 40 karakter (mga numero, espasyo, at ( ) + - lamang). |  |
+| `admin.directory.contactInfoLength` | The contact information must be at most 500 characters. | Hindi dapat lumampas sa 500 karakter ang impormasyon sa pakikipag-ugnayan. |  |
+| `admin.directory.phoneFormat` | Enter a phone number of 3 to 40 characters (digits, spaces, and ( ) + - only). | Maglagay ng numero ng telepono na may 3 hanggang 40 karakter (mga numero, espasyo, at ( ) + - lamang). |  |
+| `admin.directory.addressLength` | The address must be at most 300 characters. | Hindi dapat lumampas sa 300 karakter ang address. |  |
+| `admin.directory.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
+| `admin.directory.categoryRequired` | Choose a category. | Pumili ng kategorya. |  |
+| `admin.directory.types.emergency` | Emergency | Emergency |  |
+| `admin.directory.types.community_issue` | Community Issue | Isyu sa Komunidad |  |
 | `office.nav.title` | CuencaConnect Office | CuencaConnect Office |  |
 | `office.nav.label` | Office navigation | Nabigasyon ng opisina |  |
 | `office.nav.inbox` | Inbox | Inbox |  |

@@ -66,6 +66,18 @@ const PATTERNS: [RegExp, ServerErrorKey][] = [
   [/verification was already reviewed/i, 'idAlreadyReviewed'],
   [/review your own verification/i, 'idOwnReview'],
   [/Image deleted after review/i, 'idImageDeleted'],
+  [/office still has open reports/i, 'officeOpenReports'],
+  [/office name must be 2 to 120/i, 'officeName'],
+  [/Another office already has this name/i, 'officeNameTaken'],
+  [/Enter the hotline as a phone number/i, 'hotlineFormat'],
+  [/contact information must be at most 500/i, 'contactInfoLength'],
+  [/contact name must be 2 to 120/i, 'contactName'],
+  [/Choose a category for the contact/i, 'contactCategory'],
+  [/Enter the phone number with 3 to 40/i, 'contactPhone'],
+  [/address must be at most 300/i, 'contactAddress'],
+  [/order must be a whole number from 0 to 999/i, 'sortOrderRange'],
+  [/^Office not found/i, 'officeNotFound'],
+  [/^Contact not found/i, 'contactNotFound'],
   [/permission denied|row-level security|Only admins/i, 'notAllowed'],
   // PostgREST cannot find a table (PGRST205) or function (PGRST202): the
   // database is missing a migration.
