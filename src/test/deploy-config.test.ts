@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 // netlify.toml (Netlify) and public/_headers (Cloudflare Pages) must send
 // the same security and cache headers on every host.
 const files = import.meta.glob(
-  ['../../netlify.toml', '../../public/_headers', '../../public/_redirects', '../../public/404.html', '../../404.html'],
+  ['../../netlify.toml', '../../wrangler.jsonc', '../../public/_headers', '../../public/_redirects', '../../public/404.html', '../../404.html'],
   { query: '?raw', import: 'default', eager: true },
 ) as Record<string, string>
 const read = (path: string): string => {
@@ -79,5 +79,19 @@ describe('deployment configuration', () => {
     expect(exists('public/404.html')).toBe(false)
     expect(exists('404.html')).toBe(false)
     expect(exists('public/_redirects')).toBe(false)
+  })
+
+  it('configures the Cloudflare Worker as static assets with the single-page-app fallback', () => {
+    const json = read('wrangler.jsonc').replace(/^\s*\/\/.*$/gm, '')
+    const config = JSON.parse(json) as {
+      main?: string
+      assets?: { directory?: string; not_found_handling?: string }
+      vars?: unknown
+    }
+    expect(config.main).toBeUndefined()
+    expect(config.assets?.directory).toBe('./dist')
+    expect(config.assets?.not_found_handling).toBe('single-page-application')
+    // Build variables are set in the dashboard, never committed here.
+    expect(config.vars).toBeUndefined()
   })
 })

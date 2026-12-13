@@ -32,3 +32,6 @@ dist-ssr
 supabase/.branches
 supabase/.temp
 supabase/.env
+
+# Cloudflare Wrangler local state
+.wrangler

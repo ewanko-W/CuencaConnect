@@ -269,6 +269,21 @@ Steps:
 
 To preview the production build locally with Cloudflare's own server (optional): run `npm run build`, then `npx wrangler pages dev dist`.
 
+#### If the dashboard has no Pages option (deploy as a Worker)
+Newer Cloudflare dashboards offer only **Create application → From Git repository**, which creates a **Worker**. The repository supports this too: `wrangler.jsonc` publishes `dist/` as static assets, answers every route that is not a file with `index.html` (`not_found_handling: "single-page-application"`), and the same `public/_headers` file supplies the headers.
+
+1. **Workers & Pages → Create application → From Git repository → Connect GitHub**, then select `ewanko-W/CuencaConnect`.
+2. **Set up your application:**
+   - **Project name:** `cuencaconnect` (must match `name` in `wrangler.jsonc`)
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Preview command:** keep the default
+3. Under **Advanced settings** (or, after the first deploy, **Settings → Build**):
+   - **Branch:** the branch that contains `wrangler.jsonc`.
+   - **Build variables:** `NODE_VERSION=22`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optionally `VITE_VAPID_PUBLIC_KEY`. They must be **build** variables, because Vite builds them into the app; runtime variables are not seen by the build. Anon key only.
+4. Select **Deploy**. The site is published at `https://cuencaconnect.<your-subdomain>.workers.dev`. If the first build ran before the variables were set, select **Retry deployment** after adding them.
+5. Use that address in Supabase **URL Configuration** (step 6 above) and check it with `curl -sI` (step 7).
+
 ---
 
 ## 3. Features
