@@ -116,15 +116,18 @@ describe('resident Home: community links and news feed', () => {
     expect(pairs).toEqual(['Reports sent: 3', 'Confirmations given: 5', 'Polls answered: 2', 'Suggestions sent: 1'])
   })
 
-  it('shows the two report cards first, then the weather card, with a friendly message when the weather cannot load', async () => {
+  it('shows the weather card with the greeting first, then the two report cards, with a friendly message when the weather cannot load', async () => {
     renderWithAuth('/app', authAs('resident'))
     const card = await screen.findByRole('region', { name: 'Weather in Cuenca' })
     expect(await within(card).findByText(/The weather is not available right now/)).toBeInTheDocument()
-    // Directly below the greeting: Report an Emergency and Report a Community Issue, then the weather.
+    // The greeting (h1) is on the weather card's photo; the report cards come directly after the card.
     const greeting = screen.getByRole('heading', { level: 1 })
+    const weatherBlock = card.closest('.weather')?.parentElement
+    expect(weatherBlock).toContainElement(greeting)
+    const home = weatherBlock?.parentElement
+    expect(home?.firstElementChild).toBe(weatherBlock)
     const choices = screen.getByRole('region', { name: 'Send a Report' })
-    expect(greeting.nextElementSibling).toBe(choices)
-    expect(choices.nextElementSibling).toContainElement(card)
+    expect(weatherBlock?.nextElementSibling).toBe(choices)
     expect(within(choices).getAllByRole('link').map((l) => [l.querySelector('.report-choice__title')?.textContent, l.getAttribute('href')])).toEqual([
       ['Report an Emergency', '/app/report/emergency'],
       ['Report a Community Issue', '/app/report/issue'],

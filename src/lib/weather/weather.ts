@@ -23,7 +23,9 @@ export const CACHE_TTL_MS = 30 * 60 * 1000
 /** When a request fails, saved weather is shown for at most 24 hours. */
 export const MAX_OFFLINE_AGE_MS = 24 * 60 * 60 * 1000
 export const REQUEST_TIMEOUT_MS = 10_000
-export const FORECAST_DAYS = 5
+/** Today plus the next six days (the sliding forecast on Home). */
+export const FORECAST_DAYS = 7
+export const NEXT_DAYS = 6
 export const RAIN_NOTICE_PERCENT = 70
 export const WIND_NOTICE_KMH = 40
 export const TIME_ZONE = 'Asia/Manila'
@@ -275,13 +277,18 @@ export function manilaToday(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
-/** Today's forecast (if still in the data) and the next 3 days. */
+/** Today's forecast (if still in the data) and the next 6 days. */
 export function splitDays(forecast: Forecast, now: Date = new Date()): { today: DayForecast | null; next: DayForecast[] } {
   const today = manilaToday(now)
   return {
     today: forecast.days.find((day) => day.date === today) ?? null,
-    next: forecast.days.filter((day) => day.date > today).slice(0, 3),
+    next: forecast.days.filter((day) => day.date > today).slice(0, NEXT_DAYS),
   }
+}
+
+/** Tomorrow's date in Manila (the first card of the sliding forecast). */
+export function manilaTomorrow(now: Date = new Date()): string {
+  return manilaToday(new Date(now.getTime() + 24 * 60 * 60 * 1000))
 }
 
 /** Informational travel notice only; never triggers an emergency alert. */

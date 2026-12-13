@@ -56,7 +56,7 @@ describe('RequireRole: role separation', () => {
   it('lets a resident into /app with the bottom navigation', async () => {
     renderWithAuth('/app', authAs('resident'))
     expect(await screen.findByRole('navigation', { name: 'Resident navigation' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /hello, test resident/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^Good (Morning|Afternoon|Evening), Test resident$/ })).toBeInTheDocument()
   })
 
   it('lets an admin into /admin with the sidebar', async () => {

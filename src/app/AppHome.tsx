@@ -23,9 +23,10 @@ export function AppHome() {
 
   return (
     <section className="stack">
-      <h1>{t('resident.home.greeting', { name: profile?.display_name ?? '' })}</h1>
+      {/* The weather card holds the greeting (h1) over the photo of Cuenca's hills. */}
+      <WeatherCard name={profile?.display_name ?? ''} />
 
-      {/* The two report types come first: Emergency (MDRRMO, BFP, PNP) and Community Issue (MHO, MEO, MENRO). */}
+      {/* Then the two report types, side by side: Emergency (MDRRMO, BFP, PNP) and Community Issue (MHO, MEO, MENRO). */}
       <section aria-labelledby="report-choices-title">
         <h2 id="report-choices-title" className="visually-hidden">
           {t('resident.home.reportChoices')}
@@ -43,8 +44,6 @@ export function AppHome() {
           </Link>
         </div>
       </section>
-
-      <WeatherCard />
 
       {topAlert && (
         <>

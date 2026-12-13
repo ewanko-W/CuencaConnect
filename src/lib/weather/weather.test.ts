@@ -14,6 +14,7 @@ import {
   manilaToday,
   parseForecast,
   readCache,
+  manilaTomorrow,
   splitDays,
   travelNotice,
   weatherCondition,
@@ -100,7 +101,7 @@ describe('forecastUrl', () => {
     )
     expect(url.searchParams.get('wind_speed_unit')).toBe('kmh')
     expect(url.searchParams.get('timezone')).toBe('Asia/Manila')
-    expect(url.searchParams.get('forecast_days')).toBe('5')
+    expect(url.searchParams.get('forecast_days')).toBe('7')
     expect(url.searchParams.has('apikey')).toBe(false)
   })
 })
@@ -116,7 +117,7 @@ describe('parseForecast', () => {
       code: 2,
       isDay: true,
     })
-    expect(FORECAST.days).toHaveLength(5)
+    expect(FORECAST.days).toHaveLength(7)
     expect(FORECAST.days[4].rainChance).toBeNull()
     expect(JSON.stringify(FORECAST)).not.toMatch(/latitude|longitude|13\.91|121\.05/)
   })
@@ -246,17 +247,18 @@ describe('loadWeather', () => {
 })
 
 describe('days and the travel notice', () => {
-  it('finds today in Manila time and the next 3 days', () => {
+  it('finds today in Manila time and the next 6 days', () => {
     expect(manilaToday(new Date('2026-12-05T17:00:00Z'))).toBe('2026-12-06')
+    expect(manilaTomorrow(new Date('2026-12-05T17:00:00Z'))).toBe('2026-12-07')
     const { today, next } = splitDays(FORECAST, NOW)
     expect(today?.date).toBe('2026-12-05')
-    expect(next.map((d) => d.date)).toEqual(['2026-12-06', '2026-12-07', '2026-12-08'])
+    expect(next.map((d) => d.date)).toEqual(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'])
   })
 
   it('drops days that have passed (saved weather from yesterday)', () => {
     const { today, next } = splitDays(FORECAST, new Date('2026-12-06T02:00:00Z'))
     expect(today?.date).toBe('2026-12-06')
-    expect(next.map((d) => d.date)).toEqual(['2026-12-07', '2026-12-08', '2026-12-09'])
+    expect(next.map((d) => d.date)).toEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'])
   })
 
   it('shows the notice at 70% chance of rain or 40 km/h wind', () => {
