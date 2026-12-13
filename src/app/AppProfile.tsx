@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { LanguageToggle } from '../components/i18n/LanguageToggle'
 import { TimingSettingsPanel } from '../components/timing/TimingSettingsPanel'
 import { useAuth } from '../lib/auth/AuthContext'
@@ -19,7 +20,21 @@ export function AppProfile() {
         <dt>{t('resident.profile.email')}</dt>
         <dd>{session?.user.email}</dd>
         <dt>{t('resident.profile.verification')}</dt>
-        <dd>{profile && t(`resident.verificationStatus.${profile.verification_status}`)}</dd>
+        <dd>
+          {profile && t(`resident.verificationStatus.${profile.verification_status}`)}
+          {profile?.role === 'resident' && (
+            <>
+              {' '}
+              <Link to="/app/verify">
+                {t(
+                  profile.verification_status === 'unverified' || profile.verification_status === 'rejected'
+                    ? 'resident.gate.verifyLink'
+                    : 'resident.gate.statusLink',
+                )}
+              </Link>
+            </>
+          )}
+        </dd>
       </dl>
       <section className="card stack" aria-labelledby="profile-language">
         <h2 id="profile-language">{t('resident.profile.language')}</h2>

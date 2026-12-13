@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1372. Reviewed: 0.
+Strings: 1432. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -148,6 +148,17 @@ Strings: 1372. Reviewed: 0.
 | `serverErrors.reclassifyClosed` | Closed reports cannot be reclassified. Reopen the report first. | Hindi maaaring ilipat ang saradong ulat. Buksan muna itong muli. |  |
 | `serverErrors.reclassifyActiveRoutes` | Remove the offices working on this report before reclassifying it. | Alisin muna ang mga tanggapang gumagawa sa ulat na ito bago ito ilipat. |  |
 | `serverErrors.reasonTooLong` | The reason must be at most 500 characters. | Hanggang 500 character lamang ang dahilan. |  |
+| `serverErrors.idResidentsOnly` | Only resident accounts can submit an ID for verification. | Mga account ng residente lamang ang maaaring magsumite ng ID para sa beripikasyon. |  |
+| `serverErrors.idAlreadyVerified` | Your account is already verified. | Beripikado na ang iyong account. |  |
+| `serverErrors.idPending` | Your ID is already being reviewed. | Sinusuri na ang iyong ID. |  |
+| `serverErrors.idType` | Choose a valid ID type. | Pumili ng balidong uri ng ID. |  |
+| `serverErrors.idFrontRequired` | A photo of the front of your ID is required. | Kailangan ang larawan ng harap ng iyong ID. |  |
+| `serverErrors.idSamePhoto` | Use different photos for the front and back of your ID. | Gumamit ng magkaibang larawan para sa harap at likod ng iyong ID. |  |
+| `serverErrors.idUploadMissing` | The ID photo was not uploaded. Please try again. | Hindi na-upload ang larawan ng ID. Pakisubukang muli. |  |
+| `serverErrors.idReusedPhoto` | Upload new photos of your ID for each request. | Mag-upload ng mga bagong larawan ng iyong ID sa bawat kahilingan. |  |
+| `serverErrors.idAlreadyReviewed` | This verification was already reviewed. | Nasuri na ang beripikasyong ito. |  |
+| `serverErrors.idOwnReview` | You cannot review your own verification. | Hindi mo maaaring suriin ang sarili mong beripikasyon. |  |
+| `serverErrors.idImageDeleted` | Image deleted after review. | Binura ang larawan pagkatapos ng pagsusuri. |  |
 | `map.attributionNote` | Map data from OpenStreetMap | Datos ng mapa mula sa OpenStreetMap |  |
 | `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
 | `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
@@ -238,6 +249,7 @@ Strings: 1372. Reviewed: 0.
 | `resident.home.reportEmergencyHint` | Fire, flood or landslide, medical emergency, road accident, or crime | Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen |  |
 | `resident.home.reportIssue` | Report a Community Issue | Iulat ang Isyu sa Komunidad |  |
 | `resident.home.reportIssueHint` | Roads, streetlights, garbage, sanitation, and other concerns | Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin |  |
+| `resident.home.verificationNew` | New | Bago |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -253,7 +265,7 @@ Strings: 1372. Reviewed: 0.
 | `resident.profile.followed.choose` | Choose a barangay | Pumili ng barangay |  |
 | `resident.profile.followed.follow` | Follow | Subaybayan |  |
 | `resident.profile.push.title` | Notifications | Mga Abiso |  |
-| `resident.profile.push.hint` | Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, and when one of your reports is updated, even when the app is closed. Your location is never used. | Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, at kapag may update sa isa sa iyong mga ulat, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon. |  |
+| `resident.profile.push.hint` | Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, when one of your reports is updated, and when your ID is reviewed, even when the app is closed. Your location is never used. | Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kapag may update sa isa sa iyong mga ulat, at kapag nasuri na ang iyong ID, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon. |  |
 | `resident.profile.push.on` | Notifications are on for this device. | Naka-on ang mga abiso sa device na ito. |  |
 | `resident.profile.push.off` | Notifications are off for this device. | Naka-off ang mga abiso sa device na ito. |  |
 | `resident.profile.push.turnOn` | Turn On Notifications | I-on ang mga Abiso |  |
@@ -278,6 +290,8 @@ Strings: 1372. Reviewed: 0.
 | `resident.gate.pending` | Your ID is being reviewed. You can report incidents once it is approved. | Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito. |  |
 | `resident.gate.rejected` | Your ID verification was not approved. Please submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID. |  |
 | `resident.gate.stillAvailable` | You can still read &lt;alertsLink&gt;alerts&lt;/alertsLink&gt; and the &lt;directoryLink&gt;hotline directory&lt;/directoryLink&gt;. | Mababasa mo pa rin ang mga &lt;alertsLink&gt;alerto&lt;/alertsLink&gt; at ang &lt;directoryLink&gt;direktoryo ng mga hotline&lt;/directoryLink&gt;. |  |
+| `resident.gate.verifyLink` | Verify My ID | Ipaberipika ang Aking ID |  |
+| `resident.gate.statusLink` | View Verification Status | Tingnan ang Status ng Beripikasyon |  |
 | `resident.report.where` | Where is it? | Saan ito nangyari? |  |
 | `resident.report.mapLabel` | Incident location map. Drag the pin to adjust. | Mapa ng lokasyon ng insidente. I-drag ang pin para ayusin. |  |
 | `resident.report.pinTitle` | Incident location (drag to adjust) | Lokasyon ng insidente (i-drag para ayusin) |  |
@@ -648,6 +662,52 @@ Strings: 1372. Reviewed: 0.
 | `resident.weather.condition.snow` | Snow | Niyebe |  |
 | `resident.weather.condition.thunderstorm` | Thunderstorm | Kulog at kidlat |  |
 | `resident.weather.condition.unknown` | Unknown | Hindi tiyak |  |
+| `resident.verify.title` | ID Verification | Beripikasyon ng ID |  |
+| `resident.verify.residentsOnly` | Only residents verify an ID. Staff and administrator accounts are created by the municipality. | Mga residente lamang ang nagpapaberipika ng ID. Ang munisipyo ang gumagawa ng mga account ng kawani at administrador. |  |
+| `resident.verify.sent` | Your ID was sent. You will be notified when it has been reviewed. | Naipadala na ang iyong ID. Aabisuhan ka kapag nasuri na ito. |  |
+| `resident.verify.status.unverified.title` | Your Account Is Not Verified Yet | Hindi Pa Beripikado ang Iyong Account |  |
+| `resident.verify.status.unverified.body` | Send a photo of one government ID so you can report incidents, see reports in your barangays, vote, and send suggestions. | Magpadala ng larawan ng isang ID mula sa gobyerno para makapag-ulat ka ng insidente, makita ang mga ulat sa iyong mga barangay, makaboto, at makapagpadala ng mungkahi. |  |
+| `resident.verify.status.pending.title` | We Are Reviewing Your ID | Sinusuri Namin ang Iyong ID |  |
+| `resident.verify.status.pending.body` | A municipal administrator will check your ID. You will be notified when it is reviewed. Meanwhile you can still read alerts, news, and the hotline directory. | Susuriin ng isang administrador ng munisipyo ang iyong ID. Aabisuhan ka kapag nasuri na ito. Habang naghihintay, mababasa mo pa rin ang mga alerto, balita, at direktoryo ng mga hotline. |  |
+| `resident.verify.status.approved.title` | Your Account Is Verified | Beripikado na ang Iyong Account |  |
+| `resident.verify.status.approved.body` | You can now send reports, confirm or dispute reports in your barangays, vote, and send suggestions. | Maaari ka nang magpadala ng ulat, kumpirmahin o kuwestiyunin ang mga ulat sa iyong mga barangay, bumoto, at magpadala ng mungkahi. |  |
+| `resident.verify.status.rejected.title` | Your ID Was Not Approved | Hindi Naaprubahan ang Iyong ID |  |
+| `resident.verify.status.rejected.body` | Read the reason below, then submit a clear photo of a valid ID. | Basahin ang dahilan sa ibaba, at magsumite ng malinaw na larawan ng isang balidong ID. |  |
+| `resident.verify.idType` | ID type | Uri ng ID |  |
+| `resident.verify.submittedAt` | Submitted | Isinumite |  |
+| `resident.verify.reviewedAt` | Reviewed | Nasuri |  |
+| `resident.verify.reason` | Reason: | Dahilan: |  |
+| `resident.verify.backHome` | Go to Home | Pumunta sa Home |  |
+| `resident.verify.submitAgain` | Submit Again | Magsumite Muli |  |
+| `resident.verify.privacyTitle` | What We Store | Ang Aming Iniimbak |  |
+| `resident.verify.privacyStored` | We keep only the ID type and the result of the review. | Ang uri ng ID at ang resulta ng pagsusuri lamang ang aming itinatabi. |  |
+| `resident.verify.privacyNumber` | We never record your ID number. | Hindi namin kailanman itinatala ang numero ng iyong ID. |  |
+| `resident.verify.privacyDeleted` | The photos are deleted 7 days after the review. | Binubura ang mga larawan 7 araw pagkatapos ng pagsusuri. |  |
+| `resident.verify.privacyViewers` | Only municipal administrators can view the photos, for a short time, and every view is recorded. | Mga administrador ng munisipyo lamang ang makakakita ng mga larawan, sa maikling panahon, at itinatala ang bawat pagtingin. |  |
+| `resident.verify.formTitle` | Submit Your ID | Isumite ang Iyong ID |  |
+| `resident.verify.formIntro` | Use a valid government ID that shows your name and photo. Take the photo in good light with the whole ID visible. | Gumamit ng balidong ID mula sa gobyerno na may iyong pangalan at larawan. Kunan ito sa maliwanag na lugar at makikita ang buong ID. |  |
+| `resident.verify.offline` | You are offline. Connect to the internet to submit your ID. Your photos are not saved on this device. | Offline ka. Kumonekta sa internet para maisumite ang iyong ID. Hindi sine-save ang mga larawan sa device na ito. |  |
+| `resident.verify.chooseType` | Choose an ID type | Pumili ng uri ng ID |  |
+| `resident.verify.errors.type` | Choose the type of your ID. | Piliin ang uri ng iyong ID. |  |
+| `resident.verify.errors.front` | Add a photo of the front of your ID. | Magdagdag ng larawan ng harap ng iyong ID. |  |
+| `resident.verify.front` | Front of Your ID | Harap ng Iyong ID |  |
+| `resident.verify.back` | Back of Your ID | Likod ng Iyong ID |  |
+| `resident.verify.frontName` | front of your ID | harap ng iyong ID |  |
+| `resident.verify.backName` | back of your ID | likod ng iyong ID |  |
+| `resident.verify.frontHint` | Required. The side with your name and photo. | Kailangan. Ang bahaging may iyong pangalan at larawan. |  |
+| `resident.verify.backHint` | Optional. Add it if the back shows details such as your address or signature. | Opsiyonal. Idagdag kung may detalye sa likod, gaya ng iyong address o pirma. |  |
+| `resident.verify.takePhoto` | Take Photo | Kumuha ng Larawan |  |
+| `resident.verify.retakePhoto` | Retake Photo | Kumuha Muli ng Larawan |  |
+| `resident.verify.uploadPhoto` | Upload Photo | Mag-upload ng Larawan |  |
+| `resident.verify.takePhotoLabel` | Take a photo of the {{side}} | Kunan ng larawan ang {{side}} |  |
+| `resident.verify.uploadPhotoLabel` | Upload a photo of the {{side}} | Mag-upload ng larawan ng {{side}} |  |
+| `resident.verify.previewAlt` | Photo of the {{side}} | Larawan ng {{side}} |  |
+| `resident.verify.removePhoto` | Remove the photo of the {{side}} | Alisin ang larawan ng {{side}} |  |
+| `resident.verify.preparing` | Preparing the photo… | Inihahanda ang larawan… |  |
+| `resident.verify.ownIdOnly` | Send only your own ID. Sending another person’s ID is not allowed. | Sariling ID mo lamang ang ipadala. Hindi pinapayagan ang pagpapadala ng ID ng ibang tao. |  |
+| `resident.verify.submit` | Submit for Review | Isumite para Masuri |  |
+| `resident.verify.submitting` | Submitting… | Isinusumite… |  |
+| `resident.verify.failed` | The ID could not be sent. Check your connection and try again. | Hindi naipadala ang ID. Suriin ang iyong koneksiyon at subukang muli. |  |
 | `admin.nav.title` | CuencaConnect Admin | CuencaConnect Admin |  |
 | `admin.nav.label` | Admin navigation | Nabigasyon ng admin |  |
 | `admin.nav.command` | Command Center | Command Center |  |

@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { useAlerts } from '../lib/alerts/AlertsContext'
 import { useAuth } from '../lib/auth/AuthContext'
 import { useOutbox } from '../lib/reports/OutboxContext'
+import { useVerificationUpdates } from '../lib/verification/VerificationUpdatesContext'
 import { InstallPrompt } from '../pwa/InstallPrompt'
 import { AlertCard } from './alerts/AlertsPage'
 import { NewsFeed, type CategoryFilter } from './news/NewsFeed'
@@ -16,6 +17,7 @@ export function AppHome() {
   const { profile } = useAuth()
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
+  const { hasUnread: verificationUpdate } = useVerificationUpdates()
   const topAlert = alerts[0]
   const [newsCategory, setNewsCategory] = useState<CategoryFilter>('all')
 
@@ -106,8 +108,22 @@ export function AppHome() {
 
       {profile && (
         <div className={`card status-card status-card--${profile.verification_status}`}>
-          <h2>{t('resident.home.accountStatus')}</h2>
+          <h2>
+            {t('resident.home.accountStatus')}
+            {verificationUpdate && <span className="badge badge--new">{t('resident.home.verificationNew')}</span>}
+          </h2>
           <p>{t(`resident.home.verification.${profile.verification_status}`)}</p>
+          {profile.role === 'resident' && (
+            <p>
+              <Link to="/app/verify">
+                {t(
+                  profile.verification_status === 'unverified' || profile.verification_status === 'rejected'
+                    ? 'resident.gate.verifyLink'
+                    : 'resident.gate.statusLink',
+                )}
+              </Link>
+            </p>
+          )}
         </div>
       )}
       <InstallPrompt />

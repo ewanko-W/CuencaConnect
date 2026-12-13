@@ -9,6 +9,7 @@ import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
 import { useReportUpdates } from '../lib/reports/ReportUpdatesContext'
 import { ReportUpdatesProvider } from '../lib/reports/ReportUpdatesProvider'
+import { VerificationUpdatesProvider } from '../lib/verification/VerificationUpdatesProvider'
 import { useTimingSync } from '../lib/timing/hooks'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { ConsentUpdatePage } from './ConsentUpdatePage'
@@ -51,7 +52,9 @@ export function AppLayout() {
     <OutboxProvider userId={session?.user.id ?? 'anonymous'}>
       <AlertsProvider>
         <ReportUpdatesProvider userId={session?.user.id ?? null}>
-          <AppShell />
+          <VerificationUpdatesProvider>
+            <AppShell />
+          </VerificationUpdatesProvider>
         </ReportUpdatesProvider>
       </AlertsProvider>
     </OutboxProvider>

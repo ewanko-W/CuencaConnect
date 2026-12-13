@@ -155,7 +155,18 @@
     "otherReportType": "Choose the other report type.",
     "reclassifyClosed": "Closed reports cannot be reclassified. Reopen the report first.",
     "reclassifyActiveRoutes": "Remove the offices working on this report before reclassifying it.",
-    "reasonTooLong": "The reason must be at most 500 characters."
+    "reasonTooLong": "The reason must be at most 500 characters.",
+    "idResidentsOnly": "Only resident accounts can submit an ID for verification.",
+    "idAlreadyVerified": "Your account is already verified.",
+    "idPending": "Your ID is already being reviewed.",
+    "idType": "Choose a valid ID type.",
+    "idFrontRequired": "A photo of the front of your ID is required.",
+    "idSamePhoto": "Use different photos for the front and back of your ID.",
+    "idUploadMissing": "The ID photo was not uploaded. Please try again.",
+    "idReusedPhoto": "Upload new photos of your ID for each request.",
+    "idAlreadyReviewed": "This verification was already reviewed.",
+    "idOwnReview": "You cannot review your own verification.",
+    "idImageDeleted": "Image deleted after review."
   },
   "map": {
     "attributionNote": "Map data from OpenStreetMap"
@@ -266,7 +277,8 @@
       "reportEmergency": "Report an Emergency",
       "reportEmergencyHint": "Fire, flood or landslide, medical emergency, road accident, or crime",
       "reportIssue": "Report a Community Issue",
-      "reportIssueHint": "Roads, streetlights, garbage, sanitation, and other concerns"
+      "reportIssueHint": "Roads, streetlights, garbage, sanitation, and other concerns",
+      "verificationNew": "New"
     },
     "profile": {
       "title": "Profile",
@@ -287,7 +299,7 @@
       },
       "push": {
         "title": "Notifications",
-        "hint": "Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, and when one of your reports is updated, even when the app is closed. Your location is never used.",
+        "hint": "Get a notification on this device when the municipality sends an alert for your barangays or all of Cuenca, when one of your reports is updated, and when your ID is reviewed, even when the app is closed. Your location is never used.",
         "on": "Notifications are on for this device.",
         "off": "Notifications are off for this device.",
         "turnOn": "Turn On Notifications",
@@ -320,7 +332,9 @@
       "unverified": "ID verification is required before you can report incidents, view the incident map, or vote.",
       "pending": "Your ID is being reviewed. You can report incidents once it is approved.",
       "rejected": "Your ID verification was not approved. Please submit a new ID.",
-      "stillAvailable": "You can still read <alertsLink>alerts</alertsLink> and the <directoryLink>hotline directory</directoryLink>."
+      "stillAvailable": "You can still read <alertsLink>alerts</alertsLink> and the <directoryLink>hotline directory</directoryLink>.",
+      "verifyLink": "Verify My ID",
+      "statusLink": "View Verification Status"
     },
     "report": {
       "where": "Where is it?",
@@ -735,6 +749,66 @@
         "thunderstorm": "Thunderstorm",
         "unknown": "Unknown"
       }
+    },
+    "verify": {
+      "title": "ID Verification",
+      "residentsOnly": "Only residents verify an ID. Staff and administrator accounts are created by the municipality.",
+      "sent": "Your ID was sent. You will be notified when it has been reviewed.",
+      "status": {
+        "unverified": {
+          "title": "Your Account Is Not Verified Yet",
+          "body": "Send a photo of one government ID so you can report incidents, see reports in your barangays, vote, and send suggestions."
+        },
+        "pending": {
+          "title": "We Are Reviewing Your ID",
+          "body": "A municipal administrator will check your ID. You will be notified when it is reviewed. Meanwhile you can still read alerts, news, and the hotline directory."
+        },
+        "approved": {
+          "title": "Your Account Is Verified",
+          "body": "You can now send reports, confirm or dispute reports in your barangays, vote, and send suggestions."
+        },
+        "rejected": {
+          "title": "Your ID Was Not Approved",
+          "body": "Read the reason below, then submit a clear photo of a valid ID."
+        }
+      },
+      "idType": "ID type",
+      "submittedAt": "Submitted",
+      "reviewedAt": "Reviewed",
+      "reason": "Reason:",
+      "backHome": "Go to Home",
+      "submitAgain": "Submit Again",
+      "privacyTitle": "What We Store",
+      "privacyStored": "We keep only the ID type and the result of the review.",
+      "privacyNumber": "We never record your ID number.",
+      "privacyDeleted": "The photos are deleted 7 days after the review.",
+      "privacyViewers": "Only municipal administrators can view the photos, for a short time, and every view is recorded.",
+      "formTitle": "Submit Your ID",
+      "formIntro": "Use a valid government ID that shows your name and photo. Take the photo in good light with the whole ID visible.",
+      "offline": "You are offline. Connect to the internet to submit your ID. Your photos are not saved on this device.",
+      "chooseType": "Choose an ID type",
+      "errors": {
+        "type": "Choose the type of your ID.",
+        "front": "Add a photo of the front of your ID."
+      },
+      "front": "Front of Your ID",
+      "back": "Back of Your ID",
+      "frontName": "front of your ID",
+      "backName": "back of your ID",
+      "frontHint": "Required. The side with your name and photo.",
+      "backHint": "Optional. Add it if the back shows details such as your address or signature.",
+      "takePhoto": "Take Photo",
+      "retakePhoto": "Retake Photo",
+      "uploadPhoto": "Upload Photo",
+      "takePhotoLabel": "Take a photo of the {{side}}",
+      "uploadPhotoLabel": "Upload a photo of the {{side}}",
+      "previewAlt": "Photo of the {{side}}",
+      "removePhoto": "Remove the photo of the {{side}}",
+      "preparing": "Preparing the photo…",
+      "ownIdOnly": "Send only your own ID. Sending another person’s ID is not allowed.",
+      "submit": "Submit for Review",
+      "submitting": "Submitting…",
+      "failed": "The ID could not be sent. Check your connection and try again."
     }
   },
   "admin": {

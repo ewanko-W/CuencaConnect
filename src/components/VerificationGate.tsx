@@ -17,6 +17,11 @@ export function VerificationGate({ feature, children }: { feature: 'reporting' |
     <section className="card gate" aria-labelledby="gate-title">
       <h2 id="gate-title">{t(`resident.gate.title.${feature}`)}</h2>
       <p>{t(`resident.gate.${status}`)}</p>
+      <p>
+        <Link to="/app/verify" className="button button--primary">
+          {t(status === 'pending' ? 'resident.gate.statusLink' : 'resident.gate.verifyLink')}
+        </Link>
+      </p>
       <p className="muted">
         <Trans
           i18nKey="resident.gate.stillAvailable"

@@ -32,6 +32,7 @@ import { ProjectsPage } from './app/projects/ProjectsPage'
 import { PollDetailPage } from './app/polls/PollDetailPage'
 import { PollsPage } from './app/polls/PollsPage'
 import { SuggestionsPage } from './app/suggestions/SuggestionsPage'
+import { VerifyPage } from './app/verify/VerifyPage'
 import { LoginPage } from './components/auth/LoginPage'
 import { NotFound } from './components/NotFound'
 import { RedirectIfSignedIn } from './guards/RedirectIfSignedIn'
@@ -81,6 +82,7 @@ export const routes: RouteObject[] = [
           { path: 'polls/:id', element: <PollDetailPage /> },
           { path: 'suggestions', element: <SuggestionsPage /> },
           { path: 'profile', element: <AppProfile /> },
+          { path: 'verify', element: <VerifyPage /> },
         ],
       },
     ],

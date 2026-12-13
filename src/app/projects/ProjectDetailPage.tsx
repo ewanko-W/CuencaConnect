@@ -242,7 +242,9 @@ function RatingSection({ project }: { project: ProjectDetail }) {
       {!open ? (
         <p className="muted">{t('resident.projects.ratingNotStarted')}</p>
       ) : verification !== 'approved' ? (
-        <p className="muted">{t('resident.projects.ratingVerify')}</p>
+        <p className="muted">
+          {t('resident.projects.ratingVerify')} <Link to="/app/verify">{t('resident.gate.verifyLink')}</Link>
+        </p>
       ) : (
         <>
           <p className="muted small">{t('resident.projects.rateIntro')}</p>

@@ -3233,3 +3233,29 @@ ul.button-row {
 .button--critical:hover:not(:disabled) {
   background: #8c1d18;
 }
+
+/* ID verification (/app/verify): one fieldset per side of the ID. */
+.id-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.id-photo__preview {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  width: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #f1f3f5;
+}
+
+.id-photo__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+}

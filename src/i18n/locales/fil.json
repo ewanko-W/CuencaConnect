@@ -155,7 +155,18 @@
     "otherReportType": "Piliin ang ibang uri ng ulat.",
     "reclassifyClosed": "Hindi maaaring ilipat ang saradong ulat. Buksan muna itong muli.",
     "reclassifyActiveRoutes": "Alisin muna ang mga tanggapang gumagawa sa ulat na ito bago ito ilipat.",
-    "reasonTooLong": "Hanggang 500 character lamang ang dahilan."
+    "reasonTooLong": "Hanggang 500 character lamang ang dahilan.",
+    "idResidentsOnly": "Mga account ng residente lamang ang maaaring magsumite ng ID para sa beripikasyon.",
+    "idAlreadyVerified": "Beripikado na ang iyong account.",
+    "idPending": "Sinusuri na ang iyong ID.",
+    "idType": "Pumili ng balidong uri ng ID.",
+    "idFrontRequired": "Kailangan ang larawan ng harap ng iyong ID.",
+    "idSamePhoto": "Gumamit ng magkaibang larawan para sa harap at likod ng iyong ID.",
+    "idUploadMissing": "Hindi na-upload ang larawan ng ID. Pakisubukang muli.",
+    "idReusedPhoto": "Mag-upload ng mga bagong larawan ng iyong ID sa bawat kahilingan.",
+    "idAlreadyReviewed": "Nasuri na ang beripikasyong ito.",
+    "idOwnReview": "Hindi mo maaaring suriin ang sarili mong beripikasyon.",
+    "idImageDeleted": "Binura ang larawan pagkatapos ng pagsusuri."
   },
   "map": {
     "attributionNote": "Datos ng mapa mula sa OpenStreetMap"
@@ -266,7 +277,8 @@
       "reportEmergency": "Mag-ulat ng Emergency",
       "reportEmergencyHint": "Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen",
       "reportIssue": "Iulat ang Isyu sa Komunidad",
-      "reportIssueHint": "Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin"
+      "reportIssueHint": "Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin",
+      "verificationNew": "Bago"
     },
     "profile": {
       "title": "Profile",
@@ -287,7 +299,7 @@
       },
       "push": {
         "title": "Mga Abiso",
-        "hint": "Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, at kapag may update sa isa sa iyong mga ulat, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon.",
+        "hint": "Makatanggap ng abiso sa device na ito kapag nagpadala ang munisipyo ng alerto para sa iyong mga barangay o sa buong Cuenca, kapag may update sa isa sa iyong mga ulat, at kapag nasuri na ang iyong ID, kahit sarado ang app. Hindi kailanman ginagamit ang iyong lokasyon.",
         "on": "Naka-on ang mga abiso sa device na ito.",
         "off": "Naka-off ang mga abiso sa device na ito.",
         "turnOn": "I-on ang mga Abiso",
@@ -320,7 +332,9 @@
       "unverified": "Kailangan ang beripikasyon ng ID bago ka makapag-ulat ng insidente, makita ang mapa ng insidente, o makaboto.",
       "pending": "Sinusuri pa ang iyong ID. Makakapag-ulat ka kapag naaprubahan na ito.",
       "rejected": "Hindi naaprubahan ang beripikasyon ng iyong ID. Magsumite ng bagong ID.",
-      "stillAvailable": "Mababasa mo pa rin ang mga <alertsLink>alerto</alertsLink> at ang <directoryLink>direktoryo ng mga hotline</directoryLink>."
+      "stillAvailable": "Mababasa mo pa rin ang mga <alertsLink>alerto</alertsLink> at ang <directoryLink>direktoryo ng mga hotline</directoryLink>.",
+      "verifyLink": "Ipaberipika ang Aking ID",
+      "statusLink": "Tingnan ang Status ng Beripikasyon"
     },
     "report": {
       "where": "Saan ito nangyari?",
@@ -735,6 +749,66 @@
         "thunderstorm": "Kulog at kidlat",
         "unknown": "Hindi tiyak"
       }
+    },
+    "verify": {
+      "title": "Beripikasyon ng ID",
+      "residentsOnly": "Mga residente lamang ang nagpapaberipika ng ID. Ang munisipyo ang gumagawa ng mga account ng kawani at administrador.",
+      "sent": "Naipadala na ang iyong ID. Aabisuhan ka kapag nasuri na ito.",
+      "status": {
+        "unverified": {
+          "title": "Hindi Pa Beripikado ang Iyong Account",
+          "body": "Magpadala ng larawan ng isang ID mula sa gobyerno para makapag-ulat ka ng insidente, makita ang mga ulat sa iyong mga barangay, makaboto, at makapagpadala ng mungkahi."
+        },
+        "pending": {
+          "title": "Sinusuri Namin ang Iyong ID",
+          "body": "Susuriin ng isang administrador ng munisipyo ang iyong ID. Aabisuhan ka kapag nasuri na ito. Habang naghihintay, mababasa mo pa rin ang mga alerto, balita, at direktoryo ng mga hotline."
+        },
+        "approved": {
+          "title": "Beripikado na ang Iyong Account",
+          "body": "Maaari ka nang magpadala ng ulat, kumpirmahin o kuwestiyunin ang mga ulat sa iyong mga barangay, bumoto, at magpadala ng mungkahi."
+        },
+        "rejected": {
+          "title": "Hindi Naaprubahan ang Iyong ID",
+          "body": "Basahin ang dahilan sa ibaba, at magsumite ng malinaw na larawan ng isang balidong ID."
+        }
+      },
+      "idType": "Uri ng ID",
+      "submittedAt": "Isinumite",
+      "reviewedAt": "Nasuri",
+      "reason": "Dahilan:",
+      "backHome": "Pumunta sa Home",
+      "submitAgain": "Magsumite Muli",
+      "privacyTitle": "Ang Aming Iniimbak",
+      "privacyStored": "Ang uri ng ID at ang resulta ng pagsusuri lamang ang aming itinatabi.",
+      "privacyNumber": "Hindi namin kailanman itinatala ang numero ng iyong ID.",
+      "privacyDeleted": "Binubura ang mga larawan 7 araw pagkatapos ng pagsusuri.",
+      "privacyViewers": "Mga administrador ng munisipyo lamang ang makakakita ng mga larawan, sa maikling panahon, at itinatala ang bawat pagtingin.",
+      "formTitle": "Isumite ang Iyong ID",
+      "formIntro": "Gumamit ng balidong ID mula sa gobyerno na may iyong pangalan at larawan. Kunan ito sa maliwanag na lugar at makikita ang buong ID.",
+      "offline": "Offline ka. Kumonekta sa internet para maisumite ang iyong ID. Hindi sine-save ang mga larawan sa device na ito.",
+      "chooseType": "Pumili ng uri ng ID",
+      "errors": {
+        "type": "Piliin ang uri ng iyong ID.",
+        "front": "Magdagdag ng larawan ng harap ng iyong ID."
+      },
+      "front": "Harap ng Iyong ID",
+      "back": "Likod ng Iyong ID",
+      "frontName": "harap ng iyong ID",
+      "backName": "likod ng iyong ID",
+      "frontHint": "Kailangan. Ang bahaging may iyong pangalan at larawan.",
+      "backHint": "Opsiyonal. Idagdag kung may detalye sa likod, gaya ng iyong address o pirma.",
+      "takePhoto": "Kumuha ng Larawan",
+      "retakePhoto": "Kumuha Muli ng Larawan",
+      "uploadPhoto": "Mag-upload ng Larawan",
+      "takePhotoLabel": "Kunan ng larawan ang {{side}}",
+      "uploadPhotoLabel": "Mag-upload ng larawan ng {{side}}",
+      "previewAlt": "Larawan ng {{side}}",
+      "removePhoto": "Alisin ang larawan ng {{side}}",
+      "preparing": "Inihahanda ang larawan…",
+      "ownIdOnly": "Sariling ID mo lamang ang ipadala. Hindi pinapayagan ang pagpapadala ng ID ng ibang tao.",
+      "submit": "Isumite para Masuri",
+      "submitting": "Isinusumite…",
+      "failed": "Hindi naipadala ang ID. Suriin ang iyong koneksiyon at subukang muli."
     }
   },
   "admin": {
