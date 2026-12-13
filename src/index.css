@@ -2764,12 +2764,21 @@ ul.button-row {
    ========================================================================== */
 .weather {
   overflow-wrap: break-word;
-  /* Photo of Cuenca's forested hills under a Pine (#344E41) tint, so white
-     text keeps at least 4.5:1 contrast over the brightest part of the
-     photo. Decorative only (CSS background, not announced). */
+  /* Photo of Cuenca's forested hills under a Pine (#344E41) tint, so
+     white text keeps at least 4.5:1 contrast over the brightest part of
+     the photo. The tint deepens smoothly towards the bottom (eased stops,
+     ending in a darker pine) so the photo fades into the card's base.
+     Decorative only (CSS background, not announced). */
   border-color: var(--color-pine);
   background:
-    linear-gradient(rgba(52, 78, 65, 0.8), rgba(52, 78, 65, 0.88)),
+    linear-gradient(
+      to bottom,
+      rgba(52, 78, 65, 0.8) 0%,
+      rgba(52, 78, 65, 0.8) 30%,
+      rgba(48, 72, 60, 0.85) 55%,
+      rgba(42, 64, 53, 0.91) 78%,
+      rgba(36, 55, 45, 0.96) 100%
+    ),
     url('/images/weather-cuenca.webp') center 35% / cover no-repeat,
     var(--color-pine);
   color: #fff;
