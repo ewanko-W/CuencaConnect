@@ -60,7 +60,7 @@ export function SidebarLayout({
     <div className="layout layout--sidebar">
       <aside className="sidebar">
         <span className="brand">
-          <BrandLogo size={30} badge />
+          <BrandLogo size={30} tone="light" />
           {title}
         </span>
         <nav aria-label={label} className="sidebar-nav">

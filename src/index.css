@@ -165,8 +165,41 @@ a {
 .auth-page {
   display: grid;
   place-items: start center;
+  align-content: start;
+  gap: 1rem;
   min-height: 100dvh;
   padding: 1rem;
+  /* A soft Cream band behind the logo that fades into the page. */
+  background: linear-gradient(to bottom, #e9e7df 0, #e9e7df 8rem, var(--color-bg) 16rem);
+}
+
+/* Sign-in and register: the logo leads, above the card. */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 28rem;
+  padding-top: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.auth-brand .brand-logo {
+  margin-bottom: 0.25rem;
+}
+
+.auth-brand__name {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.auth-brand__place {
+  margin: 0;
+  color: var(--color-muted);
 }
 
 .form {
@@ -1722,7 +1755,7 @@ fieldset > legend + * {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
 }
 

@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1593. Reviewed: 0.
+Strings: 1594. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -175,6 +175,7 @@ Strings: 1593. Reviewed: 0.
 | `auth.title.app` | Resident Sign In | Pag-sign In ng Residente |  |
 | `auth.title.admin` | Admin Sign In | Pag-sign In ng Admin |  |
 | `auth.title.office` | Office Staff Sign In | Pag-sign In ng Kawani ng Opisina |  |
+| `auth.place` | Municipality of Cuenca, Batangas | Bayan ng Cuenca, Batangas |  |
 | `auth.email` | Email | Email |  |
 | `auth.password` | Password | Password |  |
 | `auth.signIn` | Sign In | Mag-sign In |  |

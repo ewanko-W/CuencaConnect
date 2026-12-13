@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="142 142 740 740">
-  <!-- CuencaConnect app icon (purpose "any"): the logo (public/logo.svg) on white. -->
-  <rect x="142" y="142" width="740" height="740" fill="#ffffff"/>
+  <!-- CuencaConnect app icon (purpose "any"): the light logo on Pine #344E41, which stands out on light and busy home screens. -->
+  <rect x="142" y="142" width="740" height="740" fill="#344E41"/>
   <g fill="none" stroke-linecap="round">
-    <path d="M733.15 328.85A259 259 0 1 0 733.15 695.15" stroke="#344E41" stroke-width="76"/>
-    <path d="M448.96 399.79A151 151 0 1 1 448.96 624.21" stroke="#588157" stroke-width="63"/>
+    <path d="M733.15 328.85A259 259 0 1 0 733.15 695.15" stroke="#FFFFFF" stroke-width="76"/>
+    <path d="M448.96 399.79A151 151 0 1 1 448.96 624.21" stroke="#A3B18A" stroke-width="63"/>
   </g>
-  <circle cx="550" cy="512" r="41" fill="#A3B18A"/>
+  <circle cx="550" cy="512" r="41" fill="#DAD7CD"/>
 </svg>

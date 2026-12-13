@@ -5,7 +5,7 @@ import { signInWithEmail } from '../../lib/auth/api'
 import { useAuth } from '../../lib/auth/AuthContext'
 import { OfflineBanner } from '../../pwa/OfflineBanner'
 import { LanguageToggle } from '../i18n/LanguageToggle'
-import { BrandLogo } from '../brand/BrandLogo'
+import { AuthBrand } from '../brand/AuthBrand'
 
 export type LoginArea = 'app' | 'admin' | 'office'
 
@@ -37,12 +37,9 @@ export function LoginPage({ area }: { area: LoginArea }) {
 
   return (
     <main className={`auth-page auth-page--${area}`}>
+      <AuthBrand />
       <form className="card form" onSubmit={handleSubmit} noValidate>
         <div className="auth-page__top">
-          <p className="brand brand--dark">
-            <BrandLogo size={32} />
-            CuencaConnect
-          </p>
           <LanguageToggle />
         </div>
         <h1>{t(`auth.title.${area}`)}</h1>

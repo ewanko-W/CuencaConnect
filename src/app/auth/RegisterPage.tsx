@@ -15,7 +15,7 @@ import {
 } from '../../lib/auth/validation'
 import { OfflineBanner } from '../../pwa/OfflineBanner'
 import { currentLanguage } from '../../i18n'
-import { BrandLogo } from '../../components/brand/BrandLogo'
+import { AuthBrand } from '../../components/brand/AuthBrand'
 
 const EMPTY: RegistrationInput = {
   displayName: '',
@@ -79,6 +79,7 @@ export function RegisterPage() {
   if (checkEmail) {
     return (
       <main className="auth-page">
+        <AuthBrand />
         <section className="card">
           <h1>{t('auth.register.checkEmailTitle')}</h1>
           <p>{t('auth.register.checkEmailBody', { email: values.email.trim() })}</p>
@@ -90,12 +91,9 @@ export function RegisterPage() {
 
   return (
     <main className="auth-page">
+      <AuthBrand />
       <form className="card form" onSubmit={handleSubmit} noValidate>
         <div className="auth-page__top">
-          <p className="brand brand--dark">
-            <BrandLogo size={32} />
-            CuencaConnect
-          </p>
           <LanguageToggle />
         </div>
         <h1>{t('auth.register.title')}</h1>
