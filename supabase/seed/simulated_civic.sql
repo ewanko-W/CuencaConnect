@@ -366,3 +366,26 @@ begin
   end loop;
 end;
 $$;
+
+-- Simulated directory contacts (not responding offices; never routed to).
+-- Sample names and (043) 000-xxxx numbers only. Requires 20261214000100.
+do $$
+begin
+  if to_regclass('public.directory_contacts') is null then
+    raise notice 'Skipping directory contacts: run migration 20261214000100 first.';
+    return;
+  end if;
+  insert into public.directory_contacts (id, name, category, phone, address, sort_order)
+  select v.id::uuid, v.name, v.category, v.phone, v.address, v.sort_order
+  from (values
+    ('5e7f0000-0000-4000-8000-000000000001', 'Municipal Hall Information Desk (Sample)', 'government',
+     '(043) 000-0101', 'Poblacion, Cuenca, Batangas (sample address)', 10),
+    ('5e7f0000-0000-4000-8000-000000000002', 'Sample District Hospital', 'health',
+     '(043) 000-0102', 'Sample address, Batangas', 20),
+    ('5e7f0000-0000-4000-8000-000000000003', 'Barangay Hall Hotline (Sample)', 'barangay',
+     '0900 000 0101', null, 30),
+    ('5e7f0000-0000-4000-8000-000000000004', 'Electric Cooperative Hotline (Sample)', 'utility',
+     '(043) 000-0103', null, 40)
+  ) as v(id, name, category, phone, address, sort_order)
+  where not exists (select 1 from public.directory_contacts d where d.id = v.id::uuid);
+end $$;

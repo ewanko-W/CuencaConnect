@@ -33,3 +33,10 @@ where id between 1 and 6
   and cardinality(contact_numbers) > 0
   and contact_numbers <@ array['(043) 000-0001', '(043) 000-0002', '(043) 000-0003', '(043) 000-0004',
                                '(043) 000-0005', '(043) 000-0006', '0900 000 0001', '0900 000 0002', '0900 000 0003'];
+
+do $$
+begin
+  if to_regclass('public.directory_contacts') is not null then
+    delete from public.directory_contacts where id::text like '5e7f0000-%';
+  end if;
+end $$;
