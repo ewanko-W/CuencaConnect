@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom'
 import { LanguageToggle } from '../components/i18n/LanguageToggle'
 import { TimingSettingsPanel } from '../components/timing/TimingSettingsPanel'
 import { useAuth } from '../lib/auth/AuthContext'
+import { useVerificationUpdates } from '../lib/verification/VerificationUpdatesContext'
 import { FollowedBarangays } from './profile/FollowedBarangays'
 import { PushSettings } from './profile/PushSettings'
 
 export function AppProfile() {
   const { t } = useTranslation()
   const { profile, session, signOut } = useAuth()
+  // A new ID decision is marked here (and on the Profile icon) until /app/verify is opened.
+  const { hasUnread: verificationUpdate } = useVerificationUpdates()
 
   return (
     <section className="stack">
@@ -22,6 +25,12 @@ export function AppProfile() {
         <dt>{t('resident.profile.verification')}</dt>
         <dd>
           {profile && t(`resident.verificationStatus.${profile.verification_status}`)}
+          {verificationUpdate && (
+            <>
+              {' '}
+              <span className="badge badge--new">{t('resident.profile.verificationNew')}</span>
+            </>
+          )}
           {profile?.role === 'resident' && (
             <>
               {' '}

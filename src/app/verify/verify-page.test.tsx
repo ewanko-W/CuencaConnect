@@ -35,6 +35,7 @@ beforeEach(() => {
   vi.mocked(api.prepareIdPhoto).mockReset().mockImplementation(async (file) => new Blob([file], { type: 'image/jpeg' }))
   vi.mocked(api.submitVerification).mockReset().mockResolvedValue('v-1')
   vi.mocked(api.markVerificationNotificationsRead).mockClear()
+  vi.mocked(api.fetchUnreadVerificationNotifications).mockReset().mockResolvedValue([])
   URL.createObjectURL = vi.fn(() => 'blob:preview')
   URL.revokeObjectURL = vi.fn()
 })
@@ -194,18 +195,21 @@ describe('links to /app/verify replace the dead ends', () => {
     expect(await screen.findByRole('link', { name: 'View Verification Status' })).toHaveAttribute('href', '/app/verify')
   })
 
-  it('Home and Profile link to the verify page', async () => {
+  it('Profile links to the verify page; Home has no account status card', async () => {
     renderWithAuth('/app', resident('rejected'))
-    expect(await screen.findByRole('link', { name: 'Verify My ID' })).toHaveAttribute('href', '/app/verify')
+    await screen.findByRole('region', { name: 'Send a Report' })
+    expect(screen.queryByRole('heading', { name: 'Account Status' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Verify My ID' })).not.toBeInTheDocument()
     renderWithAuth('/app/profile', resident('unverified'))
     expect((await screen.findAllByRole('link', { name: 'Verify My ID' })).length).toBeGreaterThan(0)
   })
 
-  it('Home marks a new decision until the page is opened', async () => {
-    vi.mocked(api.fetchUnreadVerificationNotifications).mockResolvedValueOnce([
+  it('the Profile icon and the Profile page mark a new decision until the page is opened', async () => {
+    vi.mocked(api.fetchUnreadVerificationNotifications).mockResolvedValue([
       { id: 'n-1', verification_id: 'v-1', event: 'approved', created_at: '2026-12-11T02:00:00Z', read_at: null },
     ])
-    renderWithAuth('/app', resident('approved'))
-    expect(await screen.findByText('New')).toBeInTheDocument()
+    renderWithAuth('/app/profile', resident('approved'))
+    expect(await screen.findByRole('link', { name: 'Profile (new ID verification update)' })).toHaveAttribute('href', '/app/profile')
+    expect(screen.getByText('New')).toHaveClass('badge--new')
   })
 })

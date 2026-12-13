@@ -5,6 +5,7 @@ import { useAlerts } from '../lib/alerts/AlertsContext'
 import { AlertsProvider } from '../lib/alerts/AlertsProvider'
 import { CONSENT_VERSION } from '../lib/auth/api'
 import { useAuth } from '../lib/auth/AuthContext'
+import { useVerificationUpdates } from '../lib/verification/VerificationUpdatesContext'
 import { useOutbox } from '../lib/reports/OutboxContext'
 import { OutboxProvider } from '../lib/reports/OutboxProvider'
 import { useReportUpdates } from '../lib/reports/ReportUpdatesContext'
@@ -67,6 +68,7 @@ function AppShell() {
   const { alerts } = useAlerts()
   const { drafts } = useOutbox()
   const { unreadCount } = useReportUpdates()
+  const { hasUnread: verificationUpdate } = useVerificationUpdates()
   const { profile, session } = useAuth()
   useTimingSync(Boolean(session)) // test timing log; does nothing while it is off
   const urgent = alerts.filter((a) => a.level !== 'advisory').length
@@ -89,8 +91,14 @@ function AppShell() {
           >
             <Phone size={22} aria-hidden="true" />
           </NavLink>
-          <NavLink to="/app/profile" className="topbar__icon" aria-label={t('resident.nav.profile')} title={t('resident.nav.profile')}>
+          <NavLink
+            to="/app/profile"
+            className="topbar__icon"
+            aria-label={verificationUpdate ? t('resident.nav.profileWithUpdate') : t('resident.nav.profile')}
+            title={t('resident.nav.profile')}
+          >
             <User size={22} aria-hidden="true" />
+            {verificationUpdate && <span className="topbar__dot" aria-hidden="true" />}
           </NavLink>
         </nav>
       </header>

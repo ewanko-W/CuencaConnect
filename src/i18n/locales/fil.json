@@ -249,6 +249,7 @@
       "alerts": "Mga Alerto",
       "hotlines": "Mga Hotline at Opisina",
       "profile": "Profile",
+      "profileWithUpdate": "Profile (may bagong update sa beripikasyon ng ID)",
       "unsent": "{{count}} hindi pa naipapadala",
       "urgent": "{{count}} agaran",
       "updates_one": "{{count}} bagong update",
@@ -266,13 +267,6 @@
       "nearbyIncidents": "Mga Kalapit na Insidente",
       "myReports": "Aking mga Ulat",
       "hotlines": "Mga Hotline",
-      "accountStatus": "Status ng Account",
-      "verification": {
-        "unverified": "Hindi pa beripikado ang iyong account. Kailangan ang beripikasyon ng ID bago ka makapag-ulat o makaboto.",
-        "pending": "Sinusuri pa ng munisipyo ang iyong ID.",
-        "approved": "Beripikado na ang iyong account. Puwede ka nang mag-ulat ng insidente at kumpirmahin o kuwestiyunin ang mga kalapit na ulat.",
-        "rejected": "Hindi naaprubahan ang beripikasyon ng iyong ID. Maaari kang magsumite ng bagong ID."
-      },
       "community": "Komunidad",
       "communityLinks": "Mga tampok para sa komunidad",
       "newsLink": "Mga Balita at Anunsiyo",
@@ -294,8 +288,7 @@
       "reportEmergency": "Mag-ulat ng Emergency",
       "reportEmergencyHint": "Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen",
       "reportIssue": "Iulat ang Isyu sa Komunidad",
-      "reportIssueHint": "Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin",
-      "verificationNew": "Bago"
+      "reportIssueHint": "Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin"
     },
     "profile": {
       "title": "Profile",
@@ -331,7 +324,8 @@
         "label": "Mga Update sa Ulat",
         "hint": "Abisuhan ako kapag nagbago ang status ng isa sa aking mga ulat. Ginagamit ng mga update sa ulat ang setting ng abiso ng device na ito sa itaas, at lagi itong makikita sa app.",
         "failed": "Hindi na-save ang setting. Suriin ang iyong koneksiyon at subukang muli."
-      }
+      },
+      "verificationNew": "Bago"
     },
     "verificationStatus": {
       "unverified": "Hindi beripikado",

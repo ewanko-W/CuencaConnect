@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1599. Reviewed: 0.
+Strings: 1595. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -226,6 +226,7 @@ Strings: 1599. Reviewed: 0.
 | `resident.nav.alerts` | Alerts | Mga Alerto |  |
 | `resident.nav.hotlines` | Hotlines and Offices | Mga Hotline at Opisina |  |
 | `resident.nav.profile` | Profile | Profile |  |
+| `resident.nav.profileWithUpdate` | Profile (new ID verification update) | Profile (may bagong update sa beripikasyon ng ID) |  |
 | `resident.nav.unsent` | {{count}} unsent | {{count}} hindi pa naipapadala |  |
 | `resident.nav.urgent` | {{count}} urgent | {{count}} agaran |  |
 | `resident.nav.updates_one` | {{count}} new update | {{count}} bagong update |  |
@@ -239,11 +240,6 @@ Strings: 1599. Reviewed: 0.
 | `resident.home.nearbyIncidents` | Nearby Incidents | Mga Kalapit na Insidente |  |
 | `resident.home.myReports` | My Reports | Aking mga Ulat |  |
 | `resident.home.hotlines` | Hotlines | Mga Hotline |  |
-| `resident.home.accountStatus` | Account Status | Status ng Account |  |
-| `resident.home.verification.unverified` | Your account is not yet verified. ID verification is required before you can submit reports or vote. | Hindi pa beripikado ang iyong account. Kailangan ang beripikasyon ng ID bago ka makapag-ulat o makaboto. |  |
-| `resident.home.verification.pending` | Your ID is being reviewed by the municipality. | Sinusuri pa ng munisipyo ang iyong ID. |  |
-| `resident.home.verification.approved` | Your account is verified. You can report incidents and confirm or dispute nearby reports. | Beripikado na ang iyong account. Puwede ka nang mag-ulat ng insidente at kumpirmahin o kuwestiyunin ang mga kalapit na ulat. |  |
-| `resident.home.verification.rejected` | Your ID verification was not approved. You may submit a new ID. | Hindi naaprubahan ang beripikasyon ng iyong ID. Maaari kang magsumite ng bagong ID. |  |
 | `resident.home.community` | Community | Komunidad |  |
 | `resident.home.communityLinks` | Community features | Mga tampok para sa komunidad |  |
 | `resident.home.newsLink` | News and Announcements | Mga Balita at Anunsiyo |  |
@@ -264,7 +260,6 @@ Strings: 1599. Reviewed: 0.
 | `resident.home.reportEmergencyHint` | Fire, flood or landslide, medical emergency, road accident, or crime | Sunog, baha o pagguho ng lupa, medikal na emergency, aksidente sa daan, o krimen |  |
 | `resident.home.reportIssue` | Report a Community Issue | Iulat ang Isyu sa Komunidad |  |
 | `resident.home.reportIssueHint` | Roads, streetlights, garbage, sanitation, and other concerns | Daan, ilaw sa kalye, basura, kalinisan, at iba pang alalahanin |  |
-| `resident.home.verificationNew` | New | Bago |  |
 | `resident.profile.title` | Profile | Profile |  |
 | `resident.profile.displayName` | Display name | Pangalang ipapakita |  |
 | `resident.profile.email` | Email | Email |  |
@@ -293,6 +288,7 @@ Strings: 1599. Reviewed: 0.
 | `resident.profile.reportUpdates.label` | Report Updates | Mga Update sa Ulat |  |
 | `resident.profile.reportUpdates.hint` | Notify me when the status of one of my reports changes. Report updates use this device’s notification setting above, and they always appear in the app. | Abisuhan ako kapag nagbago ang status ng isa sa aking mga ulat. Ginagamit ng mga update sa ulat ang setting ng abiso ng device na ito sa itaas, at lagi itong makikita sa app. |  |
 | `resident.profile.reportUpdates.failed` | The setting could not be saved. Check your connection and try again. | Hindi na-save ang setting. Suriin ang iyong koneksiyon at subukang muli. |  |
+| `resident.profile.verificationNew` | New | Bago |  |
 | `resident.verificationStatus.unverified` | Not verified | Hindi beripikado |  |
 | `resident.verificationStatus.pending` | Under review | Sinusuri |  |
 | `resident.verificationStatus.approved` | Verified | Beripikado |  |

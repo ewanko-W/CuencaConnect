@@ -111,11 +111,14 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   (type, status, dates, reviewer) is kept.
 - Decisions: review_verification adds a verification_notifications row
   (approved or rejected; own rows only, read_at set once). The resident
-  app refreshes the profile live (Realtime) and marks Home "New" until
-  /app/verify is opened. A push ("ID Verification", /app/verify, never
+  app refreshes the profile live (Realtime) and marks the Profile icon
+  (a dot; label "Profile (new ID verification update)") and the Profile
+  verification line ("New") until /app/verify is opened. A push ("ID Verification", /app/verify, never
   the reason) goes through send-report-push (kind "verification") to all
   the resident's subscriptions; the Report Updates switch does not apply.
-- The gate, Home, Profile, and the project rating hint link to /app/verify.
+- The gate, Profile, and the project rating hint link to /app/verify.
+  Home has no account status card (the status is on Profile and
+  /app/verify).
 
 ### Reports, routing, and triage
 - Two report types (SMILE SAFE model; reports.report_type, not null):
