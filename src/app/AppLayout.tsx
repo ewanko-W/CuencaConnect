@@ -14,6 +14,7 @@ import { useTimingSync } from '../lib/timing/hooks'
 import { OfflineBanner } from '../pwa/OfflineBanner'
 import { ConsentUpdatePage } from './ConsentUpdatePage'
 import { isHomeSection } from './homeSection'
+import { BrandLogo } from '../components/brand/BrandLogo'
 
 function HomeTab({ label }: { label: string }) {
   const { pathname } = useLocation()
@@ -76,6 +77,7 @@ function AppShell() {
     <div className="layout layout--app">
       <header className="topbar">
         <Link to="/app" className="brand topbar__brand">
+          <BrandLogo size={30} badge />
           CuencaConnect
         </Link>
         <nav className="topbar__actions" aria-label={t('resident.nav.quickLinks')}>

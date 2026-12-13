@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../lib/auth/AuthContext'
 import { OfflineBanner } from '../pwa/OfflineBanner'
+import { BrandLogo } from './brand/BrandLogo'
 
 export interface SidebarLink {
   to: string
@@ -58,7 +59,10 @@ export function SidebarLayout({
   return (
     <div className="layout layout--sidebar">
       <aside className="sidebar">
-        <span className="brand">{title}</span>
+        <span className="brand">
+          <BrandLogo size={30} badge />
+          {title}
+        </span>
         <nav aria-label={label} className="sidebar-nav">
           <SidebarLinks links={links} />
           {groups.map((group, index) => (

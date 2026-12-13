@@ -15,6 +15,7 @@ import {
 } from '../../lib/auth/validation'
 import { OfflineBanner } from '../../pwa/OfflineBanner'
 import { currentLanguage } from '../../i18n'
+import { BrandLogo } from '../../components/brand/BrandLogo'
 
 const EMPTY: RegistrationInput = {
   displayName: '',
@@ -91,7 +92,10 @@ export function RegisterPage() {
     <main className="auth-page">
       <form className="card form" onSubmit={handleSubmit} noValidate>
         <div className="auth-page__top">
-          <p className="brand brand--dark">CuencaConnect</p>
+          <p className="brand brand--dark">
+            <BrandLogo size={32} />
+            CuencaConnect
+          </p>
           <LanguageToggle />
         </div>
         <h1>{t('auth.register.title')}</h1>
