@@ -32,6 +32,22 @@ describe('notificationFromPush', () => {
     expect(spec?.options).toMatchObject({ tag: 'report-r1', renotify: true, data: { url: '/app/reports/r1' } })
   })
 
+  it('opens the verification page for ID decisions and replaces the older one', () => {
+    const spec = notificationFromPush({
+      kind: 'verification_update',
+      title: 'ID Verification',
+      body: 'Your ID was approved. You can now send reports and vote.',
+      lang: 'en',
+      tag: 'verification',
+      url: '/app/verify',
+    })
+    expect(spec?.options).toMatchObject({ tag: 'verification', renotify: true, data: { url: '/app/verify' } })
+    expect(spec?.options.requireInteraction).toBeUndefined()
+    expect(notificationFromPush({ kind: 'verification_update', title: 'ID', url: 'https://evil.test' })?.options.data.url).toBe(
+      '/app/verify',
+    )
+  })
+
   it('keeps critical report notifications on screen and opens the Command Center', () => {
     const spec = notificationFromPush({
       kind: 'critical_report',

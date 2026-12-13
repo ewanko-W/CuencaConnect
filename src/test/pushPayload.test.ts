@@ -21,6 +21,10 @@ import {
   ttlFor,
   urgencyFor,
   type PushRecipient,
+  buildVerificationPushPayload,
+  VERIFICATION_EVENTS,
+  VERIFICATION_PUSH_OPTIONS,
+  type VerificationPushRecipient,
 } from '../../supabase/functions/_shared/pushPayload'
 
 // Logic of the send-alert-push Edge Function (supabase/functions), tested here
@@ -230,5 +234,55 @@ describe('send-report-push critical report payload', () => {
     })
     expect(parseReportPushRequest({ kind: 'critical_report', notification_id: id })).toBeNull()
     expect(parseReportPushRequest({ kind: 'critical_report', report_id: 'not-a-uuid-but-thirty-six-chars-long' })).toBeNull()
+  })
+})
+
+describe('send-report-push ID verification payload', () => {
+  const base: VerificationPushRecipient = {
+    subscription_id: 3,
+    endpoint: 'https://push.example.test/v',
+    p256dh: 'key',
+    auth_key: 'auth',
+    language: 'en',
+    event: 'approved',
+  }
+
+  it('opens the verification page, with one tag for every decision', () => {
+    expect(buildVerificationPushPayload(base)).toEqual({
+      kind: 'verification_update',
+      title: 'ID Verification',
+      body: 'Your ID was approved. You can now send reports and vote.',
+      lang: 'en',
+      tag: 'verification',
+      url: '/app/verify',
+    })
+    expect(VERIFICATION_PUSH_OPTIONS).toEqual({ TTL: 259200, urgency: 'normal' })
+  })
+
+  it('has both decisions in English and Filipino, and never a reason', () => {
+    for (const lang of ['en', 'fil'] as const) {
+      for (const event of VERIFICATION_EVENTS) {
+        const payload = buildVerificationPushPayload({ ...base, language: lang, event })
+        expect(payload.title).toBe(REPORT_PUSH_TEXT[lang].verification.title)
+        expect(payload.body).toMatch(/\S/)
+        expect(payload.body).not.toContain('{')
+      }
+    }
+    expect(buildVerificationPushPayload({ ...base, language: 'fil', event: 'rejected' })).toMatchObject({
+      title: 'Pagpapatunay ng ID',
+      lang: 'fil',
+    })
+    // The payload is built from the event and language only.
+    const withExtra = { ...base, event: 'rejected', rejection_reason: 'Blurred photo of Juan' } as VerificationPushRecipient
+    expect(JSON.stringify(buildVerificationPushPayload(withExtra))).not.toContain('Juan')
+  })
+
+  it('accepts the verification request kind', () => {
+    const id = '7d7f6a8e-9a4b-4c8d-8e2f-0a1b2c3d4e5f'
+    expect(parseReportPushRequest({ kind: 'verification', notification_id: id })).toEqual({
+      kind: 'verification',
+      notification_id: id,
+    })
+    expect(parseReportPushRequest({ kind: 'verification', notification_id: 'x' })).toBeNull()
   })
 })

@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1369. Reviewed: 0.
+Strings: 1372. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1387,3 +1387,6 @@ Strings: 1369. Reviewed: 0.
 | `push.report.critical.categories.waste` | Garbage and Environment | Basura at Kapaligiran |  |
 | `push.report.critical.categories.health_sanitation` | Health and Sanitation | Kalusugan at Kalinisan |  |
 | `push.report.critical.categories.other_issue` | Other Community Issue | Iba pang Isyu sa Komunidad |  |
+| `push.report.verification.title` | ID Verification | Pagpapatunay ng ID |  |
+| `push.report.verification.events.approved` | Your ID was approved. You can now send reports and vote. | Naaprubahan ang iyong ID. Maaari ka nang magpadala ng ulat at bumoto. |  |
+| `push.report.verification.events.rejected` | Your ID was not approved. Open the app to see why and submit again. | Hindi naaprubahan ang iyong ID. Buksan ang app para makita ang dahilan at magsumite muli. |  |

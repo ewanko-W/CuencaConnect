@@ -33,6 +33,13 @@
         "health_sanitation": "Health and Sanitation",
         "other_issue": "Other Community Issue"
       }
+    },
+    "verification": {
+      "title": "ID Verification",
+      "events": {
+        "approved": "Your ID was approved. You can now send reports and vote.",
+        "rejected": "Your ID was not approved. Open the app to see why and submit again."
+      }
     }
   },
   "fil": {
@@ -68,6 +75,13 @@
         "waste": "Basura at Kapaligiran",
         "health_sanitation": "Kalusugan at Kalinisan",
         "other_issue": "Iba pang Isyu sa Komunidad"
+      }
+    },
+    "verification": {
+      "title": "Pagpapatunay ng ID",
+      "events": {
+        "approved": "Naaprubahan ang iyong ID. Maaari ka nang magpadala ng ulat at bumoto.",
+        "rejected": "Hindi naaprubahan ang iyong ID. Buksan ang app para makita ang dahilan at magsumite muli."
       }
     }
   }

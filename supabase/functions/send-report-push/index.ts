@@ -22,15 +22,26 @@
 // category and the barangay ("Critical Report: Fire, Barangay Dita"); the
 // notification opens /admin/command/:id and stays until the admin acts.
 //
+// 3. "verification": tells a resident that an admin approved or rejected
+// their ID. Called by the verification_notifications insert trigger
+// (public.notify_verification_push) with {"kind": "verification",
+// "notification_id": "..."}. Recipients come from
+// public.verification_push_recipients; attempts are logged with
+// public.record_verification_push_delivery. The text never includes the
+// rejection reason; the notification opens /app/verify.
+//
 // New request kinds are added to the switch below.
 import {
   buildCriticalPushPayload,
   buildReportPushPayload,
+  buildVerificationPushPayload,
   CRITICAL_PUSH_OPTIONS,
   parseReportPushRequest,
   REPORT_PUSH_OPTIONS,
+  VERIFICATION_PUSH_OPTIONS,
   type CriticalPushRecipient,
   type ReportPushRecipient,
+  type VerificationPushRecipient,
 } from '../_shared/pushPayload.ts'
 import { configureVapid, deliverAll, json, rejectRequest, serviceClient } from '../_shared/webPush.ts'
 
@@ -75,6 +86,25 @@ Deno.serve(async (req) => {
         (recipient, status, httpStatus) =>
           supabase.rpc('record_critical_push_delivery', {
             p_report_id: reportId,
+            p_subscription_id: recipient.subscription_id,
+            p_status: status,
+            p_http_status: httpStatus,
+          }),
+      )
+      return json(200, { kind: request.kind, recipients: recipients.length, ...counts })
+    }
+    case 'verification': {
+      const notificationId = request.notification_id
+      const { data, error } = await supabase.rpc('verification_push_recipients', { p_notification_id: notificationId })
+      if (error) return json(500, { error: error.message })
+      const recipients = (data ?? []) as VerificationPushRecipient[]
+      const counts = await deliverAll(
+        recipients,
+        buildVerificationPushPayload,
+        () => VERIFICATION_PUSH_OPTIONS,
+        (recipient, status, httpStatus) =>
+          supabase.rpc('record_verification_push_delivery', {
+            p_notification_id: notificationId,
             p_subscription_id: recipient.subscription_id,
             p_status: status,
             p_http_status: httpStatus,

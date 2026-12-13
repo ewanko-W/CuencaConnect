@@ -465,15 +465,23 @@
     // },
   },
 
-  // send-alert-push and send-report-push are called by database triggers
-  // (pg_net), not by a signed-in user, so they check their own shared
-  // secret (x-alert-push-secret) instead of a user JWT.
+  // send-alert-push, send-report-push, and purge-id-images are called by the
+  // database (pg_net, pg_cron), not by a signed-in user, so they check their
+  // own shared secret (x-alert-push-secret) instead of a user JWT.
+  // id-image-url is called by an admin's browser: it needs the user's JWT,
+  // and public.id_image_view checks that the caller is an admin.
   "functions": {
     "send-alert-push": {
       "verify_jwt": false
     },
     "send-report-push": {
       "verify_jwt": false
+    },
+    "purge-id-images": {
+      "verify_jwt": false
+    },
+    "id-image-url": {
+      "verify_jwt": true
     }
   },
 

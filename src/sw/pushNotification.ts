@@ -8,11 +8,13 @@
  *     (same tag) and alerts again (renotify);
  *   - critical reports for admins (kind "critical_report") open the report
  *     in the Command Center and stay on screen until the admin acts on them
- *     (requireInteraction).
+ *     (requireInteraction);
+ *   - ID verification decisions (kind "verification_update") open
+ *     /app/verify; a newer decision replaces the older notification.
  * Kept free of service worker globals so Vitest can test it.
  */
 export interface PushData {
-  kind?: 'alert' | 'report_update' | 'critical_report'
+  kind?: 'alert' | 'report_update' | 'critical_report' | 'verification_update'
   title?: string
   body?: string
   lang?: string
@@ -37,7 +39,8 @@ export function notificationFromPush(data: PushData | null | undefined): Notific
   if (!data || typeof data.title !== 'string' || !data.title) return null
   const report = data.kind === 'report_update'
   const critical = data.kind === 'critical_report'
-  const fallback = critical ? '/admin/command' : report ? '/app/reports' : '/app/alerts'
+  const verification = data.kind === 'verification_update'
+  const fallback = critical ? '/admin/command' : report ? '/app/reports' : verification ? '/app/verify' : '/app/alerts'
   return {
     title: data.title,
     options: {
@@ -46,7 +49,7 @@ export function notificationFromPush(data: PushData | null | undefined): Notific
       tag: data.tag,
       icon: ICON,
       badge: ICON,
-      ...((report || critical) && data.tag ? { renotify: true } : {}),
+      ...((report || critical || verification) && data.tag ? { renotify: true } : {}),
       ...(critical ? { requireInteraction: true } : {}),
       data: { url: safeUrl(data.url, fallback) },
     },

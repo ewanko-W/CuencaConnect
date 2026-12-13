@@ -20,7 +20,7 @@ export interface PushRecipient {
 
 /** What the service worker receives (src/sw/pushNotification.ts). */
 export interface PushPayload {
-  kind: 'alert' | 'report_update' | 'critical_report'
+  kind: 'alert' | 'report_update' | 'critical_report' | 'verification_update'
   title: string
   body: string
   lang: 'en' | 'fil'
@@ -116,6 +116,13 @@ interface ReportPushText {
   routedNoOffice: string
   and: string
   critical: CriticalPushText
+  verification: VerificationPushText
+}
+
+interface VerificationPushText {
+  title: string
+  /** Never the rejection reason: lock screens are visible to others. */
+  events: Record<VerificationEvent, string>
 }
 
 interface CriticalPushText {
@@ -232,10 +239,49 @@ export function buildCriticalPushPayload(recipient: CriticalPushRecipient): Push
 /** Critical reports must reach admins now; after an hour the banner has taken over. */
 export const CRITICAL_PUSH_OPTIONS = { TTL: 3600, urgency: 'high' as const }
 
+// ---------- ID verification decisions (send-report-push, kind "verification") ----------
+
+/** public.verification_notifications.event */
+export const VERIFICATION_EVENTS = ['approved', 'rejected'] as const
+export type VerificationEvent = (typeof VERIFICATION_EVENTS)[number]
+
+/** One row of public.verification_push_recipients(notification_id). */
+export interface VerificationPushRecipient {
+  subscription_id: number
+  endpoint: string
+  p256dh: string
+  auth_key: string
+  language: 'en' | 'fil'
+  event: VerificationEvent
+}
+
+/**
+ * Built only from the event and the language: the text never includes the
+ * rejection reason or the ID type. Opens /app/verify; one tag, so a newer
+ * decision replaces the older notification.
+ */
+export function buildVerificationPushPayload(recipient: VerificationPushRecipient): PushPayload {
+  const language = recipient.language === 'fil' ? 'fil' : 'en'
+  const text = REPORT_PUSH_TEXT[language].verification
+  const event = VERIFICATION_EVENTS.includes(recipient.event) ? recipient.event : 'rejected'
+  return {
+    kind: 'verification_update',
+    title: text.title,
+    body: text.events[event],
+    lang: language,
+    tag: 'verification',
+    url: '/app/verify',
+  }
+}
+
+/** A verification decision stays useful for a few days. */
+export const VERIFICATION_PUSH_OPTIONS = { TTL: 3 * 24 * 3600, urgency: 'normal' as const }
+
 /** Request kinds accepted by send-report-push; more can be added later. */
 export type ReportPushRequest =
   | { kind: 'status_update'; notification_id: string }
   | { kind: 'critical_report'; report_id: string }
+  | { kind: 'verification'; notification_id: string }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -247,6 +293,9 @@ export function parseReportPushRequest(body: unknown): ReportPushRequest | null 
   }
   if (kind === 'critical_report' && typeof reportId === 'string' && UUID.test(reportId)) {
     return { kind, report_id: reportId }
+  }
+  if (kind === 'verification' && typeof notificationId === 'string' && UUID.test(notificationId)) {
+    return { kind, notification_id: notificationId }
   }
   return null
 }
