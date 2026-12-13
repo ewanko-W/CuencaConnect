@@ -3,7 +3,10 @@
 # VITE_SUPABASE_ANON_KEY) are set in the Netlify dashboard, never here.
 
 [build]
-  command = "npm run build"
+  # public/_headers is for Cloudflare Pages. Netlify would also read it and
+  # could send each header twice, so it is removed here and Netlify uses
+  # only the [[headers]] below (the two files set the same headers).
+  command = "npm run build && rm -f dist/_headers"
   publish = "dist"
 
 [build.environment]

@@ -161,7 +161,7 @@ On Supabase Cloud:
    ```sql
    select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/purge-id-images', 'id_purge_function_url');
    ```
-4. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+4. Set `VITE_VAPID_PUBLIC_KEY` in Netlify (or Cloudflare Pages) too.
 5. The migration enables `pg_cron` and schedules the daily job `purge-id-images` (18:17 UTC, 02:17 in Manila). If `npx supabase db push --remote` prints the notice "pg_cron is not available here", enable `pg_cron` in the dashboard (**Database → Extensions**) and schedule the job once in the SQL Editor:
    ```sql
    select cron.schedule('purge-id-images', '17 18 * * *', 'select public.purge_id_images()');
@@ -179,9 +179,9 @@ To test ID verification: register a new resident, open **Verify My ID** (Home, P
 
 Phones allow GPS and installing the app only on **HTTPS** sites. The camera works through the photo picker either way. This setup uses two free services:
 - **Supabase Cloud** (free plan): database, auth, storage and realtime;
-- **Netlify** (free plan): hosts the app with automatic HTTPS.
+- **Netlify** or **Cloudflare Pages** (free plans): hosts the app with automatic HTTPS.
 
-The repository already contains `netlify.toml`, which provides the build settings, the single-page-app fallback, and the security headers.
+The repository already contains `netlify.toml` (Netlify) and `public/_headers` (Cloudflare Pages), which provide the single-page-app fallback and the security headers. Use part B or part D.
 
 ### A. Supabase Cloud
 1. Create a free project at <https://supabase.com/dashboard>, choosing the region closest to the Philippines (Singapore). Save the database password in a password manager, **not** in the repository.
@@ -233,7 +233,41 @@ The repository already contains `netlify.toml`, which provides the build setting
 - **The app looks out of date after a new deploy:** close and reopen the installed app. The service worker updates in the background.
 - **Supabase project paused:** free projects pause after a week without activity. Restore it from the dashboard.
 
-**Other free hosts.** Vercel and Cloudflare Pages also work. They need the same single-page-app fallback (every path served by `index.html`) and the headers from `netlify.toml`, configured in their own formats.
+**Other free hosts.** Cloudflare Pages is supported by the repository; see [Deploy on Cloudflare Pages](#d-deploy-on-cloudflare-pages). Vercel also works, but needs the same single-page-app fallback (every path served by `index.html`) and the headers from `netlify.toml`, configured in its own format.
+
+### D. Deploy on Cloudflare Pages
+Cloudflare Pages is a free alternative to Netlify (part B), for example when the Netlify build credits run out. Both can be used at the same time; `netlify.toml` stays in the repository.
+
+What the repository provides:
+- **Security and cache headers:** `public/_headers` (copied to `dist/_headers` by the build) sets the same headers as `netlify.toml`: Content-Security-Policy, HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, `no-cache` for `/service-worker.js` and `/manifest.webmanifest`, and `immutable` for `/assets/*`.
+- **Every route serves `index.html`:** Cloudflare Pages does this automatically for a single-page app when the build has no top-level `404.html`. The repository therefore has no `404.html` and no `_redirects` file (Cloudflare rejects a `/* /index.html 200` rule as a loop).
+- **A guard test:** `src/test/deploy-config.test.ts` fails if `public/_headers` and `netlify.toml` stop setting the same headers, or if a `404.html` or `_redirects` file is added. Change both files together.
+- Netlify deletes `dist/_headers` after its build (see `netlify.toml`), so it does not send each header twice.
+
+Steps:
+1. Complete part A (Supabase Cloud) first.
+2. Sign in at <https://dash.cloudflare.com>, open **Workers & Pages → Create → Pages → Connect to Git**, authorize GitHub, and pick the `CuencaConnect` repository and the branch to publish.
+3. Build settings:
+   - **Framework preset:** None (or Vite)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+4. Under **Environment variables (advanced)**, add for Production (and Preview, if used):
+   - `NODE_VERSION`: `22`
+   - `VITE_SUPABASE_URL`: the Project URL
+   - `VITE_SUPABASE_ANON_KEY`: the anon key
+   - `VITE_VAPID_PUBLIC_KEY`: the **public** VAPID key (optional; only for Web Push)
+
+   Use only the anon key. Never add the `service_role` key, the VAPID private key, or any other secret: every `VITE_` variable is built into the public JavaScript.
+5. Select **Save and Deploy**. The site is published at `https://YOUR-PROJECT.pages.dev`, with HTTPS already enabled. Each later push to the branch deploys again.
+6. In Supabase (step A.4, **URL Configuration**), set the Site URL to `https://YOUR-PROJECT.pages.dev` and add `https://YOUR-PROJECT.pages.dev/**` to Redirect URLs. If Netlify is still in use, keep its address in Redirect URLs too.
+7. Check the deployment from a computer:
+   ```bash
+   curl -sI https://YOUR-PROJECT.pages.dev/app/report/emergency
+   ```
+   The answer should be `200` with `content-type: text/html` and the `content-security-policy` and `strict-transport-security` headers. `/service-worker.js` should show `cache-control: no-cache`.
+8. Test on phones as in part C, using the `pages.dev` address.
+
+To preview the production build locally with Cloudflare's own server (optional): run `npm run build`, then `npx wrangler pages dev dist`.
 
 ---
 
