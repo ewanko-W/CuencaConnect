@@ -383,10 +383,13 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.
 - Mobile-first UI. Geolocation needs HTTPS.
-- Brand: the logo is public/logo.svg (favicon and app icons are made from
-  it) and the BrandLogo component, shown with the text "CuencaConnect" in
-  the resident top bar, the admin and office sidebars, and the sign-in and
-  register pages. Colours come from the palette tokens in src/index.css
+- Brand: the logo is public/logo.svg (full colour, for light backgrounds)
+  and the BrandLogo component (aria-hidden, always next to the text
+  "CuencaConnect"). The dark green bars (resident top bar, admin and
+  office sidebars) use tone="light" (white, Sage, Cream; no disc). The
+  sign-in and register pages show AuthBrand above the card (72 px logo,
+  name, and auth.place) on a soft Cream band. The favicon and app icons
+  are the light logo on Pine #344E41. Colours come from the palette tokens in src/index.css
   (:root: Cream #DAD7CD, Sage #A3B18A, Fern #588157, Hunter #3A5A40, Pine
   #344E41; primary = Hunter). Status colours (critical red, warning amber,
   success green) stay as they are. Text keeps WCAG AA contrast.
@@ -403,7 +406,9 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   never creates alerts): Open-Meteo, no key, always for the Cuenca town
   centre (the device location is never used), cached 30 minutes in
   localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"
-  and a PAGASA link.
+  and a PAGASA link. Background: a photo of Cuenca's hills
+  (public/images/weather-cuenca.webp, no metadata, precached) under a
+  Pine tint, decorative CSS only; text on it is white with AA contrast.
 - Headings, navigation labels, and button labels use Title Case (APA 7)
   in English and Filipino: src/i18n/titleCase.ts; the guard test
   src/test/title-case.test.ts checks every such label. Minor words of

@@ -77,7 +77,7 @@ function AppShell() {
     <div className="layout layout--app">
       <header className="topbar">
         <Link to="/app" className="brand topbar__brand">
-          <BrandLogo size={30} badge />
+          <BrandLogo size={30} tone="light" />
           CuencaConnect
         </Link>
         <nav className="topbar__actions" aria-label={t('resident.nav.quickLinks')}>
