@@ -27,8 +27,8 @@ export default defineConfig({
         scope: '/app',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f7f8fa',
-        theme_color: '#0b5cad',
+        background_color: '#f4f3ef',
+        theme_color: '#3a5a40',
         categories: ['government', 'utilities', 'news'],
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

@@ -383,6 +383,13 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 ### Security, privacy, and UI
 - Never commit secrets. Use .env.local and keep .env.example updated.
 - Mobile-first UI. Geolocation needs HTTPS.
+- Brand: the logo is public/logo.svg (favicon and app icons are made from
+  it) and the BrandLogo component, shown with the text "CuencaConnect" in
+  the resident top bar, the admin and office sidebars, and the sign-in and
+  register pages. Colours come from the palette tokens in src/index.css
+  (:root: Cream #DAD7CD, Sage #A3B18A, Fern #588157, Hunter #3A5A40, Pine
+  #344E41; primary = Hunter). Status colours (critical red, warning amber,
+  success green) stay as they are. Text keeps WCAG AA contrast.
 - No emojis in the UI. Use lucide-react icons, each with a visible text
   label or an aria-label (decorative icons are aria-hidden).
 - The active tab or page is always highlighted in every navigation bar

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- CuencaConnect logo: outer C (Pine #344E41), inner reversed C (Fern #588157), centre dot (Sage #A3B18A). Transparent background. -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M733.15 328.85A259 259 0 1 0 733.15 695.15" stroke="#344E41" stroke-width="76"/>
+    <path d="M448.96 399.79A151 151 0 1 1 448.96 624.21" stroke="#588157" stroke-width="63"/>
+  </g>
+  <circle cx="550" cy="512" r="41" fill="#A3B18A"/>
+</svg>
