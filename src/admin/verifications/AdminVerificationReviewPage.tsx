@@ -107,7 +107,6 @@ function IdImage({ verification, side }: { verification: VerificationDetail; sid
   const purged = verification.images_purged_at !== null
   const [state, setState] = useState<ImageState>(purged ? { kind: 'deleted' } : { kind: 'idle' })
   const label = t(`admin.verifications.side.${side}`)
-  const sideName = t(`admin.verifications.sideName.${side}`)
 
   // A signed URL lasts about 60 seconds: forget it then, so the page never
   // shows a broken image and the admin reloads it (a new audited view).
@@ -165,10 +164,9 @@ function IdImage({ verification, side }: { verification: VerificationDetail; sid
             className="button button--small with-icon"
             onClick={() => void load()}
             disabled={state.kind === 'loading'}
-            aria-label={t(state.kind === 'idle' ? 'admin.verifications.loadImageLabel' : 'admin.verifications.reloadImageLabel', { side: sideName })}
           >
             <RefreshCw size={16} aria-hidden="true" />
-            {state.kind === 'idle' ? t('admin.verifications.loadImage') : t('admin.verifications.reloadImage')}
+            {t(state.kind === 'idle' ? 'admin.verifications.loadImage' : 'admin.verifications.reloadImage', { side: label })}
           </button>
         </div>
       )}

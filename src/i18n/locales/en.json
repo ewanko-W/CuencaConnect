@@ -1556,14 +1556,8 @@
         "front": "Front",
         "back": "Back"
       },
-      "sideName": {
-        "front": "front",
-        "back": "back"
-      },
-      "loadImage": "Load Image",
-      "reloadImage": "Reload Image",
-      "loadImageLabel": "Load the {{side}} image",
-      "reloadImageLabel": "Reload the {{side}} image",
+      "loadImage": "Load {{side}} Image",
+      "reloadImage": "Reload {{side}} Image",
       "imageAlt": "{{side}} of the ID of {{name}}",
       "imageLoading": "Loading the image…",
       "imageExpired": "The image link expired. Reload the image to view it again.",

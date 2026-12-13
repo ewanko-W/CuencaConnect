@@ -62,10 +62,48 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Verification flow: upload a government ID photo, status pending, an
   admin approves or rejects with a reason (submit_verification,
   review_verification RPCs; accepted_id_types and id_verifications tables).
-- Store only the ID type and verification status. Never store the ID number.
-- ID images live in a private bucket. They are viewed only through ~60-second
-  signed URLs issued by an Edge Function that writes an audit_log row per
-  view. ID images are purged 7 days after the decision.
+- Store only the ID type and verification status. Never store the ID number
+  (id_verifications has no such column; a pgTAP test checks it).
+- accepted_id_types: signed-in users read active rows; admins have full
+  CRUD (audited) at /admin/verifications/id-types. A type in use is
+  deactivated, not deleted. The back photo is optional for every type.
+- id_verifications: one pending row per user (partial unique index);
+  rejected needs a non-blank reason (CHECK); a resident may submit again
+  after a rejection. Residents read their own rows (never the paths or the
+  reviewer); admins read all; nobody writes except through the RPCs.
+  profiles.verification_status changes only inside these RPCs (the
+  guard_profile_update trigger still refuses clients).
+- ID images live in the private bucket id-documents (JPEG, PNG, WebP;
+  5 MB). A resident uploads only into their own folder
+  ({user_id}/file), with the current consent, and only while they have no
+  pending or approved verification (can_upload_id_image). Nobody reads the
+  bucket directly, not even admins.
+- submit_verification(p_id_type_id, p_front_path, p_back_path): residents
+  with the current consent; the files must exist in the caller's folder
+  and be new; sets the profile to pending; audited. my_verification()
+  returns the caller's latest request (status, type, reason, dates).
+- Admins: pending_verifications() (name, barangay, ID type, time; oldest
+  first; never paths), verification_detail(), pending_verification_count()
+  (sidebar badge), id_image_purge_overdue() (warning on the list page).
+- ID images are viewed only through the id-image-url Edge Function: it
+  calls id_image_view (admins only; one audit_log row per view; "Image
+  deleted after review" once purged) and returns a 60-second signed URL.
+  The review page loads each side only on request and reloads it when the
+  link expires.
+- Purge: pg_cron runs purge_id_images() daily (18:17 UTC), which calls the
+  purge-id-images Edge Function through pg_net (Vault secrets
+  id_purge_function_url and alert_push_secret). The function deletes the
+  files through the Storage API (id_images_due_for_purge: decided more
+  than 7 days ago, and unsubmitted uploads older than 24 hours), then
+  mark_id_images_purged nulls the paths and sets images_purged_at. The row
+  (type, status, dates, reviewer) is kept.
+- Decisions: review_verification adds a verification_notifications row
+  (approved or rejected; own rows only, read_at set once). The resident
+  app refreshes the profile live (Realtime) and marks Home "New" until
+  /app/verify is opened. A push ("ID Verification", /app/verify, never
+  the reason) goes through send-report-push (kind "verification") to all
+  the resident's subscriptions; the Report Updates switch does not apply.
+- The gate, Home, Profile, and the project rating hint link to /app/verify.
 
 ### Reports, routing, and triage
 - Two report types (SMILE SAFE model; reports.report_type, not null):

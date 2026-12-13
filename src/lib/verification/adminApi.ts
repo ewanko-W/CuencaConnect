@@ -104,12 +104,20 @@ export async function fetchIdImageUrl(verificationId: string, side: IdImageSide)
   return { url: result.url, expiresIn: result.expires_in ?? 60 }
 }
 
-/** Calls onChange when any verification is submitted or reviewed (admins read every row). */
+let channelCount = 0
+
+/**
+ * Calls onChange when any verification is submitted or reviewed (admins
+ * read every row). The sidebar badge and the list page subscribe at the
+ * same time, so each subscription gets its own channel name: supabase-js
+ * reuses a channel with the same name and refuses new callbacks on it.
+ */
 export function subscribeToVerificationChanges(onChange: () => void): () => void {
   const sb = supabase
   if (!sb) return () => {}
+  channelCount += 1
   const channel = sb
-    .channel('admin-id-verifications')
+    .channel(`admin-id-verifications-${channelCount}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'id_verifications' }, () => onChange())
     .subscribe()
   return () => {

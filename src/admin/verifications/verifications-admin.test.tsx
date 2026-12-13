@@ -117,20 +117,20 @@ describe('/admin/verifications/:id', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
 
     const user = userEvent.setup()
-    await user.click(screen.getByRole('button', { name: 'Load the front image' }))
+    await user.click(screen.getByRole('button', { name: 'Load Front Image' }))
     const img = await screen.findByRole('img', { name: 'Front of the ID of Ben Cruz' })
     expect(img).toHaveAttribute('src', 'https://example.test/signed-1')
     expect(img).toHaveAttribute('referrerpolicy', 'no-referrer')
     expect(adminApi.fetchIdImageUrl).toHaveBeenCalledWith('v-new', 'front')
     // The back side is available too, because has_back is true.
-    expect(screen.getByRole('button', { name: 'Load the back image' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Load Back Image' })).toBeInTheDocument()
   })
 
   it('drops an expired link and reloads it on demand (a new audited view)', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     renderWithAuth('/admin/verifications/v-new', authAs('admin'))
-    await user.click(await screen.findByRole('button', { name: 'Load the front image' }))
+    await user.click(await screen.findByRole('button', { name: 'Load Front Image' }))
     await screen.findByRole('img', { name: 'Front of the ID of Ben Cruz' })
     await act(async () => {
       vi.advanceTimersByTime(56_000)
@@ -138,7 +138,7 @@ describe('/admin/verifications/:id', () => {
     expect(screen.queryByRole('img', { name: 'Front of the ID of Ben Cruz' })).not.toBeInTheDocument()
     expect(screen.getByText('The image link expired. Reload the image to view it again.')).toBeInTheDocument()
     vi.mocked(adminApi.fetchIdImageUrl).mockResolvedValue({ url: 'https://example.test/signed-2', expiresIn: 60 })
-    await user.click(screen.getByRole('button', { name: 'Reload the front image' }))
+    await user.click(screen.getByRole('button', { name: 'Reload Front Image' }))
     expect(await screen.findByRole('img', { name: 'Front of the ID of Ben Cruz' })).toHaveAttribute('src', 'https://example.test/signed-2')
     expect(adminApi.fetchIdImageUrl).toHaveBeenCalledTimes(2)
   })
@@ -153,7 +153,7 @@ describe('/admin/verifications/:id', () => {
     })
     renderWithAuth('/admin/verifications/v-new', authAs('admin'))
     expect(await screen.findAllByText('Image deleted after review')).toHaveLength(2)
-    expect(screen.queryByRole('button', { name: /Load the/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Load .* Image/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument()
     expect(screen.getByText('This verification was already reviewed and cannot be changed.')).toBeInTheDocument()
   })
@@ -162,7 +162,7 @@ describe('/admin/verifications/:id', () => {
     const user = userEvent.setup()
     vi.mocked(adminApi.fetchIdImageUrl).mockRejectedValue(new adminApi.IdImageError('image_deleted', 'Image deleted after review'))
     renderWithAuth('/admin/verifications/v-new', authAs('admin'))
-    await user.click(await screen.findByRole('button', { name: 'Load the front image' }))
+    await user.click(await screen.findByRole('button', { name: 'Load Front Image' }))
     expect(await screen.findByText('Image deleted after review')).toBeInTheDocument()
   })
 

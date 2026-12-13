@@ -223,6 +223,13 @@ Before each commit, run `npm run test`, `npm run lint` and `supabase test db`. C
 | 10 | **Web Push** | `push_subscriptions`, `send-push`, the alert trigger | With the app closed, an emergency alert shows a system notification |
 | 11 | **Audit, hardening, demo** | Audit triggers and viewer; full seed data; Cloud deployment over HTTPS; docs (RLS matrix, data dictionary, privacy impact notes) | All admin actions and ID views are visible in `/admin/audit`; all test suites pass; the app installs on a phone from the HTTPS demo |
 
+**Phase 2 as built (December 2026).** Migration `20261213000100_id_verification.sql`, pgTAP `034_id_verification`, the `id-image-url` and `purge-id-images` Edge Functions, `/app/verify`, and `/admin/verifications` (with `/:id` and `/id-types`). Differences from the plan above:
+- The back photo is optional for every ID type, so `accepted_id_types` has no `requires_back` column. The seeded types are PhilSys National ID, Driver's License, UMID, Passport, Postal ID, Voter's ID, Senior Citizen ID, and Student ID.
+- The ID types page is `/admin/verifications/id-types`, under Verifications, so that sidebar item stays highlighted.
+- The admin check and the audit row of an image view live in the database (`id_image_view`, action `id_verification.image_viewed`), where pgTAP tests them; the Edge Function only signs the URL.
+- The purge runs as pg_cron → `purge_id_images()` → pg_net → `purge-id-images` (Storage API delete) → `mark_id_images_purged()`, because deleting `storage.objects` rows in SQL would leave the files behind. Unsubmitted uploads are also deleted after 24 hours.
+- Decisions notify the resident through `verification_notifications` (Realtime) and Web Push (`send-report-push`, kind `verification`).
+
 ---
 
 ## 8. pgTAP coverage of the new rules (minimum)

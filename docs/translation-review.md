@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1518. Reviewed: 0.
+Strings: 1514. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -1365,12 +1365,8 @@ Strings: 1518. Reviewed: 0.
 | `admin.verifications.imagesNote` | Each link works for about a minute. Reload the image to view it again. | Gumagana ang bawat link nang mga isang minuto. I-reload ang larawan para makita itong muli. |  |
 | `admin.verifications.side.front` | Front | Harap |  |
 | `admin.verifications.side.back` | Back | Likod |  |
-| `admin.verifications.sideName.front` | front | harap |  |
-| `admin.verifications.sideName.back` | back | likod |  |
-| `admin.verifications.loadImage` | Load Image | I-load ang Larawan |  |
-| `admin.verifications.reloadImage` | Reload Image | I-reload ang Larawan |  |
-| `admin.verifications.loadImageLabel` | Load the {{side}} image | I-load ang larawan ng {{side}} |  |
-| `admin.verifications.reloadImageLabel` | Reload the {{side}} image | I-reload ang larawan ng {{side}} |  |
+| `admin.verifications.loadImage` | Load {{side}} Image | I-load ang Larawan ng {{side}} |  |
+| `admin.verifications.reloadImage` | Reload {{side}} Image | I-reload ang Larawan ng {{side}} |  |
 | `admin.verifications.imageAlt` | {{side}} of the ID of {{name}} | {{side}} ng ID ni {{name}} |  |
 | `admin.verifications.imageLoading` | Loading the image… | Nilo-load ang larawan… |  |
 | `admin.verifications.imageExpired` | The image link expired. Reload the image to view it again. | Nag-expire na ang link ng larawan. I-reload ang larawan para makita itong muli. |  |

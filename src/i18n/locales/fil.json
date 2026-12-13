@@ -1556,14 +1556,8 @@
         "front": "Harap",
         "back": "Likod"
       },
-      "sideName": {
-        "front": "harap",
-        "back": "likod"
-      },
-      "loadImage": "I-load ang Larawan",
-      "reloadImage": "I-reload ang Larawan",
-      "loadImageLabel": "I-load ang larawan ng {{side}}",
-      "reloadImageLabel": "I-reload ang larawan ng {{side}}",
+      "loadImage": "I-load ang Larawan ng {{side}}",
+      "reloadImage": "I-reload ang Larawan ng {{side}}",
       "imageAlt": "{{side}} ng ID ni {{name}}",
       "imageLoading": "Nilo-load ang larawan…",
       "imageExpired": "Nag-expire na ang link ng larawan. I-reload ang larawan para makita itong muli.",

@@ -144,23 +144,34 @@ Alerts and report status updates always appear in the app in real time. Web Push
    select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-alert-push', 'alert_push_function_url');
    select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-report-push', 'report_push_function_url');
    select vault.create_secret('THE SAME VALUE AS ALERT_PUSH_SECRET', 'alert_push_secret');
+   select vault.create_secret('http://host.docker.internal:54321/functions/v1/purge-id-images', 'id_purge_function_url');
    ```
-   Both functions use the same shared secret (`alert_push_secret`) and the same VAPID keys; `functions serve` in step 4 serves both.
+   Both push functions use the same shared secret (`alert_push_secret`) and the same VAPID keys; `functions serve` in step 4 serves them and the two ID image functions (`id-image-url`, `purge-id-images`).
    `npm run db:reset` clears Vault, so repeat this step after a reset.
 6. Sign in, open **Profile**, and choose **Turn On Notifications**. Push works on `http://localhost` in Chrome and Edge. Phones need the HTTPS deployment below; iPhones also need the app added to the Home Screen.
 
 On Supabase Cloud:
 1. `npx supabase secrets set --env-file supabase/functions/.env`
-2. `npx supabase functions deploy send-alert-push --no-verify-jwt` and `npx supabase functions deploy send-report-push --no-verify-jwt` (the database calls them with the shared secret, not a user's sign-in)
+2. `npx supabase functions deploy send-alert-push --no-verify-jwt`, `npx supabase functions deploy send-report-push --no-verify-jwt`, and `npx supabase functions deploy purge-id-images --no-verify-jwt` (the database calls them with the shared secret, not a user's sign-in), and `npx supabase functions deploy id-image-url` (called by signed-in admins, so it keeps JWT verification)
 3. In the dashboard SQL Editor, the three Vault secrets with `https://<project-ref>.supabase.co/functions/v1/send-alert-push` and `https://<project-ref>.supabase.co/functions/v1/send-report-push`. If you set up alerts before, add only `report_push_function_url`:
    ```sql
    select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/send-report-push', 'report_push_function_url');
    ```
+   For the daily deletion of ID images, also add:
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/purge-id-images', 'id_purge_function_url');
+   ```
 4. Set `VITE_VAPID_PUBLIC_KEY` in Netlify too.
+5. The migration enables `pg_cron` and schedules the daily job `purge-id-images` (18:17 UTC, 02:17 in Manila). If `npx supabase db push --remote` prints the notice "pg_cron is not available here", enable `pg_cron` in the dashboard (**Database → Extensions**) and schedule the job once in the SQL Editor:
+   ```sql
+   select cron.schedule('purge-id-images', '17 18 * * *', 'select public.purge_id_images()');
+   ```
 
 To test critical report alerts: sign in as an admin on a computer and choose **Turn On Notifications** in the admin header (and **Enable Sound**). As a verified resident, send a report whose description contains a critical keyword such as "sunog". Every admin page shows the banner, plays the tone, and counts the report in the tab title; when the dashboard is closed, the computer shows "Critical Report: Fire, Barangay ...", which opens the report in the Command Center. Critical alerts use the same function, secrets, and Vault entries as report updates: after pulling this change, run `npx supabase db push` and redeploy `send-report-push`.
 
 To test report updates: sign in as a verified resident on a phone with notifications on, send a report, then accept or route it from `/admin/command` on a computer. My Reports changes at once, and the phone shows "Report Update". Turning **Report Updates** off in Profile stops the notifications but not the in-app updates.
+
+To test ID verification: register a new resident, open **Verify My ID** (Home, Profile, or any "Requires a Verified Account" notice), choose an ID type, and upload a photo of a **sample or mock ID, never a real one**. The status becomes "We Are Reviewing Your ID". As an admin, open **Verifications** (the sidebar shows the number waiting), load the images (each view adds an `id_verification.image_viewed` row to the audit log, and the link expires after about a minute), and reject with a reason. The resident sees the reason at once and can **Submit Again**; approve the new request, and the resident can report and vote. To test the purge without waiting 7 days, run in the SQL Editor `update public.id_verifications set reviewed_at = now() - interval '8 days' where id = '<verification id>';` and then `select public.purge_id_images();`. The row stays, with `images_purged_at` set, and the review page shows "Image deleted after review".
 
 ---
 
@@ -204,11 +215,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 
 ### C. Test on real phones
 1. On the phone, open `https://YOUR-SITE.netlify.app/app` and register a resident account. Confirm the email.
-2. Until the ID-verification screens are built, mark test residents as verified in the SQL Editor:
-   ```sql
-   update public.profiles set verification_status = 'approved'
-   where id = (select id from auth.users where email = 'tester@example.com');
-   ```
+2. On the phone, open **Verify My ID** and submit a photo of a sample ID (never a real ID during testing). Approve it as an admin at `/admin/verifications`.
 3. Work through this checklist:
 
 | Check | Android (Chrome) | iPhone (Safari, iOS 16.4 or later) |
@@ -242,6 +249,7 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Report type badges on My Reports and the report page; if a community issue is marked as urgent (critical), the report page advises calling a hotline | `/app/reports`, `/app/reports/:id` | The reporter |
 | My reports, with unsent drafts (Retry / Delete), a status timeline, and each office's status; statuses update live, reports with a new update are marked **New Update**, and the **My Reports** tab shows the number of unread updates (opening a report marks them as read) | `/app/reports` | Verified residents |
 | Reports in my barangays (own and followed): exact pins for most reports; medical and crime reports only by barangay and date; **Confirm / Dispute** (one vote per user per report, only in the resident's own and followed barangays; a vote can always be withdrawn); no device location used | `/app/map` | Verified residents |
+| ID verification: choose an ID type, take or upload the front photo (the back is optional; photos are compressed on the phone), read what is stored, and submit; then see "We Are Reviewing Your ID", the approval, or the reason for a rejection with **Submit Again**. Decisions arrive live and, with push on, as a notification. Home, Profile, and every "Requires a Verified Account" notice link here | `/app/verify` | Residents |
 | Alerts in English or Filipino, delivered live; My barangays or All of Cuenca | `/app/alerts` | All residents |
 | Profile: language, up to 5 followed barangays, and **Notifications**: Web Push on or off for this device, and the **Report Updates** switch (on by default) for status updates on the resident's own reports | `/app/profile` | All residents |
 | Report status notifications: when a report is accepted, sent to offices, received, in progress, resolved, not accepted, marked as duplicate, reopened, or moved to the other report type, the reporter gets one update in the app and, if push is on, a notification in their language that opens the report (it never shows the description, remarks, or reasons) | `/app/reports/:id` | The reporter |
@@ -271,7 +279,9 @@ The repository already contains `netlify.toml`, which provides the build setting
 | Projects: create, edit, publish, or delete a project with its location on the map; up to 10 photos; progress updates (the latest one sets the progress percentage) | `/admin/projects`, `/admin/projects/new`, `/admin/projects/:id` |
 | Polls: create a poll with 2 to 6 answers for all of Cuenca or selected barangays, with opening and closing times; once it has a vote it is read-only and can only be closed early; totals overall and per barangay (barangays with fewer than 3 votes grouped) | `/admin/polls`, `/admin/polls/new`, `/admin/polls/:id` |
 | Suggestions: an inbox filtered by status and topic, showing the sender's barangay (not the name); reply and change the status ("Answered" needs a reply) | `/admin/suggestions` |
-| Append-only audit log of admin actions | `/admin/audit` |
+| ID Verifications (sidebar badge with the number waiting): pending requests oldest first, a warning if image deletion is overdue; the review page shows the resident's name, barangay, and ID type, loads each side of the ID only on request through a link that expires after about a minute (every view is audited), and offers **Approve** or **Reject** with a required reason | `/admin/verifications`, `/admin/verifications/:id` |
+| Accepted ID types: add, rename, reorder, activate, or deactivate | `/admin/verifications/id-types` |
+| Append-only audit log of admin actions, with filters for ID verifications and ID types | `/admin/audit` |
 | Test Timing Log (testing only, off by default): turn the log on or off, Clear Log, Test Settings for this computer, the Summary of Times, Data Transmission, Report Times, and Alert Times tables, a **Report Type** filter, and CSV export (with `report_type`), including the GPS test reports | `/admin/timing` |
 
 ### Report types
@@ -377,6 +387,7 @@ Headings, navigation labels, and button labels use Title Case (APA 7) in English
 - **Polls (secret ballot).** One vote per resident per poll (primary key), only from ID-verified residents with the current privacy notice, while the poll is open and only for their barangay; a vote cannot be changed or withdrawn. Residents read only their own vote; administrators cannot read individual votes at all, and votes are never written to the audit log. Results are totals only (`poll_results`), shown to residents after they vote or once the poll closes. Per-barangay totals are for administrators only and group barangays with fewer than 3 votes, so a single vote cannot be singled out. A poll is locked after its first vote.
 - **Suggestions.** Visible only to their author and to administrators (office staff see none). The inbox shows the sender's barangay, not the name. Residents cannot change or delete a suggestion; administrators can change only the status and the reply, and those changes are audited.
 - **Weather.** The weather card calls Open-Meteo from the browser without credentials or a referrer, always for the Cuenca town centre; the device location is never used. The card never triggers alerts.
-- **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification will store only the ID type and status, never the ID number. ID images will be deleted seven days after review once that phase is built.
+- **Data Privacy Act.** Under the Data Privacy Act of 2012 (Republic Act No. 10173), the app collects only what is needed, and the seed data contains no real personal information. ID verification stores only the ID type and the result, never the ID number.
+- **ID images.** ID photos go to the private `id-documents` bucket (JPEG, PNG or WebP, 5 MB), into the resident's own folder, only while no request is pending or approved; they are re-encoded on the phone. Nobody reads the bucket directly: administrators view an image only through the `id-image-url` Edge Function, which checks the role, writes an audit row per view, and returns a link valid for 60 seconds. A daily job deletes the images 7 days after the decision (and unsubmitted uploads after 24 hours) and keeps only the ID type, status, dates, and reviewer.
 
 See [`docs/security-review.md`](docs/security-review.md) for the full review.

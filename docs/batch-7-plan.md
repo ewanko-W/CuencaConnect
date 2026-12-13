@@ -57,8 +57,8 @@ Payments and medical records stay out of scope.
 - the deferred "at least one" check pattern from `report_categories`.
 
 **Two gaps worth knowing about:**
-- **ID verification** has no screens and no `id_verifications` table yet. Residents become verified only through seed data or SQL. This matters for polls and suggestions. I propose building it as a separate batch after Batch 7, if you want it.
-- **The `README.md` deployment section** still says "Until the ID-verification screens are built". That stays accurate until the verification batch is done.
+- **ID verification** (done in December 2026; see `docs/implementation-plan.md`, Phase 2 as built) had no screens and no `id_verifications` table yet. Residents become verified only through seed data or SQL. This matters for polls and suggestions. I propose building it as a separate batch after Batch 7, if you want it.
+- **The `README.md` deployment section** (since updated) said "Until the ID-verification screens are built". That stays accurate until the verification batch is done.
 
 ---
 
