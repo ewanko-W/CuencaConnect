@@ -1,0 +1,20 @@
+// Cloudflare Workers (static assets only; no server code). Used by the
+// dashboard's "Create application -> From Git repository" flow, which runs
+// `npm run build` and then `npx wrangler deploy`.
+// - assets.directory: the Vite build output.
+// - not_found_handling "single-page-application": every route that is not a
+//   file (for example /app/report/emergency) is answered with index.html.
+// - Security and cache headers come from public/_headers (copied to dist/),
+//   the same file Cloudflare Pages uses; src/test/deploy-config.test.ts keeps
+//   it in sync with netlify.toml.
+// No secrets here: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY and
+// VITE_VAPID_PUBLIC_KEY are set as build variables in the dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cuencaconnect",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

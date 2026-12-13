@@ -1,0 +1,236 @@
+import {
+  CircleHelp,
+  Cloud,
+  CloudDrizzle,
+  CloudFog,
+  CloudLightning,
+  CloudMoon,
+  CloudOff,
+  CloudRain,
+  CloudRainWind,
+  CloudSnow,
+  CloudSun,
+  Droplets,
+  ExternalLink,
+  Moon,
+  Sun,
+  Thermometer,
+  TriangleAlert,
+  Umbrella,
+  Wind,
+  type LucideIcon,
+} from 'lucide-react'
+import { createElement } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
+import { localeFor } from '../i18n'
+import { formatDateTime } from '../lib/format'
+import { useAsyncData } from '../lib/useAsyncData'
+import {
+  OPEN_METEO_CREDIT_URL,
+  PAGASA_URL,
+  TIME_ZONE,
+  loadWeather,
+  removeLegacyWeatherKeys,
+  splitDays,
+  travelNotice,
+  weatherCondition,
+  type ConditionKey,
+  type DayForecast,
+  type WeatherResult,
+} from '../lib/weather/weather'
+
+const ICONS: Record<ConditionKey, LucideIcon> = {
+  clear: Sun,
+  mainlyClear: CloudSun,
+  partlyCloudy: CloudSun,
+  overcast: Cloud,
+  fog: CloudFog,
+  drizzle: CloudDrizzle,
+  rain: CloudRain,
+  heavyRain: CloudRainWind,
+  showers: CloudRainWind,
+  snow: CloudSnow,
+  thunderstorm: CloudLightning,
+  unknown: CircleHelp,
+}
+
+function conditionIcon(condition: ConditionKey, isDay: boolean): LucideIcon {
+  if (!isDay && condition === 'clear') return Moon
+  if (!isDay && (condition === 'mainlyClear' || condition === 'partlyCloudy')) return CloudMoon
+  return ICONS[condition]
+}
+
+/** The condition icon (decorative: the label is shown next to it). */
+function WeatherIcon({ condition, isDay, size, className }: { condition: ConditionKey; isDay: boolean; size: number; className?: string }) {
+  return createElement(conditionIcon(condition, isDay), { size, className, 'aria-hidden': true })
+}
+
+const round = (value: number) => Math.round(value)
+
+/** Weather for the Cuenca town centre on the resident Home (Open-Meteo). Informational only. */
+export function WeatherCard() {
+  const { t, i18n } = useTranslation()
+  // useAsyncData also reloads when the connection returns. loadWeather()
+  // already falls back to saved weather, so an error means nothing to show.
+  const weather = useAsyncData(() => {
+    removeLegacyWeatherKeys()
+    return loadWeather()
+  }, [])
+
+  const locale = localeFor(i18n.language)
+  const dayName = (date: string) =>
+    new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: TIME_ZONE }).format(
+      new Date(`${date}T12:00:00+08:00`),
+    )
+
+  return (
+    <div className="stack-tight">
+      <section className="card stack-tight weather" aria-labelledby="weather-title">
+        <h2 id="weather-title">{t('resident.weather.title')}</h2>
+
+        {weather.loading && !weather.data && (
+          <p className="muted" role="status">
+            {t('resident.weather.loading')}
+          </p>
+        )}
+
+        {!weather.loading && !weather.data && weather.error && (
+          <div className="stack-tight">
+            <p className="alert alert--warning with-icon" role="status">
+              <CloudOff size={18} aria-hidden="true" />
+              <span>{t('resident.weather.unavailable')}</span>
+            </p>
+            <div className="button-row">
+              <button type="button" className="button button--small" onClick={weather.reload}>
+                {t('resident.weather.retry')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {weather.data && <WeatherDetails result={weather.data} dayName={dayName} />}
+      </section>
+
+      <p className="weather-credits small">
+        <a href={PAGASA_URL} target="_blank" rel="noopener noreferrer" className="with-icon">
+          <span>{t('resident.weather.pagasa')}</span>
+          <ExternalLink size={14} aria-hidden="true" />
+          <span className="visually-hidden">{t('resident.weather.opensInNewTab')}</span>
+        </a>
+        <span className="muted">
+          <Trans
+            i18nKey="resident.weather.credit"
+            components={{ siteLink: <a href={OPEN_METEO_CREDIT_URL} target="_blank" rel="noopener noreferrer" /> }}
+          />
+        </span>
+      </p>
+    </div>
+  )
+}
+
+function WeatherDetails({ result, dayName }: { result: WeatherResult; dayName: (date: string) => string }) {
+  const { t } = useTranslation()
+  const { current } = result.forecast
+  const { today, next } = splitDays(result.forecast)
+  const condition = weatherCondition(current.code)
+  const percent = (value: number | null | undefined) =>
+    value == null ? t('resident.weather.noData') : t('resident.weather.percent', { value: round(value) })
+
+  return (
+    <>
+      <div className="weather__now">
+        <WeatherIcon condition={condition} isDay={current.isDay} size={56} className="weather__icon" />
+        <div className="weather__now-text">
+          <p className="weather__temp">
+            <span className="visually-hidden">{t('resident.weather.currentTemperature')}: </span>
+            {t('resident.weather.temperature', { value: round(current.temperature) })}
+          </p>
+          <p className="weather__condition">{t(`resident.weather.condition.${condition}`)}</p>
+          <p className="muted small">{t('resident.weather.feelsLike', { value: round(current.feelsLike) })}</p>
+        </div>
+      </div>
+
+      <dl className="weather__facts">
+        <div>
+          <dt className="with-icon">
+            <Droplets size={16} aria-hidden="true" />
+            <span>{t('resident.weather.humidity')}</span>
+          </dt>
+          <dd>{percent(current.humidity)}</dd>
+        </div>
+        <div>
+          <dt className="with-icon">
+            <Wind size={16} aria-hidden="true" />
+            <span>{t('resident.weather.wind')}</span>
+          </dt>
+          <dd>{t('resident.weather.windValue', { value: round(current.windSpeed) })}</dd>
+        </div>
+        <div>
+          <dt className="with-icon">
+            <Umbrella size={16} aria-hidden="true" />
+            <span>{t('resident.weather.rainChance')}</span>
+          </dt>
+          <dd>{percent(today?.rainChance)}</dd>
+        </div>
+        <div>
+          <dt className="with-icon">
+            <Thermometer size={16} aria-hidden="true" />
+            <span>{t('resident.weather.highLow')}</span>
+          </dt>
+          <dd>
+            {today
+              ? t('resident.weather.highLowValue', { max: round(today.max), min: round(today.min) })
+              : t('resident.weather.noData')}
+          </dd>
+        </div>
+      </dl>
+
+      {travelNotice(result.forecast, today) && (
+        <p className="alert alert--warning with-icon weather__notice" role="note">
+          <TriangleAlert size={18} aria-hidden="true" />
+          <strong>{t('resident.weather.travelNotice')}</strong>
+        </p>
+      )}
+
+      {next.length > 0 && (
+        <>
+          <h3 className="weather__subtitle">{t('resident.weather.nextDays')}</h3>
+          <ul className="weather__days" aria-label={t('resident.weather.forecastList')}>
+            {next.map((day) => (
+              <ForecastDay key={day.date} day={day} name={dayName(day.date)} />
+            ))}
+          </ul>
+        </>
+      )}
+
+      <p className="muted small">{t('resident.weather.lastUpdated', { time: formatDateTime(result.fetchedAt) })}</p>
+      {result.offline && (
+        <p className="alert alert--warning with-icon small" role="status">
+          <CloudOff size={16} aria-hidden="true" />
+          <span>{t('resident.weather.offline')}</span>
+        </p>
+      )}
+    </>
+  )
+}
+
+function ForecastDay({ day, name }: { day: DayForecast; name: string }) {
+  const { t } = useTranslation()
+  const condition = weatherCondition(day.code)
+  return (
+    <li className="weather__day">
+      <strong>{name}</strong>
+      <WeatherIcon condition={condition} isDay size={28} />
+      <span>{t(`resident.weather.condition.${condition}`)}</span>
+      <span>
+        <span aria-hidden="true">{t('resident.weather.dayHighLow', { max: round(day.max), min: round(day.min) })}</span>
+        <span className="visually-hidden">
+          {t('resident.weather.dayHighLowLong', { max: round(day.max), min: round(day.min) })}
+        </span>
+      </span>
+      {day.rainChance != null && (
+        <span className="muted small">{t('resident.weather.dayRain', { value: round(day.rainChance) })}</span>
+      )}
+    </li>
+  )
+}
