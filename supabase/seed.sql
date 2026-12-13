@@ -58,7 +58,7 @@ $$;
 --   verified.resident@example.test -> approved, Barangay Dita (can report and vote)
 --   neighbor@example.test          -> approved, Barangay Ibabao
 -- Verification is set directly here as postgres; in the app it is set by an
--- admin through review_verification (ID verification phase).
+-- admin through review_verification (/admin/verifications).
 -------------------------------------------------------------------------------
 do $$
 declare
@@ -319,6 +319,21 @@ $$;
 update public.profiles set verification_status = 'approved'
 where id in ('00000000-0000-4000-8000-000000000006', '00000000-0000-4000-8000-000000000007',
              '00000000-0000-4000-8000-000000000008');
+
+-- The demo residents' (simulated) ID verifications: approved by the demo
+-- admin 30 days ago, so the images were already deleted after the 7-day
+-- limit. Only the ID type, the result, and the dates are kept.
+insert into public.id_verifications (user_id, id_type_id, status, submitted_at, reviewed_by, reviewed_at, images_purged_at)
+select d.id, d.id_type_id, 'approved', now() - interval '31 days',
+       '00000000-0000-4000-8000-000000000001', now() - interval '30 days', now() - interval '23 days'
+from (values
+  ('00000000-0000-4000-8000-000000000004'::uuid, 1::smallint),
+  ('00000000-0000-4000-8000-000000000005'::uuid, 2::smallint),
+  ('00000000-0000-4000-8000-000000000006'::uuid, 5::smallint),
+  ('00000000-0000-4000-8000-000000000007'::uuid, 1::smallint),
+  ('00000000-0000-4000-8000-000000000008'::uuid, 6::smallint)
+) as d (id, id_type_id)
+where not exists (select 1 from public.id_verifications v where v.user_id = d.id);
 
 -- Ana (Dita) follows Ibabao and Barangay 14; Jose (Ibabao) follows Dita and
 -- Barangay 14; Liza (Barangay 14) follows Dita and Ibabao.
