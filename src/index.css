@@ -2793,159 +2793,426 @@ ul.button-row {
 }
 
 /* ==========================================================================
-   Weather card (resident Home; Open-Meteo)
+   Weather card (top of the resident Home; Open-Meteo)
+   Row 1: a photo of Cuenca's hills with the greeting (h1, left) and the
+   current weather (right). Row 2: a white panel with the details and the
+   sliding forecast. The section (region "Weather in Cuenca") spans both
+   rows and lines up with the card's columns through subgrid, so the h1
+   stays outside the region while sharing the photo.
    ========================================================================== */
 .weather {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  grid-template-rows: minmax(11.5rem, auto) auto;
+  padding: 0;
+  overflow: hidden;
   overflow-wrap: break-word;
-  /* Photo of Cuenca's forested hills under a Pine (#344E41) tint, so
-     white text keeps at least 4.5:1 contrast over the brightest part of
-     the photo. The tint deepens smoothly towards the bottom (eased stops,
-     ending in a darker pine) so the photo fades into the card's base.
-     Decorative only (CSS background, not announced). */
-  border-color: var(--color-pine);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(52, 78, 65, 0.1);
+}
+
+/* The photo (decorative CSS only, not announced). The tint is darkest at
+   the left and right edges and at the bottom, where the white text sits,
+   so the text keeps WCAG AA contrast over the brightest sky; the middle
+   stays light so the hills show. */
+.weather::before {
+  content: '';
+  grid-row: 1;
+  grid-column: 1 / -1;
   background:
     linear-gradient(
-      to bottom,
-      rgba(52, 78, 65, 0.8) 0%,
-      rgba(52, 78, 65, 0.8) 30%,
-      rgba(48, 72, 60, 0.85) 55%,
-      rgba(42, 64, 53, 0.91) 78%,
-      rgba(36, 55, 45, 0.96) 100%
+      to right,
+      rgba(36, 55, 45, 0.84) 0%,
+      rgba(36, 55, 45, 0.62) 42%,
+      rgba(36, 55, 45, 0.62) 52%,
+      rgba(36, 55, 45, 0.84) 100%
     ),
-    url('/images/weather-cuenca.webp') center 35% / cover no-repeat,
+    linear-gradient(
+      to bottom,
+      rgba(36, 55, 45, 0.25) 0%,
+      rgba(36, 55, 45, 0) 35%,
+      rgba(36, 55, 45, 0) 50%,
+      rgba(36, 55, 45, 0.45) 100%
+    ),
+    url('/images/weather-cuenca.webp') center 40% / cover no-repeat,
     var(--color-pine);
-  color: #fff;
 }
 
-.weather .muted {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Boxes, alerts, and buttons inside the card stay light with dark text. */
-.weather .alert,
-.weather .button,
-.weather__facts > div,
-.weather__day {
-  color: var(--color-text);
-}
-
-.weather__facts > div .muted,
-.weather__facts dt,
-.weather__day .muted {
-  color: var(--color-muted);
-}
-
-.weather h2,
-.weather p {
+.weather__greeting {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  min-width: 0;
   margin: 0;
+  padding: 1rem 0.5rem 1.1rem 1.1rem;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.weather__hello {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.weather__name {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.weather__body {
+  grid-row: 1 / 3;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  min-width: 0;
 }
 
 .weather__now {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  max-width: 13rem;
+  padding: 1rem 1.1rem 1rem 0.5rem;
+  color: #fff;
+  text-align: right;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.weather p,
+.weather h2,
+.weather h3 {
+  margin: 0;
+}
+
+.weather__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.weather .weather__title {
+  margin-bottom: 0.25rem;
+}
+
+.weather__temp {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .weather__icon {
   flex: none;
   color: #fff;
-}
-
-.weather__now-text {
-  min-width: 0;
-}
-
-.weather__temp {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 .weather__condition {
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Facts: 2 columns on phones, 4 from tablets up. */
+.weather__feels {
+  font-size: 0.875rem;
+}
+
+.weather__panel {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.85rem;
+  /* Adds nothing to the column widths (the long forecast row would
+     otherwise widen the card); it still fills both columns. */
+  width: 0;
+  min-width: 100%;
+  padding: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Browsers without subgrid: the greeting and the current weather each sit
+   on a plain Pine band above the panel. */
+@supports not (grid-template-rows: subgrid) {
+  .weather {
+    display: block;
+  }
+
+  .weather::before {
+    display: none;
+  }
+
+  .weather__greeting,
+  .weather__now {
+    max-width: none;
+    background: var(--color-pine);
+    text-align: left;
+  }
+
+  .weather__greeting {
+    padding: 1rem 1.1rem 0.25rem;
+  }
+
+  .weather__now {
+    padding: 0.25rem 1.1rem 1rem;
+  }
+
+  .weather__temp {
+    justify-content: flex-start;
+  }
+}
+
+/* Details: 2 tiles per row on phones, 4 from tablets up. */
 .weather__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0.5rem 0 0;
+  gap: 0.6rem;
+  margin: 0;
 }
 
 .weather__facts > div {
   min-width: 0;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.94);
+  padding: 0.65rem 0.7rem;
+  border: 1px solid #e3e8da;
+  border-radius: 12px;
+  background: var(--color-primary-softer);
 }
 
 .weather__facts dt {
-  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
+.weather__fact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d9e2cc;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+}
+
 .weather__facts dd {
-  margin: 0.15rem 0 0;
-  font-size: 1.125rem;
-  font-weight: 700;
+  margin: 0.3rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 @media (min-width: 768px) {
+  .weather__greeting {
+    padding: 1.5rem 0.75rem 1.5rem 2rem;
+  }
+
+  .weather__name {
+    font-size: 2.5rem;
+  }
+
+  .weather__now {
+    max-width: 16rem;
+    padding: 1.5rem 2rem 1.5rem 0.75rem;
+  }
+
+  .weather__temp {
+    font-size: 3rem;
+  }
+
+  .weather__panel {
+    padding: 1.25rem 1.5rem;
+  }
+
   .weather__facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .weather__notice {
-  margin-top: 0.5rem;
   border-left: 4px solid #b26a00;
 }
 
+/* Sliding forecast (next 6 days). */
+.weather__forecast {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.weather__forecast-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
 .weather__subtitle {
-  margin: 0.75rem 0 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  color: var(--color-primary-dark);
+}
+
+.weather__slide-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.weather__slide-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-sage);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.weather__slide-button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.weather__slide-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.weather__slide-button:focus-visible,
+.weather__days:focus-visible {
+  outline: 3px solid var(--color-fern);
+  outline-offset: 2px;
 }
 
 .weather__days {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
+  /* Positioned, so the screen-reader-only text in the cards stays inside
+     the scrolling row instead of widening the page. */
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
   margin: 0;
-  padding: 0;
+  padding: 0.1rem 0.1rem 0.35rem;
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 14px;
 }
 
+.weather__days::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards grow to fill the row when all six fit (tablets and up). */
 .weather__day {
   display: flex;
+  flex: 1 0 6.75rem;
   flex-direction: column;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.2rem;
   min-width: 0;
-  padding: 0.5rem 0.25rem;
+  padding: 0.7rem 0.4rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  background: #fff;
   text-align: center;
   overflow-wrap: break-word;
-  hyphens: auto;
+  scroll-snap-align: start;
 }
 
-.weather__day svg {
+.weather__day-date,
+.weather__day-rain {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.weather__day-icon {
+  margin: 0.15rem 0;
   color: var(--color-primary);
 }
 
-/* Phones: smaller text so condition names fit three columns. */
-@media (max-width: 479px) {
-  .weather__day {
-    font-size: 0.875rem;
-  }
+.weather__day-condition {
+  min-height: 2.4em;
+  font-size: 0.8rem;
+  line-height: 1.2;
 }
 
-@media (max-width: 340px) {
-  .weather__days {
-    grid-template-columns: minmax(0, 1fr);
+.weather__day-temp {
+  font-weight: 700;
+}
+
+.weather__rain-bar {
+  width: 70%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e3e8da;
+}
+
+.weather__rain-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-fern);
+}
+
+/* Tomorrow stands out. */
+.weather__day--first {
+  border-color: var(--color-pine);
+  background: linear-gradient(to bottom, var(--color-hunter), var(--color-pine));
+  color: #fff;
+}
+
+.weather__day--first .weather__day-date,
+.weather__day--first .weather__day-rain,
+.weather__day--first .weather__day-icon {
+  color: #fff;
+}
+
+.weather__day--first .weather__rain-bar {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.weather__day--first .weather__rain-bar > span {
+  background: var(--color-cream);
+}
+
+.weather__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.weather__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--color-cream);
+  transition: width 0.2s;
+}
+
+.weather__dot--current {
+  width: 20px;
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather__dot {
+    transition: none;
   }
 }
 
@@ -3165,16 +3432,16 @@ ul.button-row {
   font-weight: 600;
 }
 
-/* Two report types: Home cards (above the weather card). */
+/* Two report types: Home cards, side by side (below the weather card). */
 .report-choices {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-@media (min-width: 600px) {
+@media (max-width: 299px) {
   .report-choices {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3203,6 +3470,30 @@ ul.button-row {
 .report-choice__hint {
   font-size: 0.9rem;
   overflow-wrap: break-word;
+}
+
+/* Phones: two narrow cards, so smaller text and padding. */
+@media (max-width: 599px) {
+  .report-choice {
+    gap: 0.3rem;
+    min-height: 0;
+    padding: 0.85rem;
+  }
+
+  .report-choice svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .report-choice__title {
+    font-size: 1.05rem;
+    line-height: 1.2;
+    hyphens: auto;
+  }
+
+  .report-choice__hint {
+    font-size: 0.8rem;
+  }
 }
 
 .report-choice--emergency {

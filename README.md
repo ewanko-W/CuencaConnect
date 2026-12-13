@@ -324,7 +324,7 @@ Newer Cloudflare dashboards offer only **Create application → From Git reposit
 | Voting: one secret vote per poll, which cannot be changed or withdrawn, while the poll is open; results (bars with counts and percentages) after voting or once the poll closes | `/app/polls/:id` | ID-verified residents with the current privacy notice |
 | Suggestion Box: a topic and a message (at most 5 a day), with an emergency reminder; the history of the resident's own suggestions with their status and the admin's reply | `/app/suggestions` | Sending: ID-verified residents with the current privacy notice; history: the author |
 | My participation (Home): the resident's own counts of reports sent, confirmations given, polls answered, and suggestions sent | `/app` | All residents (own activity only) |
-| Weather in Cuenca (on Home, below the two report cards): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and the next 3 days, for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
+| Weather in Cuenca (top of Home, with the greeting on a photo of Cuenca's hills; the two report cards follow side by side): current temperature, feels-like temperature, condition with an icon, humidity, wind, chance of rain, today's high and low, and a sliding forecast for the next 6 days (swipe, or the arrow buttons), for the Cuenca town centre; a travel notice when rain or wind is high; a link to PAGASA advisories and the Open-Meteo credit | `/app` | All residents |
 
 ### Command Center (`/admin`)
 | Feature | Route |
@@ -418,10 +418,12 @@ The card is informational only: it never creates alerts or reports. The same rul
 
 | Item | Rule |
 |---|---|
-| Request | `GET https://api.open-meteo.com/v1/forecast` (no API key, no cookies, no referrer) with `latitude`, `longitude` (2 decimals), `current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`, `daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`, `wind_speed_unit=kmh`, `timezone=Asia/Manila`, `forecast_days=5` |
+| Request | `GET https://api.open-meteo.com/v1/forecast` (no API key, no cookies, no referrer) with `latitude`, `longitude` (2 decimals), `current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day`, `daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`, `wind_speed_unit=kmh`, `timezone=Asia/Manila`, `forecast_days=7` (today and the next 6 days) |
 | Place | Always the Cuenca town centre (13.9094, 121.0503). The device location is never used. |
 | Condition | The WMO `weather_code` is mapped to 12 short labels (English and Filipino) and icons in `src/lib/weather/weather.ts` (`weatherCondition`). |
 | Chance of rain | Today's `precipitation_probability_max` |
+| Greeting | "Good Morning" (4:00 to 11:59), "Good Afternoon" (12:00 to 17:59), or "Good Evening", by the Manila clock (`src/lib/greeting.ts`), then the resident's display name. |
+| Next 6 days | A row that slides (scroll snap): "Tomorrow" first, then the weekday, date, condition, high and low, and chance of rain with a small bar. The arrow buttons ("Show earlier days", "Show later days") and position dots appear only when the days do not fit; the row can also be focused and scrolled with the keyboard; smooth scrolling is off with reduced motion. |
 | Cache | One entry in `localStorage` (`cc.weather.v2`), reused for 30 minutes; it holds only the forecast. "Last updated" shows when it was fetched. Entries from the earlier version (`cc.weather.v1`, `cc.weather.place`) are removed. |
 | Offline | If the request fails, saved weather up to 24 hours old is shown with an offline note; otherwise a friendly message with a retry button. |
 | Travel notice | "Weather may affect travel. Check official advisories." when today's chance of rain is 70% or more or the wind is 40 km/h or more. |

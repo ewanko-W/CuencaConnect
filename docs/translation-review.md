@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1594. Reviewed: 0.
+Strings: 1599. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -230,7 +230,9 @@ Strings: 1594. Reviewed: 0.
 | `resident.nav.urgent` | {{count}} urgent | {{count}} agaran |  |
 | `resident.nav.updates_one` | {{count}} new update | {{count}} bagong update |  |
 | `resident.nav.updates_other` | {{count}} new updates | {{count}} bagong update |  |
-| `resident.home.greeting` | Hello, {{name}} | Kumusta, {{name}} |  |
+| `resident.home.greetingPeriod.morning` | Good Morning, | Magandang Umaga, |  |
+| `resident.home.greetingPeriod.afternoon` | Good Afternoon, | Magandang Hapon, |  |
+| `resident.home.greetingPeriod.evening` | Good Evening, | Magandang Gabi, |  |
 | `resident.home.seeAllAlerts` | See all {{count}} alerts | Tingnan ang lahat ng {{count}} alerto |  |
 | `resident.home.waitingToSend` | {{count}} report(s) waiting to send. | {{count}} ulat ang naghihintay na maipadala. |  |
 | `resident.home.review` | Review | Suriin |  |
@@ -655,13 +657,13 @@ Strings: 1594. Reviewed: 0.
 | `resident.weather.humidity` | Humidity | Halumigmig |  |
 | `resident.weather.wind` | Wind | Hangin |  |
 | `resident.weather.windValue` | {{value}} km/h | {{value}} km/h |  |
-| `resident.weather.rainChance` | Chance of rain (today) | Tsansa ng ulan (ngayong araw) |  |
+| `resident.weather.rainChance` | Chance of rain | Tsansa ng ulan |  |
 | `resident.weather.percent` | {{value}}% | {{value}}% |  |
 | `resident.weather.highLow` | Today's high and low | Taas at baba ngayon |  |
 | `resident.weather.highLowValue` | {{max}}°C / {{min}}°C | {{max}}°C / {{min}}°C |  |
 | `resident.weather.noData` | Not available | Walang datos |  |
-| `resident.weather.nextDays` | Next 3 Days | Susunod na 3 Araw |  |
-| `resident.weather.forecastList` | 3-day forecast | Taya ng panahon sa 3 araw |  |
+| `resident.weather.nextDays` | Next 6 Days | Susunod na 6 na Araw |  |
+| `resident.weather.forecastList` | 6-day forecast | Taya ng panahon sa 6 na araw |  |
 | `resident.weather.dayHighLow` | {{max}}° / {{min}}° | {{max}}° / {{min}}° |  |
 | `resident.weather.dayHighLowLong` | High {{max}}°C, low {{min}}°C | Pinakamataas {{max}}°C, pinakamababa {{min}}°C |  |
 | `resident.weather.dayRain` | Rain {{value}}% | Ulan {{value}}% |  |
@@ -683,6 +685,9 @@ Strings: 1594. Reviewed: 0.
 | `resident.weather.condition.snow` | Snow | Niyebe |  |
 | `resident.weather.condition.thunderstorm` | Thunderstorm | Kulog at kidlat |  |
 | `resident.weather.condition.unknown` | Unknown | Hindi tiyak |  |
+| `resident.weather.tomorrow` | Tomorrow | Bukas |  |
+| `resident.weather.previousDays` | Show earlier days | Ipakita ang mga naunang araw |  |
+| `resident.weather.laterDays` | Show later days | Ipakita ang mga susunod na araw |  |
 | `resident.verify.title` | ID Verification | Beripikasyon ng ID |  |
 | `resident.verify.residentsOnly` | Only residents verify an ID. Staff and administrator accounts are created by the municipality. | Mga residente lamang ang nagpapaberipika ng ID. Ang munisipyo ang gumagawa ng mga account ng kawani at administrador. |  |
 | `resident.verify.sent` | Your ID was sent. You will be notified when it has been reviewed. | Naipadala na ang iyong ID. Aabisuhan ka kapag nasuri na ito. |  |

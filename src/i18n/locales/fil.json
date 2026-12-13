@@ -255,7 +255,11 @@
       "updates_other": "{{count}} bagong update"
     },
     "home": {
-      "greeting": "Kumusta, {{name}}",
+      "greetingPeriod": {
+        "morning": "Magandang Umaga,",
+        "afternoon": "Magandang Hapon,",
+        "evening": "Magandang Gabi,"
+      },
       "seeAllAlerts": "Tingnan ang lahat ng {{count}} alerto",
       "waitingToSend": "{{count}} ulat ang naghihintay na maipadala.",
       "review": "Suriin",
@@ -742,13 +746,13 @@
       "humidity": "Halumigmig",
       "wind": "Hangin",
       "windValue": "{{value}} km/h",
-      "rainChance": "Tsansa ng ulan (ngayong araw)",
+      "rainChance": "Tsansa ng ulan",
       "percent": "{{value}}%",
       "highLow": "Taas at baba ngayon",
       "highLowValue": "{{max}}°C / {{min}}°C",
       "noData": "Walang datos",
-      "nextDays": "Susunod na 3 Araw",
-      "forecastList": "Taya ng panahon sa 3 araw",
+      "nextDays": "Susunod na 6 na Araw",
+      "forecastList": "Taya ng panahon sa 6 na araw",
       "dayHighLow": "{{max}}° / {{min}}°",
       "dayHighLowLong": "Pinakamataas {{max}}°C, pinakamababa {{min}}°C",
       "dayRain": "Ulan {{value}}%",
@@ -771,7 +775,10 @@
         "snow": "Niyebe",
         "thunderstorm": "Kulog at kidlat",
         "unknown": "Hindi tiyak"
-      }
+      },
+      "tomorrow": "Bukas",
+      "previousDays": "Ipakita ang mga naunang araw",
+      "laterDays": "Ipakita ang mga susunod na araw"
     },
     "verify": {
       "title": "Beripikasyon ng ID",

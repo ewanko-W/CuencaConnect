@@ -400,15 +400,22 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
 - Text wraps inside its container at 360 px, 768 px, and 1280 px widths.
 - Data Privacy Act: collect only what is needed. No real personal data
   in seed data.
-- Resident Home order: the two report cards (Report an Emergency, Report
-  a Community Issue), then the weather card.
-- Weather card (below the report cards on the resident Home, informational only,
-  never creates alerts): Open-Meteo, no key, always for the Cuenca town
+- Resident Home order: the weather card (with the greeting), then the two
+  report cards side by side (Report an Emergency, Report a Community
+  Issue; two columns at every width from 300 px).
+- Weather card (top of the resident Home, informational only, never
+  creates alerts): a photo header with the greeting h1 ("Good Morning /
+  Afternoon / Evening," by the Manila clock, then the display name;
+  outside the "Weather in Cuenca" region) and the current weather, then a
+  white panel with humidity, wind, chance of rain, today's high and low,
+  the travel notice, and a sliding "Next 6 Days" forecast (arrow buttons
+  and dots only when the days do not fit; reduced motion respected).
+  Open-Meteo (forecast_days=7), no key, always for the Cuenca town
   centre (the device location is never used), cached 30 minutes in
   localStorage (cc.weather.v2). Credit "Weather data by Open-Meteo.com"
-  and a PAGASA link. Background: a photo of Cuenca's hills
-  (public/images/weather-cuenca.webp, no metadata, precached) under a
-  Pine tint, decorative CSS only; text on it is white with AA contrast.
+  and a PAGASA link. Photo: public/images/weather-cuenca.webp (no
+  metadata, precached) under a Pine tint, decorative CSS only; the white
+  text on it keeps AA contrast over the brightest pixel.
 - Headings, navigation labels, and button labels use Title Case (APA 7)
   in English and Filipino: src/i18n/titleCase.ts; the guard test
   src/test/title-case.test.ts checks every such label. Minor words of

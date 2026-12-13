@@ -255,7 +255,11 @@
       "updates_other": "{{count}} new updates"
     },
     "home": {
-      "greeting": "Hello, {{name}}",
+      "greetingPeriod": {
+        "morning": "Good Morning,",
+        "afternoon": "Good Afternoon,",
+        "evening": "Good Evening,"
+      },
       "seeAllAlerts": "See all {{count}} alerts",
       "waitingToSend": "{{count}} report(s) waiting to send.",
       "review": "Review",
@@ -742,13 +746,13 @@
       "humidity": "Humidity",
       "wind": "Wind",
       "windValue": "{{value}} km/h",
-      "rainChance": "Chance of rain (today)",
+      "rainChance": "Chance of rain",
       "percent": "{{value}}%",
       "highLow": "Today's high and low",
       "highLowValue": "{{max}}°C / {{min}}°C",
       "noData": "Not available",
-      "nextDays": "Next 3 Days",
-      "forecastList": "3-day forecast",
+      "nextDays": "Next 6 Days",
+      "forecastList": "6-day forecast",
       "dayHighLow": "{{max}}° / {{min}}°",
       "dayHighLowLong": "High {{max}}°C, low {{min}}°C",
       "dayRain": "Rain {{value}}%",
@@ -771,7 +775,10 @@
         "snow": "Snow",
         "thunderstorm": "Thunderstorm",
         "unknown": "Unknown"
-      }
+      },
+      "tomorrow": "Tomorrow",
+      "previousDays": "Show earlier days",
+      "laterDays": "Show later days"
     },
     "verify": {
       "title": "ID Verification",
