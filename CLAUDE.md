@@ -314,9 +314,14 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   contacts in src/lib/directory/emergencyContacts.ts, from the municipal
   poster: BFP (043) 740 6367 / 0998 396 0089, PNP (043) 342 1887 /
   +63 915 954 7571, LDRRMO +63 917 834 2607, Medicare (Martin Marasigan
-  District Hospital) (043) 740 1381. DirectoryPage shows only these four
-  (no 911 card, offices, or other contacts); EmergencyHotlines keeps 911
-  first. Every number is a tel: link (telHref). The offices table and
+  District Hospital) (043) 740 1381. DirectoryPage ("Emergency
+  Hotlines", also the top-bar label) shows only these four (no offices or
+  other contacts), each in its poster colour with a generic lucide icon
+  (no office logos: no permission), every number a tel: link (telHref)
+  with a Copy button (hidden without the Clipboard API), then a 911
+  backup line, "When You Call, Tell Them" (3 steps), the source, and
+  EMERGENCY_CONTACTS_VERIFIED_ON ("Numbers last verified"; update it when
+  rechecked). EmergencyHotlines keeps 911 first. The offices table and
   directory_contacts are unchanged (routing and /admin/directory).
 - civic-media is a public-read bucket that only admins write to
   (announcements/, projects/, project-updates/). Photos must not show

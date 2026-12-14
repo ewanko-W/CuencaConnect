@@ -20,6 +20,9 @@ export interface EmergencyContact {
   numbers: readonly string[]
 }
 
+/** Date (Manila) the numbers were last checked against the poster. Update it when they are rechecked. */
+export const EMERGENCY_CONTACTS_VERIFIED_ON = '2026-12-14'
+
 export const EMERGENCY_CONTACTS: readonly EmergencyContact[] = [
   {
     id: 'bfp',

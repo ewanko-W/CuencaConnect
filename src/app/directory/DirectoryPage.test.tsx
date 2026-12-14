@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import i18n from '../../i18n'
 import { authAs, renderWithAuth } from '../../test/renderWithAuth'
@@ -11,7 +12,7 @@ describe('DirectoryPage', () => {
   it('lists exactly the four official emergency contacts, in poster order', async () => {
     renderWithAuth('/app/directory', authAs('resident'))
     const list = await screen.findByRole('list', { name: 'Emergency contacts' })
-    const items = within(list).getAllByRole('listitem')
+    const items = within(list).getAllByRole('listitem').filter((item) => item.parentElement === list)
     expect(items.map((item) => within(item).getByText(/^(BFP|PNP|LDRRMO|Medicare)$/).textContent)).toEqual([
       'BFP',
       'PNP',
@@ -19,8 +20,8 @@ describe('DirectoryPage', () => {
       'Medicare',
     ])
     expect(within(list).getByText('Martin Marasigan District Hospital')).toBeInTheDocument()
-    // No 911 card, other offices, or other contacts.
-    expect(screen.queryByText(/911/)).not.toBeInTheDocument()
+    // No other offices or other contacts; 911 is not one of the list entries.
+    expect(within(list).queryByText(/911/)).not.toBeInTheDocument()
     expect(screen.queryByText(/MDRRMO|MHO|MEO|MENRO/)).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Other Contacts' })).not.toBeInTheDocument()
   })
@@ -39,7 +40,26 @@ describe('DirectoryPage', () => {
       ['Call PNP at +63 915 954 7571', 'tel:+639159547571'],
       ['Call LDRRMO at +63 917 834 2607', 'tel:+639178342607'],
       ['Call Medicare at (043) 740 1381', 'tel:0437401381'],
+      ['Call the National Emergency Hotline, 911', 'tel:911'],
     ])
+  })
+
+  it('copies a number and announces it', async () => {
+    const user = userEvent.setup()
+    renderWithAuth('/app/directory', authAs('resident'))
+    await user.click(await screen.findByRole('button', { name: 'Copy the PNP number +63 915 954 7571' }))
+    expect(await navigator.clipboard.readText()).toBe('+63 915 954 7571')
+    expect(screen.getByRole('status')).toHaveTextContent('+63 915 954 7571 copied.')
+    expect(screen.getByRole('button', { name: 'Copy the PNP number +63 915 954 7571' })).toHaveTextContent('Copied')
+  })
+
+  it('shows what to say, the 911 backup, the source, and the last verified date', async () => {
+    renderWithAuth('/app/directory', authAs('resident'))
+    const tips = await screen.findByRole('region', { name: 'When You Call, Tell Them' })
+    expect(within(tips).getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getByText(/If a local line is busy/)).toBeInTheDocument()
+    expect(screen.getByText(/BFP Riva Cuenca FS/)).toBeInTheDocument()
+    expect(screen.getByText('Numbers last verified: December 14, 2026.')).toBeInTheDocument()
   })
 
   it('shows the roles in Filipino and keeps the names untranslated', async () => {

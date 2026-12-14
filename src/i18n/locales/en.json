@@ -247,7 +247,7 @@
       "myReports": "My Reports",
       "map": "Map",
       "alerts": "Alerts",
-      "hotlines": "Hotlines and Offices",
+      "hotlines": "Emergency Hotlines",
       "profile": "Profile",
       "unsent": "{{count}} unsent",
       "urgent": "{{count}} urgent",
@@ -532,11 +532,11 @@
       "forOther": "For other barangays"
     },
     "directory": {
-      "title": "Hotlines and Offices",
+      "title": "Emergency Hotlines",
       "intro": "Official emergency numbers of Cuenca, Batangas. Tap a number to call.",
       "listLabel": "Emergency contacts",
       "callNumber": "Call {{name}} at {{number}}",
-      "sourceNote": "Source: Cuenca, Batangas Emergency Contacts poster.",
+      "sourceNote": "Source: the Cuenca, Batangas Emergency Contacts poster shared by BFP Riva Cuenca FS.",
       "roles": {
         "fire": "Fire",
         "police": "Police",
@@ -550,7 +550,21 @@
         "health": "Health",
         "utility": "Utilities",
         "other": "Other"
-      }
+      },
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyLabel": "Copy the {{name}} number {{number}}",
+      "copiedStatus": "{{number}} copied.",
+      "backup": "If a local line is busy or does not answer, call the National Emergency Hotline.",
+      "backupCall": "Call the National Emergency Hotline, 911",
+      "tellThem": {
+        "title": "When You Call, Tell Them",
+        "where": "Where you are: your barangay and the nearest landmark.",
+        "what": "What happened: for example, a fire, a crash, or a flood.",
+        "hurt": "Whether anyone is hurt or trapped, and how many.",
+        "stay": "Stay calm and do not hang up until they tell you to."
+      },
+      "lastVerified": "Numbers last verified: {{date}}."
     },
     "consentUpdate": {
       "title": "Updated Privacy Notice",
@@ -1632,7 +1646,7 @@
     },
     "directory": {
       "title": "Directory",
-      "intro": "Edit the offices used for routing and the other contacts. Residents’ Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries.",
+      "intro": "Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries.",
       "officesTitle": "Responding Offices",
       "officesIntro": "Offices receive routed reports. Their code and report type are used for routing and cannot be changed here.",
       "officesLabel": "Responding offices",

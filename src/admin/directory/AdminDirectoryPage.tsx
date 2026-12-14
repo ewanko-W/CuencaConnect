@@ -22,7 +22,7 @@ function errorText(err: unknown): string {
 }
 
 /**
- * /admin/directory: edits the resident directory (Hotlines and Offices).
+ * /admin/directory: edits the resident directory (Emergency Hotlines).
  * Offices are edited only through update_office (name, hotline, contact
  * information, active); their code and report type are shown read-only
  * because routing depends on them. Other contacts (directory_contacts) are

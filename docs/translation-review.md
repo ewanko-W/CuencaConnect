@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1594. Reviewed: 0.
+Strings: 1606. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -224,7 +224,7 @@ Strings: 1594. Reviewed: 0.
 | `resident.nav.myReports` | My Reports | Aking mga Ulat |  |
 | `resident.nav.map` | Map | Mapa |  |
 | `resident.nav.alerts` | Alerts | Mga Alerto |  |
-| `resident.nav.hotlines` | Hotlines and Offices | Mga Hotline at Opisina |  |
+| `resident.nav.hotlines` | Emergency Hotlines | Mga Emergency Hotline |  |
 | `resident.nav.profile` | Profile | Profile |  |
 | `resident.nav.unsent` | {{count}} unsent | {{count}} hindi pa naipapadala |  |
 | `resident.nav.urgent` | {{count}} urgent | {{count}} agaran |  |
@@ -461,11 +461,11 @@ Strings: 1594. Reviewed: 0.
 | `resident.alerts.mine` | My Barangays | Aking mga Barangay |  |
 | `resident.alerts.all` | All of Cuenca | Buong Cuenca |  |
 | `resident.alerts.forOther` | For other barangays | Para sa ibang barangay |  |
-| `resident.directory.title` | Hotlines and Offices | Mga Hotline at Opisina |  |
+| `resident.directory.title` | Emergency Hotlines | Mga Emergency Hotline |  |
 | `resident.directory.intro` | Official emergency numbers of Cuenca, Batangas. Tap a number to call. | Mga opisyal na emergency number ng Cuenca, Batangas. I-tap ang numero para tumawag. |  |
 | `resident.directory.listLabel` | Emergency contacts | Mga emergency contact |  |
 | `resident.directory.callNumber` | Call {{name}} at {{number}} | Tawagan ang {{name}} sa {{number}} |  |
-| `resident.directory.sourceNote` | Source: Cuenca, Batangas Emergency Contacts poster. | Pinagmulan: poster ng Cuenca, Batangas Emergency Contacts. |  |
+| `resident.directory.sourceNote` | Source: the Cuenca, Batangas Emergency Contacts poster shared by BFP Riva Cuenca FS. | Pinagmulan: ang poster ng Cuenca, Batangas Emergency Contacts na ibinahagi ng BFP Riva Cuenca FS. |  |
 | `resident.directory.roles.fire` | Fire | Sunog |  |
 | `resident.directory.roles.police` | Police | Pulis |  |
 | `resident.directory.roles.disaster` | Disaster | Sakuna |  |
@@ -476,6 +476,18 @@ Strings: 1594. Reviewed: 0.
 | `resident.directory.categories.health` | Health | Kalusugan |  |
 | `resident.directory.categories.utility` | Utilities | Mga Utility |  |
 | `resident.directory.categories.other` | Other | Iba Pa |  |
+| `resident.directory.copy` | Copy | Kopyahin |  |
+| `resident.directory.copied` | Copied | Nakopya |  |
+| `resident.directory.copyLabel` | Copy the {{name}} number {{number}} | Kopyahin ang numero ng {{name}} na {{number}} |  |
+| `resident.directory.copiedStatus` | {{number}} copied. | Nakopya ang {{number}}. |  |
+| `resident.directory.backup` | If a local line is busy or does not answer, call the National Emergency Hotline. | Kung abala o walang sumasagot sa lokal na linya, tawagan ang Pambansang Emergency Hotline. |  |
+| `resident.directory.backupCall` | Call the National Emergency Hotline, 911 | Tawagan ang Pambansang Emergency Hotline, 911 |  |
+| `resident.directory.tellThem.title` | When You Call, Tell Them | Kapag Tumawag Ka, Sabihin Ito |  |
+| `resident.directory.tellThem.where` | Where you are: your barangay and the nearest landmark. | Kung nasaan ka: ang iyong barangay at ang pinakamalapit na palatandaan. |  |
+| `resident.directory.tellThem.what` | What happened: for example, a fire, a crash, or a flood. | Kung ano ang nangyari: halimbawa, sunog, banggaan, o baha. |  |
+| `resident.directory.tellThem.hurt` | Whether anyone is hurt or trapped, and how many. | Kung may nasaktan o naipit, at kung ilan sila. |  |
+| `resident.directory.tellThem.stay` | Stay calm and do not hang up until they tell you to. | Manatiling kalmado at huwag ibaba ang tawag hangga’t hindi nila sinasabi. |  |
+| `resident.directory.lastVerified` | Numbers last verified: {{date}}. | Huling sinuri ang mga numero: {{date}}. |  |
 | `resident.consentUpdate.title` | Updated Privacy Notice | Na-update na Abiso sa Privacy |  |
 | `resident.consentUpdate.intro` | We changed how CuencaConnect shares report information. Please read the updated notice and accept it to keep using the app. | Binago namin kung paano ibinabahagi ng CuencaConnect ang impormasyon ng mga ulat. Basahin at tanggapin ang na-update na abiso para patuloy na magamit ang app. |  |
 | `resident.consentUpdate.changes` | What changed: the map shows the exact pin of non-sensitive reports in your barangays (medical and crime reports show only the barangay); reports may include a short video; and you can follow barangays and turn on notifications. | Ano ang nagbago: ipinapakita ng mapa ang eksaktong pin ng mga ulat na hindi sensitibo sa iyong mga barangay (barangay lamang ang ipinapakita para sa mga ulat na medikal at krimen); maaaring may kasamang maikling video ang mga ulat; at maaari kang sumubaybay ng mga barangay at mag-on ng mga abiso. |  |
@@ -1429,7 +1441,7 @@ Strings: 1594. Reviewed: 0.
 | `admin.idTypes.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
 | `admin.idTypes.duplicate` | An ID type with this name already exists. | Mayroon nang uri ng ID na may ganitong pangalan. |  |
 | `admin.directory.title` | Directory | Direktoryo |  |
-| `admin.directory.intro` | Edit the offices used for routing and the other contacts. Residents’ Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries. | I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, LDRRMO, Medicare), hindi ang mga ito. |  |
+| `admin.directory.intro` | Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries. | I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, LDRRMO, Medicare), hindi ang mga ito. |  |
 | `admin.directory.officesTitle` | Responding Offices | Mga Tumutugong Opisina |  |
 | `admin.directory.officesIntro` | Offices receive routed reports. Their code and report type are used for routing and cannot be changed here. | Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito. |  |
 | `admin.directory.officesLabel` | Responding offices | Mga tumutugong opisina |  |

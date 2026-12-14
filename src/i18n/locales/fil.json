@@ -247,7 +247,7 @@
       "myReports": "Aking mga Ulat",
       "map": "Mapa",
       "alerts": "Mga Alerto",
-      "hotlines": "Mga Hotline at Opisina",
+      "hotlines": "Mga Emergency Hotline",
       "profile": "Profile",
       "unsent": "{{count}} hindi pa naipapadala",
       "urgent": "{{count}} agaran",
@@ -532,11 +532,11 @@
       "forOther": "Para sa ibang barangay"
     },
     "directory": {
-      "title": "Mga Hotline at Opisina",
+      "title": "Mga Emergency Hotline",
       "intro": "Mga opisyal na emergency number ng Cuenca, Batangas. I-tap ang numero para tumawag.",
       "listLabel": "Mga emergency contact",
       "callNumber": "Tawagan ang {{name}} sa {{number}}",
-      "sourceNote": "Pinagmulan: poster ng Cuenca, Batangas Emergency Contacts.",
+      "sourceNote": "Pinagmulan: ang poster ng Cuenca, Batangas Emergency Contacts na ibinahagi ng BFP Riva Cuenca FS.",
       "roles": {
         "fire": "Sunog",
         "police": "Pulis",
@@ -550,7 +550,21 @@
         "health": "Kalusugan",
         "utility": "Mga Utility",
         "other": "Iba Pa"
-      }
+      },
+      "copy": "Kopyahin",
+      "copied": "Nakopya",
+      "copyLabel": "Kopyahin ang numero ng {{name}} na {{number}}",
+      "copiedStatus": "Nakopya ang {{number}}.",
+      "backup": "Kung abala o walang sumasagot sa lokal na linya, tawagan ang Pambansang Emergency Hotline.",
+      "backupCall": "Tawagan ang Pambansang Emergency Hotline, 911",
+      "tellThem": {
+        "title": "Kapag Tumawag Ka, Sabihin Ito",
+        "where": "Kung nasaan ka: ang iyong barangay at ang pinakamalapit na palatandaan.",
+        "what": "Kung ano ang nangyari: halimbawa, sunog, banggaan, o baha.",
+        "hurt": "Kung may nasaktan o naipit, at kung ilan sila.",
+        "stay": "Manatiling kalmado at huwag ibaba ang tawag hangga’t hindi nila sinasabi."
+      },
+      "lastVerified": "Huling sinuri ang mga numero: {{date}}."
     },
     "consentUpdate": {
       "title": "Na-update na Abiso sa Privacy",
