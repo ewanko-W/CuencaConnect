@@ -309,8 +309,15 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   office picker or routing. Signed-in users read active rows; admins read
   all and write only through save_directory_contact,
   set_directory_contact_active, and delete_directory_contact (audited).
-  DirectoryPage shows the 911 card first, then the offices, then these
-  contacts; every number is a tel: link (telHref).
+- Resident Hotlines page (DirectoryPage) and the Call a Hotline section
+  (EmergencyHotlines) list only the official Cuenca, Batangas emergency
+  contacts in src/lib/directory/emergencyContacts.ts, from the municipal
+  poster: BFP (043) 740 6367 / 0998 396 0089, PNP (043) 342 1887 /
+  +63 915 954 7571, LDRRMO +63 917 834 2607, Medicare (Martin Marasigan
+  District Hospital) (043) 740 1381. DirectoryPage shows only these four
+  (no 911 card, offices, or other contacts); EmergencyHotlines keeps 911
+  first. Every number is a tel: link (telHref). The offices table and
+  directory_contacts are unchanged (routing and /admin/directory).
 - civic-media is a public-read bucket that only admins write to
   (announcements/, projects/, project-updates/). Photos must not show
   faces or personal data; the forms warn about this.

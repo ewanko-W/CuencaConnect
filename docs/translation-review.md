@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1599. Reviewed: 0.
+Strings: 1594. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -389,7 +389,6 @@ Strings: 1599. Reviewed: 0.
 | `resident.report.hotlines.national` | National Emergency Hotline | Pambansang Emergency Hotline |  |
 | `resident.report.hotlines.call` | Call {{name}}, {{number}} | Tawagan ang {{name}}, {{number}} |  |
 | `resident.report.hotlines.allHotlines` | See All Hotlines | Tingnan ang Lahat ng Hotline |  |
-| `resident.report.hotlines.unavailable` | Office hotlines could not be loaded. Call 911 or open the hotline list. | Hindi ma-load ang mga hotline ng tanggapan. Tumawag sa 911 o buksan ang listahan ng hotline. |  |
 | `resident.report.urgent.title` | Your Report Was Marked as Urgent | Minarkahang Kagyat ang Iyong Ulat |  |
 | `resident.report.urgent.body` | Your report was marked as urgent. If this is an emergency, call a hotline now. | Minarkahang kagyat ang iyong ulat. Kung ito ay emergency, tumawag agad sa hotline. |  |
 | `resident.geo.denied` | Location permission was denied. Drag the pin or tap the map to set the location. | Hindi pinahintulutan ang lokasyon. I-drag ang pin o pindutin ang mapa para itakda ang lokasyon. |  |
@@ -463,18 +462,14 @@ Strings: 1599. Reviewed: 0.
 | `resident.alerts.all` | All of Cuenca | Buong Cuenca |  |
 | `resident.alerts.forOther` | For other barangays | Para sa ibang barangay |  |
 | `resident.directory.title` | Hotlines and Offices | Mga Hotline at Opisina |  |
-| `resident.directory.emergency` | National Emergency Hotline | Pambansang Emergency Hotline |  |
-| `resident.directory.emergencyServices` | police, fire, medical | pulis, bumbero, medikal |  |
-| `resident.directory.loading` | Loading offices… | Nilo-load ang mga opisina… |  |
-| `resident.directory.listLabel` | Municipal offices | Mga opisina ng munisipyo |  |
-| `resident.directory.call` | Call {{name}} | Tawagan ang {{name}} |  |
-| `resident.directory.noHotline` | No hotline listed | Walang nakalistang hotline |  |
-| `resident.directory.sampleNote` | Prototype: the office numbers are sample data, not real hotlines. | Prototype: sample na datos lamang ang mga numero ng opisina, hindi tunay na mga hotline. |  |
-| `resident.directory.hours` | Hours: {{hours}} | Oras: {{hours}} |  |
-| `resident.directory.servicesLink` | Services | Mga serbisyo |  |
-| `resident.directory.servicesLinkLabel` | Services of {{name}} | Mga serbisyo ng {{name}} |  |
-| `resident.directory.contactsTitle` | Other Contacts | Iba Pang Contact |  |
-| `resident.directory.contactsLabel` | Other contacts | Iba pang contact |  |
+| `resident.directory.intro` | Official emergency numbers of Cuenca, Batangas. Tap a number to call. | Mga opisyal na emergency number ng Cuenca, Batangas. I-tap ang numero para tumawag. |  |
+| `resident.directory.listLabel` | Emergency contacts | Mga emergency contact |  |
+| `resident.directory.callNumber` | Call {{name}} at {{number}} | Tawagan ang {{name}} sa {{number}} |  |
+| `resident.directory.sourceNote` | Source: Cuenca, Batangas Emergency Contacts poster. | Pinagmulan: poster ng Cuenca, Batangas Emergency Contacts. |  |
+| `resident.directory.roles.fire` | Fire | Sunog |  |
+| `resident.directory.roles.police` | Police | Pulis |  |
+| `resident.directory.roles.disaster` | Disaster | Sakuna |  |
+| `resident.directory.roles.medical` | Medical | Medikal |  |
 | `resident.directory.categories.emergency` | Emergency | Emergency |  |
 | `resident.directory.categories.government` | Government | Pamahalaan |  |
 | `resident.directory.categories.barangay` | Barangay | Barangay |  |
@@ -1434,7 +1429,7 @@ Strings: 1599. Reviewed: 0.
 | `admin.idTypes.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
 | `admin.idTypes.duplicate` | An ID type with this name already exists. | Mayroon nang uri ng ID na may ganitong pangalan. |  |
 | `admin.directory.title` | Directory | Direktoryo |  |
-| `admin.directory.intro` | Edit the hotlines and contact details residents see under Hotlines and Offices. The 911 card is always shown. | I-edit ang mga hotline at detalye ng pakikipag-ugnayan na nakikita ng mga residente sa Mga Hotline at Opisina. Laging ipinapakita ang card ng 911. |  |
+| `admin.directory.intro` | Edit the offices used for routing and the other contacts. Residents’ Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries. | I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, LDRRMO, Medicare), hindi ang mga ito. |  |
 | `admin.directory.officesTitle` | Responding Offices | Mga Tumutugong Opisina |  |
 | `admin.directory.officesIntro` | Offices receive routed reports. Their code and report type are used for routing and cannot be changed here. | Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito. |  |
 | `admin.directory.officesLabel` | Responding offices | Mga tumutugong opisina |  |

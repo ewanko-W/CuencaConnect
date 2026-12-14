@@ -999,6 +999,25 @@ a {
   flex-shrink: 0;
 }
 
+/* Official emergency contacts: one tappable button per number. */
+.emergency-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.emergency-contact > * {
+  min-width: 0;
+}
+
+.emergency-contact__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Admin directory (/admin/directory) */
 .wrap-anywhere {
   overflow-wrap: anywhere;

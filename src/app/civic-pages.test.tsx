@@ -195,10 +195,4 @@ describe("Citizen's Charter", () => {
     expect(screen.getByRole('link', { name: 'Call 0900 000 0002' })).toHaveAttribute('href', 'tel:09000000002')
     expect(screen.getByText('Monday to Friday, 8:00 AM to 5:00 PM')).toBeInTheDocument()
   })
-
-  it('the directory links each office to its services', async () => {
-    renderWithAuth('/app/directory', authAs('resident'))
-    expect(await screen.findByRole('link', { name: `Services of ${OFFICE.name}` })).toHaveAttribute('href', '/app/services?office=2')
-    expect(screen.getByText(`Hours: ${OFFICE.office_hours}`)).toBeInTheDocument()
-  })
 })

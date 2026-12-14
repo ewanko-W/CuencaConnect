@@ -94,7 +94,7 @@ describe('ReportDetailPage', () => {
     expect(within(advice).getByRole('link', { name: /National Emergency Hotline, 911/ })).toHaveAttribute('href', 'tel:911')
     expect(await within(advice).findByRole('link', { name: /Call Bureau of Fire Protection/ })).toHaveAttribute(
       'href',
-      'tel:0430000002',
+      'tel:0437406367',
     )
     expect(screen.getByText('Community Issue')).toBeInTheDocument()
   })
