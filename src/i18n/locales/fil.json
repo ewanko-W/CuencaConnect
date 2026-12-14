@@ -1646,7 +1646,7 @@
     },
     "directory": {
       "title": "Direktoryo",
-      "intro": "I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, LDRRMO, Medicare), hindi ang mga ito.",
+      "intro": "I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, MDRRMO, Medicare), hindi ang mga ito.",
       "officesTitle": "Mga Tumutugong Opisina",
       "officesIntro": "Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito.",
       "officesLabel": "Mga tumutugong opisina",

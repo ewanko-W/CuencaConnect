@@ -6,7 +6,7 @@ import { EMERGENCY_CONTACTS } from '../../lib/directory/emergencyContacts'
 
 /**
  * One-tap calls to 911 and the official Cuenca, Batangas emergency contacts
- * (BFP, PNP, LDRRMO, Medicare; the first number of each). The list is fixed
+ * (BFP, PNP, MDRRMO, Medicare; the first number of each). The list is fixed
  * in the app, so it also works offline.
  */
 export function EmergencyHotlines() {

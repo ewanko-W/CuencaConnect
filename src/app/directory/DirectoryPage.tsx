@@ -23,7 +23,7 @@ const TELL_THEM_STEPS = ['where', 'what', 'hurt'] as const
 
 /**
  * The Hotlines page: the four official Cuenca, Batangas emergency contacts
- * (BFP, PNP, LDRRMO, Medicare), each number a one-tap tel: link with a Copy
+ * (BFP, PNP, MDRRMO, Medicare), each number a one-tap tel: link with a Copy
  * button, what to say when calling, 911 as the backup, and the source with
  * the date the numbers were last checked. The list is fixed in the app, so
  * the page also works offline.

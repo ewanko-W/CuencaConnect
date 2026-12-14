@@ -82,7 +82,7 @@ describe('Emergency Report form (/app/report/emergency)', () => {
       .getAllByRole('link')
       .filter((link) => link.getAttribute('href')?.startsWith('tel:'))
       .map((link) => link.getAttribute('href'))
-    // BFP, PNP, LDRRMO, Medicare: the first number of each, from the official poster.
+    // BFP, PNP, MDRRMO, Medicare: the first number of each, from the official poster.
     expect(calls).toEqual(['tel:911', 'tel:0437406367', 'tel:0433421887', 'tel:+639178342607', 'tel:0437401381'])
     expect(within(section).getByRole('link', { name: 'See All Hotlines' })).toHaveAttribute('href', '/app/directory')
   })

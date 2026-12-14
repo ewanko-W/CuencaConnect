@@ -313,7 +313,7 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   (EmergencyHotlines) list only the official Cuenca, Batangas emergency
   contacts in src/lib/directory/emergencyContacts.ts, from the municipal
   poster: BFP (043) 740 6367 / 0998 396 0089, PNP (043) 342 1887 /
-  +63 915 954 7571, LDRRMO +63 917 834 2607, Medicare (Martin Marasigan
+  +63 915 954 7571, MDRRMO +63 917 834 2607, Medicare (Martin Marasigan
   District Hospital) (043) 740 1381. DirectoryPage ("Emergency
   Hotlines", also the top-bar label) shows only these four (no offices or
   other contacts), each in its poster colour with a generic lucide icon
