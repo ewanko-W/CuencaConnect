@@ -39,9 +39,9 @@ export const EMERGENCY_CONTACTS: readonly EmergencyContact[] = [
     numbers: ['(043) 342 1887', '+63 915 954 7571'],
   },
   {
-    id: 'ldrrmo',
-    code: 'LDRRMO',
-    name: 'Local Disaster Risk Reduction and Management Office - Cuenca',
+    id: 'mdrrmo',
+    code: 'MDRRMO',
+    name: 'Municipal Disaster Risk Reduction and Management Office - Cuenca',
     role: 'disaster',
     numbers: ['+63 917 834 2607'],
   },

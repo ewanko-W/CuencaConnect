@@ -1,4 +1,4 @@
-import { Check, Copy, Flame, HeartPulse, PhoneCall, Phone, ShieldCheck, Siren, Waves, type LucideIcon } from 'lucide-react'
+import { Check, Copy, Flame, HeartPulse, PhoneCall, Phone, ShieldCheck, Waves, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -23,8 +23,8 @@ const TELL_THEM_STEPS = ['where', 'what', 'hurt'] as const
 
 /**
  * The Hotlines page: the four official Cuenca, Batangas emergency contacts
- * (BFP, PNP, LDRRMO, Medicare), each number a one-tap tel: link with a Copy
- * button, what to say when calling, 911 as the backup, and the source with
+ * (BFP, PNP, MDRRMO, Medicare), each number a one-tap tel: link with a Copy
+ * button, what to say when calling, and the source with
  * the date the numbers were last checked. The list is fixed in the app, so
  * the page also works offline.
  */
@@ -93,19 +93,6 @@ export function DirectoryPage() {
       <p className="visually-hidden" role="status">
         {copied ? t('resident.directory.copiedStatus', { number: copied }) : ''}
       </p>
-
-      <div className="card hotlines-backup">
-        <Siren size={22} aria-hidden="true" className="hotlines-backup__icon" />
-        <p>{t('resident.directory.backup')}</p>
-        <a
-          className="button button--small hotlines-backup__call"
-          href="tel:911"
-          aria-label={t('resident.directory.backupCall')}
-        >
-          <Phone size={16} aria-hidden="true" />
-          911
-        </a>
-      </div>
 
       <section className="card stack hotlines-tips" aria-labelledby="hotlines-tips-title">
         <h2 id="hotlines-tips-title">{t('resident.directory.tellThem.title')}</h2>

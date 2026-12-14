@@ -1169,34 +1169,6 @@ a {
   }
 }
 
-.hotlines-backup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  border-color: var(--color-critical);
-  background: var(--color-error-bg);
-}
-
-.hotlines-backup p {
-  flex: 1 1 12rem;
-  min-width: 0;
-  margin: 0;
-}
-
-.hotlines-backup__icon {
-  flex-shrink: 0;
-  color: var(--color-critical);
-}
-
-.hotlines-backup__call {
-  gap: 0.35rem;
-  border-color: var(--color-critical);
-  color: var(--color-critical);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .hotlines-tips__steps {
   margin: 0;
   padding-left: 1.25rem;

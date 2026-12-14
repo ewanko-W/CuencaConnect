@@ -555,8 +555,6 @@
       "copied": "Copied",
       "copyLabel": "Copy the {{name}} number {{number}}",
       "copiedStatus": "{{number}} copied.",
-      "backup": "If a local line is busy or does not answer, call the National Emergency Hotline.",
-      "backupCall": "Call the National Emergency Hotline, 911",
       "tellThem": {
         "title": "When You Call, Tell Them",
         "where": "Where you are: your barangay and the nearest landmark.",
@@ -1646,7 +1644,7 @@
     },
     "directory": {
       "title": "Directory",
-      "intro": "Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries.",
+      "intro": "Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, MDRRMO, Medicare), not these entries.",
       "officesTitle": "Responding Offices",
       "officesIntro": "Offices receive routed reports. Their code and report type are used for routing and cannot be changed here.",
       "officesLabel": "Responding offices",

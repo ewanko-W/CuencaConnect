@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1606. Reviewed: 0.
+Strings: 1604. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -480,8 +480,6 @@ Strings: 1606. Reviewed: 0.
 | `resident.directory.copied` | Copied | Nakopya |  |
 | `resident.directory.copyLabel` | Copy the {{name}} number {{number}} | Kopyahin ang numero ng {{name}} na {{number}} |  |
 | `resident.directory.copiedStatus` | {{number}} copied. | Nakopya ang {{number}}. |  |
-| `resident.directory.backup` | If a local line is busy or does not answer, call the National Emergency Hotline. | Kung abala o walang sumasagot sa lokal na linya, tawagan ang Pambansang Emergency Hotline. |  |
-| `resident.directory.backupCall` | Call the National Emergency Hotline, 911 | Tawagan ang Pambansang Emergency Hotline, 911 |  |
 | `resident.directory.tellThem.title` | When You Call, Tell Them | Kapag Tumawag Ka, Sabihin Ito |  |
 | `resident.directory.tellThem.where` | Where you are: your barangay and the nearest landmark. | Kung nasaan ka: ang iyong barangay at ang pinakamalapit na palatandaan. |  |
 | `resident.directory.tellThem.what` | What happened: for example, a fire, a crash, or a flood. | Kung ano ang nangyari: halimbawa, sunog, banggaan, o baha. |  |
@@ -1441,7 +1439,7 @@ Strings: 1606. Reviewed: 0.
 | `admin.idTypes.orderRange` | The order must be a whole number from 0 to 999. | Dapat buong numero mula 0 hanggang 999 ang pagkakasunod. |  |
 | `admin.idTypes.duplicate` | An ID type with this name already exists. | Mayroon nang uri ng ID na may ganitong pangalan. |  |
 | `admin.directory.title` | Directory | Direktoryo |  |
-| `admin.directory.intro` | Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, LDRRMO, Medicare), not these entries. | I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, LDRRMO, Medicare), hindi ang mga ito. |  |
+| `admin.directory.intro` | Edit the offices used for routing and the other contacts. Residents’ Emergency Hotlines page and the Call a Hotline section show the fixed official emergency contacts (BFP, PNP, MDRRMO, Medicare), not these entries. | I-edit ang mga opisinang ginagamit sa routing at ang iba pang contact. Ang pahina ng Mga Hotline ng mga residente at ang seksyong Tumawag sa Hotline ay nagpapakita ng mga nakatakdang opisyal na emergency contact (BFP, PNP, MDRRMO, Medicare), hindi ang mga ito. |  |
 | `admin.directory.officesTitle` | Responding Offices | Mga Tumutugong Opisina |  |
 | `admin.directory.officesIntro` | Offices receive routed reports. Their code and report type are used for routing and cannot be changed here. | Tumatanggap ng ipinasang ulat ang mga opisina. Ginagamit sa pagpasa ang kanilang code at uri ng ulat kaya hindi ito mababago rito. |  |
 | `admin.directory.officesLabel` | Responding offices | Mga tumutugong opisina |  |

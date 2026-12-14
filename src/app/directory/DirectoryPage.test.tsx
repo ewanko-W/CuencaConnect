@@ -13,16 +13,16 @@ describe('DirectoryPage', () => {
     renderWithAuth('/app/directory', authAs('resident'))
     const list = await screen.findByRole('list', { name: 'Emergency contacts' })
     const items = within(list).getAllByRole('listitem').filter((item) => item.parentElement === list)
-    expect(items.map((item) => within(item).getByText(/^(BFP|PNP|LDRRMO|Medicare)$/).textContent)).toEqual([
+    expect(items.map((item) => within(item).getByText(/^(BFP|PNP|MDRRMO|Medicare)$/).textContent)).toEqual([
       'BFP',
       'PNP',
-      'LDRRMO',
+      'MDRRMO',
       'Medicare',
     ])
     expect(within(list).getByText('Martin Marasigan District Hospital')).toBeInTheDocument()
     // No other offices or other contacts; 911 is not one of the list entries.
     expect(within(list).queryByText(/911/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/MDRRMO|MHO|MEO|MENRO/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/\bMHO\b|\bMEO\b|MENRO/)).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Other Contacts' })).not.toBeInTheDocument()
   })
 
@@ -38,9 +38,8 @@ describe('DirectoryPage', () => {
       ['Call BFP at 0998 396 0089', 'tel:09983960089'],
       ['Call PNP at (043) 342 1887', 'tel:0433421887'],
       ['Call PNP at +63 915 954 7571', 'tel:+639159547571'],
-      ['Call LDRRMO at +63 917 834 2607', 'tel:+639178342607'],
+      ['Call MDRRMO at +63 917 834 2607', 'tel:+639178342607'],
       ['Call Medicare at (043) 740 1381', 'tel:0437401381'],
-      ['Call the National Emergency Hotline, 911', 'tel:911'],
     ])
   })
 
@@ -53,11 +52,12 @@ describe('DirectoryPage', () => {
     expect(screen.getByRole('button', { name: 'Copy the PNP number +63 915 954 7571' })).toHaveTextContent('Copied')
   })
 
-  it('shows what to say, the 911 backup, the source, and the last verified date', async () => {
+  it('shows what to say (no 911 advisory), the source, and the last verified date', async () => {
     renderWithAuth('/app/directory', authAs('resident'))
     const tips = await screen.findByRole('region', { name: 'When You Call, Tell Them' })
     expect(within(tips).getAllByRole('listitem')).toHaveLength(3)
-    expect(screen.getByText(/If a local line is busy/)).toBeInTheDocument()
+    expect(screen.queryByText(/If a local line is busy/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /911/ })).not.toBeInTheDocument()
     expect(screen.getByText(/BFP Riva Cuenca FS/)).toBeInTheDocument()
     expect(screen.getByText('Numbers last verified: December 14, 2026.')).toBeInTheDocument()
   })
