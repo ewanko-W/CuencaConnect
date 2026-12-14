@@ -46,7 +46,7 @@ describe('resident bottom navigation highlights exactly one current page', () =>
   })
 
   it.each([
-    ['/app/directory', 'Hotlines and Offices'],
+    ['/app/directory', 'Emergency Hotlines'],
     ['/app/profile', 'Profile'],
   ])('%s highlights the %s top-bar link and no bottom tab', async (path, label) => {
     renderWithAuth(path, resident())

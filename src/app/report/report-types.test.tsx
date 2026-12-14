@@ -74,7 +74,7 @@ describe('Emergency Report form (/app/report/emergency)', () => {
     ])
   })
 
-  it('lists 911 and the emergency offices\' hotlines as one-tap calls (not other offices)', async () => {
+  it('lists 911 and the four official emergency contacts as one-tap calls', async () => {
     renderWithAuth('/app/report/emergency', verifiedResident())
     const section = await screen.findByRole('region', { name: 'Call a Hotline' })
     await within(section).findByRole('link', { name: /Call Bureau of Fire Protection/ })
@@ -82,18 +82,17 @@ describe('Emergency Report form (/app/report/emergency)', () => {
       .getAllByRole('link')
       .filter((link) => link.getAttribute('href')?.startsWith('tel:'))
       .map((link) => link.getAttribute('href'))
-    // MDRRMO and BFP have hotlines; the PNP has none here; the MEO handles community issues.
-    expect(calls).toEqual(['tel:911', 'tel:0430000001', 'tel:0430000002'])
+    // BFP, PNP, LDRRMO, Medicare: the first number of each, from the official poster.
+    expect(calls).toEqual(['tel:911', 'tel:0437406367', 'tel:0433421887', 'tel:+639178342607', 'tel:0437401381'])
     expect(within(section).getByRole('link', { name: 'See All Hotlines' })).toHaveAttribute('href', '/app/directory')
   })
 
-  it('keeps 911 and the hotline list when the offices cannot be loaded', async () => {
+  it('shows the hotlines without loading the office list (works offline)', async () => {
     fetchOffices.mockRejectedValue(new Error('Failed to fetch'))
     renderWithAuth('/app/report/emergency', verifiedResident())
     const section = await screen.findByRole('region', { name: 'Call a Hotline' })
-    expect(await within(section).findByText(/Office hotlines could not be loaded/)).toBeInTheDocument()
     expect(within(section).getByRole('link', { name: /National Emergency Hotline, 911/ })).toHaveAttribute('href', 'tel:911')
-    expect(within(section).getByRole('link', { name: 'See All Hotlines' })).toBeInTheDocument()
+    expect(within(section).getByRole('link', { name: /Martin Marasigan District Hospital/ })).toHaveAttribute('href', 'tel:0437401381')
   })
 
   it('links to the Community Issue form instead', async () => {

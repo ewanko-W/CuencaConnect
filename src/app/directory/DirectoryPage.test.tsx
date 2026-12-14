@@ -1,91 +1,73 @@
 import { screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it } from 'vitest'
 import i18n from '../../i18n'
-import * as directoryApi from '../../lib/directory/api'
 import { authAs, renderWithAuth } from '../../test/renderWithAuth'
-
-vi.mock('../../lib/directory/api', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../lib/directory/api')>()
-  return {
-    ...actual,
-    fetchOffices: vi.fn(async () => [
-      { id: 2, code: 'BFP', name: 'Bureau of Fire Protection - Cuenca', hotline: '(043) 000-0002', contact_info: null },
-      { id: 1, code: 'MDRRMO', name: 'Municipal Disaster Risk Reduction and Management Office', hotline: null, contact_info: 'Municipal Hall' },
-    ]),
-    fetchDirectoryContacts: vi.fn(async () => []),
-  }
-})
-
-const fetchOffices = vi.mocked(directoryApi.fetchOffices)
-const fetchDirectoryContacts = vi.mocked(directoryApi.fetchDirectoryContacts)
 
 afterEach(async () => {
   await i18n.changeLanguage('en')
 })
 
 describe('DirectoryPage', () => {
-  it('is available to unverified residents and offers one-tap calling', async () => {
+  it('lists exactly the four official emergency contacts, in poster order', async () => {
     renderWithAuth('/app/directory', authAs('resident'))
-    expect(await screen.findByRole('link', { name: 'Call Bureau of Fire Protection - Cuenca' })).toHaveAttribute(
-      'href',
-      'tel:0430000002',
-    )
-    expect(screen.getByRole('link', { name: /national emergency hotline/i })).toHaveAttribute('href', 'tel:911')
-    expect(screen.getByText('No hotline listed')).toBeInTheDocument()
-    // No other contacts: the section is not shown.
+    const list = await screen.findByRole('list', { name: 'Emergency contacts' })
+    const items = within(list).getAllByRole('listitem').filter((item) => item.parentElement === list)
+    expect(items.map((item) => within(item).getByText(/^(BFP|PNP|LDRRMO|Medicare)$/).textContent)).toEqual([
+      'BFP',
+      'PNP',
+      'LDRRMO',
+      'Medicare',
+    ])
+    expect(within(list).getByText('Martin Marasigan District Hospital')).toBeInTheDocument()
+    // No other offices or other contacts; 911 is not one of the list entries.
+    expect(within(list).queryByText(/911/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/MDRRMO|MHO|MEO|MENRO/)).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Other Contacts' })).not.toBeInTheDocument()
   })
 
-  it('shows the values an admin saved, with the new hotline still tappable', async () => {
-    fetchOffices.mockResolvedValueOnce([
-      {
-        id: 2,
-        code: 'BFP',
-        name: 'BFP Cuenca Fire Station',
-        hotline: '(043) 000-0222',
-        handles_type: 'emergency',
-        contact_info: 'Beside the Municipal Hall',
-        office_hours: null,
-      },
-    ])
+  it('makes every number a one-tap call', async () => {
     renderWithAuth('/app/directory', authAs('resident'))
-    expect(await screen.findByText('BFP Cuenca Fire Station')).toBeInTheDocument()
-    expect(screen.getByText('Beside the Municipal Hall')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Call BFP Cuenca Fire Station' })).toHaveAttribute('href', 'tel:0430000222')
-    expect(screen.queryByText('Bureau of Fire Protection - Cuenca')).not.toBeInTheDocument()
+    await screen.findByRole('list', { name: 'Emergency contacts' })
+    const calls = screen
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href')?.startsWith('tel:'))
+      .map((link) => [link.getAttribute('aria-label'), link.getAttribute('href')])
+    expect(calls).toEqual([
+      ['Call BFP at (043) 740 6367', 'tel:0437406367'],
+      ['Call BFP at 0998 396 0089', 'tel:09983960089'],
+      ['Call PNP at (043) 342 1887', 'tel:0433421887'],
+      ['Call PNP at +63 915 954 7571', 'tel:+639159547571'],
+      ['Call LDRRMO at +63 917 834 2607', 'tel:+639178342607'],
+      ['Call Medicare at (043) 740 1381', 'tel:0437401381'],
+      ['Call the National Emergency Hotline, 911', 'tel:911'],
+    ])
   })
 
-  it('lists other contacts below the offices with tappable numbers', async () => {
-    fetchDirectoryContacts.mockResolvedValueOnce([
-      {
-        id: 'c1',
-        name: 'Sample District Hospital',
-        category: 'health',
-        phone: '+63 43 000 0102',
-        address: 'Sample address, Batangas',
-        is_active: true,
-        sort_order: 10,
-      },
-    ])
+  it('copies a number and announces it', async () => {
+    const user = userEvent.setup()
     renderWithAuth('/app/directory', authAs('resident'))
-    const list = await screen.findByRole('list', { name: 'Other contacts' })
-    expect(screen.getByRole('heading', { name: 'Other Contacts' })).toBeInTheDocument()
-    expect(within(list).getByText('Sample District Hospital')).toBeInTheDocument()
-    expect(within(list).getByText(/Health/)).toBeInTheDocument()
-    expect(within(list).getByText('Sample address, Batangas')).toBeInTheDocument()
-    expect(within(list).getByRole('link', { name: 'Call Sample District Hospital' })).toHaveAttribute('href', 'tel:+63430000102')
-    // Offices come first: the contacts list follows the offices list in the page.
-    const offices = screen.getByRole('list', { name: 'Municipal offices' })
-    expect(offices.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await user.click(await screen.findByRole('button', { name: 'Copy the PNP number +63 915 954 7571' }))
+    expect(await navigator.clipboard.readText()).toBe('+63 915 954 7571')
+    expect(screen.getByRole('status')).toHaveTextContent('+63 915 954 7571 copied.')
+    expect(screen.getByRole('button', { name: 'Copy the PNP number +63 915 954 7571' })).toHaveTextContent('Copied')
   })
 
-  it('shows the contacts in Filipino', async () => {
+  it('shows what to say, the 911 backup, the source, and the last verified date', async () => {
+    renderWithAuth('/app/directory', authAs('resident'))
+    const tips = await screen.findByRole('region', { name: 'When You Call, Tell Them' })
+    expect(within(tips).getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getByText(/If a local line is busy/)).toBeInTheDocument()
+    expect(screen.getByText(/BFP Riva Cuenca FS/)).toBeInTheDocument()
+    expect(screen.getByText('Numbers last verified: December 14, 2026.')).toBeInTheDocument()
+  })
+
+  it('shows the roles in Filipino and keeps the names untranslated', async () => {
     await i18n.changeLanguage('fil')
-    fetchDirectoryContacts.mockResolvedValueOnce([
-      { id: 'c2', name: 'Barangay Hall Hotline (Sample)', category: 'barangay', phone: '0900 000 0101', address: null, is_active: true, sort_order: 30 },
-    ])
     renderWithAuth('/app/directory', authAs('resident'))
-    expect(await screen.findByRole('heading', { name: 'Iba Pang Contact' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Tawagan ang Barangay Hall Hotline (Sample)' })).toHaveAttribute('href', 'tel:09000000101')
+    const list = await screen.findByRole('list', { name: 'Mga emergency contact' })
+    expect(within(list).getByText(/Sunog/)).toBeInTheDocument()
+    expect(within(list).getByText('Martin Marasigan District Hospital')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Tawagan ang PNP sa (043) 342 1887' })).toHaveAttribute('href', 'tel:0433421887')
   })
 })
