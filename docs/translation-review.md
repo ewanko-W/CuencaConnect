@@ -14,7 +14,7 @@ adviser should review its Filipino version. Keys starting with
 `supabase/functions/_shared/reportPushText.json` (`{offices}` is replaced
 with office names).
 
-Strings: 1606. Reviewed: 0.
+Strings: 1604. Reviewed: 0.
 
 | Key | English | Filipino | Reviewed |
 | --- | --- | --- | --- |
@@ -480,8 +480,6 @@ Strings: 1606. Reviewed: 0.
 | `resident.directory.copied` | Copied | Nakopya |  |
 | `resident.directory.copyLabel` | Copy the {{name}} number {{number}} | Kopyahin ang numero ng {{name}} na {{number}} |  |
 | `resident.directory.copiedStatus` | {{number}} copied. | Nakopya ang {{number}}. |  |
-| `resident.directory.backup` | If a local line is busy or does not answer, call the National Emergency Hotline. | Kung abala o walang sumasagot sa lokal na linya, tawagan ang Pambansang Emergency Hotline. |  |
-| `resident.directory.backupCall` | Call the National Emergency Hotline, 911 | Tawagan ang Pambansang Emergency Hotline, 911 |  |
 | `resident.directory.tellThem.title` | When You Call, Tell Them | Kapag Tumawag Ka, Sabihin Ito |  |
 | `resident.directory.tellThem.where` | Where you are: your barangay and the nearest landmark. | Kung nasaan ka: ang iyong barangay at ang pinakamalapit na palatandaan. |  |
 | `resident.directory.tellThem.what` | What happened: for example, a fire, a crash, or a flood. | Kung ano ang nangyari: halimbawa, sunog, banggaan, o baha. |  |

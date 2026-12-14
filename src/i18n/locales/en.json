@@ -555,8 +555,6 @@
       "copied": "Copied",
       "copyLabel": "Copy the {{name}} number {{number}}",
       "copiedStatus": "{{number}} copied.",
-      "backup": "If a local line is busy or does not answer, call the National Emergency Hotline.",
-      "backupCall": "Call the National Emergency Hotline, 911",
       "tellThem": {
         "title": "When You Call, Tell Them",
         "where": "Where you are: your barangay and the nearest landmark.",

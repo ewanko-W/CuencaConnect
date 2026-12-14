@@ -555,8 +555,6 @@
       "copied": "Nakopya",
       "copyLabel": "Kopyahin ang numero ng {{name}} na {{number}}",
       "copiedStatus": "Nakopya ang {{number}}.",
-      "backup": "Kung abala o walang sumasagot sa lokal na linya, tawagan ang Pambansang Emergency Hotline.",
-      "backupCall": "Tawagan ang Pambansang Emergency Hotline, 911",
       "tellThem": {
         "title": "Kapag Tumawag Ka, Sabihin Ito",
         "where": "Kung nasaan ka: ang iyong barangay at ang pinakamalapit na palatandaan.",

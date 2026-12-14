@@ -318,8 +318,8 @@ Filipino); tus-js-client (resumable video upload); Vitest; pgTAP.
   Hotlines", also the top-bar label) shows only these four (no offices or
   other contacts), each in its poster colour with a generic lucide icon
   (no office logos: no permission), every number a tel: link (telHref)
-  with a Copy button (hidden without the Clipboard API), then a 911
-  backup line, "When You Call, Tell Them" (3 steps), the source, and
+  with a Copy button (hidden without the Clipboard API), then "When You
+  Call, Tell Them" (3 steps; no 911 advisory), the source, and
   EMERGENCY_CONTACTS_VERIFIED_ON ("Numbers last verified"; update it when
   rechecked). EmergencyHotlines keeps 911 first. The offices table and
   directory_contacts are unchanged (routing and /admin/directory).
